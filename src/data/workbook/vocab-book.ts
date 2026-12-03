@@ -22,12 +22,15 @@ export interface WordGroup { icon: string; en: string; ar: string; words: Pair[]
 export interface Dialogue { kindEn: string; kindAr: string; titleEn: string; titleAr: string; who: [string, string]; lines: Pair[] }
 export interface Reading {
   icon: string; title: string; titleAr: string; text: string
+  textEn?: string
   gloss: Pair[]
   tf: { s: string; ok: boolean }[]
   qs: { q: string; a: string }[]
 }
 export interface VocabUnit {
   n: number; icon: string
+  titleEn?: string
+  titleAr?: string
   vocab: VocabEntry[]
   groups: WordGroup[]
   talks: Dialogue[]

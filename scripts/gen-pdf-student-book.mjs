@@ -5,9 +5,15 @@
 
 import { jsPDF } from 'jspdf'
 import fs from 'fs'
+// Node >= 22.18 imports .ts directly (type stripping), like the unit tests.
+import { LAKART_ALL_LESSONS } from '../src/data/la-kaart-student-book.ts'
 
-// Parse lessons from the TypeScript file
-function parseLessonsFromTS() {
+// The lesson list below is the print copy: its titles, words and reading texts
+// carry proofreading the TS file doesn't have. From Lesson 6 on it only holds
+// words and the reading, so parseLessonsFromTS() fills every empty section
+// (groups, dialogues, ask/answer, glossary, true/false, questions) from
+// src/data/la-kaart-student-book.ts instead of keeping a second copy here.
+function printLessons() {
   // We'll use the same data structure from our TypeScript file
   // but simplified for direct PDF generation
   return [
@@ -101,11 +107,48 @@ function parseLessonsFromTS() {
     { n: 17, icon: '🏘️', titleEn: 'My neighbourhood', titleAr: 'حيي', vocab: ['garden | حديقة', 'noisy | صاخب', 'crowded | مزدحم', 'dirty | متسخ', 'open | مفتوح', 'closed | مغلق', 'safe | آمن', 'new | جديد', 'modern | عصري', 'neighbour | جار'], groups: [], talks: [], ask: [], answer: [], reading: {icon: '🏘️', titleEn: 'Hay Mohammadi', titleAr: 'الحي المحمدي', text: "I live in Hay Mohammadi, an old neighbourhood in Casablanca. There are many people and the streets are noisy. There is a big market with fruit, vegetables and fish. There are lots of small shops: a butcher's, a baker's, a tailor's and many grocers. There isn't a big park, but there is a football stadium. On Sunday, children play football in the street. My neighbours are friendly. I love my neighbourhood!"} },
     { n: 18, icon: '💪', titleEn: 'Action verbs, jobs & can', titleAr: 'أفعال، مهن وقدرات', vocab: ['bake | يخبز', 'sew | يخيط', 'build | يبني', 'help sick people | يساعد المرضى', 'ride a horse | يركب الحصان', 'use a computer | يستعمل الحاسوب', 'answer the phone | يجيب على الهاتف', 'grow vegetables | يزرع الخضر', 'well | جيدًا', 'not at all | إطلاقًا'], groups: [], talks: [], ask: [], answer: [], reading: {icon: '🧑‍🔧', titleEn: 'Jobs in my village', titleAr: 'المهن في قريتي', text: "My village is near Azilal. People in my village can do many things. My father is a farmer. He grows vegetables and olives. My mother can bake bread in a traditional oven. My uncle is a builder. He can build houses with stone. My aunt is a tailor. She can sew beautiful djellabas. My cousin can ride a horse very well. And me? I'm a student, and I can speak three languages: Amazigh, Arabic and English!"} },
     { n: 19, icon: '🎨', titleEn: 'Hobbies', titleAr: 'الهوايات', vocab: ['painting | الرسم بالألوان', 'novel | رواية', 'series | مسلسل', 'puzzle | لغز', 'play the oud | يعزف على العود', 'team | فريق', 'yoga | اليوغا', 'social media | مواقع التواصل', 'hate | يكره', 'enjoy | يستمتع بـ'], groups: [], talks: [], ask: [], answer: [], reading: {icon: '🎨', titleEn: 'The hobby club', titleAr: 'نادي الهوايات', text: "In our neighbourhood, there is a hobby club for young people. It's open every afternoon. On Monday, there is a painting class. On Tuesday, there is music: you can learn the guitar or the oud. On Wednesday, the club has a chess team. On Saturday, there is a cooking class with a famous chef. My friend Salma loves painting. I enjoy music and I play the oud. The club is free, and everyone is welcome!"} },
-    { n: 20, icon: '📚', titleEn: 'Comprehensive Review', titleAr: 'مراجعة شاملة', vocab: ['review | مراجعة', 'completed | completed', 'graduate | graduate', 'world | عالم', 'connect | connect', 'continue | continue', 'shine | shine', 'communicate | communicate'], groups: [], talks: [], ask: [], answer: [], reading: {icon: '🎓', titleEn: 'Course completion', titleAr: 'إتمام الدورة', text: "Congratulations! You have completed LA KAART English Level 1 (A0 → A1). You can now: introduce yourself, talk about your family, describe your home, tell the time, order food in a restaurant, ask for directions, and handle everyday situations in English. Keep practicing with Arabic-English exchange, watch Moroccan-English videos, and speak with confidence!"} }
+    { n: 20, icon: '📚', titleEn: 'Review · Lessons 1–19', titleAr: 'مراجعة الدروس 1–19', vocab: ['review | يراجع', 'finish | ينهي', 'remember | يتذكّر', 'forget | ينسى', 'practise | يتدرّب', 'listen | يستمع', 'write | يكتب', 'progress | تقدّم', 'easy / difficult | سهل / صعب', 'goal | هدف'], groups: [], talks: [], ask: [], answer: [], reading: {icon: '📈', titleEn: 'Halfway there', titleAr: 'في منتصف الطريق', text: "Hamza is a student from Fes. Three months ago, he could not say a word in English. Now he can introduce himself, talk about his family and describe his home. He can tell the time and order food in a café. Every evening, he reviews five new words. On Saturday, he practises with his friend Salma. Some lessons are easy for him, and some are difficult. But he does not stop. His goal is to finish the book and speak English with tourists in the old medina."} },
+    { n: 21, icon: '💊', titleEn: 'Health & the pharmacy', titleAr: 'الصحة والصيدلية', vocab: ['sick | مريض', 'cold / flu | رشح / إنفلونزا', 'headache | صداع', 'medicine | دواء', 'injection | حقنة', 'plaster | لصقة طبية', 'temperature | حرارة', 'doctor | طبيب', 'clinic | عيادة', 'prescription | وصفة طبية'], groups: [], talks: [], ask: [], answer: [], reading: {icon: '🏥', titleEn: 'A visit to the clinic', titleAr: 'زيارة العيادة', text: "Yesterday, Amine did not feel well. He had a bad headache and a high temperature. His mother took him to the clinic in the afternoon. The doctor asked him questions and checked his throat and ears. Amine had an ear infection. The doctor gave him a prescription for antibiotics and pain medicine. He told Amine to rest for two days and drink lots of water. Today, Amine feels much better."} },
+    { n: 22, icon: '👕', titleEn: 'Shopping & clothes', titleAr: 'التسوق والملابس', vocab: ['dress | فستان', 'jeans | جينز', 'blouse | بلوزة', 'socks | جوارب', 'jacket | سترة', 'trainers | حذاء رياضي', 'size | مقاس', 'pay by card | يدفع بالبطاقة', 'receipt | إيصال', 'exchange / return | يستبدل / يرجّع'], groups: [], talks: [], ask: [], answer: [], reading: {icon: '🛍️', titleEn: 'Shopping for Eid', titleAr: 'التسوق للعيد', text: "Next week is Eid al-Fitr. The whole family goes shopping for new clothes. Mother buys a beautiful blue dress. Father buys a white shirt and a grey jacket. My brother wants black jeans and a red T-shirt. I choose a green sweater and a striped scarf. We try everything on. The clothes fit well. We pay by card and take big bags home. Everyone is happy for Eid!"} },
+    { n: 23, icon: '📱', titleEn: 'Technology & communication', titleAr: 'التكنولوجيا والتواصل', vocab: ['smartphone | هاتف ذكي', 'battery | بطارية', 'signal / Wi-Fi | إشارة / واي فاي', 'photo / selfie | صورة / سيلفي', 'message | رسالة', 'notification | إشعار', 'password | كلمة مرور', 'app | تطبيق', 'video call | مكالمة فيديو', 'internet | الإنترنت'], groups: [], talks: [], ask: [], answer: [], reading: {icon: '📲', titleEn: 'My first smartphone', titleAr: 'هاتفي الذكي الأول', text: "Last month, my grandfather bought his first smartphone. He is seventy years old. At first, he was afraid to use it. His grandson Karim showed him how to make a video call. Now, Grandpa calls us every evening on WhatsApp. He learned to take photos of his garden and send them. He also watches Quran videos on YouTube. He says, 'Technology is not only for young people. It helps me stay close to my family!'"} },
+    { n: 24, icon: '🌤️', titleEn: 'Weather & seasons', titleAr: 'الطقس والفصول', vocab: ['sunny | مشمس', 'rainy | ممطر', 'windy | عاصف / رياح', 'snowy | مثلج', 'temperature | درجة الحرارة', 'foggy | ضبابي', 'rainbow | قوس قزح', 'storm | عاصفة', 'hot / cold | حار / بارد', 'forecast | نشرة الطقس'], groups: [], talks: [], ask: [], answer: [], reading: {icon: '🌈', titleEn: "Morocco's different climates", titleAr: 'مناخات المغرب المختلفة', text: "Morocco has many climates. On the coast, in Casablanca and Rabat, the weather is mild. It is not too hot in summer and not too cold in winter. In the mountains, in Ifrane and Azilal, it snows in winter. People go skiing there! In the south, in Zagora and Merzouga, it is very hot and dry. The desert is beautiful but extreme. In the north, in Tangier and Tetouan, it rains a lot in winter. Every region has its own weather!"} },
+    { n: 25, icon: '💼', titleEn: 'Work & career', titleAr: 'العمل والمهنة', vocab: ['CV / resume | سيرة ذاتية', 'interview | مقابلة عمل', 'experience | خبرة', 'qualification | مؤهل', 'salary | راتب', 'contract | عقد', 'office | مكتب', 'colleague | زميل عمل', 'promotion | ترقية', 'career goal | هدف مهني'], groups: [], talks: [], ask: [], answer: [], reading: {icon: '📈', titleEn: 'From intern to manager', titleAr: 'من متدرب إلى مدير', text: "Youssef started as an intern in a small company in Casablanca. He was punctual, hardworking and always asked questions. He learned from his colleagues and took online courses in the evening. After one year, the company hired him. He worked on many projects and helped new interns. Three years later, he became a team leader. Now, he is a project manager. He says, 'Success comes from learning every day and helping others.'"} }
   ]
 }
 
+// Reshape a TS VocabUnit's sections into the plain arrays the drawers below read.
+function sectionsFromTS(t) {
+  return {
+    groups: t.groups.map(g => ({ icon: g.icon, titleEn: g.en, titleAr: g.ar, words: g.words.map(w => `${w.en}=${w.ar}`) })),
+    talks: t.talks.map(d => ({ titleEn: d.kindEn, titleAr: d.kindAr, subtitleEn: d.titleEn, subtitleAr: d.titleAr, characters: d.who, lines: d.lines.map(l => [l.en, l.ar]) })),
+    ask: t.ask.map(p => [p.en, p.ar]),
+    answer: t.answer.map(p => [p.en, p.ar]),
+    gloss: Object.fromEntries(t.reading.gloss.map(p => [p.en, p.ar])),
+    tf: t.reading.tf,
+    qs: t.reading.qs,
+  }
+}
+
+const isEmpty = x => !x || (Array.isArray(x) ? x.length === 0 : Object.keys(x).length === 0)
+
+function parseLessonsFromTS() {
+  const byNumber = new Map(LAKART_ALL_LESSONS.map(t => [t.n, t]))
+  return printLessons().map(lesson => {
+    const t = byNumber.get(lesson.n)
+    if (!t) return lesson
+    const ts = sectionsFromTS(t)
+    const reading = { ...lesson.reading }
+    for (const k of ['gloss', 'tf', 'qs']) if (isEmpty(reading[k])) reading[k] = ts[k]
+    const out = { ...lesson, reading }
+    for (const k of ['groups', 'talks', 'ask', 'answer']) if (isEmpty(out[k])) out[k] = ts[k]
+    return out
+  })
+}
+
 // PDF configuration
+// Set to 'Tahoma' once it is registered in generatePDF(); helvetica is only the fallback.
+let FONT = 'helvetica'
+const stripEmoji = t => String(t).replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]/gu, '').replace(/^\s+/, '')
 const PAGE_WIDTH = 595.28
 const PAGE_HEIGHT = 841.89
 const MARGIN = 70
@@ -147,16 +190,16 @@ function addHeader(pdf, lesson, lessonNum) {
   pdf.setFillColor(COLORS.primary)
   pdf.setTextColor(255, 255, 255)
   pdf.roundedRect(MARGIN, MARGIN, 40, 40, 20, 20, 'F')
-  pdf.setFont('helvetica', 'bold')
+  pdf.setFont(FONT, 'bold')
   pdf.setFontSize(14)
   pdf.text(String(lesson.n), MARGIN + 20, MARGIN + 26, { align: 'center' })
 
   pdf.setTextColor(COLORS.primary)
-  pdf.setFont('helvetica', 'bold')
+  pdf.setFont(FONT, 'bold')
   pdf.setFontSize(18)
   pdf.text(`درس ${lesson.n}: ${lesson.titleEn}`, MARGIN + 50, MARGIN + 15)
 
-  pdf.setFont('helvetica', 'normal')
+  pdf.setFont(FONT, 'normal')
   pdf.setFontSize(12)
   pdf.setTextColor(100)
   pdf.text(lesson.titleAr, MARGIN + 50, MARGIN + 32)
@@ -185,7 +228,7 @@ function addKindBadge(pdf, pageKind, y) {
   const [r, g, b] = hexToRgb(tone.m)
   pdf.setFillColor(r, g, b)
   pdf.setTextColor(255, 255, 255)
-  pdf.setFont('helvetica', 'bold')
+  pdf.setFont(FONT, 'bold')
   pdf.setFontSize(9)
   const badgeText = `${label.icon} ${label.en} - ${label.ar}`
   const textWidth = pdf.getTextWidth(badgeText)
@@ -198,7 +241,7 @@ function addKindBadge(pdf, pageKind, y) {
 // Draw vocabulary page
 function drawVocabPage(pdf, lesson, startY) {
   let y = startY
-  pdf.setFont('helvetica', 'normal')
+  pdf.setFont(FONT, 'normal')
   pdf.setFontSize(FONT_SIZE)
   pdf.setTextColor(COLORS.text)
 
@@ -208,10 +251,10 @@ function drawVocabPage(pdf, lesson, startY) {
       y = MARGIN
     }
     const [en, ar] = v.split('|').map(s => s.trim())
-    pdf.setFont('helvetica', 'bold')
+    pdf.setFont(FONT, 'bold')
     pdf.setTextColor(COLORS.primary)
     pdf.text(en, MARGIN, y)
-    pdf.setFont('helvetica', 'normal')
+    pdf.setFont(FONT, 'normal')
     pdf.setTextColor(100)
     pdf.text(ar, MARGIN, y + LINE_HEIGHT)
     y += LINE_HEIGHT * 2 + 4
@@ -229,12 +272,12 @@ function drawGroupsPage(pdf, lesson, startY) {
       pdf.addPage()
       y = MARGIN
     }
-    pdf.setFont('helvetica', 'bold')
+    pdf.setFont(FONT, 'bold')
     pdf.setTextColor(COLORS.primary)
     pdf.text(`${g.icon} ${g.titleAr} (${g.titleEn})`, MARGIN, y)
     y += LINE_HEIGHT + 4
 
-    pdf.setFont('helvetica', 'normal')
+    pdf.setFont(FONT, 'normal')
     pdf.setTextColor(COLORS.text)
 
     const wordsPerLine = 3
@@ -275,12 +318,12 @@ function drawPracticePage(pdf, lesson, startY) {
   pdf.setFontSize(FONT_SIZE)
 
   // Exercise 1: Match words
-  pdf.setFont('helvetica', 'bold')
+  pdf.setFont(FONT, 'bold')
   pdf.setTextColor(COLORS.primary)
   pdf.text('Exercise 1: Match the English word with Arabic meaning', MARGIN, y)
   y += LINE_HEIGHT + 4
 
-  pdf.setFont('helvetica', 'normal')
+  pdf.setFont(FONT, 'normal')
   pdf.setTextColor(COLORS.text)
 
   for (const v of lesson.vocab) {
@@ -296,12 +339,12 @@ function drawPracticePage(pdf, lesson, startY) {
   y += 8
 
   // Exercise 2: Complete sentences
-  pdf.setFont('helvetica', 'bold')
+  pdf.setFont(FONT, 'bold')
   pdf.setTextColor(COLORS.primary)
   pdf.text('Exercise 2: Complete the sentences', MARGIN, y)
   y += LINE_HEIGHT + 4
 
-  pdf.setFont('helvetica', 'normal')
+  pdf.setFont(FONT, 'normal')
   pdf.setTextColor(COLORS.text)
 
   for (let i = 0; i < Math.min(3, lesson.vocab.length); i++) {
@@ -328,12 +371,12 @@ function drawTalkPage(pdf, lesson, startY) {
       y = MARGIN
     }
 
-    pdf.setFont('helvetica', 'bold')
+    pdf.setFont(FONT, 'bold')
     pdf.setTextColor(COLORS.primary)
     pdf.text(`${t.subtitleAr || t.titleAr}`, MARGIN, y)
     y += LINE_HEIGHT + 4
 
-    pdf.setFont('helvetica', 'normal')
+    pdf.setFont(FONT, 'normal')
     pdf.setTextColor(COLORS.text)
 
     for (const [en, ar] of t.lines || []) {
@@ -362,12 +405,12 @@ function drawReadPage(pdf, lesson, startY) {
     // Reading text
     const text = lesson.reading.textEn || lesson.reading.text || lesson.reading.textAr
     if (text) {
-      pdf.setFont('helvetica', 'bold')
+      pdf.setFont(FONT, 'bold')
       pdf.setTextColor(COLORS.primary)
       pdf.text(`${lesson.reading.titleAr || lesson.reading.titleEn}`, MARGIN, y)
       y += LINE_HEIGHT + 4
 
-      pdf.setFont('helvetica', 'normal')
+      pdf.setFont(FONT, 'normal')
       pdf.setTextColor(COLORS.text)
 
       const lines = wrapText(pdf, text, CONTENT_WIDTH - 20)
@@ -384,12 +427,12 @@ function drawReadPage(pdf, lesson, startY) {
 
     // True/False
     if (lesson.reading.tf && lesson.reading.tf.length > 0) {
-      pdf.setFont('helvetica', 'bold')
+      pdf.setFont(FONT, 'bold')
       pdf.setTextColor(COLORS.primary)
       pdf.text('True or False:', MARGIN, y)
       y += LINE_HEIGHT + 4
 
-      pdf.setFont('helvetica', 'normal')
+      pdf.setFont(FONT, 'normal')
       pdf.setTextColor(COLORS.text)
 
       for (const tf of lesson.reading.tf) {
@@ -397,7 +440,7 @@ function drawReadPage(pdf, lesson, startY) {
           pdf.addPage()
           y = MARGIN
         }
-        const marker = tf.ok ? '✓ صحيح' : '✗ خطأ'
+        const marker = tf.ok ? '(صحيح)' : '(خطأ)'
         pdf.text(`${tf.s} ${marker}`, MARGIN + 10, y)
         y += LINE_HEIGHT
       }
@@ -406,12 +449,12 @@ function drawReadPage(pdf, lesson, startY) {
 
     // Questions
     if (lesson.reading.qs && lesson.reading.qs.length > 0) {
-      pdf.setFont('helvetica', 'bold')
+      pdf.setFont(FONT, 'bold')
       pdf.setTextColor(COLORS.primary)
       pdf.text('Questions:', MARGIN, y)
       y += LINE_HEIGHT + 4
 
-      pdf.setFont('helvetica', 'normal')
+      pdf.setFont(FONT, 'normal')
       pdf.setTextColor(COLORS.text)
 
       for (let i = 0; i < lesson.reading.qs.length; i++) {
@@ -438,7 +481,7 @@ function drawFooter(pdf, lessonNum, totalLessons) {
   pdf.setDrawColor(200, 200, 200)
   pdf.setLineWidth(0.5)
   pdf.line(MARGIN, y - 8, PAGE_WIDTH - MARGIN, y - 8)
-  pdf.setFont('helvetica', 'normal')
+  pdf.setFont(FONT, 'normal')
   pdf.setFontSize(8)
   pdf.setTextColor(150)
   pdf.text(`LA KAART ENGLISH Student Book · Lesson ${lessonNum} of ${totalLessons} · Generated for print`, PAGE_WIDTH / 2, y + 2, { align: 'center' })
@@ -451,17 +494,22 @@ async function generatePDF() {
 
   const pdf = new jsPDF({ unit: 'pt', format: [PAGE_WIDTH, PAGE_HEIGHT], compress: true })
 
-  // Register Arabic-compatible font
+  // Register Tahoma (regular + bold): helvetica has no Arabic glyphs, so every
+  // drawer uses FONT, and jsPDF's Arabic plugin shapes the text in Tahoma.
   try {
-    const fontPath = 'C:/Windows/Fonts/tahoma.ttf'
-    const font = fs.readFileSync(fontPath)
-    const fontBase64 = font.toString('base64')
-    pdf.addFileToVFS('Tahoma.ttf', fontBase64)
-    pdf.addFont('Tahoma.ttf', 'Tahoma', 'normal')
-    pdf.setFont('Tahoma')
+    for (const [file, style] of [['tahoma.ttf', 'normal'], ['tahomabd.ttf', 'bold']]) {
+      pdf.addFileToVFS(file, fs.readFileSync(`C:/Windows/Fonts/${file}`).toString('base64'))
+      pdf.addFont(file, 'Tahoma', style)
+    }
+    FONT = 'Tahoma'
+    pdf.setFont(FONT, 'normal')
   } catch (e) {
-    console.warn('⚠️ Could not load Tahoma.ttf for Arabic rendering, using default')
+    console.warn('⚠️ Could not load Tahoma for Arabic rendering; Arabic will not print correctly')
   }
+
+  // Tahoma has no emoji, which would print as empty boxes: drop them from all text.
+  const drawText = pdf.text.bind(pdf)
+  pdf.text = (t, ...rest) => drawText(Array.isArray(t) ? t.map(stripEmoji) : stripEmoji(t), ...rest)
 
   let pageCount = 0
 

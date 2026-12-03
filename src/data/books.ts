@@ -52,7 +52,7 @@ export const BOOK_LEVELS: BookLevel[] = [
     ],
     books: [
       { kind: 'book', en: "Student's Book", ar: 'كتاب الطالب', cover: '/covers/lakaart/book-front.jpg',
-        about: 'صفحات تمهيدية للحروف والنطق، ثم 19 درسًا، ومراجعة بعد كل ثلاثة دروس، والأجوبة في آخر الكتاب.' },
+        about: 'صفحات تمهيدية للحروف والنطق، ثم 25 درسًا بينها درس مراجعة، والأجوبة في آخر الكتاب.' },
       { kind: 'workbook', en: 'Workbook', ar: 'كتاب التمارين', cover: '/covers/lakaart/workbook-front.jpg',
         about: 'تمارين لكل درس تثبّت ما تعلّمته، من السهل إلى الأصعب.' },
       { kind: 'vocab', en: 'Vocabulary', ar: 'كتاب المفردات', cover: '/covers/lakaart/vocab-front.jpg',

@@ -10,11 +10,11 @@
  * - Progress from words → sentences → conversations → reading → review
  * - Each lesson: 5 pages (picture words, word groups, practice, talk, read)
  *
- * Structure: 20 lessons × 5 pages each = 100 content pages + front/back matter = ~200 pages
+ * Structure: 25 lessons (Lesson 20 is a review) × 5 pages each = 100 content pages + front/back matter = ~200 pages
  */
 
-import type { VocabUnit } from '../workbook/vocab-book.ts'
-import { v, g, d, tr, pairs } from '../workbook/vocab-book.ts'
+import type { VocabUnit } from './workbook/vocab-book.ts'
+import { v, g, d, tr, pairs } from './workbook/vocab-book.ts'
 
 /* ********************************************************************************
  * LESSON 1 · Greetings & introductions
@@ -679,7 +679,7 @@ export const LESSON_10: VocabUnit = {
       ["it is upstairs, next to the bathroom.", 'إنها في الطابق العلوي، بجانب الحمّام.'],
       ['I love the curtains and the carpet!', 'أحب الستائر والزربية!'],
     ]),
-    d('Questions | أسئلة', 'Where is it? | أين هو?', ['Dad', 'Lina', [
+    d('Questions | أسئلة', 'Where is it? | أين هو?', 'Dad | Lina', [
       ['Lina, where is the teapot?', 'لينا، أين البرّاد?'],
       ["it is on the shelf, above the oven.", 'إنه على الرف فوق الفرن.'],
       ['And the glasses?', 'والكؤوس?'],
@@ -1156,7 +1156,7 @@ export const LESSON_17: VocabUnit = {
     '🙋 | neighbour | جار | جاري يساعدني.',
   ),
   groups: [
-    g('🏪', 'Shops', 'المحلات', ["butcher's=الجزّار|baker's=المخبزة|grocer's=البقّال|greengrocer's=بائع الخضر|fishmonger's=بائع السمك|clothes shop=محل الملابس|phone shop=محل الهواتف|hardware shop=محل العقاقير|hairdresser's=محل الحلاقة|tailor's=الخيّاط"]),
+    g('🏪', 'Shops', 'المحلات', "butcher's=الجزّار|baker's=المخبزة|grocer's=البقّال|greengrocer's=بائع الخضر|fishmonger's=بائع السمك|clothes shop=محل الملابس|phone shop=محل الهواتف|hardware shop=محل العقاقير|hairdresser's=محل الحلاقة|tailor's=الخيّاط"),
     g('🌴', 'Nature in town', 'الطبيعة في المدينة', 'palm tree=نخلة|olive tree=شجرة زيتون|flowers=أزهار|grass=عشب|birds=طيور|river=نهر|hill=تلّ|sea=بحر|sky=سماء|fresh air=هواء نقي'),
     g('🔢', 'How many?', 'كم عدد?', 'a few=بعض (قليل)|many=كثير|lots of=الكثير من|some=بعض|any=أيّ|no=لا exists|every=كل|all=جميع|only one=واحد فقط|a lot of=الكثير من'),
   ],
@@ -1347,70 +1347,434 @@ export const LESSON_19: VocabUnit = {
 }
 
 /* ********************************************************************************
- * LESSON 20 · Comprehensive Review
- * Functions: review all 19 lessons, synthesis, course completion
+ * LESSON 20 · Review of lessons 1–19
+ * Functions: recycle the first 19 lessons before lessons 21–25
  * ******************************************************************************** */
 
 export const LESSON_20: VocabUnit = {
   n: 20, icon: '📚',
+  titleEn: 'Review · Lessons 1–19', titleAr: 'مراجعة الدروس 1–19',
   vocab: v(
-    '📖 | review | مراجعة | Review all you have learned. | reviewed everything you have learned.',
-    '✅ | completed | completed | You have completed the book. | أكملت الكتاب.',
-    '🎓 | graduate | graduate | You are ready to use English. | أنت مستعد لاستخدام الإنجليزية.',
-    '🌍 | world | عالم | The world is waiting for you. | العالم ينتظر.',
-    '🤝 | connect | connect | Connect with people globally. | people globally.',
-    '📚 | continue | continue | Continue learning English. | تابع تعلم الإنجليزية.',
-    '🌟 | shine | shine | Shine brightly! - تألق brightly! ',
-    '💬 | communicate | communicate | communicate effectively. | communicate effectively.',
+    '📖 | review | يراجع | I review my words every evening. | أراجع كلماتي كل مساء.',
+    '✅ | finish | ينهي | I finish my homework before dinner. | أنهي واجبي قبل العشاء.',
+    '🧠 | remember | يتذكّر | Do you remember the colours? | هل تتذكّر الألوان؟',
+    '❓ | forget | ينسى | I sometimes forget new words. | أحيانًا أنسى الكلمات الجديدة.',
+    '🗣️ | practise | يتدرّب | I practise English with my friend. | أتدرّب على الإنجليزية مع صديقي.',
+    '👂 | listen | يستمع | Listen and repeat. | استمع وكرّر.',
+    '✍️ | write | يكتب | Write five sentences about you. | اكتب خمس جمل عنك.',
+    '📈 | progress | تقدّم | I can see my progress. | أستطيع أن أرى تقدّمي.',
+    '💪 | easy / difficult | سهل / صعب | This lesson is easy. That one is difficult. | هذا الدرس سهل. وذاك صعب.',
+    '🎯 | goal | هدف | My goal is to speak English well. | هدفي أن أتكلّم الإنجليزية جيدًا.',
   ),
   groups: [
-    g('📋', 'All greetings', 'جميع الترحيبات', 'Welcome=مرحبًا|Hello=مرحبا|Good morning=صباح الخير|Goodbye=مع السلامة|See you=أراك|Thank you=شكرًا'),
-    g('🔢', 'All numbers & time', 'جميع الأرقام والوقت', 'one=واحد|two=اثنان|three=ثلاثة|four=أربعة|five=خمسة|ten=عشرة|hundred=مئة|clock=ساعة|minute=دقيقة|hour=ساعة'),
-    g('🗺️', 'All places & directions', 'جميع الأماكن والاتجاهات', 'home=منزل|work=Work|market=سchool=مدرسة|city=City|village=Village|airport=Airport|station=Station'),
+    g('👋', 'Greetings & manners', 'التحية والأدب', 'Hello=مرحبًا|Good morning=صباح الخير|Good evening=مساء الخير|Goodbye=مع السلامة|See you=أراك لاحقًا|please=من فضلك|thank you=شكرًا|sorry=آسف|excuse me=عفوًا|welcome=مرحبًا بك'),
+    g('🕒', 'Numbers & time', 'الأرقام والوقت', 'one=واحد|two=اثنان|three=ثلاثة|ten=عشرة|twenty=عشرون|hundred=مئة|clock=ساعة|hour=ساعة (مدة)|minute=دقيقة|half past=والنصف'),
+    g('🗺️', 'Places in town', 'أماكن في المدينة', 'home=البيت|school=المدرسة|market=السوق|mosque=المسجد|bank=البنك|café=المقهى|hospital=المستشفى|station=المحطة|park=الحديقة|shop=المتجر'),
   ],
   talks: [
-    d('Friendly | ودّي', 'Final conversation | محادثة نهائية', 'Teacher | Student', [
-      ['Hello! It\'s the end of our course.', 'Hello! It\'s the end of our course.'],
-      ['Thank you for everything.', 'Thank you for everything.'],
-      ['Goodbye and good luck.', 'Goodbye and good luck.'],
+    d('Friendly | ودّي', 'Halfway there | في منتصف الطريق', 'Teacher | Student', [
+      ['We are at Lesson 20. How do you feel?', 'وصلنا إلى الدرس 20. كيف تشعر؟'],
+      ['I feel good. I can say many things now.', 'أشعر بخير. أستطيع أن أقول أشياء كثيرة الآن.'],
+      ['What can you do in English?', 'ماذا تستطيع أن تفعل بالإنجليزية؟'],
+      ['I can introduce myself and talk about my family.', 'أستطيع أن أقدّم نفسي وأتكلّم عن عائلتي.'],
+      ['Very good! Let\'s review before the next lessons.', 'ممتاز! لنراجع قبل الدروس القادمة.'],
+      ['OK, teacher. I am ready!', 'حسنًا يا أستاذ. أنا مستعد!'],
     ]),
-    d('Questions | أسئلة', 'Course reflection | تأمل الدورة', 'Teacher | Student', [
-      ['What was the easiest lesson?', 'ما أسهل درس?'],
-      ['What was the hardest?', 'ما أصعب درس?'],
-      ['How will you use English?', 'كيف ستستخدم الإنجليزية?'],
+    d('Questions | أسئلة', 'Easy and difficult | السهل والصعب', 'Teacher | Student', [
+      ['What was the easiest lesson?', 'ما أسهل درس؟'],
+      ['The lesson about food.', 'درس الطعام.'],
+      ['And the most difficult?', 'وما أصعب درس؟'],
+      ['Telling the time. It is difficult for me.', 'قراءة الساعة. إنها صعبة عليّ.'],
+      ['Practise a little every day.', 'تدرّب قليلًا كل يوم.'],
       ['Thank you, teacher!', 'شكرًا يا أستاذ!'],
     ]),
   ],
   ask: tr([
-    ['What was your favourite lesson?', 'مادرسناك المفضل?'],
-    ['What will you study next?', 'ماذا ستدرس بعد?'],
-    ['Any final words?', 'كلمة أخيرة?'],
+    ['What is your favourite lesson?', 'ما درسك المفضّل؟'],
+    ['What time is it?', 'كم الساعة؟'],
+    ['Where is the bank?', 'أين البنك؟'],
+    ['How do you practise English?', 'كيف تتدرّب على الإنجليزية؟'],
   ]),
   answer: tr([
-    ['My favourite was Lesson 5.', 'كان المدرس Lesson 5.'],
-    ['I will study more vocabulary.', 'سأكثُر من المفردات.'],
-    ['Thank you!', 'شكرًا!'],
+    ['My favourite lesson is Lesson 5.', 'درسي المفضّل هو الدرس 5.'],
+    ['It is half past ten.', 'إنها العاشرة والنصف.'],
+    ['It is next to the mosque.', 'إنه بجانب المسجد.'],
+    ['I listen and repeat every day.', 'أستمع وأكرّر كل يوم.'],
   ]),
   reading: {
-    icon: '🎓', title: 'Course completion', titleAr: 'إتمام الدورة',
-    textEn: "Congratulations! You have completed LA KAART English Level 1 (A0 → A1). You can now: introduce yourself, talk about your family, describe your home, tell the time, order food in a restaurant, ask for directions, and handle everyday situations in English. Keep practicing with Arabic-English exchange, watch Moroccan-English videos, and speak with confidence!",
-    textAr: 'مبارك لك! أنهيت مستوى لاكارط الإنجليزية من صفر إلى إيهون. يمكنك الآن: قدم ذاتك، تكلم عن عائلتك،صف منزلك، قل الساعة، اطلب الطعام في مطعم، اسأل عن الاتجاهات، وتعامَّل في مواقف everyday بالإنجليزية. تابع التدريب بمقاييس تبادل الإنجليزية والعربية،شاهد فيديوهات مغليزية-إنجليزية، وتكلم بثقة!',
-    gloss: pairs('congratulations=مبارك|completed=منتهي|practice=تدريب|confidence=ثقة'),
+    icon: '📈', title: 'Halfway there', titleAr: 'في منتصف الطريق',
+    text: "Hamza is a student from Fes. Three months ago, he could not say a word in English. Now he can introduce himself, talk about his family and describe his home. He can tell the time and order food in a café. Every evening, he reviews five new words. On Saturday, he practises with his friend Salma. Some lessons are easy for him, and some are difficult. But he does not stop. His goal is to finish the book and speak English with tourists in the old medina.",
+    gloss: pairs('three months ago=قبل ثلاثة أشهر|could not=لم يكن يستطيع|describe=يصف|does not stop=لا يتوقّف|tourists=سيّاح|old medina=المدينة القديمة'),
     tf: [
-      { s: 'You can introduce yourself.', ok: true },
-      { s: 'You can order food.', ok: true },
-      { s: 'You can ask for directions.', ok: true },
+      { s: 'Hamza is from Fes.', ok: true },
+      { s: 'He reviews ten words every evening.', ok: false },
+      { s: 'He practises with Salma on Saturday.', ok: true },
     ],
     qs: [
-      { q: 'What will you study next?', a: 'More English vocabulary and conversation.' },
-      { q: 'How will you practice?', a: 'With friends, apps, and media.' },
+      { q: 'What can Hamza do now?', a: 'Introduce himself, talk about his family, describe his home, tell the time and order food.' },
+      { q: 'What is his goal?', a: 'To finish the book and speak English with tourists in the old medina.' },
+    ],
+  },
+}
+
+/* ********************************************************************************
+ * LESSON 21 · Health & the pharmacy
+ * Functions: body parts, symptoms, at the pharmacy, medical advice
+ * ******************************************************************************** */
+
+export const LESSON_21: VocabUnit = {
+  n: 21, icon: '💊',
+  titleEn: 'Health & the pharmacy', titleAr: 'الصحة والصيدلية',
+  vocab: v(
+    '🤒 | sick | مريض | I feel sick today. | أشعر بالمرض اليوم.',
+    '🤧 | cold / flu | رشح / إنفلونزا | I have a cold. | عندي رشح.',
+    '🤕 | headache | صداع | I have a bad headache. | عندي صداع شديد.',
+    '💊 | medicine | دواء | Take this medicine three times a day. | خذ هذا الدواء ثلاث مرات في اليوم.',
+    '💉 | injection | حقنة | The nurse gives me an injection. | الممرضة تعطيني حقنة.',
+    '🩹 | plaster | لصقة طبية | Put a plaster on the cut. | ضع لصقة على الجرح.',
+    '🌡️ | temperature | حرارة | She has a high temperature. | عندها حرارة عالية.',
+    '👨‍⚕️ | doctor | طبيب | The doctor checks my throat. | الطبيب يفحص حلقي.',
+    '🏥 | clinic | عيادة | We go to the clinic at ten. | نذهب إلى العيادة في العاشرة.',
+    '📋 | prescription | وصفة طبية | The doctor writes a prescription. | الطبيب يكتب وصفة طبية.',
+  ),
+  groups: [
+    g('👃', 'Body parts', 'أجزاء الجسم', 'head=رأس|throat=حلق|stomach=معدة|back=ظهر|arm=ذراع|leg=ساق|foot=قدم|hand=يد|ear=أذن|eye=عين'),
+    g('🤒', 'Symptoms', 'أعراض', 'cough=سعال|sneeze=عطس|fever=حمى|pain=ألم|dizzy=دوار|nausea=غثيان|rash=طفح جلدي|swelling=تورم|tired=تعب|weak=ضعيف'),
+    g('💊', 'At the pharmacy', 'في الصيدلية', 'pharmacist=صيدلي|tablet=قرص|syrup=شراب|cream=كريم|drops=قطرات|dose=جرعة|before meals=قبل الأكل|after meals=بعد الأكل|side effects=آثار جانبية|refill=تجديد الوصفة'),
+  ],
+  talks: [
+    d('Polite | مهذّب', 'At the pharmacy | في الصيدلية', 'Pharmacist | Patient', [
+      ['Good morning. How can I help you?', 'صباح الخير. كيف يمكنني مساعدتك؟'],
+      ['I have a headache and a sore throat.', 'عندي صداع وألم في الحلق.'],
+      ['Do you have a fever?', 'هل عندك حرارة؟'],
+      ['No, but I feel very tired.', 'لا، لكنني أشعر بتعب شديد.'],
+      ['Take this syrup three times a day after meals.', 'خذ هذا الشراب ثلاث مرات في اليوم بعد الأكل.'],
+      ['Thank you. How much is it?', 'شكرًا. بكم هو؟'],
+    ]),
+    d('Questions | أسئلة', 'At the doctor | عند الطبيب', 'Doctor | Youssef', [
+      ['What seems to be the problem?', 'ما المشكلة؟'],
+      ['I have a stomach ache since yesterday.', 'عندي ألم في المعدة منذ أمس.'],
+      ['Do you feel nauseous?', 'هل تشعر بالغثيان؟'],
+      ['A little. And I have no appetite.', 'قليلًا. وليس لدي شهية.'],
+      ['I will give you some medicine. Rest and drink water.', 'سأعطيك دواء. ارتح واشرب ماء.'],
+      ['OK, doctor. Thank you.', 'حسنًا يا دكتور. شكرًا.'],
+    ]),
+  ],
+  ask: tr([
+    ['Where does it hurt?', 'أين يؤلمك؟'],
+    ['Do you have a fever?', 'هل عندك حرارة؟'],
+    ['How many times a day?', 'كم مرة في اليوم؟'],
+    ['Should I take it with food?', 'هل آخذها مع الأكل؟'],
+  ]),
+  answer: tr([
+    ['My throat hurts.', 'حلقي يؤلمني.'],
+    ['Yes, a little.', 'نعم، قليلًا.'],
+    ['Three times a day.', 'ثلاث مرات في اليوم.'],
+    ['Yes, after meals.', 'نعم، بعد الأكل.'],
+  ]),
+  reading: {
+    icon: '🏥', title: 'A visit to the clinic', titleAr: 'زيارة العيادة',
+    text: "Yesterday, Amine did not feel well. He had a bad headache and a high temperature. His mother took him to the clinic in the afternoon. The doctor asked him questions and checked his throat and ears. Amine had an ear infection. The doctor gave him a prescription for antibiotics and pain medicine. He told Amine to rest for two days and drink lots of water. Today, Amine feels much better.",
+    gloss: pairs('ear infection=التهاب الأذن|antibiotics=مضادات حيوية|pain medicine=مسكن ألم|rest=راحة|lots of=الكثير من'),
+    tf: [
+      { s: 'Amine had a stomach ache.', ok: false },
+      { s: 'The doctor checked his ears.', ok: true },
+      { s: 'Amine feels better today.', ok: true },
+    ],
+    qs: [
+      { q: 'What did Amine have?', a: 'An ear infection.' },
+      { q: 'What did the doctor tell him to do?', a: 'Rest for two days and drink lots of water.' },
+    ],
+  },
+}
+
+/* ********************************************************************************
+ * LESSON 22 · Shopping & clothes
+ * Functions: buying clothes, sizes, colours, paying, returns
+ * ******************************************************************************** */
+
+export const LESSON_22: VocabUnit = {
+  n: 22, icon: '👕',
+  titleEn: 'Shopping & clothes', titleAr: 'التسوق والملابس',
+  vocab: v(
+    '👗 | dress | فستان | She buys a blue dress. | تشتري فستانًا أزرق.',
+    '👖 | jeans | جينز | These jeans are too tight. | هذا الجينز ضيق جدًا.',
+    '👚 | blouse | بلوزة | I like this white blouse. | أحب هذه البلوزة البيضاء.',
+    '🧦 | socks | جوارب | I need new socks. | أحتاج إلى جوارب جديدة.',
+    '🧥 | jacket | سترة | It is cold. Wear your jacket. | إنه بارد. البس سترتك.',
+    '👟 | trainers | حذاء رياضي | He wears trainers to the gym. | يلبس حذاءً رياضيًا للنادي.',
+    '📏 | size | مقاس | What size are you? | ما مقاسك؟',
+    '💳 | pay by card | يدفع بالبطاقة | Can I pay by card? | هل يمكنني الدفع بالبطاقة؟',
+    '🧾 | receipt | إيصال | Keep the receipt. | احتفظ بالإيصال.',
+    '🔄 | exchange / return | يستبدل / يرجّع | I want to return this shirt. | أريد إرجاع هذا القميص.',
+  ),
+  groups: [
+    g('👔', 'More clothes', 'ملابس أخرى', 'shirt=قميص|T-shirt=تيشيرت|skirt=تنورة|coat=معطف|sweater=سويتر|scarf=وشاح|gloves=قفازات|hat=قبعة|belt=حزام|pyjamas=بيجاما'),
+    g('🎨', 'Colours & patterns', 'الألوان والنقوش', 'red=أحمر|blue=أزرق|green=أخضر|yellow=أصفر|black=أسود|white=أبيض|grey=رمادي|striped=مخطط|checked=بمربعات|floral=زهري'),
+    g('🛍️', 'Shopping verbs', 'أفعال التسوق', 'try on=يقيس|fit=يناسب|too big=كبير جدًا|too small=صغير جدًا|cheap=رخيص|expensive=غالي|sale=تخفيض|discount=خصم|cash=نقدًا|bag=كيس'),
+  ],
+  talks: [
+    d('Friendly | ودّي', 'Buying jeans | شراء جينز', 'Assistant | Karim', [
+      ['Hello! Can I help you find something?', 'مرحبًا! هل يمكنني مساعدتك في إيجاد شيء؟'],
+      ['Yes, I am looking for jeans.', 'نعم، أبحث عن جينز.'],
+      ['What size do you wear?', 'ما المقاس الذي تلبسه؟'],
+      ['Usually 32. Can I try these on?', 'عادةً 32. هل يمكنني قياس هذه؟'],
+      ['Of course. The fitting room is over there.', 'طبعًا. غرفة القياس هناك.'],
+      ['They fit perfectly! I will take them.', 'إنها تناسب تمامًا! سأأخذها.'],
+    ]),
+    d('Polite | مهذّب', 'Returning a shirt | إرجاع قميص', 'Assistant | Customer', [
+      ['Good afternoon. I want to return this shirt.', 'مساء الخير. أريد إرجاع هذا القميص.'],
+      ['Is there a problem with it?', 'هل هناك مشكلة فيه؟'],
+      ['It is too small. Do you have a larger size?', 'إنه صغير جدًا. هل لديكم مقاس أكبر؟'],
+      ['Let me check. Yes, we have medium.', 'دعني أتحقق. نعم، لدينا مقاس متوسط.'],
+      ['Great. Can I exchange it?', 'رائع. هل يمكنني استبداله؟'],
+      ['Yes, of course. Here is your new shirt.', 'نعم، طبعًا. إليك قميصك الجديد.'],
+    ]),
+  ],
+  ask: tr([
+    ['What size do you wear?', 'ما مقاسك؟'],
+    ['Can I try it on?', 'هل يمكنني قياسه؟'],
+    ['How much is this?', 'بكم هذا؟'],
+    ['Can I pay by card?', 'هل يمكنني الدفع بالبطاقة؟'],
+  ]),
+  answer: tr([
+    ['I wear medium.', 'ألبس مقاس متوسط.'],
+    ['Yes, the fitting room is there.', 'نعم، غرفة القياس هناك.'],
+    ['It is 150 dirhams.', 'بـ 150 درهم.'],
+    ['Yes, we accept cards.', 'نعم، نقبل البطاقات.'],
+  ]),
+  reading: {
+    icon: '🛍️', title: 'Shopping for Eid', titleAr: 'التسوق للعيد',
+    text: "Next week is Eid al-Fitr. The whole family goes shopping for new clothes. Mother buys a beautiful blue dress. Father buys a white shirt and a grey jacket. My brother wants black jeans and a red T-shirt. I choose a green sweater and a striped scarf. We try everything on. The clothes fit well. We pay by card and take big bags home. Everyone is happy for Eid!",
+    gloss: pairs('Eid al-Fitr=عيد الفطر|beautiful=جميل|choose=أختار|fit well=تناسب جيدًا|big bags=أكياس كبيرة'),
+    tf: [
+      { s: 'They shop for Eid clothes.', ok: true },
+      { s: 'Father buys a red T-shirt.', ok: false },
+      { s: 'They pay with cash.', ok: false },
+    ],
+    qs: [
+      { q: 'What does Mother buy?', a: 'A beautiful blue dress.' },
+      { q: 'What does the writer choose?', a: 'A green sweater and a striped scarf.' },
+    ],
+  },
+}
+
+/* ********************************************************************************
+ * LESSON 23 · Technology & communication
+ * Functions: smartphone, apps, social media, video calls, passwords
+ * ******************************************************************************** */
+
+export const LESSON_23: VocabUnit = {
+  n: 23, icon: '📱',
+  titleEn: 'Technology & communication', titleAr: 'التكنولوجيا والتواصل',
+  vocab: v(
+    '📱 | smartphone | هاتف ذكي | My smartphone is new. | هاتفي الذكي جديد.',
+    '🔋 | battery | بطارية | My battery is low. | بطاريتي منخفضة.',
+    '📶 | signal / Wi-Fi | إشارة / واي فاي | The Wi-Fi is not working. | الواي فاي لا يعمل.',
+    '📷 | photo / selfie | صورة / سيلفي | Let\'s take a selfie! | لنلتقط سيلفي!',
+    '💬 | message | رسالة | I send a message to my friend. | أرسل رسالة لصديقي.',
+    '🔔 | notification | إشعار | I have a new notification. | عندي إشعار جديد.',
+    '🔐 | password | كلمة مرور | Do not forget your password. | لا تنسَ كلمة مرورك.',
+    '📲 | app | تطبيق | Download this app. | حمّل هذا التطبيق.',
+    '📹 | video call | مكالمة فيديو | We have a video call every Friday. | لدينا مكالمة فيديو كل جمعة.',
+    '🌐 | internet | الإنترنت | The internet is slow today. | الإنترنت بطيء اليوم.',
+  ),
+  groups: [
+    g('📲', 'Popular apps', 'تطبيقات مشهورة', 'WhatsApp=واتساب|Facebook=فيسبوك|Instagram=إنستغرام|YouTube=يوتيوب|TikTok=تيك توك|Google Maps=خرائط جوجل|Gmail=جيميل|Zoom=زوم|Spotify=سبوتيفاي|Netflix=نتفليكس'),
+    g('🔧', 'Phone actions', 'أفعال الهاتف', 'charge=يشحن|unlock=يفتح القفل|scroll=يمرّر|tap=ينقر|swipe=يسحب|download=يحمل|update=يحدّث|delete=يمسح|search=يبحث|share=يشارك'),
+    g('🛡️', 'Online safety', 'الأمان على الإنترنت', 'private=خاص|public=عام|block=يحظر|report=يبلّغ|scam=احتيال|fake=مزيف|personal info=معلومات شخصية|stranger=غريب|safe=آمن|careful=حذر'),
+  ],
+  talks: [
+    d('Friendly | ودّي', 'Video call with family | مكالمة فيديو مع العائلة', 'Mother | Son abroad', [
+      ['Hello! Can you hear me?', 'ألو! هل تسمعني؟'],
+      ['Yes, Mama! I can hear you perfectly.', 'نعم يا أمي! أسمعك بوضوح.'],
+      ['How are you? Are you eating well?', 'كيف حالك؟ هل تأكل جيدًا؟'],
+      ['Yes, I cook for myself. Look, I made tagine!', 'نعم، أطبخ لنفسي. انظر، صنعت طاجين!'],
+      ['Wow, it looks delicious!', 'واو، يبدو لذيذًا!'],
+      ['I will send you the recipe on WhatsApp.', 'سأرسل لك الوصفة على واتساب.'],
+    ]),
+    d('Questions | أسئلة', 'Helping a friend | مساعدة صديق', 'Sara | Omar', [
+      ['Omar, how do I download this app?', 'عمر، كيف أحمل هذا التطبيق؟'],
+      ['Open the Play Store and search for it.', 'افتح متجر بلاي وابحث عنه.'],
+      ['I found it. Now what?', 'وجدته. والآن؟'],
+      ['Tap "Install" and wait.', 'اضغط "تثبيت" وانتظر.'],
+      ['It asks for permission. Is that OK?', 'يطلب إذنًا. هل هذا طبيعي؟'],
+      ['Yes, tap "Allow". It needs it to work.', 'نعم، اضغط "سماح". يحتاجه ليعمل.'],
+    ]),
+  ],
+  ask: tr([
+    ['What is your password?', 'ما كلمة مرورك؟'],
+    ['Do you have WhatsApp?', 'هل لديك واتساب؟'],
+    ['Can we video call later?', 'هل يمكننا مكالمة فيديو لاحقًا؟'],
+    ['Is the Wi-Fi working?', 'هل الواي فاي يعمل؟'],
+  ]),
+  answer: tr([
+    ['I can\'t tell you!', 'لا أستطيع أن أخبرك!'],
+    ['Yes, I use it every day.', 'نعم، أستخدمه كل يوم.'],
+    ['Sure, at eight o\'clock.', 'طبعًا، في الثامنة.'],
+    ['Yes, it is fast today.', 'نعم، إنه سريع اليوم.'],
+  ]),
+  reading: {
+    icon: '📲', title: 'My first smartphone', titleAr: 'هاتفي الذكي الأول',
+    text: "Last month, my grandfather bought his first smartphone. He is seventy years old. At first, he was afraid to use it. His grandson Karim showed him how to make a video call. Now, Grandpa calls us every evening on WhatsApp. He learned to take photos of his garden and send them. He also watches Quran videos on YouTube. He says, 'Technology is not only for young people. It helps me stay close to my family!'",
+    gloss: pairs('afraid=خائف|showed him=أراه|stay close=يبقى قريبًا|Quran=القرآن|grandson=الحفيد'),
+    tf: [
+      { s: 'The grandfather is 70 years old.', ok: true },
+      { s: 'He was happy to use the phone at first.', ok: false },
+      { s: 'He calls his family every evening.', ok: true },
+    ],
+    qs: [
+      { q: 'Who taught him to use the phone?', a: 'His grandson Karim.' },
+      { q: 'What does he watch on YouTube?', a: 'Quran videos.' },
+    ],
+  },
+}
+
+/* ********************************************************************************
+ * LESSON 24 · Weather & seasons
+ * Functions: weather forecast, seasonal activities, climate, extreme weather
+ * ******************************************************************************** */
+
+export const LESSON_24: VocabUnit = {
+  n: 24, icon: '🌤️',
+  titleEn: 'Weather & seasons', titleAr: 'الطقس والفصول',
+  vocab: v(
+    '☀️ | sunny | مشمس | It is sunny today. | اليوم مشمس.',
+    '🌧️ | rainy | ممطر | Take an umbrella. It is rainy. | خذ مظلة. إنه ممطر.',
+    '🌬️ | windy | عاصف / رياح | It is very windy at the coast. | إنه عاصف جدًا على الساحل.',
+    '❄️ | snowy | مثلج | In Ifrane, it is snowy in winter. | في إفران، يتساقط الثلج في الشتاء.',
+    '🌡️ | temperature | درجة الحرارة | The temperature is 30 degrees. | درجة الحرارة 30 درجة.',
+    '🌫️ | foggy | ضبابي | Drive carefully. It is foggy. | قُد بحذر. إنه ضبابي.',
+    '🌈 | rainbow | قوس قزح | Look! A rainbow after the rain. | انظر! قوس قزح بعد المطر.',
+    '🌪️ | storm | عاصفة | There is a storm coming. | هناك عاصفة قادمة.',
+    '🌡️ | hot / cold | حار / بارد | Summer is hot. Winter is cold. | الصيف حار. الشتاء بارد.',
+    '📺 | forecast | نشرة الطقس | Did you see the weather forecast? | هل رأيت نشرة الطقس؟',
+  ),
+  groups: [
+    g('🌸', 'Seasons', 'الفصول', 'spring=الربيع|summer=الصيف|autumn=الخريف|winter=الشتاء|dry season=الموسم الجاف|rainy season=الموسم الممطر|weather=الطقس|season=فصل|month=شهر|year=سنة'),
+    g('🌊', 'Weather verbs', 'أفعال الطقس', 'rain=تمطر|snow=تثلج|shine=تشرق|blow=تهب|freeze=تتجمد|melt=تذوب|clear up=تصفو|cloud over=تغيم|get colder=تصير أبرد|warm up=تدفأ'),
+    g('🏖️', 'Seasonal activities', 'أنشطة موسمية', 'swim=يسبح|ski=يتزلج|hike=يمشي في الطبيعة|pick olives=يقطف الزيتون|harvest=يحصد|plant=يزرع|picnic=نزهة|bonfire=نار المخيّم|kite=طائرة ورقية|build snowman=يبني رجل ثلج'),
+  ],
+  talks: [
+    d('Friendly | ودّي', 'Planning a trip | التخطيط لرحلة', 'Ali | Fatima', [
+      ['What is the weather like in Chefchaouen?', 'كيف الطقس في شفشاون؟'],
+      ['It is cool and sunny. Perfect for hiking!', 'إنه معتدل ومشمس. مثالي للمشي!'],
+      ['When is the best time to go?', 'متى أفضل وقت للذهاب؟'],
+      ['Spring or autumn. Not too hot, not too cold.', 'الربيع أو الخريف. ليس حارًا جدًا، ولا باردًا جدًا.'],
+      ['I will check the forecast for next week.', 'سأتحقق من نشرة الطقس للأسبوع القادم.'],
+      ['Good idea. Let me know!', 'فكرة جيدة. أخبرني!'],
+    ]),
+    d('Questions | أسئلة', 'A rainy day | يوم ممطر', 'Mother | Son', [
+      ['Why are you not going out?', 'لماذا لا تخرج؟'],
+      ['It is raining heavily.', 'إنه يمطر بغزارة.'],
+      ['Take a raincoat if you go.', 'خذ معطف مطر إذا ذهبت.'],
+      ['I will stay home and read.', 'سأبقى في البيت وأقرأ.'],
+      ['Good. Drink some hot tea.', 'جيد. اشرب شايًا ساخنًا.'],
+      ['Yes, with mint!', 'نعم، بالنعناع!'],
+    ]),
+  ],
+  ask: tr([
+    ['What is the weather like today?', 'كيف الطقس اليوم؟'],
+    ['What is the temperature?', 'كم درجة الحرارة؟'],
+    ['Do you like rain?', 'هل تحب المطر؟'],
+    ['What is your favourite season?', 'ما فصلك المفضل؟'],
+  ]),
+  answer: tr([
+    ['It is sunny and warm.', 'إنه مشمس ودافئ.'],
+    ['25 degrees.', '25 درجة.'],
+    ['Yes, I like the sound of rain.', 'نعم، أحب صوت المطر.'],
+    ['Spring. Everything is green.', 'الربيع. كل شيء أخضر.'],
+  ]),
+  reading: {
+    icon: '🌈', title: 'Morocco\'s different climates', titleAr: 'مناخات المغرب المختلفة',
+    text: "Morocco has many climates. On the coast, in Casablanca and Rabat, the weather is mild. It is not too hot in summer and not too cold in winter. In the mountains, in Ifrane and Azilal, it snows in winter. People go skiing there! In the south, in Zagora and Merzouga, it is very hot and dry. The desert is beautiful but extreme. In the north, in Tangier and Tetouan, it rains a lot in winter. Every region has its own weather!",
+    gloss: pairs('mild=معتدل|mountains=الجبال|desert=الصحراء|extreme=قاسي|region=منطقة|its own=خاص بها'),
+    tf: [
+      { s: 'It snows in Ifrane.', ok: true },
+      { s: 'The coast is very hot in summer.', ok: false },
+      { s: 'The desert is hot and dry.', ok: true },
+    ],
+    qs: [
+      { q: 'Where do people go skiing?', a: 'In the mountains (Ifrane, Azilal).' },
+      { q: 'Where does it rain a lot in winter?', a: 'In the north (Tangier, Tetouan).' },
+    ],
+  },
+}
+
+/* ********************************************************************************
+ * LESSON 25 · Work & career
+ * Functions: job interviews, CV, workplace vocabulary, career goals
+ * ******************************************************************************** */
+
+export const LESSON_25: VocabUnit = {
+  n: 25, icon: '💼',
+  titleEn: 'Work & career', titleAr: 'العمل والمهنة',
+  vocab: v(
+    '📄 | CV / resume | سيرة ذاتية | I update my CV every year. | أحدث سيرتي الذاتية كل سنة.',
+    '🤝 | interview | مقابلة عمل | I have an interview tomorrow. | عندي مقابلة عمل غدًا.',
+    '💼 | experience | خبرة | Do you have experience? | هل لديك خبرة؟',
+    '🎓 | qualification | مؤهل | What are your qualifications? | ما مؤهلاتك؟',
+    '💰 | salary | راتب | What is the salary? | ما الراتب؟',
+    '📝 | contract | عقد | Sign the contract, please. | وقّع العقد من فضلك.',
+    '🏢 | office | مكتب | I work in an office. | أعمل في مكتب.',
+    '👔 | colleague | زميل عمل | My colleagues are friendly. | زملائي في العمل ودودون.',
+    '⬆️ | promotion | ترقية | He got a promotion. | حصل على ترقية.',
+    '🎯 | career goal | هدف مهني | My goal is to be a manager. | هدفي أن أصبح مديرًا.',
+  ),
+  groups: [
+    g('🧑‍💼', 'Office jobs', 'وظائف مكتبية', 'manager=مدير|secretary=سكرتير|accountant=محاسب|HR=موارد بشرية|receptionist=موظف استقبال|assistant=مساعد|analyst=محلل|developer=مطور|designer=مصمم|trainer=مدرب'),
+    g('🛠️', 'Work actions', 'أفعال العمل', 'apply=يتقدم|hire=يوظف|train=يدرب|manage=يدير|lead=يقود|organize=ينظم|plan=يخطط|meet=يجتمع|report=يقدّم تقريرًا|improve=يحسّن'),
+    g('🌟', 'Soft skills', 'مهارات شخصية', 'punctual=ملتزم بالوقت|reliable=موثوق|hardworking=مجتهد|creative=مبدع|flexible=مرن|patient=صبور|polite=مؤدب|honest=صادق|team player=يحب العمل الجماعي|leader=قائد'),
+  ],
+  talks: [
+    d('Polite | مهذّب', 'Job interview | مقابلة عمل', 'Interviewer | Candidate', [
+      ['Good morning. Please sit down.', 'صباح الخير. تفضل بالجلوس.'],
+      ['Thank you.', 'شكرًا.'],
+      ['Tell me about yourself.', 'حدثني عن نفسك.'],
+      ['I am Amine. I studied computer science. I have two years of experience.', 'أنا أمين. درست علوم الحاسوب. لدي خبرة سنتين.'],
+      ['Why do you want this job?', 'لماذا تريد هذه الوظيفة؟'],
+      ['I want to learn and grow in a good company.', 'أريد أن أتعلم وأتطور في شركة جيدة.'],
+    ]),
+    d('Friendly | ودّي', 'First day at work | أول يوم في العمل', 'Manager | New employee', [
+      ['Welcome to the team, Sara!', 'مرحبًا بك في الفريق، سارة!'],
+      ['Thank you! I am excited.', 'شكرًا! أنا متحمسة.'],
+      ['This is your desk. Your colleague Karim will help you.', 'هذا مكتبك. زميلك كريم سيساعدك.'],
+      ['Nice to meet you, Karim.', 'تشرّفت بلقائك يا كريم.'],
+      ['Welcome! Let me show you around.', 'أهلًا! دعني أريك المكان.'],
+      ['Thank you. Where is the coffee machine?', 'شكرًا. أين آلة القهوة؟'],
+    ]),
+  ],
+  ask: tr([
+    ['What do you do?', 'ماذا تعمل؟'],
+    ['Where do you work?', 'أين تعمل؟'],
+    ['Do you like your job?', 'هل تحب وظيفتك؟'],
+    ['What is your dream job?', 'ما وظيفة أحلامك؟'],
+  ]),
+  answer: tr([
+    ['I am a teacher.', 'أنا أستاذ.'],
+    ['I work in a bank.', 'أعمل في بنك.'],
+    ['Yes, it is interesting.', 'نعم، إنها مثيرة للاهتمام.'],
+    ['I want to be a doctor.', 'أريد أن أصبح طبيبًا.'],
+  ]),
+  reading: {
+    icon: '📈', title: 'From intern to manager', titleAr: 'من متدرب إلى مدير',
+    text: "Youssef started as an intern in a small company in Casablanca. He was punctual, hardworking and always asked questions. He learned from his colleagues and took online courses in the evening. After one year, the company hired him. He worked on many projects and helped new interns. Three years later, he became a team leader. Now, he is a project manager. He says, 'Success comes from learning every day and helping others.'",
+    gloss: pairs('intern=متدرب|hired=تم توظيفه|projects=مشاريع|team leader=قائد فريق|project manager=مدير مشروع|comes from=يأتي من'),
+    tf: [
+      { s: 'Youssef started as a manager.', ok: false },
+      { s: 'He took courses in the evening.', ok: true },
+      { s: 'He helps new interns.', ok: true },
+    ],
+    qs: [
+      { q: 'Where did Youssef start working?', a: 'A small company in Casablanca.' },
+      { q: 'What is his job now?', a: 'Project manager.' },
     ],
   },
 }
 
 /* ********************************************************************************
  * EXPORT ALL LESSONS
- * Collection of all 20 lessons for easy importing
+ * Collection of all 25 lessons for easy importing
  * ******************************************************************************** */
 
 export const LAKART_ALL_LESSONS = [
@@ -1418,6 +1782,7 @@ export const LAKART_ALL_LESSONS = [
   LESSON_6, LESSON_7, LESSON_8, LESSON_9, LESSON_10,
   LESSON_11, LESSON_12, LESSON_13, LESSON_14, LESSON_15,
   LESSON_16, LESSON_17, LESSON_18, LESSON_19, LESSON_20,
+  LESSON_21, LESSON_22, LESSON_23, LESSON_24, LESSON_25,
 ]
 
 /* ********************************************************************************
@@ -1425,10 +1790,10 @@ export const LAKART_ALL_LESSONS = [
  * ******************************************************************************** */
 
 export const LAKART_STATS = {
-  totalLessons: 20,
-  totalVocabularyWords: 200, // 10 words × 20 lessons
-  totalExercises: 80, // 4 exercise types × 20 lessons (ask, answer, tf, qs)
-  totalConversations: 40, // 2 dialogues × 20 lessons
+  totalLessons: 25,
+  totalVocabularyWords: 250, // 10 words × 25 lessons
+  totalExercises: 100, // 4 exercise types × 25 lessons (ask, answer, tf, qs)
+  totalConversations: 50, // 2 dialogues × 25 lessons
 }
 
 /* ********************************************************************************
@@ -1482,8 +1847,8 @@ export function buildLakartStudentBook() {
         { t: 'banner', title: 'Contents - محتويات الكتاب', icons: ['📚', '🔤'] },
         { t: 'grid', rows: [
           { dark: true, span: [0.7, 3, 3, 0.9], cells: ['Lesson', 'Topic', 'الموضوع', 'Page'] },
-          ...LAKART_ALL_LESSONS.map((l, i) => ({ span: [0.7, 3, 3, 0.9], size: 15.5, cells: [String(l.n), `${l.icon} ${l.titleEn.split('·')[0]}`, l.titleAr, String(i * 5 + 1)] })),
-          { plain: true, span: [7.6], size: 13, cells: ['🔑 Answer key · p. ' + (20 * 5 + 1)] },
+          ...LAKART_ALL_LESSONS.map((l, i) => ({ span: [0.7, 3, 3, 0.9], size: 15.5, cells: [String(l.n), `${l.icon} ${(l.titleEn || 'Lesson ' + l.n).split('·')[0]}`, l.titleAr || 'درس ' + l.n, String(i * 5 + 1)] })),
+          { plain: true, span: [7.6], size: 13, cells: ['🔑 Answer key · p. ' + (25 * 5 + 1)] },
         ] },
       ],
     },
@@ -1491,8 +1856,9 @@ export function buildLakartStudentBook() {
 
   // Back matter: answer key + grammar + vocab index + stats
   // For now, just include the key pages for each lesson
+  const totalLessonPages = LAKART_ALL_LESSONS.length * 5
   const backMatter = LAKART_ALL_LESSONS.map((lesson, i) => ({
-    n: 20 * 5 + 1 + i,
+    n: totalLessonPages + 1 + i,
     icon: '🔑',
     kind: 'key' as const,
     titleEn: 'Answer Key', titleAr: 'الأجوبة',
@@ -1518,5 +1884,4 @@ export function buildLakartStudentBook() {
  * ******************************************************************************** */
 
 export type { VocabUnit }
-export { LAKART_ALL_LESSONS, LAKART_STATS, buildLakartStudentBook }
 export const LAKART_VOCAB = LAKART_ALL_LESSONS
