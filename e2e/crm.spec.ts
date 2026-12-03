@@ -212,10 +212,10 @@ test.describe('flows', () => {
     await mockSupabase(page, { role: 'founder' })
     await page.goto('/admin/level1-book')
     const sheets = page.locator('.print-sheet')
-    // cover, thank-you, contents · the Starter (i–xi) · 37 numbered pages (19 lessons, 4 reviews, the answer key) · back cover
-    await expect(sheets).toHaveCount(3 + 11 + 37 + 1)
-    // a code slot on every page without a lesson's own audio QR: thank-you, contents, the Starter, the reviews, the key
-    await expect(page.getByText('QR / CODE')).toHaveCount(2 + 11 + 4 + 1)
+    // cover, thank-you, contents · the Starter (i–xi) · 54 numbered pages (Lessons 1–19, 6 reviews, Lessons 20–24 on three pages each, the answer key) · back cover
+    await expect(sheets).toHaveCount(3 + 11 + 54 + 1)
+    // a code slot on every page without a lesson's own audio QR: thank-you, contents, the Starter, the reviews, Lessons 20–24 (no audio yet), the key
+    await expect(page.getByText('QR / CODE')).toHaveCount(2 + 11 + 6 + 15 + 1)
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(500)
     const tooLong = await page.evaluate(() => [...document.querySelectorAll('.lb-body')].flatMap((b, i) => {

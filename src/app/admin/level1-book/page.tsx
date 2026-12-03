@@ -1,11 +1,10 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'next/navigation'
 import { LEVEL1_LESSONS, type Block, type Lesson } from '@/data/level1-book'
 import { LEVEL1_V2_LESSONS } from '@/data/level1-book-v2'
 import { LEVEL1_REVIEWS, LEVEL1_STARTER, STARTER_REVIEW } from '@/data/level1-book-extra'
-import { LEVEL1_EXPANDED_LESSONS } from '@/data/level1-book-expanded'
+import { LEVEL1_MORE_LESSONS, LEVEL1_MORE_REVIEWS } from '@/data/level1-book-more'
 import { Field, GamesHeader, INP, PrintAllButton } from '../games/_shared'
 import { ContentsPage, DEFAULT_INFO, LessonPage, ThanksPage, type BookInfo, type ContentsEntry } from './_blocks'
 import { SeriesCover } from '../level2-book/_cover'
@@ -14,8 +13,9 @@ import { PLAY } from '@/components/QrLink'
 /**
  * /admin/level1-book — «الإنجليزية من الصفر (الدارجة)», Level 1 (A0 → A1):
  * cover, thank-you page, contents, then the lessons. Two editions of the same
- * nineteen-lesson path: the first (the Canva book's content) and the second
- * (all new words, readings and conversations, with the slips fixed).
+ * path: the first (the Canva book's nineteen lessons) and the second (all new
+ * words, readings and conversations, with the slips fixed), which runs on past
+ * Lesson 19 to Lesson 24 (data/level1-book-more.ts).
  *
  * The second edition also opens with the Starter (S1–S8: reading, days,
  * months, seasons, colours, the senses, the body — data/level1-book-extra.ts),
@@ -64,13 +64,10 @@ const roman = (n: number) => [['x', 10], ['ix', 9], ['v', 5], ['iv', 4], ['i', 1
 }, '')
 
 export default function Level1BookPage() {
-  const searchParams = useSearchParams()
-  const isDemoMode = searchParams?.get('demo') === '1'
-
   const [view, setView] = useState<View>('book')
   const [info, setInfo] = useState<BookInfo>(DEFAULT_INFO)
   const [loaded, setLoaded] = useState(false)
-  const [edition, setEdition] = useState<1 | 2 | 3>(3)
+  const [edition, setEdition] = useState<1 | 2>(2)
 
   useEffect(() => {
     try {
@@ -90,37 +87,24 @@ export default function Level1BookPage() {
   const { pages, contents, talkNo, exNo } = useMemo(() => {
     const out: Page[] = []
     const sign = (l: Lesson) => l.tag ?? `الدرس ${l.n}`
-    let startMain = 0
-
-    // Edition 3: Expanded (~200+ pages) — Starter + all lessons with practice pages + reviews
-    if (edition === 3) {
-      const book = LEVEL1_EXPANDED_LESSONS
-      const addMain = (l: Lesson, qr: string | undefined, file: string) => partsOf(l).forEach((p, k) => {
-        const n = out.length + 1
-        out.push({ key: `${file}-${k}`, lesson: p, pageNo: n, label: two(n), filename: `${prefix}-${file}${k ? `-${k + 1}` : ''}`, qr, first: k === 0, sign: sign(l) })
-      })
-      for (const l of book) {
-        addMain(l, PLAY.book(l.n > 100 ? l.n - 100 : l.n) ?? undefined, l.tag?.startsWith('Practice') ? `practice-${l.n}` : l.tag?.startsWith('Spelling') ? `spelling-${l.n}` : l.tag?.startsWith('Translate') ? `translate-${l.n}` : l.tag?.startsWith('Final') ? 'final-review' : l.tag?.startsWith('Starter') ? `starter-${l.n - 100}` : l.tag?.startsWith('Review') ? `review-${l.n - 200}` : `lesson-${two(l.n)}`)
-      }
-      startMain = 0 // no separate starter/main split in edition 3
-    } else {
-      // Edition 1 (original) or 2 (v2)
-      if (edition === 2) {
-        ;[...LEVEL1_STARTER, STARTER_REVIEW].forEach(l => partsOf(l).forEach((p, k) => {
-          const s = out.length + 1
-          out.push({ key: `s-${l.n}-${k}`, lesson: p, pageNo: s, label: roman(s), filename: `${prefix}-starter-${two(s)}`, first: k === 0, sign: sign(l) })
-        }))
-      }
-      startMain = out.length
-      const book = edition === 2 ? LEVEL1_V2_LESSONS : LEVEL1_LESSONS
-      const addMain = (l: Lesson, qr: string | undefined, file: string) => partsOf(l).forEach((p, k) => {
-        const n = out.length - startMain + 1
-        out.push({ key: `${file}-${k}`, lesson: p, pageNo: n, label: two(n), filename: `${prefix}-${file}${k ? `-${k + 1}` : ''}`, qr, first: k === 0, sign: sign(l) })
-      })
-      for (const l of book) {
-        addMain(l, edition === 2 ? PLAY.book(l.n) : undefined, `lesson-${two(l.n)}`)
-        if (edition === 2) for (const r of LEVEL1_REVIEWS.filter(x => x.after === l.n)) addMain(r.lesson, undefined, `review-${r.lesson.n - 200}`)
-      }
+    if (edition === 2) {
+      ;[...LEVEL1_STARTER, STARTER_REVIEW].forEach(l => partsOf(l).forEach((p, k) => {
+        const s = out.length + 1
+        out.push({ key: `s-${l.n}-${k}`, lesson: p, pageNo: s, label: roman(s), filename: `${prefix}-starter-${two(s)}`, first: k === 0, sign: sign(l) })
+      }))
+    }
+    const startMain = out.length
+    // The new edition runs on past the recorded nineteen with Lessons 20–24 and Reviews 5–6.
+    const book = edition === 2 ? [...LEVEL1_V2_LESSONS, ...LEVEL1_MORE_LESSONS] : LEVEL1_LESSONS
+    const reviews = [...LEVEL1_REVIEWS, ...LEVEL1_MORE_REVIEWS]
+    const addMain = (l: Lesson, qr: string | undefined, file: string) => partsOf(l).forEach((p, k) => {
+      const n = out.length - startMain + 1
+      out.push({ key: `${file}-${k}`, lesson: p, pageNo: n, label: two(n), filename: `${prefix}-${file}${k ? `-${k + 1}` : ''}`, qr, first: k === 0, sign: sign(l) })
+    })
+    for (const l of book) {
+      // Audio is recorded for Lessons 1–19 only: no QR code (a dead link) on the later ones yet.
+      addMain(l, edition === 2 && l.n <= 19 ? PLAY.book(l.n) : undefined, `lesson-${two(l.n)}`)
+      if (edition === 2) for (const r of reviews.filter(x => x.after === l.n)) addMain(r.lesson, undefined, `review-${r.lesson.n - 200}`)
     }
 
     // Conversations and exercises are numbered across the book, in reading order.
@@ -168,12 +152,12 @@ export default function Level1BookPage() {
             </select>
           </Field>
 
-          <Field label="النسخة" hint="النسخة الموسعة: البداية + 3 صفحات تمارين لكل درس + مراجعات شاملة = 200+ صفحة.">
-            <div className="grid grid-cols-3 gap-1.5">
-              {([3, 2, 1] as const).map(e => (
+          <Field label="النسخة" hint="النسخة الجديدة: البداية (S1–S8)، 24 درسًا على أكثر من صفحة، مراجعة كل 3 دروس، وصفحة الأجوبة.">
+            <div className="grid grid-cols-2 gap-1.5">
+              {([2, 1] as const).map(e => (
                 <button key={e} type="button" onClick={() => { setEdition(e); setView('book') }} aria-pressed={edition === e}
                   className={`rounded-lg border py-1.5 text-[12.5px] font-bold ${edition === e ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white border-zinc-200 text-zinc-600'}`}>
-                  {e === 3 ? 'الموسعة (200+ ص)' : e === 2 ? 'الجديدة (50 ص)' : 'الأولى (19 ص)'}
+                  {e === 2 ? 'النسخة الجديدة' : 'النسخة الأولى'}
                 </button>
               ))}
             </div>
