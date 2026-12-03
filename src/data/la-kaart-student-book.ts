@@ -27,8 +27,8 @@ export const LESSON_1: VocabUnit = {
     '🤗 | Welcome! | مرحبًا بك! | Welcome to our class, Sara! | مرحبًا بك في قسمنا يا سارة!',
     '🙏 | please | من فضلك | Sit down, please. | اجلس من فضلك.',
     '😊 | Thank you. | شكرًا لك. | Thank you, teacher! | شكرًا لك يا أستاذ!',
-    "🙂 | You're welcome. | عفوًا. | Thank you! You're welcome. | شكرًا! عفوًا.",
-    "😔 | Sorry. | آسف. | Sorry, I'm late. | آسف، لقد تأخرت.",
+    "🙂 | you are welcome. | عفوًا. | Thank you! you are welcome. | شكرًا! عفوًا.",
+    "😔 | Sorry. | آسف. | Sorry, I am late. | آسف، لقد تأخرت.",
     '🙋 | Excuse me. | عذرًا. | Excuse me, are you Mr Alami? | عذرًا، هل أنت السيد العلمي؟',
     '👨 | Mr | السيد | Good morning, Mr Bennani. | صباح الخير يا سيد بناني.',
     '👩 | Mrs / Miss | السيدة / الآنسة | This is Mrs Tazi, our teacher. | هذه السيدة التازي،ستاذnast.',
@@ -42,37 +42,37 @@ export const LESSON_1: VocabUnit = {
   ],
   talks: [
     d('Friendly | ودّي', 'Meeting a neighbour | لقاء جار', 'Nabil | Hana', [
-      ["Hi! I'm Nabil. I'm your new neighbour.", 'مرحبًا! أنا نبيل. أنا جارك الجديد.'],
-      ["Welcome, Nabil! I'm Hana. Nice to meet you.", 'مرحبًا بك يا نبيل! أنا هناء. تشرّفت بمعرفتك.'],
+      ["Hi! I am Nabil. I am your new neighbour.", 'مرحبًا! أنا نبيل. أنا جارك الجديد.'],
+      ["Welcome, Nabil! I am Hana. Nice to meet you.", 'مرحبًا بك يا نبيل! أنا هناء. تشرّفت بمعرفتك.'],
       ['Nice to meet you too. How are you?', 'تشرّفت بمعرفتك أيضًا. كيف حالك؟'],
-      ["I'm a bit tired today. And you?", 'أنا متعبة قليلًا اليوم. وأنت؟'],
+      ["I am a bit tired today. And you?", 'أنا متعبة قليلًا اليوم. وأنت؟'],
       ['Not bad, thanks. See you later!', 'لا bs، شكرًا. أراك لاحقًا!'],
       ['Bye, Nabil!', 'مع السلامة يا نبيل!'],
     ]),
     d('Polite | مهذّب', 'At the bank | في البنك', 'Clerk | Mrs Fassi', [
       ['Good morning, madam. Can I help you?', 'صباح الخير ياسيدتي. هل يمكنني مساعدتك؟'],
       ['Good morning. Yes, please.', 'صباح الخير. نعم، من فضلك.'],
-      ["What's your family name, please?", 'ما اسمك العائلي، من فضلك؟'],
+      ["what is your family name, please?", 'ما اسمك العائلي، من فضلك؟'],
       ['Fassi. F-A-S-S-I.', 'الفاسي، حرفًا حرفًا.'],
       ['Thank you, Mrs Fassi. One moment, please.', 'شكرًا لك يا سيدة الفاسي. لحظة من فضلك.'],
-      ["Thank you. You're very kind.", 'شكرًا لك. أنت لطيف جدًا.'],
+      ["Thank you. you are very kind.", 'شكرًا لك. أنت لطيف جدًا.'],
     ]),
   ],
   ask: tr([
     ['How are you today?', 'كيف حالك اليوم?'],
     ["How's it going?", 'كيف الأحوال?'],
-    ["What's your first name?", 'ما اسمك الشخصي?'],
+    ["what is your first name?", 'ما اسمك الشخصي?'],
     ['How do you spell that?', 'كيف تتهجّى ذلك?'],
   ]),
   answer: tr([
-    ["I'm great, thanks.", 'أنا بخير جدًا، شكرًا.'],
+    ["I am great, thanks.", 'أنا بخير جدًا، شكرًا.'],
     ['Not bad. And you?', 'لاäb. وأنت؟'],
-    ["It's Omar.", 'إنه عمر.'],
+    ["it is Omar.", 'إنه عمر.'],
     ['O-M-A-R.', 'حرفًا حرفًا.'],
   ]),
   reading: {
     icon: '🏫', title: 'A new student', titleAr: 'طالبة جديدة',
-    text: "Hello! My name is Meryem. I'm a new student at an English school in Fes. My teacher is Mrs Bennani. She is very kind. In class, we say 'Good morning' and 'How are you?'. I always say 'I'm fine, thank you.' My friend Ali sits next to me. He is from Ifrane. We spell our names in English: M-E-R-Y-E-M and A-L-I. After class, we say 'Goodbye! See you tomorrow!'",
+    text: "Hello! My name is Meryem. I am a new student at an English school in Fes. My teacher is Mrs Bennani. She is very kind. In class, we say 'Good morning' and 'How are you?'. I always say 'I am fine, thank you.' My friend Ali sits next to me. He is from Ifrane. We spell our names in English: M-E-R-Y-E-M and A-L-I. After class, we say 'Goodbye! See you tomorrow!'",
     gloss: pairs('new=جديد|school=مدرسة|kind=لطيفة|class=القسم|next to=بجانب'),
     tf: [
       { s: 'Meryem is a new student.', ok: true },
@@ -97,7 +97,7 @@ export const LESSON_2: VocabUnit = {
     '🎂 | birthday | عيد ميلاد | My birthday is in May. | عيد ميلادي في شهر ماي.',
     '📞 | call | يتصل | Call me tomorrow, please. | اتصل بي غدًا من فضلك.',
     '📱 | mobile number | رقم الهاتف المحمول | Can I have your mobile number? | هل يمكنني الحصول على رقم هاتفك المحمول؟',
-    "📧 | email address | البريد الإلكتروني | What's your email address? | ما بريدك الإلكتروني؟",
+    "📧 | email address | البريد الإلكتروني | what is your email address? | ما بريدك الإلكتروني؟",
     "👶 | young | صغير السن | My brother is young. He's five. | أخي صغير السن. عمره خمس سنوات.",
     "👴 | old | كبير السن | My grandfather is old. He's eighty. | جدي كبير في السن. عمره ثمانون سنة.",
     '🔢 | count | يعدّ | Count from one to ten. | عُدّ من واحد إلى عشرة.',
@@ -115,15 +115,15 @@ export const LESSON_2: VocabUnit = {
       ['Happy birthday, Adam!', 'عيد ميلاد سعيد يا آدم!'],
       ['Thank you, Sara!', 'شكرًا يا سارة!'],
       ['How old are you today?', 'كم عمرك اليوم?'],
-      ["I'm sixteen.", 'عمري ست عشرة سنة.'],
+      ["I am sixteen.", 'عمري ست عشرة سنة.'],
       ['Here is a present for you.', 'هذه هدية لك.'],
-      ["Wow, thank you! You're very kind!", 'رائع، شكرًا! أنت لطيفة جدًا.'],
+      ["Wow, thank you! you are very kind!", 'رائع، شكرًا! أنت لطيفة جدًا.'],
     ]),
     d('On the phone | على الهاتف', 'A wrong number | رقم خاطئ', 'Man | Lina', [
       ['Hello? Is this Karim?', 'ألو؟ هل هذا كريم?'],
       ['No, sorry. This is Lina.', 'لا، آسفة. أنا لينا.'],
       ['Is this 0661 22 45 80?', 'هل هذا هو الرقم 0661 22 45 80?'],
-      ["No, it's 0661 22 45 18.", 'لا، إنه 0661 22 45 18.'],
+      ["No, it is 0661 22 45 18.", 'لا، إنه 0661 22 45 18.'],
       ['Oh, sorry! Wrong number.', 'آه، آسف! رقم خاطئ.'],
       ['No problem. Goodbye!', 'لا مشكلة. مع السلامة!'],
     ]),
@@ -135,14 +135,14 @@ export const LESSON_2: VocabUnit = {
     ['How much is it?', 'بكم هذا?'],
   ]),
   answer: tr([
-    ["It's in March.", 'إنه في شهر مارس.'],
+    ["it is in March.", 'إنه في شهر مارس.'],
     ["He's twelve.", 'عمره اثنتا عشرة سنة.'],
-    ["Sure. It's 0700 12 34 56.", 'طبعًا. إنه 0700 12 34 56.'],
-    ["It's twenty dirhams.", 'إنه بعشرين درهمًا.'],
+    ["Sure. it is 0700 12 34 56.", 'طبعًا. إنه 0700 12 34 56.'],
+    ["it is twenty dirhams.", 'إنه بعشرين درهمًا.'],
   ]),
   reading: {
     icon: '🎂', title: "Grandma's birthday", titleAr: 'عيد ميلاد الجدة',
-    text: "Today is a big day in our family. It's my grandmother's birthday. She is seventy-five years old! My mother makes a big cake with many candles. My little brother is six, and he counts the candles: one, two, three, four… My uncle calls from France. His phone number is very long! We sing 'Happy birthday' in Arabic and in English. Grandma is very happy. She says, 'Thank you, my children!'",
+    text: "Today is a big day in our family. it is my grandmother's birthday. She is seventy-five years old! My mother makes a big cake with many candles. My little brother is six, and he counts the candles: one, two, three, four… My uncle calls from France. His phone number is very long! We sing 'Happy birthday' in Arabic and in English. Grandma is very happy. She says, 'Thank you, my children!'",
     gloss: pairs('big=كبير|cake=كعكة|candles=شموع|little=صغير|sing=نغنّي'),
     tf: [
       { s: 'Grandma is seventy-five.', ok: true },
@@ -158,7 +158,7 @@ export const LESSON_2: VocabUnit = {
 
 /* ********************************************************************************
  * LESSON 3 · Countries, jobs & marital status
- * Functions: say where you're from, name your job, marital status
+ * Functions: say where you are from, name your job, marital status
  * ******************************************************************************** */
 
 export const LESSON_3: VocabUnit = {
@@ -168,7 +168,7 @@ export const LESSON_3: VocabUnit = {
     '🏙️ | city | مدينة | Casablanca is a big city. | الدار البيضاء مدينة كبيرة.',
     '🏡 | live in | يسكن في | I live in Agadir. | أسكن في أكادير.',
     '🗣️ | language | لغة | I speak two languages: Arabic and French. | أتكلم لغتين: العربية والفرنسية.',
-    "💼 | job | مهنة | What's your job? | ما مهنتك?",
+    "💼 | job | مهنة | what is your job? | ما مهنتك?",
     '🏢 | work in | يعمل في | She works in a bank. | تعمل في بنك.',
     '🧑‍💼 | boss | المدير | My boss is very nice. | مديري لطيف جدًا.',
     '🎓 | retired | متقاعد | My father is retired. | أبي متقاعد.',
@@ -183,17 +183,17 @@ export const LESSON_3: VocabUnit = {
   talks: [
     d('Friendly | ودّي', 'At a wedding | في عرس', 'Omar | Julie', [
       ['Hi! Are you a friend of the bride?', 'مرحبًا! هل أنتِ صديقة العروس?'],
-      ["Yes, I am. I'm Julie. I'm from Belgium.", 'نعم. أنا جولي. أنا من بلجيكا.'],
+      ["Yes, I am. I am Julie. I am from Belgium.", 'نعم. أنا جولي. أنا من بلجيكا.'],
       ['Welcome to Morocco! Do you speak Arabic?', 'مرحبًا بك في المغرب! هل تتكلمين العربية?'],
       ['A little. I speak French and English.', 'قليلًا. أتكلم الفرنسية والإنجليزية.'],
       ['What do you do in Belgium?', 'ماذا تعملين في بلجيكا?'],
-      ["I'm a dentist. And you?", 'أنا طبيبة أسنان. وأنت؟'],
+      ["I am a dentist. And you?", 'أنا طبيبة أسنان. وأنت؟'],
     ]),
     d('Questions | أسئلة', 'A form | استمارة', 'Clerk | Youssef', [
-      ["What's your nationality?", 'ما جنسيتك?'],
-      ["I'm Moroccan.", 'أنا مغربي.'],
+      ["what is your nationality?", 'ما جنسيتك?'],
+      ["I am Moroccan.", 'أنا مغربي.'],
       ['What do you do?', 'ما عملك?'],
-      ["I'm a baker. I work in Tangier.", 'أنا خبّاز. أعمل في طنجة.'],
+      ["I am a baker. I work in Tangier.", 'أنا خبّاز. أعمل في طنجة.'],
       ['Are you married?', 'هل أنت متزوج?'],
       ['Yes, I am. My wife is a nurse.', 'نعم. زوجتي ممرّضة.'],
     ]),
@@ -212,7 +212,7 @@ export const LESSON_3: VocabUnit = {
   ]),
   reading: {
     icon: '🌍', title: 'A family of many countries', titleAr: 'عائلة من دول كثيرة',
-    text: "Hello, my name is Samir. I'm Moroccan and I live in Marrakech. I'm a waiter in a big hotel. My wife, Anna, is from Portugal. She is a teacher. She speaks Portuguese, French and a little Arabic. My brother Karim lives in Canada. He is a lawyer and he is married to a Canadian woman. My sister Nora is single. She is a nurse in Rabat. In our family, we speak four languages!",
+    text: "Hello, my name is Samir. I am Moroccan and I live in Marrakech. I am a waiter in a big hotel. My wife, Anna, is from Portugal. She is a teacher. She speaks Portuguese, French and a little Arabic. My brother Karim lives in Canada. He is a lawyer and he is married to a Canadian woman. My sister Nora is single. She is a nurse in Rabat. In our family, we speak four languages!",
     gloss: pairs('waiter=نادل|hotel=فندق|married to=متزوج من|single=عزباء|four=أربع'),
     tf: [
       { s: 'Samir is a waiter.', ok: true },
@@ -254,17 +254,17 @@ export const LESSON_4: VocabUnit = {
     d('Polite | مهذّب', 'At the reception | في الاستقبال', 'Secretary | Amine', [
       ['Good afternoon. Can I help you?', 'مساء الخير. هل يمكنني مساعدتك؟'],
       ['Yes, please. I want to register for the English course.', 'نعم من فضلك. أريد التسجيل في دورة الإنجليزية.'],
-      ["Of course. What's your name?", 'طبعًا. ما اسمك?'],
-      ['Amine Saidi. I'm a beginner.', 'أمين السعيدي. أنا مبتدئ.'],
+      ["Of course. what is your name?", 'طبعًا. ما اسمك?'],
+      ['Amine Saidi. I am a beginner.', 'أمين السعيدي. أنا مبتدئ.'],
       ['OK. The beginner class is on Monday evening.', 'حسنًا. قسم المبتدئين يوم الإثنين مساءً.'],
       ['Great. Thank you very much!', 'رائع. شكرًا جزيلًا!'],
     ]),
     d('Friendly | ودّي', 'The break | الاستراحة', 'Rania | Mehdi', [
       ['Hi! Are you in my group?', 'مرحبًا! هل أنت في مجموعتي?'],
-      ["Yes! I'm Mehdi. Is this your first day?", 'نعم! أنا مهدي. هل هذا يومك الأول?'],
-      ['Yes, it is. I'm a little nervous.', 'نعم. أنا متوترة قليلًا.'],
+      ["Yes! I am Mehdi. Is this your first day?", 'نعم! أنا مهدي. هل هذا يومك الأول?'],
+      ['Yes, it is. I am a little nervous.', 'نعم. أنا متوترة قليلًا.'],
       ['Me too! Where are you from?', 'وأنا كذلك! من أين أنت?'],
-      ["I'm from Meknes. And you?", 'أنا من مكناس. وأنت؟'],
+      ["I am from Meknes. And you?", 'أنا من مكناس. وأنت؟'],
       ['Really? Me too! Good luck!', 'حقًا؟ وأنا أيضًا! بالتوفيق!'],
     ]),
   ],
@@ -282,7 +282,7 @@ export const LESSON_4: VocabUnit = {
   ]),
   reading: {
     icon: '🏫', title: 'My first day', titleAr: 'يومي الأول',
-    text: "My name is Fatima and I'm forty years old. I'm a housewife and I live in Tetouan. This week, I register for an English course. My children speak English, and I want to speak with them! On my first day, I am nervous. My classmates are friendly. Our teacher, Mr Khalid, is young and funny. We say our names, our ages and our jobs. After the lesson, I go home and say 'Hello!' to my children. They are very happy.",
+    text: "My name is Fatima and I am forty years old. I am a housewife and I live in Tetouan. This week, I register for an English course. My children speak English, and I want to speak with them! On my first day, I am nervous. My classmates are friendly. Our teacher, Mr Khalid, is young and funny. We say our names, our ages and our jobs. After the lesson, I go home and say 'Hello!' to my children. They are very happy.",
     gloss: pairs('housewife=ربّة بيت|this week=هذا الأسبوع|want=أريد|friendly=ودودون|funny=مضحك'),
     tf: [
       { s: 'Fatima lives in Tetouan.', ok: true },
@@ -323,9 +323,9 @@ export const LESSON_5: VocabUnit = {
   talks: [
     d('Friendly | ودّي', 'A family photo | صورة عائلية', 'Lina | Hamza', [
       ['Who is this in the photo?', 'من هذا في الصورة?'],
-      ["That's my uncle Driss. He has a long beard.", 'هذا عمي إدريس. له لحية طويلة.'],
+      ["that is my uncle Driss. He has a long beard.", 'هذا عمي إدريس. له لحية طويلة.'],
       ['And who is this girl with glasses?', 'ومن هذه البنت ذات النظارات?'],
-      ["That's my cousin Aya. She's very clever.", 'هذه ابنة عمي آية. إنتالذكية جدًا.'],
+      ["that is my cousin Aya. She's very clever.", 'هذه ابنة عمي آية. إنتالذكية جدًا.'],
       ['She looks like you!', 'إنها تشبهك!'],
       ['Yes! Everyone says that.', 'نعم! الجميع يقول ذلك.'],
     ]),
@@ -352,7 +352,7 @@ export const LESSON_5: VocabUnit = {
   ]),
   reading: {
     icon: '👨‍👩‍👧', title: 'My big family', titleAr: 'عائلتي الكبيرة',
-    text: "My name is Ilyas and I'm from Taza. I have a big family. My father is tall and he has a moustache. My mother is short and she has long black hair. She is very kind. I have two sisters. They are twins! They are ten years old and they look the same. My grandfather lives with us. He is old but he is very cheerful. On Fridays, my aunts and cousins visit us and we eat couscous together.",
+    text: "My name is Ilyas and I am from Taza. I have a big family. My father is tall and he has a moustache. My mother is short and she has long black hair. She is very kind. I have two sisters. They are twins! They are ten years old and they look the same. My grandfather lives with us. He is old but he is very cheerful. On Fridays, my aunts and cousins visit us and we eat couscous together.",
     gloss: pairs('big=كبيرة|the same=متشابهتان|lives with us=يعيش معنا|visit=يزورون|together=معًا'),
     tf: [
       { s: 'Ilyas has two brothers.', ok: false },
@@ -374,7 +374,7 @@ export const LESSON_5: VocabUnit = {
 export const LESSON_6: VocabUnit = {
   n: 6, icon: '❓',
   vocab: v(
-    '🏠 | address | عنوان | What's your address? | ما عنوانك؟',
+    '🏠 | address | عنوان | what is your address? | ما عنوانك؟',
     '🏘️ | neighbourhood | حيّ | I live in a quiet neighbourhood. | أسكن في حيّ هادئ.',
     '👫 | live with | يعيش مع | I live with my parents. | أعيش مع والديّ.',
     '❤️ | love | يحب كثيرًا | I love my city. | أحب مدينتي كثيرًا.',
@@ -393,19 +393,19 @@ export const LESSON_6: VocabUnit = {
   talks: [
     d('Friendly | ودّي', 'Friendly | ودّي', 'New colleague | Zamila', [
       ['Hello! Are you the new accountant?', 'مرحبًا! هل أنتِ المحاسبة الجديدة?'],
-      ['Yes, I am. I'm Leila.', 'نعم. أنا ليلى.'],
+      ['Yes, I am. I am Leila.', 'نعم. أنا ليلى.'],
       ['Nice to meet you, Leila. Where do you live?', 'تشرّفت بمعرفتك يا ليلى. أين تسكنين?'],
       ['In Hay Riad, near the park.', 'في حي الرياض، قرب الحديقة.'],
       ['How do you come to work?', 'كيف تأتين إلى العمل?'],
-      ["By tram. It's fast.", 'بالترام. إنه سريع.'],
+      ["By tram. it is fast.", 'بالترام. إنه سريع.'],
     ]),
     d('Questions | أسئلة', 'An interview | مقابلة', 'Journalist | Amal', [
       ['Who do you live with?', 'مع من تسكنين?'],
       ['With my husband and my son.', 'مع زوجي وابني.'],
       ['What do you do in your free time?', 'ماذا تفعلين في وقت فراغك?'],
       ['I cook and I listen to music.', 'أطبخ وأستمع إلى الموسيقى.'],
-      ["What's your favourite city?", 'ما مدينتك المفضّلة?'],
-      ['Chefchaouen. It's blue and beautiful!', 'شفشاون. إنها زرقاء وجميلة!'],
+      ["what is your favourite city?", 'ما مدينتك المفضّلة?'],
+      ['Chefchaouen. it is blue and beautiful!', 'شفشاون. إنها زرقاء وجميلة!'],
     ]),
   ],
   ask: tr([
@@ -449,7 +449,7 @@ export const LESSON_7: VocabUnit = {
     '🧑‍🤝‍🧑 | passenger | راكب | The bus has forty passengers. | في الحافلة أربعون راكبًا.',
     '🛑 | stop | يتوقف | The bus stops here. | تتوقف الحافلة هنا.',
     '🕔 | early | باكرًا | He gets up early. | ينهض باكرًا.',
-    "😴 | tired | متعب | I'm tired after work. | أنا متعب بعد العمل.",
+    "😴 | tired | متعب | I am tired after work. | أنا متعب بعد العمل.",
     '🧺 | housework | أعمال البيت | My husband helps with the housework. | يساعد زوجي في أعمال البيت.',
     '🛒 | go shopping | يتسوّق | She goes shopping on Saturday. | تتسوّق يوم السبت.',
     '📰 | newspaper | جريدة | My grandfather reads the newspaper. | جدي reads الجريدة.',
@@ -467,12 +467,12 @@ export const LESSON_7: VocabUnit = {
       ['How much is the ticket?', 'بكم التذكرة?'],
       ['Seven dirhams.', 'سبعة دراهم.'],
       ['Here you are. Where is the university stop?', 'تفضّل. أين موقف الجامعة?'],
-      ["It's the last stop.", 'إنه الموقف الأخير.'],
+      ["it is the last stop.", 'إنه الموقف الأخير.'],
     ]),
     d('Polite | مهذّب', 'At the hotel | في الفندق', 'Receptionist | Guest', [
       ['Good evening. Welcome to Hotel Atlas.', 'مساء الخير. مرحبًا بك في فندق الأطلس.'],
       ['Good evening. I have a room for two nights.', 'مساء الخير. لديّ غرفة لليلتين.'],
-      ["What's your name, please?", 'ما اسمك من فضلك?'],
+      ["what is your name, please?", 'ما اسمك من فضلك?'],
       ['Paul Martin.', 'بول مارتن.'],
       ['Here is your key. Room 215, second floor.', 'هذا مفتاحك. الغرفة 215، الطابق الثاني.'],
       ['Thank you. What time is breakfast?', 'شكرًا. في أي ساعة الفطور?'],
@@ -492,12 +492,12 @@ export const LESSON_7: VocabUnit = {
   ]),
   reading: {
     icon: '👩‍🍳', title: "Hajar's day", titleAr: 'يوم هاجر',
-    text: "Hajar is twenty-nine. She is a cook in a restaurant in Fes. She gets up at eight and has breakfast with her sister. She goes to work by taxi. She starts work at ten. She cooks tagines, salads and harira. She has lunch at four with the waiters. She finishes work at eleven at night. She is very tired, but she is happy because she loves her job. On Mondays, she doesn't work. She goes shopping and visits her mother.",
+    text: "Hajar is twenty-nine. She is a cook in a restaurant in Fes. She gets up at eight and has breakfast with her sister. She goes to work by taxi. She starts work at ten. She cooks tagines, salads and harira. She has lunch at four with the waiters. She finishes work at eleven at night. She is very tired, but she is happy because she loves her job. On Mondays, she does not work. She goes shopping and visits her mother.",
     gloss: pairs('cook=طبّاخة|restaurant=مطعم|waiters=النُدُل|loves=تحب|doesn\'t work=لا تعمل'),
     tf: [
       { s: 'Hajar goes to work by bus.', ok: false },
       { s: 'She works in a restaurant.', ok: true },
-      { s: "She doesn't work on Mondays.", ok: true },
+      { s: "She does not work on Mondays.", ok: true },
     ],
     qs: [
       { q: 'What does Hajar cook?', a: 'Tagines, salads and harira.' },
@@ -543,7 +543,7 @@ export const LESSON_8: VocabUnit = {
       ['Sami, do you have a pencil?', 'سامي، هل لديك قلم رصاص?'],
       ['Yes. Here you are.', 'نعم. تفضل.'],
       ['Thanks! And a sharpener?', 'شكرًا! ومبراة?'],
-      ['Sorry, I don't have one. Ask Hiba.', 'آسف، ليست لديّ واحدة. اسألي هبة.'],
+      ['Sorry, I do not have one. Ask Hiba.', 'آسف، ليست لديّ واحدة. اسألي هبة.'],
       ['Oh no, the bell! The test starts now.', 'يا إلهي، الجرس! يبدأ الاختبار الآن.'],
       ['Good luck, Nour!', 'بالتوفيق يا نور!'],
     ]),
@@ -557,12 +557,12 @@ export const LESSON_8: VocabUnit = {
   answer: tr([
     ['Page twenty-five.', 'الصفحة خمس وعشرون.'],
     ['Sure, here you are.', 'طبعًا، تفضل.'],
-    ["It's a picture of a country.", 'إنها صورة لبلد.'],
+    ["it is a picture of a country.", 'إنها صورة لبلد.'],
     ['Yes, but come back quickly.', 'نعم، لكن ارجع بسرعة.'],
   ]),
   reading: {
     icon: '🎒', title: "Sami's school bag", titleAr: 'محفظة سامي',
-    text: "Sami is eleven. He goes to a primary school in Kenitra. Every evening, his mother checks his school bag. In the bag, there are three books, two notebooks and a pencil case. In the pencil case, there are pens, pencils, a ruler, an eraser and a sharpener. Sami's favourite subject is maths. He doesn't like history. His teacher is Mrs Idrissi. She is kind but strict. Today, Sami has a maths test. He is ready!",
+    text: "Sami is eleven. He goes to a primary school in Kenitra. Every evening, his mother checks his school bag. In the bag, there are three books, two notebooks and a pencil case. In the pencil case, there are pens, pencils, a ruler, an eraser and a sharpener. Sami's favourite subject is maths. He does not like history. His teacher is Mrs Idrissi. She is kind but strict. Today, Sami has a maths test. He is ready!",
     gloss: pairs('checks=تتفقّد|there are=يوجد|subject=مادة|strict=صارمة|ready=مستعد'),
     tf: [
       { s: 'Sami goes to a primary school.', ok: true },
@@ -603,7 +603,7 @@ export const LESSON_9: VocabUnit = {
   talks: [
     d('On the phone | على الهاتف', 'Calling Grandma | مكالمة الجدة', 'Grandma | Adam', [
       ['Hello, Adam! How are you, my dear?', 'ألو يا آدم! كيف حالك يا عزيزي?'],
-      ["I'm fine, Grandma. I miss you!", 'أنا بخير يا جدتي. أشتاق إليك!'],
+      ["I am fine, Grandma. I miss you!", 'أنا بخير يا جدتي. أشتاق إليك!'],
       ['I miss you too. Do you help your mum?', 'وأنا أشتاق إليك أيضًا. هل تساعد أمك?'],
       ['Yes, I do. I tidy my room every day.', 'نعم. أرتّب غرفتي كل يوم.'],
       ['Good boy! Does your sister help too?', 'أحسنت! وهل تساعد أختك أيضًا?'],
@@ -632,7 +632,7 @@ export const LESSON_9: VocabUnit = {
   ]),
   reading: {
     icon: '🏠', title: 'A busy house', titleAr: 'بيت مشغول',
-    text: "We are five in our family. My father works in a factory and my mother is a nurse. They work a lot, so we help at home. My brother Adam sweeps the floor and takes out the rubbish. My sister Rim does the dishes. I cook lunch on Saturday. My little sister Lina feeds the cat and waters the plants. On Sunday, we don't work. We go to the beach or we visit our grandparents in the village.",
+    text: "We are five in our family. My father works in a factory and my mother is a nurse. They work a lot, so we help at home. My brother Adam sweeps the floor and takes out the rubbish. My sister Rim does the dishes. I cook lunch on Saturday. My little sister Lina feeds the cat and waters the plants. On Sunday, we do not work. We go to the beach or we visit our grandparents in the village.",
     gloss: pairs('factory=مصنع|a lot=كثيرًا|so=لذلك|floor=الأرضية|village=القرية'),
     tf: [
       { s: 'The mother is a doctor.', ok: false },
@@ -673,17 +673,17 @@ export const LESSON_10: VocabUnit = {
   talks: [
     d('Friendly | ودّي', 'Visiting a new flat | زيارة شقة جديدة', 'Kawtar | Imad', [
       ['Welcome to my new flat!', 'مرحبًا بك في شقتي الجديدة!'],
-      ["Wow, it's beautiful! Where is the kitchen?", 'رائع، إنها جميلة! أين المطبخ?'],
-      ["It's next to the living room.", 'إنه beside the living room.'],
+      ["Wow, it is beautiful! Where is the kitchen?", 'رائع، إنها جميلة! أين المطبخ?'],
+      ["it is next to the living room.", 'إنه beside the living room.'],
       ['And your bedroom?', 'وغرفة نومك?'],
-      ["It's upstairs, next to the bathroom.", 'إنها في الطابق العلوي، بجانب الحمّام.'],
+      ["it is upstairs, next to the bathroom.", 'إنها في الطابق العلوي، بجانب الحمّام.'],
       ['I love the curtains and the carpet!', 'أحب الستائر والزربية!'],
     ]),
     d('Questions | أسئلة', 'Where is it? | أين هو?', ['Dad', 'Lina', [
       ['Lina, where is the teapot?', 'لينا، أين البرّاد?'],
-      ["It's on the shelf, above the oven.", 'إنه على الرف فوق الفرن.'],
+      ["it is on the shelf, above the oven.", 'إنه على الرف فوق الفرن.'],
       ['And the glasses?', 'والكؤوس?'],
-      ["They're in the sink. I'm sorry!", 'إنها في الحوض. آسفة!'],
+      ["They're in the sink. I am sorry!", 'إنها في الحوض. آسفة!'],
       ['No problem. Can you wash them, please?', 'لا مشكلة. هل يمكنك أن تغسليها من فضلك?'],
       ['Yes, Dad. Right now!', 'نعم يا أبي. حالًا!'],
     ]),
@@ -695,10 +695,10 @@ export const LESSON_10: VocabUnit = {
     ['Is your bedroom big?', 'هل غرفة نومك كبيرة?'],
   ]),
   answer: tr([
-    ["It's under the cushion.", 'إنه تحت المخدّة.'],
+    ["it is under the cushion.", 'إنه تحت المخدّة.'],
     ["They're in the bathroom.", 'إنها في الحمّام.'],
     ['I live in a flat.', 'أسكن في شقة.'],
-    ["No, it's small but nice.", 'لا، إنها صغيرة لكنها جميلة.'],
+    ["No, it is small but nice.", 'لا، إنها صغيرة لكنها جميلة.'],
   ]),
   reading: {
     icon: '🏠', title: "My grandmother's house", titleAr: 'بيت جدتي',
@@ -742,12 +742,12 @@ export const LESSON_11: VocabUnit = {
   ],
   talks: [
     d('Friendly | ودّي', 'Late again! | متأخر مرة أخرى!', 'Mum | Rayan', [
-      ["Rayan, get up! It's quarter past seven!", 'ريان،انهض! إنها السابعة والربع!'],
+      ["Rayan, get up! it is quarter past seven!", 'ريان،انهض! إنها السابعة والربع!'],
       ['Five more minutes, Mum…', 'خمس دقائق أخرى يا أمي…'],
       ['No! The school bus comes at half past seven.', 'لا! حافلة المدرسة تأتي في السابعة والنصف.'],
       ['OK, OK. Where is my uniform?', 'حسنًا، حسنًا. أين زيّي المدرسي?'],
-      ["It's on the chair. Hurry up!", 'إنه على الكرسي. أسرع!'],
-      ["I'm ready! Bye, Mum!", 'أنا جاهز! مع السلامة يا أمي!'],
+      ["it is on the chair. Hurry up!", 'إنه على الكرسي. أسرع!'],
+      ["I am ready! Bye, Mum!", 'أنا جاهز! مع السلامة يا أمي!'],
     ]),
     d('Questions | أسئلة', 'A survey | استطلاع', 'Student | Teacher', [
       ['What time do you wake up?', 'في أي ساعة تستيقظ?'],
@@ -755,7 +755,7 @@ export const LESSON_11: VocabUnit = {
       ['When do you have lunch?', 'متى تتناول الغداء?'],
       ["At one o'clock, at school.", 'في الواحدة، في المدرسة.'],
       ['Do you have a nap?', 'هل تأخذ قيلولة?'],
-      ["No, I don't. I don't have time!", 'لا.ليس لديّ وقت!'],
+      ["No, I do not. I do not have time!", 'لا.ليس لديّ وقت!'],
     ]),
   ],
   ask: tr([
@@ -765,7 +765,7 @@ export const LESSON_11: VocabUnit = {
     ['What time do you go to bed?', 'في أي ساعة تنام?'],
   ]),
   answer: tr([
-    ["It's ten to nine.", 'إنها التاسعة إلا عشر دقائق.'],
+    ["it is ten to nine.", 'إنها التاسعة إلا عشر دقائق.'],
     ['At half past seven.', 'في السابعة والنصف.'],
     ['Yes, always.', 'نعم، always.'],
     ["At eleven o'clock.", 'في الحادية عشرة.'],
@@ -815,7 +815,7 @@ export const LESSON_12: VocabUnit = {
       ['Are you free on Saturday?', 'هل أنت متفرّغ يوم السبت?'],
       ['In the morning, no. I go to the souk with my dad.', 'في الصباح لا. أذهب إلى السوق مع أبي.'],
       ['And in the afternoon?', 'وبعد الظهر؟'],
-      ["I'm free. Why?", 'أنا متفرّغ. لماذا؟'],
+      ["I am free. Why?", 'أنا متفرّغ. لماذا؟'],
       ['There is a football match. Do you want to come?', 'توجد مباراة كرة قدم. هل تريد أن تأتي?'],
       ['Yes, great idea!', 'نعم، فكرة رائعة!'],
     ]),
@@ -825,7 +825,7 @@ export const LESSON_12: VocabUnit = {
       ['Sorry, I work on Tuesday. Is Friday possible?', 'آسف، أعمل يوم الثلاثاء. هل الجمعة ممكنة?'],
       ['Yes. Friday at four o\'clock.', 'نعم. الجمعة في الرابعة.'],
       ['Perfect. Thank you.', 'ممتاز. شكرًا.'],
-      ["You're welcome. See you on Friday.", 'عفوًا. أراك يوم الجمعة.'],
+      ["you are welcome. See you on Friday.", 'عفوًا. أراك يوم الجمعة.'],
     ]),
   ],
   ask: tr([
@@ -838,7 +838,7 @@ export const LESSON_12: VocabUnit = {
     ['I usually visit my family.', 'عادةً أزور عائلتي.'],
     ['Once a week.', 'مرة في الأسبوع.'],
     ['Yes, I am. Sorry.', 'نعم، آسف.'],
-    ["It's Thursday.", 'إنه الخميس.'],
+    ["it is Thursday.", 'إنه الخميس.'],
   ]),
   reading: {
     icon: '📅', title: "Karim's week", titleAr: 'أسبوع كريم',
@@ -887,7 +887,7 @@ export const LESSON_13: VocabUnit = {
       ['Do you like vegetables?', 'هل تحبين الخضر؟'],
       ['Yes, I love carrots and courgettes.', 'نعم، أحب الجزر والكورجيت.'],
       ['Taste it. Do you like it?', 'تذوقيه. هل يعجبك؟'],
-      ["Mmm, yes! It's the best couscous in the world!", 'ممم، نعم! إنه أفضل كسكس في العالم!'],
+      ["Mmm, yes! it is the best couscous in the world!", 'ممم، نعم! إنه أفضل كسكس في العالم!'],
     ]),
     d('Polite | مهذّب', 'In a restaurant | في مطعم', 'Waiter | Customer', [
       ['Good evening. Are you ready to order?', 'مساء الخير. هل أنت مستعد للطلب?'],
@@ -899,10 +899,10 @@ export const LESSON_13: VocabUnit = {
     ]),
   ],
   ask: tr([
-    ["What's for lunch?", 'ماذا يوجد للغداء?'],
+    ["what is for lunch?", 'ماذا يوجد للغداء?'],
     ['Do you like fish?', 'هل تحب السمك?'],
     ['Can you pass the bread, please?', 'هل يمكنك أن تنوحي الخبز من فضلك?'],
-    ["What's your favourite dish?", 'ما طبقك المفضّل?'],
+    ["what is your favourite dish?", 'ما طبقك المفضّل?'],
   ]),
   answer: tr([
     ['Chicken tagine.', 'طاجين الدجاج.'],
@@ -956,7 +956,7 @@ export const LESSON_14: VocabUnit = {
       ['Yes, please, Grandpa. With a lot of mint!', 'نعم من فضلك يا جدّي. مع نعناع كثير!'],
       ['And sugar?', 'والسكر?'],
       ['Just a little, please.', 'قليل فقط من فضلك.'],
-      ["Here you are. Careful, it's hot!", 'تفضّل. إنتبهي، إنه ساخن!'],
+      ["Here you are. Careful, it is hot!", 'تفضّل. إنتبهي، إنه ساخن!'],
       ['Thank you. Your tea is the best!', 'شكرًا. شايك هو الأفضل!'],
     ]),
     d('Polite | مهذّب', 'At a café | في مقهى', 'Waiter | Omar', [
@@ -978,7 +978,7 @@ export const LESSON_14: VocabUnit = {
     ['Yes, very thirsty!', 'نعم، عطشان جدًا!'],
     ['No, thank you.', 'لا، شكرًا.'],
     ['Cold, please.', 'بارد من فضلك.'],
-    ["It's eight dirhams.", 'إنه بثمانية دراهم.'],
+    ["it is eight dirhams.", 'إنه بثمانية دراهم.'],
   ]),
   reading: {
     icon: '🍵', title: 'Moroccan tea', titleAr: 'الشاي المغربي',
@@ -1025,7 +1025,7 @@ export const LESSON_15: VocabUnit = {
       ['Good morning. A ticket to Marrakech, please.', 'صباح الخير. تذكرة إلى مراكش من فضلك.'],
       ['Single or return?', 'ذهاب فقط أم ذهاب وإياب?'],
       ['Return, please. Second class.', 'ذهاب وإياب منفضلك. الدرجة الثانية.'],
-      ["That's two hundred dirhams.", 'هذا بمئتي درهم.'],
+      ["that is two hundred dirhams.", 'هذا بمئتي درهم.'],
       ['What time is the next train?', 'في أي ساعة القطار القادم?'],
       ['At half past ten, from platform 3.', 'في العاشرة والنصف، من الرصيف 3.'],
     ]),
@@ -1046,7 +1046,7 @@ export const LESSON_15: VocabUnit = {
   ]),
   answer: tr([
     ['On foot. It\'s near.', 'مشيًا. إنها قريبة.'],
-    ["It's next to the market.", 'إنها بجانب السوق.'],
+    ["it is next to the market.", 'إنها بجانب السوق.'],
     ["Yes, it\'s very fast.", 'نعم، إنه سريع جدًا.'],
     ['Yes, it is. Sit down.', 'نعم. اجلس.'],
   ]),
@@ -1092,16 +1092,16 @@ export const LESSON_16: VocabUnit = {
   ],
   talks: [
     d('Polite | مهذّب', 'Lost in the medina | تائه في المدينة القديمة', 'Tourist | Shopkeeper', [
-      ["Excuse me, I'm lost. Where is the Blue Gate?", 'عذرًا، أنا تائه. أين الباب الأزرق?'],
+      ["Excuse me, I am lost. Where is the Blue Gate?", 'عذرًا، أنا تائه. أين الباب الأزرق?'],
       ['Go straight on and take the first left.', 'امشِ إلى الأمام وخذ أول زقاق على اليسار.'],
       ['The first left…', 'أول زقاق على اليسار…'],
       ['Then walk to the end of the street. The gate is on the right.', 'ثم امشِ إلى نهاية الشارع. الباب على اليمين.'],
       ['Is it far?', 'هل هو بعيد?'],
-      ["No, it's a five-minute walk.", 'لا، خمس دقائق مشيًا.'],
+      ["No, it is a five-minute walk.", 'لا، خمس دقائق مشيًا.'],
     ]),
     d('On the phone | على الهاتف', 'Meeting a friend | لقاء صديقة', 'Sofia | Bilal', [
       ['Where are you? I\'m at the square.', 'أين أنت؟ أنا في الساحة.'],
-      ["I'm at the café opposite the town hall.", 'أنا في المقهى المقابل للبلدية.'],
+      ["I am at the café opposite the town hall.", 'أنا في المقهى المقابل للبلدية.'],
       ['OK. How do I get there?', 'حسنًا. كيف أصل إلى هناك?'],
       ['Cross the square and turn right at the bank.', 'اعبري الساحة وانعطفي يمينًا عند البنك.'],
       ['Next to the bank?', 'بجانب البنك?'],
@@ -1115,14 +1115,14 @@ export const LESSON_16: VocabUnit = {
     ['Is it far from here?', 'هل هو بعيد عن هنا?'],
   ]),
   answer: tr([
-    ["It's opposite the park.", 'إنه مقابل الحديقة.'],
+    ["it is opposite the park.", 'إنه مقابل الحديقة.'],
     ['Yes, at the end of this street.', 'نعم، في نهاية هذا الشارع.'],
     ['Take the bus number 3.', 'خذ الحافلة رقم 3.'],
-    ["No, it's very near.", 'لا، إنه قريب جدًا.'],
+    ["No, it is very near.", 'لا، إنه قريب جدًا.'],
   ]),
   reading: {
     icon: '🗺️', title: 'A tour of my town', titleAr: 'جولة في مدينتي',
-    text: "Welcome to Ouarzazate! Our town is small but beautiful. In the centre, there is a big square with cafés. Opposite the square, there is the town hall. The market is behind the bus station. The cinema museum is near the Atlas hotel. To go to the kasbah, walk along the main street and turn left at the roundabout. The kasbah is at the end of the road. It's a ten-minute walk. Enjoy your visit!",
+    text: "Welcome to Ouarzazate! Our town is small but beautiful. In the centre, there is a big square with cafés. Opposite the square, there is the town hall. The market is behind the bus station. The cinema museum is near the Atlas hotel. To go to the kasbah, walk along the main street and turn left at the roundabout. The kasbah is at the end of the road. it is a ten-minute walk. Enjoy your visit!",
     gloss: pairs('centre=الوسط|kasbah=القصبة|along=على طول|main street=الشارع الرئيسي|enjoy=استمتع'),
     tf: [
       { s: 'Ouarzazate is a very big town.', ok: false },
@@ -1187,7 +1187,7 @@ export const LESSON_17: VocabUnit = {
   answer: tr([
     ['Yes, there is one on the corner.', 'نعم، توجد واحدة في الزاوية.'],
     ['Yes, there are lots of cafés.', 'نعم، توجد مقاهي كثيرة.'],
-    ["Yes, it's very safe.", 'نعم، إنه آمن جدًا.'],
+    ["Yes, it is very safe.", 'نعم، إنه آمن جدًا.'],
     ["At eight o'clock.", 'في الثامنة.'],
   ]),
   reading: {
@@ -1208,7 +1208,7 @@ export const LESSON_17: VocabUnit = {
 
 /* ********************************************************************************
  * LESSON 18 · Action verbs, jobs & can
- * Functions: abilities, jobs, can/can't sentences
+ * Functions: abilities, jobs, can/cannot sentences
  * ******************************************************************************** */
 
 export const LESSON_18: VocabUnit = {
@@ -1223,7 +1223,7 @@ export const LESSON_18: VocabUnit = {
     '📞 | answer the phone | يجيب على الهاتف | A secretary answers the phone. السكرتيرة تجيب على الهاتف.',
     '🌱 | grow vegetables | يزرع الخضر | Farmers grow vegetables. الفلاحون يزرعون الخضر.',
     '👍 | well | جيدًا | She can swim very well. تستطيع السباحة جيدًا جدًا.',
-    "🙅 | not at all | إطلاقًا | I can't sing at all! لا أستطيع الغناء إطلاقًا!",
+    "🙅 | not at all | إطلاقًا | I cannot sing at all! لا أستطيع الغناء إطلاقًا!",
   ),
   groups: [
     g('🧑‍🔧', 'Jobs and places', 'المهن وأماكنها', 'doctor – hospital=طبيب – مستشفى|teacher – school=أستاذ – مدرسة|chef – restaurant=طبّاخ – مطعم|pilot – plane=طيار – طائرة|farmer – farm=فلّاح – ضيعة|mechanic – garage=ميكانيكي – مرأب|waiter – café=نادل – مقهى|nurse – clinic=مرض – مصحّة|baker – bakery=خبّاز – مخبزة|cashier – supermarket=أمين صندوق – متجر كبير'),
@@ -1242,7 +1242,7 @@ export const LESSON_18: VocabUnit = {
     d('Friendly | ودّي', 'Talents | مواهب', 'Ilyas | Aya', [
       ['Aya, can you sew?', 'آية، هل تستطيعين الخياطة?'],
       ['Yes, I can. My grandmother teaches me.', 'نعم. جدتي تعلّمني.'],
-      ["Wow! I can't sew at all.", 'رائع! أنا لا أستطيع الخياطة إطلاقًا.'],
+      ["Wow! I cannot sew at all.", 'رائع! أنا لا أستطيع الخياطة إطلاقًا.'],
       ['What can you do, Ilyas?', 'ماذا تستطيع أن تفعل يا إلياس?'],
       ['I can fix bikes and I can ride a horse.', 'أستطيع إصلاح الدراجات وركوب الحصان.'],
       ['Cool! Can you teach me?', 'رائع! هل تستطيع أن تعلّمني?'],
@@ -1258,11 +1258,11 @@ export const LESSON_18: VocabUnit = {
     ['Yes, I can swim well.', 'نعم، أستطيع السباحة جيدًا.'],
     ['He can play the piano.', 'يستطيع العزف على البيانو.'],
     ['Yes, I can cook tagine.', 'نعم، أستطيعطبخ الطاجين.'],
-    ["I can! What's the problem?", 'أنا أستطيع! ما المشكلة?'],
+    ["I can! what is the problem?", 'أنا أستطيع! ما المشكلة?'],
   ]),
   reading: {
     icon: '🧑‍🔧', title: 'Jobs in my village', titleAr: 'المهن في قريتي',
-    text: "My village is near Azilal. People in my village can do many things. My father is a farmer. He grows vegetables and olives. My mother can bake bread in a traditional oven. My uncle is a builder. He can build houses with stone. My aunt is a tailor. She can sew beautiful djellabas. My cousin can ride a horse very well. And me? I'm a student, and I can speak three languages: Amazigh, Arabic and English!",
+    text: "My village is near Azilal. People in my village can do many things. My father is a farmer. He grows vegetables and olives. My mother can bake bread in a traditional oven. My uncle is a builder. He can build houses with stone. My aunt is a tailor. She can sew beautiful djellabas. My cousin can ride a horse very well. And me? I am a student, and I can speak three languages: Amazigh, Arabic and English!",
     gloss: pairs('traditional oven=فرن تقليدي|stone=حجر|tailor=خيّاطة|beautiful=جميلة|three=ثلاث'),
     tf: [
       { s: 'The father is a builder.', ok: false },
@@ -1332,7 +1332,7 @@ export const LESSON_19: VocabUnit = {
   ]),
   reading: {
     icon: '🎨', title: 'The hobby club', titleAr: 'نادي الهوايات',
-    text: "In our neighbourhood, there is a hobby club for young people. It's open every afternoon. On Monday, there is a painting class. On Tuesday, there is music: you can learn the guitar or the oud. On Wednesday, the club has a chess team. On Saturday, there is a cooking class with a famous chef. My friend Salma loves painting. I enjoy music and I play the oud. The club is free, and everyone is welcome!",
+    text: "In our neighbourhood, there is a hobby club for young people. it is open every afternoon. On Monday, there is a painting class. On Tuesday, there is music: you can learn the guitar or the oud. On Wednesday, the club has a chess team. On Saturday, there is a cooking class with a famous chef. My friend Salma loves painting. I enjoy music and I play the oud. The club is free, and everyone is welcome!",
     gloss: pairs('young people=الشباب|learn=يتعلّم|famous=مشهور|free=مجّاني|welcome=مرحّب به'),
     tf: [
       { s: 'The club is open every morning.', ok: false },
