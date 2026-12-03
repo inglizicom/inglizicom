@@ -1,0 +1,27 @@
+{
+  "name": "inglizi-social",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Inglizi.com social videos (reels, shorts, stories), edited as React code with Remotion.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "vo:academy": "node --env-file=../.env.local scripts/voiceover.mjs academy-intro",
+    "render:academy": "remotion render src/index.ts AcademyIntro out/academy-intro.mp4",
+    "cover:academy": "remotion still src/index.ts AcademyIntro out/academy-intro-cover.png --frame=90",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.529",
+    "@remotion/google-fonts": "4.0.529",
+    "@remotion/transitions": "4.0.529",
+    "lucide-react": "0.400.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.529"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.4.5"
+  }
+}

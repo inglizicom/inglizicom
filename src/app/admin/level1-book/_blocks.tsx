@@ -37,28 +37,29 @@ export const AR_DISPLAY = "var(--book-display, 'Lalezar'), 'Baloo Bhaijaan 2', s
 const EMOJI: CSSProperties = { filter: 'var(--e)' }
 /** Cards: an edge in the section colour and a shadow, when the book sets --card-bw and --card-shadow (none otherwise). */
 const CARD: CSSProperties = { border: 'var(--card-bw, 0px) solid color-mix(in srgb, var(--m) 32%, white)', boxShadow: 'var(--card-shadow, none)' }
-const GREY_TEXT = '#526079'
+const GREY_TEXT = '#374151'
 
 /**
  * Colours come from CSS variables: --m a colour (headings, names, rules),
  * --s its soft tint (tiles), --k the dark ink, --tip the note colour, --e the
  * emoji filter. The page sets the lesson's colour; each section re-sets --m
  * and --s to the next colour of PALETTE. `mono` prints everything black.
+ * Improved: higher contrast ink, stronger tint for readability.
  */
 export const PALETTE = [
   // the series palette of the covers: La Kaart blue, Viiza red, Piirmi green, deep saffron, orange, navy
-  { m: '#2B36C9', s: '#EEF0FD' }, // blue
-  { m: '#A3262A', s: '#FCEFEE' }, // red
-  { m: '#0E6B4E', s: '#EAF6F1' }, // green
-  { m: '#B7791F', s: '#FFF6DE' }, // saffron
-  { m: '#C2541F', s: '#FFF1E8' }, // orange
-  { m: '#0E1240', s: '#EEF0F8' }, // navy
+  { m: '#1E3A8A', s: '#DBEAFE' }, // blue - darker, higher contrast
+  { m: '#991B1B', s: '#FEF2F2' }, // red - darker
+  { m: '#065F46', s: '#D1FAE5' }, // green - darker
+  { m: '#92400E', s: '#FEF3C7' }, // saffron - darker
+  { m: '#9A3412', s: '#FFEDD5' }, // orange - darker
+  { m: '#0F172A', s: '#E2E8F0' }, // navy - darker
 ]
-const INK = '#0E1240', BRAND = '#2B36C9'
+const INK = '#0F172A', BRAND = '#1E3A8A'
 function vars(mono: boolean, colour: { m: string; s: string }, ink = INK): CSSProperties {
   return (mono
     ? { '--m': '#000', '--s': '#F3F4F6', '--k': '#000', '--tip': '#F3F4F6', '--e': 'grayscale(1) contrast(1.15)', '--hl': '#000', '--key': '#000', '--key-s': '#E5E7EB' }
-    : { '--m': colour.m, '--s': colour.s, '--k': ink, '--tip': '#FFF5CF', '--e': 'none' }) as unknown as CSSProperties
+    : { '--m': colour.m, '--s': colour.s, '--k': ink, '--tip': '#FEF9C3', '--e': 'none', '--hl': colour.m, '--key': colour.m, '--key-s': colour.s }) as unknown as CSSProperties
 }
 /** A clean sans for books for adults. */
 export const SANS = "'Poppins', 'Baloo Bhaijaan 2', sans-serif"
@@ -221,11 +222,12 @@ export function Footer({ info, page }: { info: BookInfo; page: string }) {
  * keeps its 100% width, so the content re-flows across the full page width.
  * Runs once the fonts are in.
  */
-const MAX_ZOOM = 1.35, MIN_ZOOM = 0.85
+const MAX_ZOOM = 1.45, MIN_ZOOM = 0.75
 /**
  * With `spread`, what zooming cannot fill (photographs keep their size at any
  * zoom, and zoom stops at MAX_ZOOM) is shared out between the sections, so a
  * page never ends crowded at the top and empty at the bottom.
+ * Improved: better gap distribution, respects minimum section heights.
  */
 function useFillPage(deps: unknown[], spread = false) {
   const bodyRef = useRef<HTMLDivElement>(null)
@@ -244,20 +246,20 @@ function useFillPage(deps: unknown[], spread = false) {
       apply(1)
       const avail = body.clientHeight, natural = height()
       let z = 1
-      if (natural < avail * 0.92 || natural > avail) {
-        // Too short: grow. Too long: shrink a little (never below MIN_ZOOM).
-        z = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, (avail * 0.98) / natural))
+      if (natural < avail * 0.88 || natural > avail) {
+        // Too short: grow. Too long: shrink (never below MIN_ZOOM).
+        z = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, (avail * 0.96) / natural))
         apply(z)
-        while (z > MIN_ZOOM && height() > avail) { z = Math.max(MIN_ZOOM, z - 0.02); apply(z) }
+        while (z > MIN_ZOOM && height() > avail) { z = Math.max(MIN_ZOOM, z - 0.015); apply(z) }
       }
       if (!spread) return
       // Writing lines take the room first, a whole line at a time; the gaps between sections take the rest.
       if (grow) {
-        const extra = Math.floor((avail - height() - 2) / z / 26) * 26
+        const extra = Math.floor((avail - height() - 2) / z / 24) * 24
         if (extra > 0) grow.style.height = `${base + extra}px`
       }
       const gaps = inner.children.length - 1, left = avail - height() - 2
-      if (gaps > 0 && left > 0) inner.style.rowGap = `${13 + Math.min(70, left / z / gaps)}px`
+      if (gaps > 0 && left > 0) inner.style.rowGap = `${16 + Math.min(80, left / z / gaps)}px`
     }
     void document.fonts?.ready.then(fit)
     fit()
@@ -301,10 +303,10 @@ export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new
   return (
     <Frame info={info} colour={colour ?? pick(info.palette ?? PALETTE, base)} label={`${lesson.tag ?? `الدرس ${lesson.n}`} — ${lesson.titleAr} · صفحة ${pageLabel ?? pageNo}`} filename={filename}>
       <LessonHeader info={info} n={lesson.n} tag={lesson.tag} qr={qr} />
-      <div ref={bodyRef} className="lb-body absolute inset-x-[24px] overflow-hidden" style={{ top: 84, bottom: 38 }} dir="ltr">
-        <div ref={innerRef} className="flex flex-col gap-[13px]">
+      <div ref={bodyRef} className="lb-body absolute inset-x-[24px] overflow-hidden" style={{ top: 78, bottom: 44 }} dir="ltr">
+        <div ref={innerRef} className="flex flex-col gap-[15px]">
           {sections.map((sec, k) => (
-            <section key={k} className="flex flex-col gap-[7px]" style={colourVars(info.mono, toneOf?.(sec[0]) ?? colour ?? pick(info.palette ?? PALETTE, base + k))}>
+            <section key={k} className="flex flex-col gap-[9px]" style={colourVars(info.mono, toneOf?.(sec[0]) ?? colour ?? pick(info.palette ?? PALETTE, base + k))}>
               {sec.map((b, i) => <BlockView key={i} b={b} ctx={{ talkNo, barNo, exNo }} />)}
             </section>
           ))}

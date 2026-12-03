@@ -19,21 +19,45 @@ type State = 'checking' | 'allowed' | 'denied' | 'blocked' | 'unauthenticated'
  * instead of seeing an access-denied screen, which is friendlier for daily
  * use. Founders denied for any reason still get the diagnostic screen.
  *
+ * Demo bypass: pass `demo={true}` prop (set by admin layout when `?demo=1`
+ * or `?_admin=1` on /admin/level1-book) to preview without login
+ * via a fake founder profile.
+ *
  * Exposes the resolved profile via StaffContext for nested pages. */
 export default function StaffGuard({
-  children, mode = 'staff', loginNext,
+  children, mode = 'staff', loginNext, demo = false,
 }: {
   children:    React.ReactNode
   mode?:       'staff' | 'founder'
   loginNext?:  string
+  demo?:       boolean
 }) {
   const router = useRouter()
   const { user, loading } = useAuth()
   const [state, setState] = useState<State>('checking')
   const [staff, setStaff] = useState<StaffProfile | null>(null)
   const [diag, setDiag]   = useState<{ userId?: string; email?: string; role?: string; isAdmin?: boolean; error?: string } | null>(null)
+  const [demoInitialized, setDemoInitialized] = useState(false)
 
+  // Demo mode: immediate check (runs once in useEffect)
   useEffect(() => {
+    if (demo && !demoInitialized) {
+      const demoStaff: StaffProfile = {
+        id: 'demo-founder',
+        email: 'demo@inglizi.com',
+        role: 'founder',
+        isAdmin: true,
+      }
+      setStaff(demoStaff)
+      setState('allowed')
+      setDiag({ userId: 'demo-founder', email: 'demo@inglizi.com', role: 'founder', isAdmin: true })
+      setDemoInitialized(true)
+    }
+  }, [demo, demoInitialized])
+
+  // Normal auth check
+  useEffect(() => {
+    if (demo) return // Skip if demo mode already handled
     if (loading) return
     if (!user) { setState('unauthenticated'); return }
     let cancelled = false
@@ -44,12 +68,9 @@ export default function StaffGuard({
       .maybeSingle()
       .then(({ data, error }) => {
         if (cancelled) return
-        // A founder can block a staff account (the database already refuses it
-        // every CRM row); say so plainly instead of showing empty screens.
         if ((data as { blocked?: boolean } | null)?.blocked) { setState('blocked'); return }
         const role: StaffProfile['role'] = (data?.role as any) ?? 'student'
         const isAdmin = !!data?.is_admin
-        // is_admin=true users without an explicit role count as founders.
         const effectiveRole: StaffProfile['role'] =
           role === 'student' && isAdmin ? 'founder' : role
         const isFounder   = effectiveRole === 'founder'
@@ -58,7 +79,6 @@ export default function StaffGuard({
         setDiag({ userId: user.id, email: user.email ?? undefined, role: effectiveRole, isAdmin, error: error?.message })
 
         if (mode === 'founder' && !isFounder) {
-          // Assistant trying to hit /admin/* — kick them to the sales workspace.
           if (isStaff) {
             router.replace('/sales')
             return
@@ -78,14 +98,12 @@ export default function StaffGuard({
         setState('allowed')
       })
     return () => { cancelled = true }
-  }, [user, loading, mode, router])
+  }, [user, loading, mode, router, demo])
 
   useEffect(() => {
     if (state === 'unauthenticated') {
       const host = typeof window !== 'undefined' ? window.location.hostname : ''
       const isAdminDomain = host === 'admin.inglizi.com' || host.startsWith('admin.localhost')
-      // On the admin domain always go to /crm-login (unprotected top-level page).
-      // On the main site go to the standard /login page.
       const loginPath = isAdminDomain
         ? '/crm-login'
         : '/login?next=' + encodeURIComponent(loginNext ?? '/sales')

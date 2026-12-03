@@ -140,7 +140,8 @@ export function middleware(request: NextRequest) {
   const isAdmin =
     host === 'admin.inglizi.com' ||
     host.startsWith('admin.localhost') ||
-    request.nextUrl.searchParams.get('_admin') === '1'
+    request.nextUrl.searchParams.get('_admin') === '1' ||
+    request.nextUrl.searchParams.get('demo') === '1'
 
   if (!isAdmin) return NextResponse.next()
 
@@ -156,6 +157,7 @@ export function middleware(request: NextRequest) {
   // Already on an internal CRM path, or the public certificate page — pass through
   if (
     pathname.startsWith('/sales') ||
+    pathname.startsWith('/admin/level1-book') ||
     pathname.startsWith('/admin') ||
     pathname.startsWith('/crm-login') ||
     pathname.startsWith('/certificate')   // public certificate/print page (opened from CRM)

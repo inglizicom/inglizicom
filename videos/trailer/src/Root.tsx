@@ -1,0 +1,31 @@
+import React from "react";
+import { Composition, Still } from "remotion";
+import { StyleFrame } from "./style/StyleFrame";
+import { BooksMotion } from "./motion/BooksMotion";
+import { LevelTest } from "./leveltest/LevelTest";
+import { DURATION_S as TEST_S } from "./leveltest/timing";
+import { LevelTestReel } from "./reel/Reel";
+import { DURATION_S as REEL_S } from "./reel/timing";
+import { Trailer } from "./Trailer";
+import { Books } from "./books/Books";
+import { DURATION_S, FPS } from "./timing";
+import { DURATION_S as BOOKS_S } from "./books/timing";
+import { BooksReal } from "./real/BooksReal";
+import { DURATION_S as REAL_S } from "./real/timing";
+import { Illustrated } from "./illus/Illustrated";
+import { DURATION_S as ILLUS_S } from "./illus/timing";
+
+export const Root: React.FC = () => (
+  <>
+    <Composition id="Trailer" component={Trailer} durationInFrames={DURATION_S * FPS} fps={FPS} width={1080} height={1920} />
+    <Composition id="Books" component={Books} durationInFrames={BOOKS_S * FPS} fps={FPS} width={1080} height={1920} />
+    <Composition id="BooksReal" component={BooksReal} durationInFrames={REAL_S * FPS} fps={FPS} width={1080} height={1920} />
+    <Composition id="BooksMotion" component={BooksMotion} durationInFrames={Math.round(ILLUS_S * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="LevelTest" component={LevelTest} durationInFrames={Math.round(TEST_S * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="LevelTestReel" component={LevelTestReel} durationInFrames={Math.round(REEL_S * FPS)} fps={FPS} width={1080} height={1920} />
+    <Still id="StyleLight" component={StyleFrame} width={1080} height={1920} defaultProps={{ variant: "light" as const }} />
+    <Still id="StyleDark" component={StyleFrame} width={1080} height={1920} defaultProps={{ variant: "dark" as const }} />
+    <Still id="StyleBrand" component={StyleFrame} width={1080} height={1920} defaultProps={{ variant: "brand" as const }} />
+    <Composition id="BooksIllustrated" component={Illustrated} durationInFrames={Math.round(ILLUS_S * FPS)} fps={FPS} width={1080} height={1920} />
+  </>
+);

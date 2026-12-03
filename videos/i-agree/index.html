@@ -1,0 +1,367 @@
+<!doctype html>
+<!--
+  "I am agree" → "I agree": a 20-second 9:16 short for Moroccan beginners.
+
+  Every piece of copy lives in TEXT below; change it there and re-render.
+  The animation is a pure function of time (renderFrame(t)), so the
+  renderer (node videos/render.mjs videos/i-agree) can step through it frame by frame and every export
+  is identical. Opened directly in a browser the page plays on a loop:
+  click to pause, add ?t=8.5 to freeze on one moment.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Agree Short</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800;900&family=Cairo:wght@600;800;900&display=block" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F2557;
+    --yellow: #FFC72C;
+    --red: #E63946;
+    --red-soft: #FDECEE;
+    --green: #16A34A;
+    --green-soft: #E6F6EC;
+    --muted: #64748B;
+  }
+  html, body { margin: 0; background: #fff; }
+  body.preview { background: #E9EDF3; height: 100vh; display: grid; place-items: center; overflow: hidden; }
+  #stage {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #fff;
+    font-family: 'Poppins', 'Segoe UI', sans-serif; color: var(--navy);
+    transform-origin: 0 0;
+  }
+  #camera { position: absolute; inset: 0; transform-origin: 50% 46%; }
+  .row { position: absolute; left: 0; right: 0; display: flex; justify-content: center; will-change: transform, opacity, filter; }
+  .fit { display: inline-flex; white-space: nowrap; }
+
+  .chip {
+    font-weight: 800; font-size: 34px; letter-spacing: 6px; text-transform: uppercase;
+    padding: 16px 36px; border-radius: 999px;
+  }
+  .chip.bad  { color: var(--red);   background: var(--red-soft); }
+  .chip.good { color: var(--green); background: var(--green-soft); }
+
+  .icon { width: 200px; height: 200px; }
+
+  .sentence { font-weight: 800; letter-spacing: -2px; line-height: 1.2; gap: 0.28em; }
+  #wrong .sentence { font-size: 128px; }
+  #right .sentence { font-size: 196px; font-weight: 900; letter-spacing: -4px; }
+
+  .word { position: relative; display: inline-block; z-index: 0; }
+  .strike {
+    position: absolute; left: -0.08em; right: -0.08em; top: 52%; height: 0.09em;
+    background: var(--red); border-radius: 999px; transform-origin: 0 50%;
+  }
+  /* Masks let the correct words rise into place; the bottom padding keeps descenders. */
+  .mask { display: inline-block; overflow: hidden; padding: 0 0.08em 0.12em; margin: 0 -0.08em -0.12em; }
+  .hl {
+    position: absolute; left: -0.06em; right: -0.06em; bottom: 0.16em; height: 0.3em;
+    background: var(--yellow); border-radius: 0.06em; z-index: -1; transform-origin: 0 50%;
+  }
+
+  .ar { font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; }
+  #meaningLabel { font-size: 44px; font-weight: 700; color: var(--muted); }
+  #card {
+    position: relative; margin-top: 28px; padding: 22px 96px 38px;
+    background: var(--navy); color: #fff; border-radius: 48px;
+    box-shadow: 0 30px 70px rgba(15, 37, 87, 0.22);
+  }
+  #arText { display: inline-block; font-size: 124px; font-weight: 900; line-height: 1.5; }
+  #card .bar {
+    position: absolute; left: 50%; bottom: 26px; width: 120px; height: 12px; margin-left: -60px;
+    background: var(--yellow); border-radius: 999px;
+  }
+
+  #end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 140px; }
+  #end > * { will-change: transform, opacity; }
+  #endLine1 { font-size: 112px; font-weight: 900; letter-spacing: -3px; line-height: 1.1; }
+  #endLine2 { font-size: 72px; font-weight: 600; color: var(--muted); line-height: 1.3; margin-top: 8px; }
+  #endBrand { position: relative; z-index: 0; font-size: 176px; font-weight: 900; letter-spacing: -5px; line-height: 1.15; padding: 0 0.12em; }
+  #endBrand .block {
+    position: absolute; left: 0; right: 0; top: 18%; bottom: 8%;
+    background: var(--yellow); border-radius: 28px; z-index: -1; transform-origin: 0 50%;
+  }
+  #endUrl { margin-top: 46px; font-size: 44px; font-weight: 600; letter-spacing: 4px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="camera">
+    <!-- Scenes 1–2: the mistake -->
+    <div id="wrong">
+      <div class="row" style="top:470px"><span id="chipWrong" class="chip bad"></span></div>
+      <div class="row" id="iconWrongRow" style="top:590px">
+        <svg class="icon" viewBox="0 0 200 200">
+          <circle id="xRing" cx="100" cy="100" r="96" fill="var(--red-soft)"/>
+          <circle id="xDisc" cx="100" cy="100" r="70" fill="var(--red)"/>
+          <path id="x1" d="M74 74 L126 126" pathLength="1" stroke="#fff" stroke-width="17" stroke-linecap="round" fill="none"/>
+          <path id="x2" d="M126 74 L74 126" pathLength="1" stroke="#fff" stroke-width="17" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="row" id="wrongRow" style="top:870px"><div id="wrongSentence" class="sentence fit"></div></div>
+    </div>
+
+    <!-- Scenes 3–4: the fix and its meaning -->
+    <div id="right">
+      <div class="row" style="top:470px"><span id="chipRight" class="chip good"></span></div>
+      <div class="row" id="iconRightRow" style="top:590px">
+        <svg class="icon" viewBox="0 0 200 200">
+          <circle id="vRing" cx="100" cy="100" r="96" fill="var(--green-soft)"/>
+          <circle id="vDisc" cx="100" cy="100" r="70" fill="var(--green)"/>
+          <path id="v1" d="M68 103 L91 125 L134 79" pathLength="1" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="row" id="rightRow" style="top:830px"><div id="rightSentence" class="sentence fit"></div></div>
+    </div>
+    <div class="row" id="meaning" style="top:1250px; flex-direction:column; align-items:center">
+      <div id="meaningLabel" class="ar" dir="rtl"></div>
+      <div id="card" class="ar" dir="rtl"><span id="arText"></span><span class="bar"></span></div>
+    </div>
+
+    <!-- Scene 5: sign-off -->
+    <div id="end">
+      <div id="endLine1"></div>
+      <div id="endLine2"></div>
+      <div id="endBrand"><span class="block"></span><span id="endBrandText"></span></div>
+      <div id="endUrl"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- Editable copy ---------- */
+const TEXT = {
+  wrongLabel: 'Common mistake',
+  wrongSentence: 'I am agree',
+  wrongWord: 'am',            // the word that gets struck through
+  rightLabel: 'Correct',
+  rightSentence: 'I agree',
+  highlightWord: 'agree',     // the word that gets the yellow marker
+  meaningLabel: 'المعنى بالعربية',
+  meaning: 'أنا متافق',
+  endLine1: 'Learn English',
+  endLine2: 'with',
+  endBrand: 'Inglizi',
+  endUrl: 'inglizi.com',
+};
+const DURATION = 20; // seconds
+
+/* ---------- Build the DOM from TEXT ---------- */
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+$('chipWrong').textContent = TEXT.wrongLabel;
+$('chipRight').textContent = TEXT.rightLabel;
+$('meaningLabel').textContent = TEXT.meaningLabel;
+$('arText').textContent = TEXT.meaning;
+$('endLine1').textContent = TEXT.endLine1;
+$('endLine2').textContent = TEXT.endLine2;
+$('endBrandText').textContent = TEXT.endBrand;
+$('endUrl').textContent = TEXT.endUrl;
+
+const wrongWords = TEXT.wrongSentence.split(/\s+/).map((w) => {
+  const span = el('span', 'word', w);
+  if (w === TEXT.wrongWord) { span.classList.add('bad'); span.appendChild(el('span', 'strike')); }
+  $('wrongSentence').appendChild(span);
+  return span;
+});
+const rightWords = TEXT.rightSentence.split(/\s+/).map((w) => {
+  const mask = el('span', 'mask');
+  const span = el('span', 'word', w);
+  if (w === TEXT.highlightWord) span.appendChild(el('span', 'hl'));
+  mask.appendChild(span);
+  $('rightSentence').appendChild(mask);
+  return span;
+});
+
+/* Longer replacement copy shrinks to fit instead of running off the frame. */
+function fit(node, maxWidth) {
+  let size = parseFloat(getComputedStyle(node).fontSize);
+  while (node.offsetWidth > maxWidth && size > 24) { size -= 2; node.style.fontSize = size + 'px'; }
+}
+
+/* ---------- Motion helpers ---------- */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, start, dur) => clamp((t - start) / dur);
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = {
+  out: (x) => 1 - Math.pow(1 - x, 3),
+  in: (x) => x * x * x,
+  inOut: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+  outExpo: (x) => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x)),
+  back: (x, s = 1.6) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2),
+};
+function set(node, { x = 0, y = 0, s = 1, r = 0, o = 1, blur = 0 } = {}) {
+  node.style.transform = `translate(${x}px, ${y}px) scale(${s}) rotate(${r}deg)`;
+  node.style.opacity = o;
+  node.style.filter = blur > 0.05 ? `blur(${blur}px)` : 'none';
+}
+const draw = (path, k) => { path.style.strokeDasharray = 1; path.style.strokeDashoffset = 1 - k; };
+const mix = (c1, c2, k) => `rgb(${c1.map((v, i) => Math.round(lerp(v, c2[i], k))).join(',')})`;
+const NAVY = [15, 37, 87], RED = [230, 57, 70];
+
+/* Pops a disc in, then a soft ring behind it. */
+function badge(disc, ring, t, start) {
+  const d = ease.back(prog(t, start, 0.5));
+  const r = ease.out(prog(t, start + 0.12, 0.6));
+  disc.setAttribute('transform', `translate(100 100) scale(${d}) translate(-100 -100)`);
+  ring.setAttribute('transform', `translate(100 100) scale(${lerp(0.5, 1, r)}) translate(-100 -100)`);
+  ring.style.opacity = r;
+}
+
+/* Scenes leave the same way: up, out of focus, staggered top to bottom. */
+function exitUp(nodes, t, start, base = {}) {
+  nodes.forEach((n, i) => {
+    const k = ease.in(prog(t, start + i * 0.06, 0.55));
+    set(n, { ...base, y: (base.y || 0) - 160 * k, o: 1 - k, blur: 10 * k });
+  });
+}
+
+/* ---------- The timeline ---------- */
+function renderFrame(t) {
+  /* Camera: a slow push-in with a gentle drift, plus a small punch on each verdict. */
+  const punch = (at) => { const k = prog(t, at, 0.7); return k > 0 && k < 1 ? Math.sin(k * Math.PI) * 0.018 : 0; };
+  const cam = $('camera');
+  const push = lerp(1, 1.05, ease.inOut(prog(t, 0, DURATION)));
+  cam.style.transform =
+    `translate(${Math.sin(t * 0.45) * 8}px, ${Math.cos(t * 0.35) * 10}px) ` +
+    `scale(${push + punch(1.85) + punch(7.55)}) rotate(${Math.sin(t * 0.3) * 0.35}deg)`;
+
+  /* Scene 1 (0–5s): the wrong sentence, then the red X. */
+  const chipIn = (at) => { const k = ease.out(prog(t, at, 0.5)); return { y: 30 * (1 - k), o: k }; };
+  const wrongChip = chipIn(0.2);
+  const wrongIcon = { s: 1, o: t >= 1.6 ? 1 : 0 };
+  wrongWords.forEach((w, i) => {
+    const k = ease.out(prog(t, 0.45 + i * 0.13, 0.6));
+    set(w, { y: 70 * (1 - k), o: k, blur: 8 * (1 - k) });
+  });
+  badge($('xDisc'), $('xRing'), t, 1.6);
+  draw($('x1'), ease.out(prog(t, 1.9, 0.3)));
+  draw($('x2'), ease.out(prog(t, 2.05, 0.3)));
+  const shakeK = prog(t, 2.35, 0.55);
+  const shake = shakeK > 0 && shakeK < 1 ? Math.sin(shakeK * Math.PI * 7) * 16 * (1 - shakeK) : 0;
+  const redK = ease.out(prog(t, 2.9, 0.4));
+  document.querySelectorAll('#wrongSentence .bad').forEach((w) => {
+    w.style.color = mix(NAVY, RED, redK);
+    w.querySelector('.strike').style.transform = `scaleX(${ease.inOut(prog(t, 3.0, 0.45))})`;
+  });
+
+  /* Scene 2 (5–6s): the wrong sentence is swept out to the left. */
+  const sweep = (delay) => {
+    const k = ease.in(prog(t, 5.0 + delay, 0.75));
+    return { x: -1350 * k, r: -7 * k, blur: 12 * k, o: 1 - k * 0.6 };
+  };
+  const sIcon = sweep(0), sSentence = sweep(0.08), sChip = sweep(0.16);
+  set($('chipWrong'), { x: sChip.x, y: wrongChip.y, r: sChip.r, o: wrongChip.o * sChip.o, blur: sChip.blur });
+  set($('iconWrongRow'), { x: sIcon.x, r: sIcon.r, o: wrongIcon.o * sIcon.o, blur: sIcon.blur });
+  set($('wrongRow'), { x: sSentence.x + shake, r: sSentence.r, o: sSentence.o, blur: sSentence.blur });
+  $('wrong').style.visibility = t > 6.1 ? 'hidden' : 'visible';
+
+  /* Scene 3 (6–11s): "I agree" rises in, green check, yellow marker. */
+  const rightChip = chipIn(6.15);
+  rightWords.forEach((w, i) => {
+    const k = ease.outExpo(prog(t, 6.25 + i * 0.16, 0.9));
+    w.style.transform = `translateY(${110 * (1 - k)}%)`;
+    const hl = w.querySelector('.hl');
+    if (hl) hl.style.transform = `scaleX(${ease.inOut(prog(t, 8.0, 0.55))})`;
+  });
+  badge($('vDisc'), $('vRing'), t, 7.3);
+  draw($('v1'), ease.out(prog(t, 7.6, 0.45)));
+  const sentenceS = lerp(0.9, 1, ease.out(prog(t, 6.25, 1.2)));
+
+  /* Scene 4 (11–16s): the group lifts to make room for the Arabic meaning. */
+  const lift = -150 * ease.inOut(prog(t, 11.0, 0.8));
+  const rightNodes = [$('chipRight').parentNode, $('iconRightRow'), $('rightRow')];
+  const rightBase = [
+    { y: lift + rightChip.y, o: rightChip.o },
+    { y: lift, o: t >= 7.3 ? 1 : 0 },
+    { y: lift, s: sentenceS },
+  ];
+  const labelK = ease.out(prog(t, 11.6, 0.5));
+  const cardK = ease.back(prog(t, 11.8, 0.7), 1.2);
+  const textK = ease.inOut(prog(t, 12.15, 0.7));
+  $('meaningLabel').style.opacity = labelK;
+  $('meaningLabel').style.transform = `translateY(${24 * (1 - labelK)}px)`;
+  const card = $('card');
+  card.style.opacity = clamp(prog(t, 11.8, 0.35));
+  card.style.transform = `translateY(${90 * (1 - cardK)}px) scale(${lerp(0.92, 1, cardK)})`;
+  // Arabic reads right to left, so the wipe uncovers it from the right.
+  $('arText').style.clipPath = `inset(0 0 0 ${100 * (1 - textK)}%)`;
+  card.querySelector('.bar').style.transform = `scaleX(${ease.out(prog(t, 12.6, 0.5))})`;
+
+  /* Scene 5 (16–20s): everything lifts away, the sign-off comes in. */
+  const meaningBase = { o: t >= 11.6 ? 1 : 0 };
+  if (t < 16) {
+    rightNodes.forEach((n, i) => set(n, rightBase[i]));
+    set($('meaning'), meaningBase);
+  } else {
+    rightNodes.forEach((n, i) => exitUp([n], t, 16 + i * 0.06, rightBase[i]));
+    exitUp([$('meaning')], t, 16.18, meaningBase);
+  }
+  const rise = (node, at, dist = 80) => {
+    const k = ease.out(prog(t, at, 0.7));
+    set(node, { y: dist * (1 - k), o: k, blur: 6 * (1 - k) });
+  };
+  rise($('endLine1'), 16.75);
+  rise($('endLine2'), 16.95);
+  rise($('endBrand'), 17.15, 110);
+  $('endBrand').querySelector('.block').style.transform = `scaleX(${ease.inOut(prog(t, 17.45, 0.6))})`;
+  rise($('endUrl'), 18.0, 30);
+}
+
+/* ---------- Boot ---------- */
+window.DURATION = DURATION;
+window.renderFrame = renderFrame;
+const params = new URLSearchParams(location.search);
+
+Promise.all([
+  document.fonts.load('800 100px Poppins'),
+  document.fonts.load('900 100px Poppins'),
+  document.fonts.load('600 100px Poppins'),
+  document.fonts.load('900 100px Cairo', TEXT.meaning),
+  document.fonts.load('700 100px Cairo', TEXT.meaningLabel),
+]).catch(() => {}).then(() => document.fonts.ready).then(() => {
+  fit($('wrongSentence'), 960);
+  fit($('rightSentence'), 960);
+  fit($('arText'), 820);
+  fit($('endLine1'), 960);
+  fit($('endBrandText'), 900);
+
+  if (params.has('render')) {
+    renderFrame(0);
+    window.__fonts = ['Poppins', 'Cairo'].map((f) => [f, document.fonts.check(`800 100px ${f}`)]);
+    window.__ready = true;
+    return;
+  }
+
+  // Preview: scale the 1080×1920 stage to the window and loop.
+  document.body.classList.add('preview');
+  const stage = $('stage');
+  const wrap = document.createElement('div');
+  stage.parentNode.insertBefore(wrap, stage);
+  wrap.appendChild(stage);
+  const resize = () => {
+    const s = Math.min(innerWidth / 1080, innerHeight / 1920) * 0.96;
+    stage.style.transform = `scale(${s})`;
+    wrap.style.width = 1080 * s + 'px';
+    wrap.style.height = 1920 * s + 'px';
+  };
+  addEventListener('resize', resize);
+  resize();
+
+  if (params.has('t')) { renderFrame(parseFloat(params.get('t'))); return; }
+  let paused = false, offset = 0, last = performance.now();
+  addEventListener('click', () => { paused = !paused; });
+  (function tick(now) {
+    if (!paused) offset = (offset + (now - last) / 1000) % DURATION;
+    last = now;
+    renderFrame(offset);
+    requestAnimationFrame(tick);
+  })(last);
+});
+</script>
+</body>
+</html>

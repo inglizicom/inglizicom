@@ -1,0 +1,489 @@
+<!doctype html>
+<!--
+  Inglizi promo: a 9:16 short cut to the Darija voice-over in voice.m4a.
+
+  TEXT holds every on-screen line (wrap a word in *stars* to give it the
+  yellow marker). CUES holds the second each beat appears, measured from
+  the voice; after a re-record, move the cues and re-render with
+  node videos/render.mjs videos/inglizi-promo.
+  The animation is a pure function of time, so renders are exact. Opened in
+  a browser the page plays on a loop with the voice once you click; click
+  again to pause, or add ?t=22.5 to freeze on one moment.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inglizi Promo Short</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800;900&family=Cairo:wght@600;700;800;900&display=block" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F2557;
+    --yellow: #FFC72C;
+    --red: #E63946;
+    --red-soft: #FDECEE;
+    --green: #16A34A;
+    --green-soft: #E6F6EC;
+    --muted: #64748B;
+  }
+  html, body { margin: 0; background: #fff; }
+  body.preview { background: #E9EDF3; height: 100vh; display: grid; place-items: center; overflow: hidden; }
+  #stage {
+    position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #fff;
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; color: var(--navy);
+    transform-origin: 0 0;
+  }
+  #camera { position: absolute; inset: 0; transform-origin: 50% 46%; }
+  .row { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; will-change: transform, opacity, filter; }
+  .fit { display: inline-block; white-space: nowrap; }
+  .en { font-family: 'Poppins', 'Segoe UI', sans-serif; direction: ltr; }
+
+  .h1 { font-size: 96px; font-weight: 900; line-height: 1.55; }
+  .h2 { font-size: 84px; font-weight: 800; line-height: 1.55; }
+  .lead { font-size: 64px; font-weight: 700; line-height: 1.5; color: var(--muted); }
+  .mark { position: relative; display: inline-block; z-index: 0; }
+  .hl {
+    position: absolute; left: -0.08em; right: -0.08em; bottom: 0.22em; height: 0.34em;
+    background: var(--yellow); border-radius: 0.08em; z-index: -1; transform-origin: 100% 50%;
+  }
+
+  .disc { width: 220px; height: 220px; }
+
+  /* Scene 3: a browser address bar that types the site name. */
+  #urlBar {
+    display: flex; align-items: center; gap: 26px; direction: ltr;
+    width: 760px; height: 160px; padding: 0 56px; box-sizing: border-box;
+    background: #fff; border: 4px solid #E2E8F0; border-radius: 999px;
+    box-shadow: 0 24px 60px rgba(15, 37, 87, 0.12);
+  }
+  #urlText { font-size: 76px; font-weight: 800; letter-spacing: -1px; }
+  #caret { width: 7px; height: 84px; background: var(--navy); border-radius: 4px; margin-left: -18px; }
+
+  /* Scene 4: the mistake and its fix, in miniature. */
+  #exCard {
+    display: flex; flex-direction: column; gap: 26px; direction: ltr;
+    padding: 50px 70px; background: #fff; border-radius: 48px;
+    box-shadow: 0 30px 70px rgba(15, 37, 87, 0.14);
+  }
+  .exRow { display: flex; align-items: center; gap: 34px; }
+  .exRow svg { width: 96px; height: 96px; flex: none; }
+  .exRow .en { font-size: 104px; font-weight: 800; letter-spacing: -2px; line-height: 1.25; }
+  .word { position: relative; display: inline-block; }
+  .strike {
+    position: absolute; left: -0.08em; right: -0.08em; top: 52%; height: 0.09em;
+    background: var(--red); border-radius: 999px; transform-origin: 0 50%;
+  }
+
+  /* Scene 5: the follow button. */
+  #followBtn {
+    position: relative; width: 600px; height: 168px; border-radius: 999px;
+    display: grid; place-items: center; direction: ltr;
+    box-shadow: 0 24px 60px rgba(15, 37, 87, 0.22);
+  }
+  #followBtn .lbl { grid-area: 1 / 1; display: flex; align-items: center; gap: 22px; font-size: 68px; font-weight: 800; }
+  #followBtn svg { width: 64px; height: 64px; }
+  #tap {
+    position: absolute; right: 70px; top: 50%; width: 120px; height: 120px; margin-top: -60px;
+    border-radius: 50%; background: rgba(255, 255, 255, 0.55); border: 6px solid rgba(255, 255, 255, 0.9);
+  }
+
+  /* Scene 6: price, then the stamp. */
+  #zero { display: flex; align-items: center; gap: 30px; }
+  #zero .num { font-family: 'Poppins', sans-serif; font-size: 230px; font-weight: 900; line-height: 1; }
+  #zero .cur { font-size: 100px; font-weight: 800; }
+  #freeStamp {
+    display: inline-block; padding: 0 70px; background: var(--yellow); border-radius: 44px;
+    font-size: 190px; font-weight: 900; line-height: 1.45;
+  }
+  #learnRow { display: flex; align-items: center; gap: 28px; }
+  #learnRow svg { width: 96px; height: 96px; }
+
+  /* Scene 7: sign-off. */
+  #brand { position: relative; z-index: 0; font-size: 170px; font-weight: 900; letter-spacing: -5px; line-height: 1.15; padding: 0 0.12em; }
+  #brand .block {
+    position: absolute; left: 0; right: 0; top: 18%; bottom: 8%;
+    background: var(--yellow); border-radius: 28px; z-index: -1; transform-origin: 0 50%;
+  }
+  #brandUrl { font-size: 44px; font-weight: 600; letter-spacing: 4px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="camera">
+    <!-- Scene 1 (the question) -->
+    <div class="row" id="qBadge" style="top:330px">
+      <svg class="disc" viewBox="0 0 220 220">
+        <circle id="qRing" cx="110" cy="110" r="106" fill="#FFF4D6"/>
+        <circle id="qDisc" cx="110" cy="110" r="80" fill="var(--yellow)"/>
+        <text x="110" y="148" text-anchor="middle" font-family="Poppins" font-weight="900" font-size="112" fill="var(--navy)">?</text>
+      </svg>
+    </div>
+    <div class="row" id="q1" style="top:640px"><span class="fit h1"></span></div>
+    <div class="row" id="q2" style="top:790px"><span class="fit h1"></span></div>
+    <div class="row" id="q3" style="top:940px"><span class="fit h1"></span></div>
+    <div class="row" id="q4" style="top:1090px"><span class="fit h1"></span></div>
+
+    <!-- Scene 2 (the answer) -->
+    <div class="row" id="solution" style="top:780px"><span class="fit" style="font-size:150px;font-weight:900;line-height:1.5"></span></div>
+
+    <!-- Scene 3 (the site) -->
+    <div class="row" id="fromToday" style="top:560px"><span class="fit h1"></span></div>
+    <div class="row" id="homePage" style="top:710px"><span class="fit h2"></span></div>
+    <div class="row" id="urlRow" style="top:920px">
+      <div id="urlBar">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <span id="urlText" class="en"></span><span id="caret"></span>
+      </div>
+    </div>
+
+    <!-- Scene 4 (what's correct) -->
+    <div class="row" id="seeRight" style="top:500px"><span class="fit h1"></span></div>
+    <div class="row" id="exRow" style="top:760px">
+      <div id="exCard">
+        <div class="exRow" id="exWrong">
+          <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="var(--red)"/><path id="exX1" d="M34 34 L62 62" pathLength="1" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path id="exX2" d="M62 34 L34 62" pathLength="1" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>
+          <span class="en" id="exWrongText"></span>
+        </div>
+        <div class="exRow" id="exRight">
+          <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="var(--green)"/><path id="exV" d="M30 50 L43 62 L67 37" pathLength="1" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          <span class="en" id="exRightText"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 5 (follow) -->
+    <div class="row" id="followLead" style="top:440px"><span class="fit lead"></span></div>
+    <div class="row" id="follow" style="top:540px"><span class="fit h1"></span></div>
+    <div class="row" id="followRow" style="top:790px">
+      <div id="followBtn">
+        <span class="lbl en" id="lblFollow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span></span>
+        </span>
+        <span class="lbl en" id="lblFollowing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span>
+        </span>
+        <span id="tap"></span>
+      </div>
+    </div>
+    <div class="row" id="willLearn" style="top:1050px"><span class="fit h1"></span></div>
+
+    <!-- Scene 6 (free) -->
+    <div class="row" id="zeroRow" style="top:470px">
+      <div id="zero"><span class="num"></span><span class="cur"></span></div>
+    </div>
+    <div class="row" id="freeRow" style="top:780px"><span id="freeStamp" class="fit"></span></div>
+    <div class="row" id="learn" style="top:1140px">
+      <div id="learnRow">
+        <span class="fit h1"></span>
+        <svg viewBox="0 0 96 96"><circle id="learnDisc" cx="48" cy="48" r="46" fill="var(--green)"/><path id="learnV" d="M30 50 L43 62 L67 37" pathLength="1" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </div>
+    </div>
+
+    <!-- Scene 7 (share + sign-off) -->
+    <div class="row" id="shareBadge" style="top:330px">
+      <svg class="disc" viewBox="0 0 220 220">
+        <circle id="sRing" cx="110" cy="110" r="106" fill="#E3E8F2"/>
+        <circle id="sDisc" cx="110" cy="110" r="80" fill="var(--navy)"/>
+        <g transform="translate(62 62) scale(4)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/>
+        </g>
+      </svg>
+    </div>
+    <div class="row" id="share" style="top:620px"><span class="fit h1"></span></div>
+    <div class="row" id="seeYou" style="top:770px"><span class="fit lead"></span></div>
+    <div class="row" id="brandRow" style="top:1010px"><div id="brand" class="en"><span class="block"></span><span id="brandText"></span></div></div>
+    <div class="row" id="brandUrlRow" style="top:1250px"><span id="brandUrl" class="en"></span></div>
+  </div>
+</div>
+
+<script>
+/* ---------- Editable copy: *word* gets the yellow marker ---------- */
+const TEXT = {
+  q1: 'بغيتي تتعلم *الإنجليزية*؟',
+  q2: 'وما عارفش منين تبدا؟',
+  q3: 'أشنو تتبع باش تقرا؟',
+  q4: 'وما عارف والو فهاد اللغة؟',
+  solution: '*الحل* بين يديك',
+  fromToday: 'ابتداءً من اليوم',
+  homePage: 'فالصفحة الرئيسية ديال',
+  url: 'inglizi.com',
+  seeRight: 'غادي تشوف اللي *صحّ*',
+  wrongExample: 'I am agree',
+  wrongWord: 'am',
+  rightExample: 'I agree',
+  followLead: 'ما عليك غير',
+  follow: 'دير *فولو* لهاد الحساب',
+  followBtn: 'Follow',
+  followingBtn: 'Following',
+  willLearn: 'وأكيد *غتتعلم*',
+  zeroNum: '0',
+  zeroCur: 'درهم',
+  free: 'فابور!',
+  learn: 'غتتعلم',
+  share: 'بارطاجي مع *صحابك*',
+  seeYou: 'ونتلاقاو فالفيديو الجاي',
+  brand: 'Inglizi',
+  brandUrl: 'inglizi.com',
+};
+
+/* ---------- Cues: seconds into voice.m4a where each beat lands ---------- */
+const CUES = {
+  q1: 0.1, q2: 1.25, q3: 2.85, q4: 6.35, scene1Out: 8.2,
+  solution: 8.85, scene2Out: 10.2,
+  fromToday: 10.4, urlBar: 12.3, homePage: 14.1, urlType: 15.6, scene3Out: 16.9,
+  seeRight: 17.3, exWrong: 17.6, exRight: 19.35, scene4Out: 20.9,
+  followLead: 21.05, follow: 21.5, followBtn: 21.7, tap: 22.45, willLearn: 23.5, scene5Out: 24.95,
+  zero: 25.15, free: 26.0, learn: 27.0, learnAgain: 27.85, scene6Out: 28.75,
+  share: 29.15, seeYou: 30.4, brand: 31.0,
+};
+const DURATION = 33.5; // the voice ends at 32.2; the sign-off holds a beat
+const AUDIO = 'voice.m4a';
+
+/* ---------- Build the DOM from TEXT ---------- */
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+function fill(node, text) {
+  node.textContent = '';
+  text.split('*').forEach((part, i) => {
+    if (!part) return;
+    if (i % 2) { const m = el('span', 'mark', part); m.appendChild(el('span', 'hl')); node.appendChild(m); }
+    else node.appendChild(document.createTextNode(part));
+  });
+}
+const span = (rowId) => $(rowId).querySelector('.fit');
+['q1', 'q2', 'q3', 'q4', 'solution', 'fromToday', 'homePage', 'seeRight', 'followLead', 'follow', 'willLearn', 'share', 'seeYou']
+  .forEach((k) => fill(span(k), TEXT[k]));
+fill(span('learn'), TEXT.learn);
+$('freeStamp').textContent = TEXT.free;
+$('zero').querySelector('.num').textContent = TEXT.zeroNum;
+$('zero').querySelector('.cur').textContent = TEXT.zeroCur;
+$('lblFollow').lastElementChild.textContent = TEXT.followBtn;
+$('lblFollowing').lastElementChild.textContent = TEXT.followingBtn;
+$('exRightText').textContent = TEXT.rightExample;
+$('brandText').textContent = TEXT.brand;
+$('brandUrl').textContent = TEXT.brandUrl;
+TEXT.wrongExample.split(/\s+/).forEach((w, i) => {
+  const s = el('span', 'word', w);
+  if (w === TEXT.wrongWord) { s.classList.add('bad'); s.appendChild(el('span', 'strike')); }
+  if (i) $('exWrongText').appendChild(document.createTextNode(' '));
+  $('exWrongText').appendChild(s);
+});
+
+/* Longer replacement copy shrinks to fit instead of running off the frame. */
+function fit(node, maxWidth) {
+  let size = parseFloat(getComputedStyle(node).fontSize);
+  while (node.offsetWidth > maxWidth && size > 24) { size -= 2; node.style.fontSize = size + 'px'; }
+}
+
+/* ---------- Motion helpers ---------- */
+let T = 0;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (start, dur) => clamp((T - start) / dur);
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = {
+  out: (x) => 1 - Math.pow(1 - x, 3),
+  in: (x) => x * x * x,
+  inOut: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+  outExpo: (x) => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x)),
+  back: (x, s = 1.6) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2),
+};
+function set(node, { x = 0, y = 0, s = 1, r = 0, o = 1, blur = 0 } = {}) {
+  node.style.transform = `translate(${x}px, ${y}px) scale(${s}) rotate(${r}deg)`;
+  node.style.opacity = o;
+  node.style.filter = blur > 0.05 ? `blur(${blur}px)` : 'none';
+  node.style.visibility = o <= 0.001 ? 'hidden' : 'visible';
+}
+const draw = (path, k) => { path.style.strokeDasharray = 1; path.style.strokeDashoffset = 1 - k; };
+const mix = (c1, c2, k) => `rgb(${c1.map((v, i) => Math.round(lerp(v, c2[i], k))).join(',')})`;
+const NAVY = [15, 37, 87], RED = [230, 57, 70], YELLOW = [255, 199, 44], WHITE = [255, 255, 255];
+
+/* Every element enters by rising into focus and leaves by lifting out of it.
+   dimAt fades it back once the next line takes over. */
+function show(node, tIn, tOut, { dist = 70, s0 = 1, dimAt = null, extra = {} } = {}) {
+  const k = ease.out(prog(tIn, 0.6));
+  const x = tOut == null ? 0 : ease.in(prog(tOut, 0.45));
+  const dim = dimAt == null ? 1 : lerp(1, 0.35, ease.out(prog(dimAt, 0.4)));
+  set(node, {
+    ...extra,
+    y: (extra.y || 0) + dist * (1 - k) - 150 * x,
+    s: (extra.s || 1) * lerp(s0, 1, k),
+    o: k * (1 - x) * dim,
+    blur: 8 * (1 - k) + 10 * x,
+  });
+}
+function marker(node, at) {
+  node.querySelectorAll('.hl').forEach((h) => { h.style.transform = `scaleX(${ease.inOut(prog(at, 0.5))})`; });
+}
+function badge(disc, ring, at, cx = 110) {
+  const d = ease.back(prog(at, 0.5));
+  const r = ease.out(prog(at + 0.12, 0.6));
+  disc.setAttribute('transform', `translate(${cx} ${cx}) scale(${d}) translate(${-cx} ${-cx})`);
+  ring.setAttribute('transform', `translate(${cx} ${cx}) scale(${lerp(0.5, 1, r)}) translate(${-cx} ${-cx})`);
+}
+
+/* ---------- The timeline ---------- */
+function renderFrame(t) {
+  T = t;
+  const C = CUES;
+
+  /* Camera: a slow push-in with a gentle drift, plus a punch on each key beat. */
+  const punch = (at) => { const k = prog(at, 0.7); return k > 0 && k < 1 ? Math.sin(k * Math.PI) * 0.02 : 0; };
+  const push = lerp(1, 1.06, ease.inOut(prog(0, DURATION)));
+  const punches = [C.solution, C.urlType + 1.05, C.tap, C.free, C.brand].reduce((a, at) => a + punch(at), 0);
+  $('camera').style.transform =
+    `translate(${Math.sin(t * 0.45) * 8}px, ${70 + Math.cos(t * 0.35) * 10}px) ` +
+    `scale(${push + punches}) rotate(${Math.sin(t * 0.3) * 0.35}deg)`;
+
+  /* Scene 1: the question, line by line; earlier lines step back. */
+  badge($('qDisc'), $('qRing'), C.q1);
+  show($('qBadge'), C.q1, C.scene1Out, { dist: 0, extra: { r: Math.sin(t * 2.2) * 4 * (1 - prog(C.q4, 1)) } });
+  show($('q1'), C.q1 + 0.1, C.scene1Out + 0.05, { dimAt: C.q2 });
+  show($('q2'), C.q2, C.scene1Out + 0.1, { dimAt: C.q3 });
+  show($('q3'), C.q3, C.scene1Out + 0.15, { dimAt: C.q4 });
+  show($('q4'), C.q4, C.scene1Out + 0.2);
+  marker($('q1'), C.q1 + 0.8);
+
+  /* Scene 2: the answer lands big. */
+  show($('solution'), C.solution, C.scene2Out, { dist: 0, s0: 1.25 });
+  marker($('solution'), C.solution + 0.35);
+
+  /* Scene 3: the address bar types the site as it is said. */
+  show($('fromToday'), C.fromToday, C.scene3Out);
+  show($('homePage'), C.homePage, C.scene3Out + 0.05);
+  const enter = ease.back(prog(C.urlType + 1.05, 0.5), 2.5);
+  const press = enter > 0 && enter < 1 ? Math.sin(prog(C.urlType + 1.05, 0.5) * Math.PI) * -0.05 : 0;
+  show($('urlRow'), C.urlBar, C.scene3Out + 0.1, { extra: { s: 1 + press } });
+  const typed = Math.round(TEXT.url.length * prog(C.urlType, 0.95));
+  $('urlText').textContent = TEXT.url.slice(0, typed);
+  const done = prog(C.urlType + 1.05, 0.4);
+  $('caret').style.opacity = done > 0 ? 0 : (Math.floor(t * 2.4) % 2 === 0 || (typed > 0 && typed < TEXT.url.length) ? 1 : 0);
+  $('urlBar').style.borderColor = mix([226, 232, 240], YELLOW, ease.out(done));
+  $('urlBar').style.boxShadow = `0 24px 60px rgba(15,37,87,0.12), 0 0 0 ${14 * ease.out(done)}px rgba(255,199,44,0.35)`;
+
+  /* Scene 4: "what's correct", shown with the I agree example. */
+  show($('seeRight'), C.seeRight, C.scene4Out);
+  marker($('seeRight'), C.exRight + 0.1);
+  show($('exRow'), C.exWrong, C.scene4Out + 0.08);
+  draw($('exX1'), ease.out(prog(C.exWrong + 0.45, 0.25)));
+  draw($('exX2'), ease.out(prog(C.exWrong + 0.6, 0.25)));
+  const redK = ease.out(prog(C.exWrong + 0.9, 0.4));
+  document.querySelectorAll('#exWrongText .bad').forEach((w) => {
+    w.style.color = mix(NAVY, RED, redK);
+    w.querySelector('.strike').style.transform = `scaleX(${ease.inOut(prog(C.exWrong + 1.0, 0.45))})`;
+  });
+  $('exWrong').style.opacity = lerp(1, 0.4, ease.out(prog(C.exRight, 0.4)));
+  const rk = ease.outExpo(prog(C.exRight, 0.7));
+  $('exRight').style.opacity = rk;
+  $('exRight').style.transform = `translateY(${40 * (1 - rk)}px)`;
+  draw($('exV'), ease.out(prog(C.exRight + 0.3, 0.4)));
+
+  /* Scene 5: the follow button gets tapped and flips to Following. */
+  show($('followLead'), C.followLead, C.scene5Out);
+  show($('follow'), C.follow, C.scene5Out + 0.05);
+  marker($('follow'), C.follow + 0.5);
+  const tapK = prog(C.tap, 0.55);
+  const squish = tapK > 0 && tapK < 1 ? Math.sin(Math.min(tapK * 2, 1) * Math.PI) * -0.06 : 0;
+  show($('followRow'), C.followBtn, C.scene5Out + 0.1, { extra: { s: 1 + squish } });
+  const flip = ease.out(prog(C.tap + 0.12, 0.3));
+  $('followBtn').style.background = mix(NAVY, YELLOW, flip);
+  $('followBtn').style.color = mix(WHITE, NAVY, flip);
+  $('lblFollow').style.opacity = 1 - flip;
+  $('lblFollowing').style.opacity = flip;
+  $('lblFollowing').style.transform = `scale(${lerp(0.8, 1, ease.back(prog(C.tap + 0.12, 0.45)))})`;
+  const tap = $('tap');
+  tap.style.opacity = tapK > 0 && tapK < 1 ? Math.sin(tapK * Math.PI) : 0;
+  tap.style.transform = `scale(${lerp(0.4, 1.3, ease.out(tapK))})`;
+  show($('willLearn'), C.willLearn, C.scene5Out + 0.15);
+  marker($('willLearn'), C.willLearn + 0.45);
+
+  /* Scene 6: zero dirhams, then the "free" stamp. */
+  show($('zeroRow'), C.zero, C.scene6Out);
+  const stamp = prog(C.free, 0.45);
+  const stampK = ease.back(stamp, 2.2);
+  const out6 = ease.in(prog(C.scene6Out + 0.05, 0.45));
+  set($('freeRow'), {
+    s: lerp(1.9, 1, stampK), r: lerp(-14, -4, stampK) , y: -150 * out6,
+    o: clamp(stamp * 3) * (1 - out6), blur: 10 * out6,
+  });
+  const lk = ease.back(prog(C.learn, 0.5));
+  const again = prog(C.learnAgain, 0.5);
+  const pulse = again > 0 && again < 1 ? Math.sin(again * Math.PI) * 0.12 : 0;
+  show($('learn'), C.learn, C.scene6Out + 0.1, { extra: { s: 1 + pulse } });
+  $('learnDisc').setAttribute('transform', `translate(48 48) scale(${lk}) translate(-48 -48)`);
+  draw($('learnV'), ease.out(prog(C.learn + 0.25, 0.4)));
+
+  /* Scene 7: share, then the sign-off holds to the end. */
+  badge($('sDisc'), $('sRing'), C.share);
+  show($('shareBadge'), C.share, null, { dist: 0 });
+  show($('share'), C.share + 0.1);
+  marker($('share'), C.share + 0.7);
+  show($('seeYou'), C.seeYou);
+  show($('brandRow'), C.brand, null, { dist: 110 });
+  $('brand').querySelector('.block').style.transform = `scaleX(${ease.inOut(prog(C.brand + 0.3, 0.6))})`;
+  show($('brandUrlRow'), C.brand + 0.8, null, { dist: 30 });
+}
+
+/* ---------- Boot ---------- */
+window.DURATION = DURATION;
+window.AUDIO = AUDIO;
+window.renderFrame = renderFrame;
+const params = new URLSearchParams(location.search);
+
+Promise.all([
+  document.fonts.load('900 100px Cairo', 'بغيتي'),
+  document.fonts.load('800 100px Cairo', 'بغيتي'),
+  document.fonts.load('700 100px Cairo', 'بغيتي'),
+  document.fonts.load('800 100px Poppins'),
+  document.fonts.load('900 100px Poppins'),
+  document.fonts.load('600 100px Poppins'),
+]).catch(() => {}).then(() => document.fonts.ready).then(() => {
+  document.querySelectorAll('.fit').forEach((n) => fit(n, 960));
+  $('urlText').textContent = TEXT.url; fit($('urlText'), 560);
+  fit($('brandText'), 900);
+
+  if (params.has('render')) {
+    renderFrame(0);
+    window.__fonts = ['Cairo', 'Poppins'].map((f) => [f, document.fonts.check(`800 100px ${f}`, 'بغيتي a')]);
+    window.__ready = true;
+    return;
+  }
+
+  // Preview: scale the 1080×1920 stage to the window and loop with the voice.
+  document.body.classList.add('preview');
+  const stage = $('stage');
+  const wrap = document.createElement('div');
+  stage.parentNode.insertBefore(wrap, stage);
+  wrap.appendChild(stage);
+  const resize = () => {
+    const s = Math.min(innerWidth / 1080, innerHeight / 1920) * 0.96;
+    stage.style.transform = `scale(${s})`;
+    wrap.style.width = 1080 * s + 'px';
+    wrap.style.height = 1920 * s + 'px';
+  };
+  addEventListener('resize', resize);
+  resize();
+
+  if (params.has('t')) { renderFrame(parseFloat(params.get('t'))); return; }
+  const audio = new Audio(AUDIO);
+  let playing = false, start = 0;
+  renderFrame(0);
+  addEventListener('click', () => {
+    playing = !playing;
+    if (playing) { audio.currentTime = 0; audio.play(); start = performance.now(); } else audio.pause();
+  });
+  (function tick(now) {
+    if (playing) {
+      const t = (now - start) / 1000;
+      if (t >= DURATION) { start = now; audio.currentTime = 0; audio.play(); }
+      renderFrame(Math.min(t, DURATION));
+    }
+    requestAnimationFrame(tick);
+  })(performance.now());
+});
+</script>
+</body>
+</html>

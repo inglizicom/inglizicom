@@ -1,0 +1,47 @@
+{
+  "provider": "openai",
+  "model": "gpt-4o-mini-tts",
+  "voice": "ash",
+  "lines": {
+    "hook": {
+      "hash": "188b33faa84e",
+      "seconds": 4.17
+    },
+    "not-you": {
+      "hash": "4bd2d88f8fac",
+      "seconds": 5.75
+    },
+    "brand": {
+      "hash": "4241c37c4d59",
+      "seconds": 5.45
+    },
+    "lessons": {
+      "hash": "d663974e921b",
+      "seconds": 3.77
+    },
+    "voice": {
+      "hash": "fd8752e508c9",
+      "seconds": 3.89
+    },
+    "ways": {
+      "hash": "a01c5a6a753e",
+      "seconds": 4.46
+    },
+    "levels": {
+      "hash": "7957775cd684",
+      "seconds": 2.56
+    },
+    "proof": {
+      "hash": "aed59542b268",
+      "seconds": 4.66
+    },
+    "cta": {
+      "hash": "9610600556f9",
+      "seconds": 3.64
+    },
+    "short-pitch": {
+      "hash": "764cbc3fe611",
+      "seconds": 6.05
+    }
+  }
+}
