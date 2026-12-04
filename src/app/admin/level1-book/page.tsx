@@ -319,7 +319,7 @@ export default function Level1BookPage() {
             <DividerPage key={p.key} info={info} {...p.divider} titleAr={p.lesson.titleAr} filename={p.filename} />
           ) : (
             <LessonPage key={p.key} info={info} lesson={p.lesson} pageNo={p.pageNo} pageLabel={p.label} talkNo={talkNo} exNo={exNo}
-              filename={p.filename} qr={p.qr} toneOf={toneOf} stackCards spread={edition === 2} />
+              filename={p.filename} qr={p.qr} toneOf={toneOf} stackCards spread={edition === 2} workbook={edition === 2} />
           ))}
           {view === 'book' && <SeriesCover series="lakaart" book="book" side="back" filename={`${prefix}-99-back-cover`} />}
         </div>

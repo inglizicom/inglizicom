@@ -130,7 +130,7 @@ export const LEVEL1_STARTER: Lesson[] = [
     ] },
     { t: 'pageBreak' },
     { t: 'banner', title: 'Practice - تمرّن دون النظر إلى الدرس', icons: ['✍️', '🧠'] },
-    { t: 'exercise', title: 'Which sound is missing? - ما الصوت الناقص؟', instr: 'أكمل بـ sh أو ch أو th أو ck.', cols: 2, items: [
+    { t: 'exercise', title: 'Which sound is missing? - ما الصوت الناقص؟', instr: 'اختر الصوت المناسب: sh / ch / th / ck', cols: 2, items: [
       { q: '___op 🛍️ (متجر)', a: 'sh' },
       { q: 'lun___ 🍲 (غداء)', a: 'ch' },
       { q: 'clo___ 🕒 (ساعة)', a: 'ck' },

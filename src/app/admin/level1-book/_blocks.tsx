@@ -315,6 +315,64 @@ function textBoxes(root: HTMLElement): HTMLElement[] {
   return [...out]
 }
 
+type Exercise = Extract<Block, { t: 'exercise' }>
+
+/**
+ * An exercise in its own frame, so a student sees where it starts and ends:
+ * a coloured head (number, title, level), the instruction, the new words as a
+ * small two-column table, then one box per question.
+ */
+function ExerciseCard({ b, no, level }: { b: Exercise; no?: number; level?: number }) {
+  const size = b.size ?? 13
+  return (
+    <div className="rounded-xl border-2 border-[var(--m)] bg-white overflow-hidden">
+      <div className="flex items-center gap-2 bg-[var(--s)] px-2.5 py-1.5">
+        <span className="shrink-0 rounded-md bg-[var(--m)] text-white px-2 py-[1px] text-[12px] font-extrabold" style={{ fontFamily: HEAD }}>Exercise {no ?? ''}</span>
+        <span className="flex-1 min-w-0 text-[14.5px] font-extrabold text-[var(--m)] leading-tight" style={{ fontFamily: HEAD }}><Mixed text={b.title} /></span>
+        {level && <span className="shrink-0 text-[10.5px] leading-none" style={EMOJI} title="level">{'⭐'.repeat(level)}</span>}
+      </div>
+      <div className="flex flex-col gap-1.5 p-2">
+        {b.instr && <div className="rounded-md border-r-4 border-[var(--m)] bg-[#F8FAFC] px-2 py-[3px] text-[12px] font-bold" dir={isAr(b.instr) ? 'rtl' : 'ltr'}><Txt s={b.instr} /></div>}
+        {b.help && (
+          <div className="rounded-lg border border-[#CBD5E1] overflow-hidden">
+            <div dir="rtl" className="bg-[#FEF9C3] px-2 py-[1px] text-[11px] font-extrabold" style={{ fontFamily: AR }}>📖 كلمات مساعدة</div>
+            {/* The 1px gaps over a grey ground draw the table's rules. */}
+            <div className="grid grid-cols-3 gap-px bg-[#E2E8F0]">
+              {b.help.map(([en, ar], k) => (
+                <div key={k} className="flex items-center justify-between gap-1.5 bg-white px-2 py-[2px] text-[11.5px] font-bold">
+                  <bdi dir="ltr">{en}</bdi><span dir="rtl" className="text-right" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</span>
+                </div>
+              ))}
+              {Array.from({ length: (3 - (b.help.length % 3)) % 3 }, (_, k) => <div key={`e${k}`} className="bg-white" />)}
+            </div>
+          </div>
+        )}
+        {b.bank && (
+          <div dir="ltr" className="flex flex-wrap gap-1.5 rounded-lg bg-[var(--s)] px-2 py-1.5 font-bold leading-snug" style={{ fontSize: size - 0.5 }}>
+            {b.bank.map((w, k) => <span key={k} className="rounded-md bg-white px-2 py-[1px]">{b.lettered && <b className="text-[var(--m)]">{'abcdefghijkl'[k]}) </b>}<Mixed text={w} /></span>)}
+          </div>
+        )}
+        <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${b.cols ?? 1}, minmax(0, 1fr))` }}>
+          {b.items.map((it, i) => (
+            <div key={i} className="flex gap-1.5 rounded-lg border border-[#CBD5E1] px-1.5 py-1 font-bold leading-snug" style={{ fontSize: size }}>
+              <span className="shrink-0 w-[18px] h-[18px] rounded-full bg-[var(--s)] text-[var(--m)] flex items-center justify-center text-[10.5px] font-extrabold">{i + 1}</span>
+              <div className="flex-1 min-w-0">
+                <QuestionText text={it.q} />
+                {it.options && (
+                  <div className="mt-1 flex flex-wrap gap-1.5 text-[length:calc(12px_+_var(--ar-up,0px))]">
+                    {it.options.map((o, k) => <span key={k} className="rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-2"><b className="text-[var(--m)]">{'abcd'[k]})</b> {o}</span>)}
+                  </div>
+                )}
+                {b.lines && <div className="h-[20px] border-b border-dashed border-[#94A3B8]" />}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 /** A lesson's sections: a new one starts at each heading, conversation or title. */
 function sectionsOf(blocks: Block[]): Block[][] {
   const out: Block[][] = []
@@ -325,7 +383,7 @@ function sectionsOf(blocks: Block[]): Block[][] {
   return out
 }
 
-export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new Map(), filename, colour, toneOf, spread, qr, stackCards }: {
+export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new Map(), filename, colour, toneOf, spread, qr, stackCards, workbook }: {
   info: BookInfo; lesson: Lesson; pageNo: number; talkNo: Map<Block, number>; exNo?: Map<Block, number>; filename: string
   /** The printed page number when it isn't just `pageNo` ("S03" in the Starter). */
   pageLabel?: string
@@ -339,6 +397,8 @@ export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new
   spread?: boolean
   /** Keep words whole in their boxes: cards of four or more columns put the picture above the word, and the page never zooms past the width its longest word needs. */
   stackCards?: boolean
+  /** The Level 1 book's pages: exercises as framed cards. */
+  workbook?: boolean
 }) {
   const { bodyRef, innerRef } = useFillPage([lesson, info.title, info.level, info.showCode, info.fontEn], spread, stackCards)
   const sections = sectionsOf(lesson.blocks)
@@ -356,7 +416,7 @@ export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new
         <div ref={innerRef} className="flex flex-col gap-[15px]">
           {sections.map((sec, k) => (
             <section key={k} className="flex flex-col gap-[9px]" style={colourVars(info.mono, toneOf?.(sec[0]) ?? colour ?? pick(info.palette ?? PALETTE, base + k))}>
-              {sec.map((b, i) => <BlockView key={i} b={b} ctx={{ talkNo, barNo, exNo, toneOf, mono: info.mono, stackCards, levels }} />)}
+              {sec.map((b, i) => <BlockView key={i} b={b} ctx={{ talkNo, barNo, exNo, toneOf, mono: info.mono, stackCards, levels, workbook }} />)}
             </section>
           ))}
           {spread && (
@@ -405,7 +465,7 @@ type Ctx = { talkNo: Map<Block, number>; barNo: Map<Block, number>; exNo: Map<Bl
   /** For blocks that colour their items by part (`steps`): the page's toneOf, and black-and-white. */
   toneOf?: (first: Block) => { m: string; s: string } | undefined; mono?: boolean; stackCards?: boolean
   /** An exercise's difficulty on its page: one star for the first, up to three. */
-  levels?: Map<Block, number> }
+  levels?: Map<Block, number>; workbook?: boolean }
 
 function Blocks({ blocks, ctx }: { blocks: Block[]; ctx: Ctx }) {
   return <div className="flex flex-col gap-[7px]">{blocks.map((b, i) => <BlockView key={i} b={b} ctx={ctx} />)}</div>
@@ -687,7 +747,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         <span style={EMOJI}>📌</span> {b.text}
       </div>
     )
-    case 'exercise': return (
+    case 'exercise': return ctx.workbook ? <ExerciseCard b={b} no={ctx.exNo.get(b)} level={ctx.levels?.get(b)} /> : (
       <div className="flex flex-col gap-1">
         <div className="flex items-baseline gap-2 flex-wrap">
           <span className="rounded-md bg-[var(--m)] text-white px-2 py-[1px] text-[12.5px] font-extrabold" style={{ fontFamily: HEAD }}>Exercise {ctx.exNo.get(b) ?? ''}</span>
@@ -695,16 +755,6 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
           {ctx.levels?.has(b) && <span className="ml-auto text-[11px] leading-none" style={EMOJI} title="level">{'⭐'.repeat(ctx.levels.get(b)!)}</span>}
         </div>
         {b.instr && <div className="text-[12px] font-bold" style={{ color: GREY_TEXT }} dir={isAr(b.instr) ? 'rtl' : 'ltr'}><Txt s={b.instr} /></div>}
-        {b.help && (
-          <div dir="rtl" className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-dashed border-[var(--m)] px-2.5 py-1">
-            <span className="text-[11.5px] font-extrabold text-[var(--m)]" style={{ fontFamily: AR }}>كلمات مساعدة:</span>
-            {b.help.map(([en, ar], k) => (
-              <span key={k} className="inline-flex items-baseline gap-1 rounded-md bg-[var(--s)] px-1.5 text-[11.5px] font-bold">
-                <bdi dir="ltr">{en}</bdi><span style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</span>
-              </span>
-            ))}
-          </div>
-        )}
         {b.bank && (
           <div dir="ltr" className={`rounded-lg bg-[var(--s)] px-3 py-1.5 font-bold leading-snug ${b.lettered ? `grid ${b.bank.some(w => w.length > 36) ? 'grid-cols-1' : 'grid-cols-2'} gap-x-5 gap-y-[3px]` : 'flex flex-wrap gap-x-2 gap-y-1'}`} style={{ fontSize: (b.size ?? 13) - 0.5, ...CARD }}>
             {b.bank.map((w, k) => b.lettered
