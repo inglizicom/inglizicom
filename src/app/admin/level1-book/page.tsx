@@ -5,6 +5,7 @@ import { LEVEL1_LESSONS, type Block, type Lesson } from '@/data/level1-book'
 import { LEVEL1_V2_LESSONS } from '@/data/level1-book-v2'
 import { LEVEL1_REVIEWS, LEVEL1_STARTER, STARTER_REVIEW } from '@/data/level1-book-extra'
 import { LEVEL1_MORE_LESSONS, LEVEL1_MORE_REVIEWS } from '@/data/level1-book-more'
+import { LEVEL1_TALKS } from '@/data/level1-book-talks'
 import { Field, GamesHeader, INP, PrintAllButton } from '../games/_shared'
 import { ContentsPage, DEFAULT_INFO, LessonPage, PALETTE, ThanksPage, type BookInfo, type ContentsEntry } from './_blocks'
 import { SeriesCover } from '../level2-book/_cover'
@@ -22,7 +23,9 @@ import { PLAY } from '@/components/QrLink'
  * lets a lesson run over several pages (a `pageBreak` block), adds a review
  * after every three lessons from Lesson 7 on, and ends with an answer key
  * built from every exercise. Exercises sit on pages of their own, or ask for
- * something the page does not print, so no answer is there to copy. The Starter's pages are numbered i, ii, iii…, so the
+ * something the page does not print, so no answer is there to copy. After every
+ * five lessons come three speaking pages (data/level1-book-talks.ts), numbered
+ * on their own (C1, C2…) so the lessons' page numbers stay put. The Starter's pages are numbered i, ii, iii…, so the
  * main pages still start at 1 and Lessons 1–6 keep the pages they were
  * recorded on. Conversations and exercises are numbered across the book.
  *
@@ -43,7 +46,7 @@ const PART_COLOUR: Record<string, { m: string; s: string }> = {
 const toneOf = (first: Block) => (first.t === 'bar' && first.tone ? PART_COLOUR[first.tone] : undefined)
 
 /** The page list, grouped as the book is (the Starter, the lessons, the reviews). */
-const groupOf = (p: { sign: string; key: string }) => p.key.startsWith('s-') ? 'البداية (Starter)' : /^Review|^Answer/.test(p.sign) ? 'المراجعات والأجوبة' : 'الدروس'
+const groupOf = (p: { sign: string; key: string }) => p.key.startsWith('s-') ? 'البداية (Starter)' : p.sign.startsWith('Speaking') ? 'المحادثات' : /^Review|^Answer/.test(p.sign) ? 'المراجعات والأجوبة' : 'الدروس'
 
 type View = 'book' | 'front' | string
 
@@ -121,17 +124,24 @@ export default function Level1BookPage() {
       }))
     }
     const startMain = out.length
+    // Speaking pages sit among the lessons but are not counted in their numbering.
+    let talkPages = 0
+    const nextMain = () => out.length - startMain - talkPages + 1
     // The new edition runs on past the recorded nineteen with Lessons 20–24 and Reviews 5–6.
     const book = edition === 2 ? [...LEVEL1_V2_LESSONS, ...LEVEL1_MORE_LESSONS] : LEVEL1_LESSONS
     const reviews = [...LEVEL1_REVIEWS, ...LEVEL1_MORE_REVIEWS]
     const addMain = (l: Lesson, qr: string | undefined, file: string) => partsOf(l).forEach((p, k) => {
-      const n = out.length - startMain + 1
+      const n = nextMain()
       out.push({ key: `${file}-${k}`, lesson: p, pageNo: n, label: two(n), filename: `${prefix}-${file}${k ? `-${k + 1}` : ''}`, qr, first: k === 0, sign: sign(l) })
     })
     for (const l of book) {
       // Audio is recorded for Lessons 1–19 only: no QR code (a dead link) on the later ones yet.
       addMain(l, edition === 2 && l.n <= 19 ? PLAY.book(l.n) : undefined, `lesson-${two(l.n)}`)
       if (edition === 2) for (const r of reviews.filter(x => x.after === l.n)) addMain(r.lesson, undefined, `review-${r.lesson.n - 200}`)
+      if (edition === 2) for (const t of LEVEL1_TALKS.filter(x => x.after === l.n)) partsOf(t.lesson).forEach((p, k) => {
+        talkPages += 1
+        out.push({ key: `speaking-${t.after}-${k}`, lesson: p, pageNo: talkPages, label: `C${talkPages}`, filename: `${prefix}-speaking-${two(talkPages)}`, first: k === 0, sign: sign(t.lesson) })
+      })
     }
 
     // Conversations and exercises are numbered across the book, in reading order.
@@ -147,7 +157,7 @@ export default function Level1BookPage() {
     }
     // The key runs over as many pages as its answers need.
     const keys: Page[] = keyPages(keyItems).map((items, k) => {
-      const n = out.length - startMain + 1 + k
+      const n = nextMain() + k
       return {
         key: `answer-key-${k}`, pageNo: n, label: two(n), filename: `${prefix}-answer-key-${k + 1}`, first: k === 0, sign: 'Answer Key',
         lesson: { n: 300 + k, tag: 'Answer Key', titleAr: 'الأجوبة', blocks: [
@@ -184,7 +194,7 @@ export default function Level1BookPage() {
             <select value={view} onChange={e => setView(e.target.value)} className={INP}>
               <option value="book">الكتاب كاملًا ({pages.length + 3} صفحة)</option>
               <option value="front">البداية (الغلاف، الشكر، الفهرس)</option>
-              {['البداية (Starter)', 'الدروس', 'المراجعات والأجوبة'].map(g => {
+              {['البداية (Starter)', 'الدروس', 'المحادثات', 'المراجعات والأجوبة'].map(g => {
                 const inGroup = pages.filter(p => groupOf(p) === g)
                 return inGroup.length ? (
                   <optgroup key={g} label={g}>
@@ -195,7 +205,7 @@ export default function Level1BookPage() {
             </select>
           </Field>
 
-          <Field label="النسخة" hint="النسخة الجديدة: البداية (S1–S8)، 24 درسًا على أكثر من صفحة، مراجعة كل 3 دروس، وصفحة الأجوبة.">
+          <Field label="النسخة" hint="النسخة الجديدة: البداية (S1–S8)، 25 درسًا، مراجعة كل 3 دروس، 3 صفحات محادثة بعد كل 5 دروس، والأجوبة.">
             <div className="grid grid-cols-2 gap-1.5">
               {([2, 1] as const).map(e => (
                 <button key={e} type="button" onClick={() => { setEdition(e); setView('book') }} aria-pressed={edition === e}

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { LEVEL1_LESSONS } from '../../src/data/level1-book.ts'
 import { LEVEL1_V2_LESSONS } from '../../src/data/level1-book-v2.ts'
 import { LEVEL1_REVIEWS, LEVEL1_STARTER, STARTER_REVIEW } from '../../src/data/level1-book-extra.ts'
+import { LEVEL1_TALKS } from '../../src/data/level1-book-talks.ts'
 
 /** Every block, rows and talk asides included. */
 function* blocks(list) {
@@ -61,6 +62,17 @@ test('Starter exercises are on a page of their own, after the words they practis
     const lastBreak = l.blocks.findLastIndex(b => b.t === 'pageBreak')
     assert.ok(lastBreak >= 0 && first > lastBreak, `${l.tag}: an exercise shares a page with the lesson`)
   }
+})
+
+test('three speaking pages after every five lessons, conversation only', () => {
+  assert.deepEqual(LEVEL1_TALKS.map(t => t.after), [5, 10, 15, 20, 25])
+  for (const { lesson } of LEVEL1_TALKS) {
+    assert.equal(lesson.blocks.filter(b => b.t === 'pageBreak').length, 2, lesson.tag)
+    assert.ok(!lesson.blocks.some(b => b.t === 'exercise'), lesson.tag)
+    for (const b of lesson.blocks) if (b.t === 'script') for (const line of b.lines) assert.match(line, /^[A-Z][\w .']{0,18}: \S/, `${lesson.tag}: ${line}`)
+  }
+  // The first set stays within the rule of Lessons 1–6: no "What's his name?" style questions.
+  assert.doesNotMatch(JSON.stringify(LEVEL1_TALKS[0]), /How old (is|are) (he|she|they)|What'?s (his|her|their)/i)
 })
 
 test('lessons 1–6 ask about "I / you / your" only (conversations are as recorded)', () => {
