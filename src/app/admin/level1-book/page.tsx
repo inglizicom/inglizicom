@@ -260,7 +260,7 @@ export default function Level1BookPage() {
           </>}
           {shown.map(p => (
             <LessonPage key={p.key} info={info} lesson={p.lesson} pageNo={p.pageNo} pageLabel={p.label} talkNo={talkNo} exNo={exNo}
-              filename={p.filename} qr={p.qr} toneOf={toneOf} />
+              filename={p.filename} qr={p.qr} toneOf={toneOf} stackCards />
           ))}
           {view === 'book' && <SeriesCover series="lakaart" book="book" side="back" filename={`${prefix}-99-back-cover`} />}
         </div>

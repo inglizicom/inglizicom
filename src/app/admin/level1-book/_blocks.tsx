@@ -111,12 +111,18 @@ const intl = (phone: string) => (phone.startsWith('0') ? `+212${phone.slice(1)}`
 
 /** English with Arabic runs isolated, so mixed lines keep their order. */
 export function Mixed({ text }: { text: string }) {
-  const parts = text.split(/([؀-ۿ][؀-ۿ\s،؟.()\-–/«»"]*)/).filter(Boolean)
+  // A ")" or quote that only closes what the English opened stays outside the Arabic run (it would print mirrored: "((فوق").
+  const parts = text.split(/([؀-ۿ][؀-ۿ\s،؟.()\-–/«»"]*)/).filter(Boolean).flatMap(p => {
+    if (!/^[؀-ۿ]/.test(p)) return [p]
+    const count = (c: string) => p.split(c).length - 1
+    const m = p.match(/^(.*?)([)"][\s.)"]*)$/)
+    return m && (m[2][0] === ')' ? count(')') > count('(') : count('"') % 2 === 1) ? [m[1], m[2]] : [p]
+  })
   return <>{parts.map((p, i) => (/[؀-ۿ]/.test(p) ? <bdi key={i} dir="rtl" className="mx-[0.15em]" style={{ fontFamily: AR }}>{p.trim()}</bdi> : <Fragment key={i}>{p}</Fragment>))}</>
 }
 /** Arabic text quoting English ("مرافق + There is / are"): each English run isolated. */
 function RtlMixed({ text }: { text: string }) {
-  const parts = text.split(/([A-Za-z][A-Za-z0-9\s/'’.,?!–\-+=()✓✗→]*[A-Za-z0-9?.)!✓✗]|[A-Za-z])/).filter(Boolean)
+  const parts = text.split(/([A-Za-z][A-Za-z0-9\s/'’.,?!…–\-+=()✓✗→]*[A-Za-z0-9?.)!…✓✗]|[A-Za-z])/).filter(Boolean)
   return <>{parts.map((p, i) => (/[A-Za-z]/.test(p) ? <bdi key={i} dir="ltr">{p}</bdi> : <Fragment key={i}>{p}</Fragment>))}</>
 }
 /**
@@ -235,7 +241,7 @@ const MAX_ZOOM = 1.45, MIN_ZOOM = 0.75
  * page never ends crowded at the top and empty at the bottom.
  * Improved: better gap distribution, respects minimum section heights.
  */
-function useFillPage(deps: unknown[], spread = false) {
+function useFillPage(deps: unknown[], spread = false, fitWords = false) {
   const bodyRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -258,6 +264,15 @@ function useFillPage(deps: unknown[], spread = false) {
         apply(z)
         while (z > MIN_ZOOM && height() > avail) { z = Math.max(MIN_ZOOM, z - 0.015); apply(z) }
       }
+      // Zooming narrows the columns: step back while any word runs out of its card or cell.
+      const boxes = fitWords ? textBoxes(inner) : []
+      const spills = () => boxes.some(e => e.scrollWidth > e.clientWidth + 1)
+      if (spills()) {
+        const before = z
+        while (z > MIN_ZOOM && spills()) { z = Math.max(MIN_ZOOM, z - 0.02); apply(z) }
+        // Something that no zoom can fit (a drawing, not a word): keep the page full.
+        if (spills()) { z = before; apply(z) }
+      }
       if (!spread) return
       // Writing lines take the room first, a whole line at a time; the gaps between sections take the rest.
       if (grow) {
@@ -277,6 +292,19 @@ function useFillPage(deps: unknown[], spread = false) {
   return { bodyRef, innerRef }
 }
 
+/** The boxes holding text: each text node's nearest non-inline ancestor. */
+function textBoxes(root: HTMLElement): HTMLElement[] {
+  const out = new Set<HTMLElement>()
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!node.textContent?.trim()) continue
+    let el = node.parentElement
+    while (el && el !== root && /^(inline|contents)$/.test(getComputedStyle(el).display)) el = el.parentElement
+    if (el) out.add(el)
+  }
+  return [...out]
+}
+
 /** A lesson's sections: a new one starts at each heading, conversation or title. */
 function sectionsOf(blocks: Block[]): Block[][] {
   const out: Block[][] = []
@@ -287,7 +315,7 @@ function sectionsOf(blocks: Block[]): Block[][] {
   return out
 }
 
-export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new Map(), filename, colour, toneOf, spread, qr }: {
+export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new Map(), filename, colour, toneOf, spread, qr, stackCards }: {
   info: BookInfo; lesson: Lesson; pageNo: number; talkNo: Map<Block, number>; exNo?: Map<Block, number>; filename: string
   /** The printed page number when it isn't just `pageNo` ("S03" in the Starter). */
   pageLabel?: string
@@ -299,8 +327,10 @@ export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new
   toneOf?: (first: Block) => { m: string; s: string } | undefined
   /** Share the room left on the page between the sections (see useFillPage). */
   spread?: boolean
+  /** Keep words whole in their boxes: cards of four or more columns put the picture above the word, and the page never zooms past the width its longest word needs. */
+  stackCards?: boolean
 }) {
-  const { bodyRef, innerRef } = useFillPage([lesson, info.title, info.level, info.showCode, info.fontEn], spread)
+  const { bodyRef, innerRef } = useFillPage([lesson, info.title, info.level, info.showCode, info.fontEn], spread, stackCards)
   const sections = sectionsOf(lesson.blocks)
   // Headings are numbered within the lesson: ① Greetings, ② Goodbye…
   const barNo = new Map<Block, number>()
@@ -313,7 +343,7 @@ export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new
         <div ref={innerRef} className="flex flex-col gap-[15px]">
           {sections.map((sec, k) => (
             <section key={k} className="flex flex-col gap-[9px]" style={colourVars(info.mono, toneOf?.(sec[0]) ?? colour ?? pick(info.palette ?? PALETTE, base + k))}>
-              {sec.map((b, i) => <BlockView key={i} b={b} ctx={{ talkNo, barNo, exNo, toneOf, mono: info.mono }} />)}
+              {sec.map((b, i) => <BlockView key={i} b={b} ctx={{ talkNo, barNo, exNo, toneOf, mono: info.mono, stackCards }} />)}
             </section>
           ))}
         </div>
@@ -354,7 +384,7 @@ function PhotoCard({ src, icon, en, ar, small }: { src: string; icon: string; en
 
 type Ctx = { talkNo: Map<Block, number>; barNo: Map<Block, number>; exNo: Map<Block, number>
   /** For blocks that colour their items by part (`steps`): the page's toneOf, and black-and-white. */
-  toneOf?: (first: Block) => { m: string; s: string } | undefined; mono?: boolean }
+  toneOf?: (first: Block) => { m: string; s: string } | undefined; mono?: boolean; stackCards?: boolean }
 
 function Blocks({ blocks, ctx }: { blocks: Block[]; ctx: Ctx }) {
   return <div className="flex flex-col gap-[7px]">{blocks.map((b, i) => <BlockView key={i} b={b} ctx={ctx} />)}</div>
@@ -420,7 +450,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
     case 'banner': return (
       <div className="flex items-center justify-center gap-3 rounded-2xl bg-[var(--s)] py-1.5">
         {b.icons?.[0] ? <span className="text-[30px] leading-none" style={EMOJI}>{b.icons[0]}</span> : null}
-        <span className="text-[27px] font-extrabold leading-tight text-[var(--m)]" style={{ fontFamily: HEAD }}><Mixed text={b.title} /></span>
+        <span className={`${ctx.stackCards && b.title.length > 36 ? 'text-[22px]' : 'text-[27px]'} font-extrabold leading-tight text-[var(--m)]`} style={{ fontFamily: HEAD }}><Mixed text={b.title} /></span>
         {b.icons?.[1] ? <span className="text-[30px] leading-none" style={EMOJI}>{b.icons[1]}</span> : null}
       </div>
     )
@@ -509,7 +539,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
     )
     case 'cards': return (
       <div className="grid gap-x-3 gap-y-2" style={{ gridTemplateColumns: `repeat(${b.cols ?? 4}, minmax(0, 1fr))` }}>
-        {b.items.map(([icon, en, ar], i) => b.stack ? (
+        {b.items.map(([icon, en, ar], i) => b.stack || (ctx.stackCards && (b.cols ?? 4) >= 4) ? (
           <div key={i} className="flex flex-col items-center gap-0.5 min-w-0 rounded-xl bg-[var(--s)] px-1.5 py-2 text-center" style={CARD}>
             <span className="text-[30px] leading-none" style={EMOJI}>{icon}</span>
             <div className="mt-0.5 text-[13.5px] font-extrabold leading-tight text-[var(--m)]">{en}</div>
@@ -1286,6 +1316,25 @@ export function ContentsPage({ info, lessons, entries, filename }: { info: BookI
   const list: ContentsEntry[] = entries ?? (lessons ?? []).map((l, i) => ({ sign: `الدرس ${l.n}`, title: l.titleAr, page: pad(i + 1) }))
   // A long book (Starter + lessons + reviews) gets five smaller signs a row, so it still fits one page.
   const compact = list.length > 20
+  // Past thirty entries the hanging signs run off the page: a two-column list instead, read right column first.
+  if (list.length > 30) return (
+    <Frame info={info} label="الفهرس" filename={filename}>
+      <Doodles />
+      <div className="absolute inset-x-0 top-0"><HangingSign text="الفهرس" /></div>
+      <div className="absolute inset-x-[30px] top-[142px] bottom-[124px] grid grid-cols-2 gap-x-5 gap-y-[5px]" dir="rtl"
+        style={{ gridTemplateRows: `repeat(${Math.ceil(list.length / 2)}, minmax(0, 1fr))`, gridAutoFlow: 'column' }}>
+        {list.map((e, i) => (
+          <div key={`${e.sign}-${i}`} className="flex items-center gap-2 min-w-0 rounded-lg bg-white border-[1.5px] border-[var(--s)] pr-1 pl-2"
+            style={info.mono ? undefined : { '--m': lessonColour(i).m, '--s': lessonColour(i).s } as CSSProperties}>
+            <span className="shrink-0 w-[86px] rounded-md bg-[var(--m)] text-white text-center text-[11.5px] leading-[22px] whitespace-nowrap" style={{ fontFamily: AR_DISPLAY }}>{e.sign}</span>
+            <span className={`flex-1 min-w-0 font-bold leading-[1.2] ${e.title.length > 30 ? 'text-[11px]' : 'text-[12.5px]'}`} style={{ fontFamily: AR }}><RtlMixed text={e.title} /></span>
+            <span className="shrink-0 min-w-[22px] text-left text-[13px] font-extrabold text-[var(--m)]" dir="ltr">{e.page}</span>
+          </div>
+        ))}
+      </div>
+      <div className="absolute left-[34px] bottom-[30px]"><CodeSlot info={info} size={78} /></div>
+    </Frame>
+  )
   return (
     <Frame info={info} label="الفهرس" filename={filename}>
       <Doodles />

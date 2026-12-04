@@ -86,15 +86,13 @@ export const LEVEL1_STARTER: Lesson[] = [
       { cells: ['يد', 'حليب', 'مصباح', 'خيمة', 'هدية', 'خاتم'], size: 11 },
     ] },
     { t: 'bar', title: 'Two letters, one sound - حرفان، صوت واحد' },
-    { t: 'row', widths: '1fr 1fr', blocks: [
-      [{ t: 'grid', boxed: true, rows: [
-        { dark: true, cells: ['sh = "ش"', 'ch = "تش"', 'th', 'ck = "ك"'] },
-        { cells: ['fish 🐟', 'chip 🍟', 'bath 🛁', 'duck 🦆'], size: 12 },
-        { cells: ['ship 🚢', 'chin', 'this', 'sock 🧦'], size: 12 },
-        { cells: ['shop 🛍️', 'much', 'that', 'back'], size: 12 },
-      ] }],
-      [{ t: 'callout', text: 'th لها صوتان: خفيف كما في bath (مثل "ث")، وقوي كما في this و that (مثل "ذ").' }],
+    { t: 'grid', boxed: true, rows: [
+      { dark: true, cells: ['sh = "ش"', 'ch = "تش"', 'th', 'ck = "ك"'] },
+      { cells: ['fish 🐟', 'chip 🍟', 'bath 🛁', 'duck 🦆'], size: 12 },
+      { cells: ['ship 🚢', 'chin', 'this', 'sock 🧦'], size: 12 },
+      { cells: ['shop 🛍️', 'much', 'that', 'back'], size: 12 },
     ] },
+    { t: 'callout', text: 'الحرفان th لهما صوتان: خفيف مثل "ث" في bath، وقوي مثل "ذ" في this و that.' },
     { t: 'bar', title: 'The magic e - الـ e السحرية' },
     { t: 'grid', rows: [
       { dark: true, cells: ['can → cane', 'kit → kite', 'hop → hope', 'cub → cube'] },

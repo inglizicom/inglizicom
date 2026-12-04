@@ -374,26 +374,22 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
   /* ── 09 · Verbs and pronouns = simple sentences ──────────────────── */
   { n: 9, titleAr: 'الضمائر والأفعال = جمل بسيطة', blocks: [
     { t: 'banner', title: 'Pronouns + Verbs = Simple Sentences' },
-    { t: 'row', widths: '1fr 1fr', blocks: [
-      [
-        { t: 'grid', boxed: true, title: 'Subject pronouns - الضمائر', rows: [
-          { dark: true, cells: ['I', 'you', 'he', 'she', 'it', 'we', 'you', 'they'] },
-          { cells: ['أنا', 'أنتَ/أنتِ', 'هو', 'هي', 'لغير العاقل', 'نحن', 'أنتم', 'هم'], size: 10 },
-        ] },
-        ...(['be', 'have', 'go', 'do'] as const).map((v): Block => ({ t: 'grid', boxed: true, title: `to ${v}`, rows: [
-          { dark: true, cells: ['I', 'you', 'he', 'she', 'it', 'we', 'you', 'they'] },
-          { cells: v === 'be' ? ['am', 'are', 'is', 'is', 'is', 'are', 'are', 'are'] : v === 'have' ? ['have', 'have', 'has', 'has', 'has', 'have', 'have', 'have'] : [v, v, `${v}es`, `${v}es`, `${v}es`, v, v, v], size: 11 },
-        ] })),
-        { t: 'callout', text: 'مع he / she / it نضيف s للفعل: I live → she lives' },
-      ],
-      [
-        { t: 'boxes', cols: 1, items: [
-          { title: 'to be', lines: ['I am a student.', 'You are my friend.', 'She is a doctor.', 'We are Moroccan.'] },
-          { title: 'to have', lines: ['I have a car.', 'You have a nice house.', 'He has two brothers.', 'They have a dog.'] },
-          { title: 'to go', lines: ['I go to work by bus.', 'You go to school.', 'She goes to the gym.', 'We go to the beach.'] },
-          { title: 'to do', lines: ['I do my homework.', 'You do sport.', 'He does the shopping.', 'They do yoga.'] },
-        ] },
-      ],
+    // One table, a pronoun per row: eight columns in half a page cut "they" and "have".
+    { t: 'grid', boxed: true, title: 'Subject pronouns + verbs - الضمائر والأفعال', rows: [
+      { dark: true, cells: ['pronoun', 'الضمير', 'to be', 'to have', 'to go', 'to do'] },
+      ...([
+        ['I', 'أنا', 'am', 'have', 'go', 'do'], ['you', 'أنتَ / أنتِ', 'are', 'have', 'go', 'do'],
+        ['he', 'هو', 'is', 'has', 'goes', 'does'], ['she', 'هي', 'is', 'has', 'goes', 'does'],
+        ['it', 'لغير العاقل', 'is', 'has', 'goes', 'does'], ['we', 'نحن', 'are', 'have', 'go', 'do'],
+        ['you', 'أنتم', 'are', 'have', 'go', 'do'], ['they', 'هم', 'are', 'have', 'go', 'do'],
+      ].map(cells => ({ cells, size: 13 }))),
+    ] },
+    { t: 'callout', text: 'مع he / she / it نضيف s للفعل: I live → she lives' },
+    { t: 'boxes', cols: 2, items: [
+      { title: 'to be', lines: ['I am a student.', 'You are my friend.', 'She is a doctor.', 'We are Moroccan.'] },
+      { title: 'to have', lines: ['I have a car.', 'You have a nice house.', 'He has two brothers.', 'They have a dog.'] },
+      { title: 'to go', lines: ['I go to work by bus.', 'You go to school.', 'She goes to the gym.', 'We go to the beach.'] },
+      { title: 'to do', lines: ['I do my homework.', 'You do sport.', 'He does the shopping.', 'They do yoga.'] },
     ] },
     { t: 'pageBreak' },
     { t: 'row', widths: '1fr', blocks: [
@@ -766,19 +762,11 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
     ] },
     { t: 'pageBreak' },
     { t: 'bar', title: 'Giving directions - إعطاء الاتجاهات' },
-    { t: 'row', widths: '1.1fr 1fr', blocks: [
-      [{ t: 'cards', cols: 2, items: [['⬆️', 'Go straight on', 'امشِ إلى الأمام (نيشان)'], ['⬅️', 'Turn left', 'انعطف يسارًا (ليسر)'], ['➡️', 'Turn right', 'انعطف يمينًا (ليمن)'], ['1️⃣', 'Take the first left', 'خذ أول شارع على اليسار'], ['🔄', 'At the roundabout', 'عند الدوّار (رومبوان)'], ['🚦', 'At the traffic lights', 'عند إشارات المرور (الضو)'], ['↔️', 'Opposite', 'مقابل (قبالة)'], ['📐', 'On the corner', 'في الزاوية (القنت)']] }],
-      [
-        { t: 'sub', text: 'Important questions - أسئلة مهمة' },
-        { t: 'grid', boxed: true, rows: [
-          { dark: true, cells: ['Excuse me, how do I get to the station?'], size: 11 },
-          { cells: ['Go straight on and take the second right.'], size: 11 },
-          { dark: true, cells: ['Is the hospital near here?'], size: 11 },
-          { cells: ["No, it's far. Take a taxi."], size: 11 },
-          { dark: true, cells: ['Where is the nearest pharmacy?'], size: 11 },
-          { cells: ["It's on the corner, opposite the bank."], size: 11 },
-        ] },
-      ],
+    { t: 'cards', cols: 4, items: [['⬆️', 'Go straight on', 'امشِ إلى الأمام (نيشان)'], ['⬅️', 'Turn left', 'انعطف يسارًا (ليسر)'], ['➡️', 'Turn right', 'انعطف يمينًا (ليمن)'], ['1️⃣', 'Take the first left', 'خذ أول شارع على اليسار'], ['🔄', 'At the roundabout', 'عند الدوّار (رومبوان)'], ['🚦', 'At the traffic lights', 'عند إشارات المرور (الضو)'], ['↔️', 'Opposite', 'مقابل (قبالة)'], ['📐', 'On the corner', 'في الزاوية (القنت)']] },
+    { t: 'sub', text: 'Important questions - أسئلة مهمة' },
+    { t: 'grid', boxed: true, rows: [
+      { dark: true, cells: ['Excuse me, how do I get to the station?', 'Is the hospital near here?', 'Where is the nearest pharmacy?'], size: 11 },
+      { cells: ['Go straight on and take the second right.', "No, it's far. Take a taxi.", "It's on the corner, opposite the bank."], size: 11 },
     ] },
     { t: 'bullets', box: true, heading: 'More examples - أمثلة أخرى', cols: 2, size: 12.5, items: [
       'Go straight on, then turn left. - امشِ إلى الأمام، ثم انعطف يسارًا.', 'Turn right at the traffic lights. - انعطف يمينًا عند الإشارة.',
