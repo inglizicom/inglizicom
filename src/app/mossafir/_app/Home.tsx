@@ -38,7 +38,7 @@ export function MossafirHome({ units, parts, access, free, locked }: { units: Mo
     const can = open(u.n), isDone = done.includes(u.n)
     const inner = (
       <div className={`flex h-full flex-col bg-white transition ${can ? 'hover:-translate-y-0.5 hover:shadow-lg' : 'opacity-60'}`} style={{ border: `1px solid ${isDone ? V.red : V.line}` }}>
-        {u.photo && <div className="relative h-[96px] w-full"><Image src={u.photo} alt="" fill sizes="(max-width: 640px) 50vw, 260px" className="object-cover" /></div>}
+        {u.photo && <div className="relative aspect-video w-full"><Image src={u.photo} alt="" fill sizes="(max-width: 640px) 50vw, 260px" className="object-cover" /></div>}
         <div className="flex flex-1 flex-col p-3.5">
           <div className="flex items-start justify-between gap-2">
             <span className="text-[30px] font-extrabold leading-none" style={{ color: V.red }}>{pad(u.n)}</span>

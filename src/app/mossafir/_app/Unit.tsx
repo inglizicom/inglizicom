@@ -174,10 +174,11 @@ function Player({ unit: u, review, prev, next, sample, firstPage }: Props) {
 
 /* ── Shared small pieces ────────────────────────────────────────────── */
 
-function Shot({ photo, ratio = '16 / 9', className = '' }: { photo: Photo; ratio?: string; className?: string }) {
+/** A scene picture, whole: the box has the picture's shape and is narrowed, not cut, on wide screens. */
+function Shot({ photo, className = '' }: { photo: Photo; className?: string }) {
   return (
-    <div className={`relative w-full overflow-hidden sm:max-h-[320px] ${className}`} style={{ aspectRatio: ratio }}>
-      <Image src={photo.src} alt="" fill sizes="(max-width: 1024px) 100vw, 980px" className="object-cover" style={{ objectPosition: photo.at }} />
+    <div className={`relative mx-auto w-full max-w-[680px] overflow-hidden ${className}`} style={{ aspectRatio: photo.ratio ?? 16 / 9 }}>
+      <Image src={photo.src} alt="" fill sizes="(max-width: 720px) 100vw, 680px" className="object-cover" />
     </div>
   )
 }
@@ -217,7 +218,7 @@ function Start({ u }: { u: Unit }) {
   const [marks, setMarks] = useState<Record<number, number>>({})
   return (
     <div className="space-y-4">
-      {u.photo && <Shot photo={u.photo} ratio="21 / 9" />}
+      {u.photo && <Shot photo={u.photo} />}
       <Card>
         <Head icon="Flag" en="You will be able to" ar="ستستطيع" />
         <Ar className="mb-3 text-[14px] font-bold">{u.promise}</Ar>
@@ -259,7 +260,7 @@ function Voices({ u }: { u: Unit }) {
     <div className="space-y-4">
       {u.voices.map((v, i) => (
         <div key={v.name} className="flex flex-col bg-white sm:flex-row" style={{ borderLeft: `5px solid ${i % 2 ? V.red : V.navy}` }} dir="ltr">
-          {v.photo && <div className="relative h-[220px] w-full shrink-0 sm:h-auto sm:w-[190px]"><Image src={v.photo.src} alt="" fill sizes="(max-width: 640px) 100vw, 190px" className="object-cover" style={{ objectPosition: v.photo.at }} /></div>}
+          {v.photo && <div className="relative mx-auto aspect-square w-full max-w-[300px] shrink-0 self-center sm:mx-0 sm:w-[190px]"><Image src={v.photo.src} alt="" fill sizes="(max-width: 640px) 300px, 190px" className="object-cover" /></div>}
           <div className="min-w-0 flex-1 p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="text-[17px] font-extrabold">{v.name}</span>

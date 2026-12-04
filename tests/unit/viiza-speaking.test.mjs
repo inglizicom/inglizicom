@@ -2,6 +2,7 @@
 // and nothing is long enough to push a printed page past its foot.
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import { UNITS } from '../../src/data/viiza-speaking/index.ts'
 import { PARTS } from '../../src/data/viiza-speaking/plan.ts'
 import { REVIEWS } from '../../src/data/viiza-speaking/reviews.ts'
@@ -86,5 +87,13 @@ test('every part closes with a review that gives nothing away', () => {
     assert.equal(r.find.length, 8, at('find'))
     assert.equal(r.situations.length, 8, at('situations'))
     assert.equal(r.mission.points.length, 4, at('mission'))
+  }
+})
+
+test('every unit has an opening picture, and every picture a unit names is on disk', () => {
+  for (const u of UNITS) {
+    assert.ok(u.photo, `unit ${u.n}`)
+    const all = [u.photo, ...u.voices.map(v => v.photo), ...u.talks.map(t => t.photo)].filter(Boolean)
+    for (const p of all) assert.ok(existsSync(new URL(`../../public${p.src}`, import.meta.url)), p.src)
   }
 })

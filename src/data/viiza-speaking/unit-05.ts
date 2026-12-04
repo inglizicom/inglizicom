@@ -11,7 +11,7 @@ export const UNIT_05: Unit = {
   title: 'In my opinion',
   titleAr: 'في رأيي',
   promise: 'أن تقول رأيك بثقة، وتدافع عنه، وتخالف غيرك دون أن تغضبه.',
-  photo: { src: '/viiza-b1/unit-05/u05-opener.jpg', at: '50% 32%' },
+  photo: { src: '/viiza-b1/unit-05/u05-opener.jpg', ratio: 2 },
   outcomes: [
     ['Ask what someone really thinks', 'أن تسأل غيرك عن رأيه الحقيقي'],
     ['Support an opinion with a reason and an example', 'أن تدعم رأيك بسبب ومثال'],
@@ -32,10 +32,10 @@ export const UNIT_05: Unit = {
   ],
 
   voices: [
-    { name: 'Meryem, 34', photo: { src: '/viiza-b1/unit-05/u05-meryem.jpg', at: '55% 28%', zoom: 1.3 }, who: 'nurse · Rabat', text: "{Personally, I think} city life costs too much. I earn more than my sister in Taza, but she saves more than I do. {The thing is}, rent takes half my salary." },
-    { name: 'Anas, 22', photo: { src: '/viiza-b1/unit-05/u05-anas.jpg', at: '50% 26%', zoom: 1.3 }, who: 'student · Fes', text: "{As far as I'm concerned}, you can't blame the phone. {It depends on} how you use it. I learnt most of my English from videos, {for example}." },
-    { name: 'Mr Alami, 58', photo: { src: '/viiza-b1/unit-05/u05-alami.jpg', at: '36% 30%', zoom: 1.25 }, who: 'shop owner · Meknes', text: "{To be honest}, online shopping worries me. People try the shoes in my shop and then order them from a website. {I'm not against} technology, but it isn't fair." },
-    { name: 'Lina, 29', photo: { src: '/viiza-b1/unit-05/u05-lina.jpg', at: '38% 30%', zoom: 1.65 }, who: 'designer · Tangier', text: "{If you ask me}, working from home is a gift. I save two hours of travel a day. {On the other hand}, I sometimes miss talking to people." },
+    { name: 'Meryem, 34', photo: { src: '/viiza-b1/unit-05/u05-meryem.jpg' }, who: 'nurse · Rabat', text: "{Personally, I think} city life costs too much. I earn more than my sister in Taza, but she saves more than I do. {The thing is}, rent takes half my salary." },
+    { name: 'Anas, 22', photo: { src: '/viiza-b1/unit-05/u05-anas.jpg' }, who: 'student · Fes', text: "{As far as I'm concerned}, you can't blame the phone. {It depends on} how you use it. I learnt most of my English from videos, {for example}." },
+    { name: 'Mr Alami, 58', photo: { src: '/viiza-b1/unit-05/u05-alami.jpg' }, who: 'shop owner · Meknes', text: "{To be honest}, online shopping worries me. People try the shoes in my shop and then order them from a website. {I'm not against} technology, but it isn't fair." },
+    { name: 'Lina, 29', photo: { src: '/viiza-b1/unit-05/u05-lina.jpg' }, who: 'designer · Tangier', text: "{If you ask me}, working from home is a gift. I save two hours of travel a day. {On the other hand}, I sometimes miss talking to people." },
   ],
   voiceTasks: [
     'Whose opinion is closest to yours? Say why in three sentences.',
@@ -114,7 +114,7 @@ export const UNIT_05: Unit = {
   talks: [
     {
       title: 'City or village?', titleAr: 'مدينة أم قرية',
-      photo: { src: '/viiza-b1/unit-05/u05-talk1.jpg', at: '50% 14%', height: 160 },
+      photo: { src: '/viiza-b1/unit-05/u05-talk1.jpg', height: 160 },
       setting: 'ياسين طبيب أسنان في الدار البيضاء. نادية صديقته، رجعت للتو من قريتها.',
       lines: [
         ['Yassine', 'So, how was your week in the village?'],
@@ -155,7 +155,7 @@ export const UNIT_05: Unit = {
     },
     {
       title: 'Phones at dinner', titleAr: 'الهاتف على المائدة',
-      photo: { src: '/viiza-b1/unit-05/u05-talk2.jpg', at: '50% 13%' },
+      photo: { src: '/viiza-b1/unit-05/u05-talk2.jpg' },
       setting: 'سلمى طالبة جامعية، ووالدها منزعج من الهاتف. لاحظ كيف تخالفه باحترام.',
       lines: [
         ['Dad', "Salma, you've been on that phone since you sat down."],
@@ -196,7 +196,7 @@ export const UNIT_05: Unit = {
     },
     {
       title: 'Online or in the shop?', titleAr: 'من الإنترنت أم من المحل',
-      photo: { src: '/viiza-b1/unit-05/u05-talk3.jpg', at: '50% 21%', height: 178 },
+      photo: { src: '/viiza-b1/unit-05/u05-talk3.jpg', height: 178 },
       setting: 'ثلاثة زملاء في استراحة العمل. رأيان مختلفان وشخص محتار في الوسط.',
       lines: [
         ['Hind', 'I need shoes for the wedding. Shall I order them online?'],
@@ -237,7 +237,7 @@ export const UNIT_05: Unit = {
     },
     {
       title: 'Two days from home?', titleAr: 'يومان من المنزل',
-      photo: { src: '/viiza-b1/unit-05/u05-talk4.jpg', at: '50% 26%', height: 190 },
+      photo: { src: '/viiza-b1/unit-05/u05-talk4.jpg', height: 190 },
       setting: 'اجتماع قصير في شركة. المديرة تطلب رأي الفريق قبل أن تقرر. لغة أكثر رسمية.',
       lines: [
         ['Manager', "We're thinking of two days a week from home. {I'd be interested to hear your views.}"],

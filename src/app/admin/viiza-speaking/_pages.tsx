@@ -19,15 +19,18 @@ import { Ar, C, EN, Footer, Sheet } from '../level2-book/_kit'
 export const BOOK = 'SPEAKING · LEVEL 3'
 export const pad = (n: number) => String(n).padStart(2, '0')
 
-/** A square-cornered photograph, cropped to the box. A page without one simply has none. */
-function Shot({ photo, width = '100%', height }: { photo: Photo; width?: number | string; height: number }) {
+/** A square-cornered photograph. Give the box the picture's own shape, so nothing is cut off. */
+function Shot({ photo, width, height }: { photo: Photo; width: number; height: number }) {
   return (
     <span className="block shrink-0 overflow-hidden" style={{ width, height }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- printed pages need the plain file */}
-      <img src={photo.src} alt="" className="block h-full w-full object-cover" style={{ objectPosition: photo.at, transformOrigin: photo.at, transform: photo.zoom ? `scale(${photo.zoom})` : undefined }} />
+      <img src={photo.src} alt="" className="block h-full w-full object-cover" />
     </span>
   )
 }
+
+/** The width of a scene picture's box at a given height, and the other way round. */
+const shape = (photo: Photo) => photo.ratio ?? 16 / 9
 
 /** {braces} mark the unit's functional language: bold, with a saffron underline. */
 function Marked({ text }: { text: string }) {
@@ -109,7 +112,23 @@ export function Grid({ head, cols, rows, height }: { head: string[]; cols: strin
 function Opener({ u, no }: { u: Unit; no: number }) {
   return (
     <Page unit={u} section="Start here" no={no}>
-      <div>
+      {u.photo ? (
+        /* With a picture: title beside it, so the whole picture fits the page. */
+        <div className="flex" style={{ background: C.navy, color: '#fff' }}>
+          <div className="flex min-w-0 flex-1 flex-col">
+            <div className="flex items-baseline gap-2.5 px-4 py-2" style={{ background: C.red }}>
+              <span className="text-[11px] font-extrabold tracking-[0.34em]">UNIT</span>
+              <span className="text-[44px] font-extrabold leading-none tracking-[-0.03em]">{pad(u.n)}</span>
+            </div>
+            <div className="flex flex-1 flex-col justify-center px-4 py-3">
+              <div className="text-[27px] font-extrabold leading-[1.08] tracking-[-0.02em]">{u.title}</div>
+              <Ar className="mt-1 text-left text-[18px] font-bold" style={{ color: C.saff }}>{u.titleAr}</Ar>
+              <Ar className="mt-1.5 text-left text-[11.5px] font-medium leading-[1.8] opacity-90">{u.promise}</Ar>
+            </div>
+          </div>
+          <Shot photo={u.photo} width={470} height={Math.round(470 / shape(u.photo))} />
+        </div>
+      ) : (
       <div className="flex" style={{ background: C.navy, color: '#fff' }}>
         <div className="flex w-[170px] shrink-0 flex-col items-center justify-center py-5" style={{ background: C.red }}>
           <span className="text-[11px] font-extrabold tracking-[0.34em]">UNIT</span>
@@ -121,8 +140,7 @@ function Opener({ u, no }: { u: Unit; no: number }) {
           <Ar className="mt-2 text-left text-[13px] font-medium leading-[1.9] opacity-90">{u.promise}</Ar>
         </div>
       </div>
-      {u.photo && <Shot photo={u.photo} height={224} />}
-      </div>
+      )}
 
       <div>
         <Head en="You will be able to" ar="ستستطيع" />
@@ -289,12 +307,22 @@ function Functions({ u, no }: { u: Unit; no: number }) {
 function Conversation({ u, talk, i, no }: { u: Unit; talk: Talk; i: number; no: number }) {
   const first = talk.lines[0][0]
   const gap = talk.photo ? 3 : 5 // tighter lines make room for the picture
+  const shotH = (talk.photo?.height ?? 164) + 28
   return (
     <Page unit={u} section={`Conversation ${i + 1}`} no={no}>
       <div>
         <Head en={`${i + 1} · ${talk.title}`} ar={talk.titleAr} />
-        {talk.photo && <Shot photo={talk.photo} height={talk.photo.height ?? 164} />}
-        <Ar className="mb-2 px-3 py-1.5 text-[12px] font-medium leading-[1.8]" style={{ background: '#F5F2EA', borderRight: `3px solid ${C.navy}` }}>{talk.setting}</Ar>
+        {talk.photo ? (
+          /* The picture whole, the setting beside it. */
+          <div className="mb-2 flex" style={{ background: '#F5F2EA' }}>
+            <Shot photo={talk.photo} width={Math.round(shotH * shape(talk.photo))} height={shotH} />
+            <div className="flex min-w-0 flex-1 items-center px-4" style={{ borderRight: `3px solid ${C.navy}` }}>
+              <Ar className="w-full text-[13px] font-medium leading-[2]">{talk.setting}</Ar>
+            </div>
+          </div>
+        ) : (
+          <Ar className="mb-2 px-3 py-1.5 text-[12px] font-medium leading-[1.8]" style={{ background: '#F5F2EA', borderRight: `3px solid ${C.navy}` }}>{talk.setting}</Ar>
+        )}
         <div style={{ borderTop: `1.5px solid ${C.navy}` }}>
           {talk.lines.map(([who, text], k) => {
             const note = talk.notes.find(n => n.line === k)

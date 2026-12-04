@@ -8,8 +8,13 @@
 
 export type Line = [who: string, text: string]
 
-/** A photograph in public/; `at` keeps the faces in the crop, `zoom` moves closer around that point. */
-export interface Photo { src: string; at?: string; zoom?: number; height?: number }
+/**
+ * A photograph in public/, always shown whole: its box takes the picture's own
+ * shape. That is 16:9 for scenes (square for the voices' portraits); `ratio`
+ * (width / height) is for a file of another shape. `height` is how tall a
+ * conversation's picture prints.
+ */
+export interface Photo { src: string; ratio?: number; height?: number }
 
 export interface Talk {
   photo?: Photo

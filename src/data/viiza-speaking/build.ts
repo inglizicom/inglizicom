@@ -6,6 +6,8 @@ import type { Talk, Unit } from './types.ts'
  * turns a written unit into the typed Unit the pages draw, and throws on a line
  * with the wrong number of parts.
  *
+ * Each unit's opening picture is public/viiza-b1/unit-NN/uNN-opener.jpg (16:9).
+ *
  * In a conversation, "Name: words" is a spoken line and a following
  * "@ head | note | Arabic (optional)" is the margin note beside it.
  */
@@ -90,8 +92,10 @@ export function unit(s: UnitSource): Unit {
   const [motion, motionAr] = cut(s.debate.motion, 2)
   const [situation, situationAr] = cut(s.roleplay.situation, 2)
   const [task, taskAr] = cut(s.decide.task, 2)
+  const nn = String(s.n).padStart(2, '0')
   return {
     n: s.n, title, titleAr, promise: s.promise,
+    photo: { src: `/viiza-b1/unit-${nn}/u${nn}-opener.jpg` },
     outcomes: triples<[string, string]>(s.outcomes, 2),
     stand: rows(s.stand),
     talkFirst: rows(s.talkFirst),
