@@ -11,7 +11,7 @@ import type { Block, ExerciseItem, Lesson } from './level1-book.ts'
  *   3 Common Answers      questions and the usual answers (Arabic under each)
  *   4 Full Conversation   one long conversation, in steps, to act out
  *   5 Reading             a passage using the words, its questions, practice
- * guideLesson() lays a lesson out on four pages in that order. Each part
+ * guideLesson() lays a lesson out on four pages in that order, then a fifth for practice. Each part
  * keeps one colour through the book (its bar's `tone`, see the book page's
  * toneOf), and the first page opens with a strip of the five steps.
  *
@@ -37,15 +37,15 @@ interface Guide {
   answers: Answer[]
   /** 4 · "Name: line"; `steps` labels the line where each part of the conversation starts. */
   talk: { title: string; lines: string; steps: Record<number, string> }
-  /** 5 · the passage, true / false on it, one practice exercise on the lesson's grammar, questions about the student. */
+  /** 5 · the passage and questions that need a written answer; then a practice page (mistakes, a situation, translation) and questions about the student. */
   reading: { title: string; body: string }
-  tf: [string, boolean][]
-  practice: { title: string; bank?: string[]; cols?: 1 | 2; items: ExerciseItem[] }
+  questions: ExerciseItem[]
+  /** On their own page, away from the lesson's words and rule: nothing there to copy from. */
+  drills: { title: string; instr: string; lines?: boolean; items: ExerciseItem[] }[]
   about: string[]
 }
 
 const lines = (s: string) => s.trim().split('\n').map(l => l.trim()).filter(Boolean)
-const TF = ['True', 'False']
 
 /** The five steps, as printed at the top of every lesson, each with its part's tone. */
 const STEPS: [string, string, string][] = [
@@ -81,11 +81,14 @@ function guideLesson(g: Guide): Lesson {
     { t: 'script', badges: true, size: 15, lines: lines(g.talk.lines), labels: g.talk.steps },
     { t: 'callout', text: 'اقرأ المحادثة مع زميل، ثم مثّلها بدون كتاب، وغيّر الأسماء والتفاصيل لتتكلم عن نفسك.' },
     { t: 'pageBreak' },
-    // Page 4 — Reading and practice
+    // Page 4 — Reading
     { t: 'bar', title: 'Reading - نص للقراءة', icon: '5', tone: 'reading' },
     { t: 'text', label: g.reading.title, plain: true, size: 14, body: g.reading.body, mark: markOf(g.words) },
-    { t: 'exercise', title: 'True or false? - صحيح أم خطأ؟', cols: 1, items: g.tf.map(([q, ok]) => ({ q, a: ok ? 'True' : 'False', options: TF })) },
-    { t: 'exercise', ...g.practice },
+    { t: 'exercise', title: 'Read, think, answer - اقرأ وفكّر وأجب', instr: 'أجب بجملة كاملة من عندك.', lines: true, items: g.questions },
+    { t: 'pageBreak' },
+    // Page 5 — Practice, with the lesson out of sight
+    { t: 'banner', title: 'Practice - تمرّن دون النظر إلى الدرس', icons: ['✍️', '🧠'] },
+    ...g.drills.map((d): Block => ({ t: 'exercise', ...d })),
     { t: 'bar', title: 'About you - عنك', icon: '✍️', tone: 'reading' },
     { t: 'answers', items: g.about },
   ]
@@ -141,11 +144,31 @@ const GUIDES: Guide[] = [
       Yassine: Here you are. Thank you!
       Pharmacist: You're welcome. Get well soon!` },
     reading: { title: 'A visit to the doctor', body: "Amine is twelve. Today he is sick. He has a bad headache and a fever, so he doesn't go to school. In the afternoon, his mother takes him to the doctor. The doctor asks him questions. She checks his throat and his ears. Amine has an ear infection. The doctor writes a prescription. 'Take this medicine after meals, rest at home for two days and drink a lot of water,' she says. Amine is happy: no school for two days!" },
-    tf: [['Amine goes to school today.', false], ['The doctor is a woman.', true], ['Amine has a stomach ache.', false], ['He rests at home for two days.', true]],
-    practice: { title: "What's the matter? - ما به؟", bank: ['headache', 'fever', 'toothache', 'stomach ache'], cols: 1, items: [
-      { q: 'My head hurts. I have a ___.', a: 'headache' }, { q: 'My tooth hurts. I have a ___.', a: 'toothache' },
-      { q: 'My stomach hurts. I have a ___.', a: 'stomach ache' }, { q: "It's 39 degrees! I have a ___.", a: 'fever' },
-    ] },
+    questions: [
+      { q: 'Why doesn\'t Amine go to school?', a: 'Because he has a headache and a fever.' },
+      { q: 'Who goes to the doctor with him?', a: 'His mother.' },
+      { q: 'What exactly is the problem?', a: 'He has an ear infection.' },
+      { q: 'Can he take the medicine before breakfast, with no food? Why?', a: 'No, because he must take it after meals.' },
+      { q: 'Why is Amine happy at the end?', a: 'Because he has no school for two days.' },
+    ],
+    drills: [
+      { title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', lines: true, items: [
+        { q: 'I have headache.', a: 'I have a headache.' },
+        { q: 'My back hurt.', a: 'My back hurts.' },
+        { q: 'She have a cold.', a: 'She has a cold.' },
+        { q: 'No drink cold water.', a: 'Don\'t drink cold water.' },
+      ] },
+      { title: 'At the doctor - عند الطبيب', instr: 'أنت المريض. أجب بما يناسب الرمز.', lines: true, items: [
+        { q: 'Doctor: What\'s the matter? 🦷', a: 'I have a toothache.' },
+        { q: 'Doctor: Do you have a fever? ✗', a: 'No, I don\'t.' },
+        { q: 'Doctor: How do you feel today? 🙂', a: 'I\'m better, thank you.' },
+      ] },
+      { title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', lines: true, items: [
+        { q: 'حلقي يؤلمني وعندي سعال.', a: 'My throat hurts and I have a cough.' },
+        { q: 'خذ قرصين بعد الأكل.', a: 'Take two tablets after meals.' },
+        { q: 'أحتاج إلى طبيب، لست على ما يرام.', a: 'I need a doctor, I don\'t feel well.' },
+      ] },
+    ],
     about: ['What do you do when you have a cold?', 'Is there a pharmacy near your house?', 'Do you like going to the doctor?'],
   },
 
@@ -197,11 +220,31 @@ const GUIDES: Guide[] = [
       Karim: Can I pay by card?
       Assistant: Yes, of course. Here's your receipt.` },
     reading: { title: 'Shopping for Eid', body: "Next week is Eid. The whole family goes to the old medina to buy new clothes. My mother buys a blue djellaba. My father buys a white shirt and a grey jacket. My little brother wants black trainers and a red cap. I choose a green sweater and a striped scarf. We try everything on. The jacket is too small for my father, so he exchanges it. The clothes are not cheap, but everyone is happy for Eid!" },
-    tf: [['They buy new clothes for Eid.', true], ['The mother buys a dress.', false], ['The little brother wants a red cap.', true], ['The jacket is too big for the father.', false]],
-    practice: { title: 'is or are?', cols: 2, items: [
-      { q: 'How much ___ this scarf?', a: 'is' }, { q: 'How much ___ these socks?', a: 'are' },
-      { q: 'This dress ___ too small.', a: 'is' }, { q: 'These jeans ___ expensive.', a: 'are' },
-    ] },
+    questions: [
+      { q: 'Why does the family go to the medina?', a: 'To buy new clothes for Eid.' },
+      { q: 'Who buys something to wear around the neck?', a: 'The writer.' },
+      { q: 'What problem does the father have?', a: 'The jacket is too small.' },
+      { q: 'How does he solve it?', a: 'He exchanges it.' },
+      { q: 'Are the clothes cheap?', a: 'No, they are not.' },
+    ],
+    drills: [
+      { title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', lines: true, items: [
+        { q: 'How much is these shoes?', a: 'How much are these shoes?' },
+        { q: 'This jeans is expensive.', a: 'These jeans are expensive.' },
+        { q: 'Can I try on it?', a: 'Can I try it on?' },
+        { q: 'I\'m looking a jacket.', a: 'I\'m looking for a jacket.' },
+      ] },
+      { title: 'You are the customer - أنت الزبون', instr: 'اكتب ما تقوله للبائع.', lines: true, items: [
+        { q: 'You want the price of the socks.', a: 'How much are these socks?' },
+        { q: 'The shirt is too small.', a: 'Do you have a bigger size?' },
+        { q: 'You decide to buy the dress.', a: 'I\'ll take it.' },
+        { q: 'You have no cash.', a: 'Can I pay by card?' },
+      ] },
+      { title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', lines: true, items: [
+        { q: 'أبحث عن حذاء أسود.', a: 'I\'m looking for black shoes.' },
+        { q: 'هذه الجلابة جميلة لكنها غالية.', a: 'This djellaba is nice, but it is expensive.' },
+      ] },
+    ],
     about: ['What clothes do you wear on Friday?', 'What is your favourite colour for clothes?', 'Do you pay by card or cash?'],
   },
 
@@ -252,11 +295,31 @@ const GUIDES: Guide[] = [
       Adam: No problem. I'm sending you a photo of the tagine!
       Mum: Thank you, my son. Bye!` },
     reading: { title: "Grandpa's first smartphone", body: "My grandfather Hassan is seventy years old. This month, he has his first smartphone. At first, he is afraid of it. My cousin Karim shows him how to make a video call. Now Grandpa calls us every evening on WhatsApp. He takes photos of his garden and sends them to the family. He also listens to the Quran on YouTube. He says, 'Technology is not only for young people. It helps me stay close to my family!'" },
-    tf: [['Grandpa is seventy.', true], ['Karim is his son.', false], ['Grandpa calls the family every evening.', true], ['He takes photos of his car.', false]],
-    practice: { title: 'What are they doing? - ماذا يفعلون؟', cols: 1, items: [
-      { q: 'I ___ a message. (send)', a: 'am sending' }, { q: 'She ___ a video. (watch)', a: 'is watching' },
-      { q: 'They ___ video games. (play)', a: 'are playing' }, { q: 'He ___ his phone. (charge)', a: 'is charging' },
-    ] },
+    questions: [
+      { q: 'How old is Hassan?', a: 'He is seventy years old.' },
+      { q: 'How does he feel at first?', a: 'He is afraid of the phone.' },
+      { q: 'Who teaches him to use it?', a: 'His cousin Karim teaches him.' },
+      { q: 'Name two things he can do now.', a: 'He can make video calls and take photos.' },
+      { q: 'Why does he say technology isn\'t only for young people?', a: 'Because it helps him, and he is seventy.' },
+    ],
+    drills: [
+      { title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', lines: true, items: [
+        { q: 'I sending a message.', a: 'I\'m sending a message.' },
+        { q: 'Are you sleep?', a: 'Are you sleeping?' },
+        { q: 'He is writeing an email.', a: 'He is writing an email.' },
+        { q: 'What you are doing?', a: 'What are you doing?' },
+      ] },
+      { title: 'What are they doing? - ماذا يفعلون؟', instr: 'اقرأ الموقف واكتب جملة بالمضارع المستمر. أجوبة كثيرة صحيحة.', lines: true, items: [
+        { q: 'Sara has a spoon and a pot.', a: 'She is cooking.' },
+        { q: 'Adam is in bed and his eyes are closed.', a: 'He is sleeping.' },
+        { q: 'The children have a ball.', a: 'They are playing football.' },
+        { q: 'Your phone is on the charger.', a: 'My phone is charging.' },
+      ] },
+      { title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', lines: true, items: [
+        { q: 'بطاريتي ضعيفة وليس عندي شاحن.', a: 'My battery is low and I don\'t have a charger.' },
+        { q: 'أنا لا أشاهد التلفاز، أنا أقرأ.', a: 'I\'m not watching TV, I\'m reading.' },
+      ] },
+    ],
     about: ['What apps do you use every day?', 'Who do you call on video?', 'What are you doing now?'],
   },
 
@@ -306,11 +369,30 @@ const GUIDES: Guide[] = [
       Ali: And sunglasses for Sunday!
       Fatima: Great. Let's go on Saturday morning.` },
     reading: { title: "Morocco's weather", body: "Morocco has many kinds of weather. On the coast, in Casablanca and Rabat, the weather is mild: it isn't very hot in summer or very cold in winter. In the mountains, in Ifrane and Azilal, it snows in winter, and people go skiing. In the south, in Zagora and Merzouga, it is very hot and dry. The desert is beautiful, but it is cold at night. In the north, in Tangier and Tetouan, it rains a lot in winter. Every region has its own weather!" },
-    tf: [['It snows in Ifrane in winter.', true], ['Casablanca is very hot in summer.', false], ['The desert is cold at night.', true], ['It rains a lot in Zagora.', false]],
-    practice: { title: 'What do you take? - ماذا تأخذ؟', bank: ['umbrella', 'sunglasses', 'coat', 'sun cream'], cols: 1, items: [
-      { q: "It's raining. Take an ___.", a: 'umbrella' }, { q: "It's very sunny. Wear your ___.", a: 'sunglasses' },
-      { q: "It's cold. Wear a ___.", a: 'coat' }, { q: "We're going to the beach. Take the ___.", a: 'sun cream' },
-    ] },
+    questions: [
+      { q: 'Where is the weather mild?', a: 'On the coast, in Casablanca and Rabat.' },
+      { q: 'Where can you go skiing?', a: 'In the mountains, in Ifrane and Azilal.' },
+      { q: 'You don\'t like very cold winters or very hot summers. Where can you live?', a: 'In Casablanca or Rabat.' },
+      { q: 'What do you need for a night in the desert? Why?', a: 'A warm jacket, because it is cold at night.' },
+      { q: 'Where do you need an umbrella in winter?', a: 'In the north, in Tangier and Tetouan.' },
+    ],
+    drills: [
+      { title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', lines: true, items: [
+        { q: 'It is rain today.', a: 'It is raining today.' },
+        { q: 'How is the weather like?', a: 'What is the weather like?' },
+        { q: 'It snow in Ifrane in winter.', a: 'It snows in Ifrane in winter.' },
+        { q: 'Take a umbrella.', a: 'Take an umbrella.' },
+      ] },
+      { title: 'Give advice - انصح', instr: 'اكتب نصيحة لكل موقف. أجوبة كثيرة صحيحة.', lines: true, items: [
+        { q: 'It\'s 42 degrees in Marrakech.', a: 'Drink a lot of water.' },
+        { q: 'There is a storm tonight.', a: 'Stay at home.' },
+        { q: 'You are going to the mountains in January.', a: 'Take a coat and boots.' },
+      ] },
+      { title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', lines: true, items: [
+        { q: 'كيف الطقس في مدينتك اليوم؟', a: 'What\'s the weather like in your city today?' },
+        { q: 'الجو بارد وضبابي هذا الصباح.', a: 'It\'s cold and foggy this morning.' },
+      ] },
+    ],
     about: ["What's the weather like today in your city?", 'What is your favourite season? Why?', 'Where do you go in summer?'],
   },
 
@@ -362,11 +444,31 @@ const GUIDES: Guide[] = [
       Manager: Great. You start on Monday!
       Sara: Thank you very much!` },
     reading: { title: "Youssef's goal", body: "Youssef is twenty-four. He is an intern in a small company in Tangier. He starts work at eight and finishes at five. He is punctual and hardworking, and he always asks questions. He learns a lot from his colleagues. In the evening, he takes English classes online. His manager is very happy with him. Youssef has a goal: he wants to be a project manager. He says, 'I learn something new every day.'" },
-    tf: [['Youssef works in Tangier.', true], ['He finishes work at six.', false], ['He takes English classes in the morning.', false], ['He wants to be a project manager.', true]],
-    practice: { title: 'in, for, at or to be?', bank: ['in', 'for', 'at', 'to be'], cols: 1, items: [
-      { q: 'I work ___ a bank.', a: 'in' }, { q: 'She works ___ Maroc Telecom.', a: 'for' },
-      { q: "He starts work ___ eight o'clock.", a: 'at' }, { q: 'I want ___ a doctor.', a: 'to be' },
-    ] },
+    questions: [
+      { q: 'How many hours is Youssef at work?', a: 'Nine hours, from eight to five.' },
+      { q: 'Is he a manager now?', a: 'No, he is an intern.' },
+      { q: 'Give two reasons why his manager is happy.', a: 'He is punctual and hardworking.' },
+      { q: 'What does he do after work?', a: 'He takes English classes online.' },
+      { q: 'What is his goal?', a: 'He wants to be a project manager.' },
+    ],
+    drills: [
+      { title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', lines: true, items: [
+        { q: 'I am teacher.', a: 'I am a teacher.' },
+        { q: 'He want to be a doctor.', a: 'He wants to be a doctor.' },
+        { q: 'I\'m looking for job.', a: 'I\'m looking for a job.' },
+        { q: 'What do you want be?', a: 'What do you want to be?' },
+      ] },
+      { title: 'The job interview - مقابلة العمل', instr: 'أجب عن نفسك أو اخترع شخصية.', lines: true, items: [
+        { q: 'Manager: What do you do now?', a: 'I am a student.' },
+        { q: 'Manager: What languages can you speak?', a: 'I can speak Arabic and English.' },
+        { q: 'Manager: Why do you want this job?', a: 'I want to learn new things.' },
+        { q: 'Manager: Are you punctual?', a: 'Yes, I am.' },
+      ] },
+      { title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', lines: true, items: [
+        { q: 'أعمل في مصنع من الإثنين إلى الجمعة.', a: 'I work in a factory from Monday to Friday.' },
+        { q: 'عندي مقابلة عمل يوم الإثنين.', a: 'I have a job interview on Monday.' },
+      ] },
+    ],
     about: ['Where do you work or study?', 'What time do you start and finish?', 'What do you want to be?'],
   },
 
@@ -418,11 +520,31 @@ const GUIDES: Guide[] = [
       Salma: There's music, dancing and a big dinner.
       Nora: I can't wait. Thank you for the invitation!` },
     reading: { title: 'Eid in our house', body: "On the morning of Eid, everybody in our house gets up early. My father and my brothers wear white djellabas and go to the mosque. My mother and my sisters prepare the table: tea, sweets, msemmen and dates. When the men come back, we say 'Eid Mubarak!' to each other. Then we visit our grandparents, our aunts and our uncles. The children get money and presents. In the evening, the whole family has dinner together. It's my favourite day of the year!" },
-    tf: [['The family gets up late on Eid.', false], ['The men go to the mosque.', true], ['They visit their grandparents.', true], ['The children get books.', false]],
-    practice: { title: 'on, in or at?', cols: 2, items: [
-      { q: 'The party is ___ Saturday.', a: 'on' }, { q: 'My birthday is ___ June.', a: 'in' },
-      { q: 'The wedding starts ___ eight.', a: 'at' }, { q: 'We have dinner ___ the evening.', a: 'in' },
-    ] },
+    questions: [
+      { q: 'Who gets up early?', a: 'Everybody in the house.' },
+      { q: 'Where do the men go in the morning?', a: 'They go to the mosque.' },
+      { q: 'Who prepares the table?', a: 'The mother and the sisters.' },
+      { q: 'Name two relatives they visit.', a: 'Their grandparents and aunts.' },
+      { q: 'What makes it the writer\'s favourite day? Give your idea.', a: 'The whole family is together.' },
+    ],
+    drills: [
+      { title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', lines: true, items: [
+        { q: 'Would you like come to my party?', a: 'Would you like to come to my party?' },
+        { q: 'The wedding is in Saturday.', a: 'The wedding is on Saturday.' },
+        { q: 'It starts on eight.', a: 'It starts at eight.' },
+        { q: 'I\'d love.', a: 'I\'d love to.' },
+      ] },
+      { title: 'What do you say? - ماذا تقول؟', instr: 'اكتب العبارة المناسبة للموقف.', lines: true, items: [
+        { q: 'Your friend passes an exam.', a: 'Congratulations!' },
+        { q: 'It is the first day of Ramadan.', a: 'Ramadan Kareem!' },
+        { q: 'You can\'t go to a party.', a: 'Sorry, I can\'t.' },
+        { q: 'You want your neighbour at your party.', a: 'Would you like to come?' },
+      ] },
+      { title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', lines: true, items: [
+        { q: 'حفلة عيد ميلادي يوم الأحد في السادسة.', a: 'My birthday party is on Sunday at six.' },
+        { q: 'شكرًا على الدعوة، بكل سرور.', a: 'Thank you for the invitation, I\'d love to.' },
+      ] },
+    ],
     about: ['What is your favourite celebration?', 'What do you do on Eid?', 'When is your birthday?'],
   },
 ]
@@ -432,43 +554,77 @@ export const LEVEL1_MORE_LESSONS: Lesson[] = GUIDES.map(guideLesson)
 /** A review after every three lessons, as in level1-book-extra.ts (Reviews 1–4). */
 export const LEVEL1_MORE_REVIEWS: { after: number; lesson: Lesson }[] = [
   { after: 22, lesson: { n: 205, tag: 'Review 5', titleAr: 'مراجعة الدروس 20–22', titleEn: 'Review: lessons 20–22', blocks: [
-    { t: 'banner', title: 'Review 5 - مراجعة الدروس 20 – 22', icons: ['✅', '🏆'] },
-    { t: 'exercise', title: 'At the doctor - عند الطبيب', bank: ['headache', 'medicine', 'pharmacy', 'fever'], cols: 1, items: [
-      { q: 'My head hurts. I have a ___.', a: 'headache' }, { q: 'Take this ___ after meals.', a: 'medicine' },
-      { q: "It's 39 degrees! You have a ___.", a: 'fever' }, { q: 'I buy tablets at the ___.', a: 'pharmacy' },
+    { t: 'banner', title: 'Review 5 - مراجعة الدروس 20 – 22', icons: ['✅', '🧠'] },
+    { t: 'text', label: 'A bad day', plain: true, size: 14, body: 'Hi Mum! I\'m not at work today. I\'m lying on the sofa with a blanket. My head hurts and I\'m very hot: 39 degrees. My battery is at 5%, and my charger is at the office! Sami is going to the pharmacy now. He\'s also buying me some socks, because my feet are cold. Don\'t call, I want to sleep.' },
+    { t: 'exercise', title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
+      { q: 'Why isn\'t the writer at work?', a: 'Because the writer is sick.' },
+      { q: 'What is the matter? Name two things.', a: 'A headache and a fever.' },
+      { q: 'What problem does the phone have?', a: 'The battery is low.' },
+      { q: 'Where is Sami going?', a: 'He is going to the pharmacy.' },
+      { q: 'What should Mum not do?', a: 'She should not call.' },
     ] },
-    { t: 'exercise', title: 'How much is / are?', cols: 2, items: [
-      { q: 'How much ___ these trainers?', a: 'are' }, { q: 'How much ___ this bag?', a: 'is' },
-      { q: 'How much ___ the socks?', a: 'are' }, { q: 'How much ___ the djellaba?', a: 'is' },
+    { t: 'exercise', title: 'Give advice - انصح', instr: 'اكتب نصيحة بجملة أمر. أجوبة كثيرة صحيحة.', cols: 1, lines: true, items: [
+      { q: 'I have a cough.', a: 'Take some syrup.' },
+      { q: 'My eyes hurt.', a: 'Don\'t use your phone at night.' },
+      { q: 'These trousers are too small.', a: 'Try a bigger size.' },
     ] },
-    { t: 'exercise', title: "I'm …ing", cols: 1, items: [
-      { q: 'She ___ her mum. (call)', a: 'is calling' }, { q: 'We ___ a film. (watch)', a: 'are watching' },
-      { q: 'I ___ a message. (write)', a: 'am writing' }, { q: 'He ___ a photo. (send)', a: 'is sending' },
+    { t: 'pageBreak' },
+    { t: 'exercise', title: 'Right now - الآن', instr: 'غيّر الجملة إلى المضارع المستمر وأضف now في آخرها.', cols: 1, lines: true, items: [
+      { q: 'I work in a shop.', a: 'I am working in a shop now.' },
+      { q: 'She doesn\'t sleep.', a: 'She isn\'t sleeping now.' },
+      { q: 'Do you write a message?', a: 'Are you writing a message now?' },
+      { q: 'They sit in a café.', a: 'They are sitting in a café now.' },
     ] },
-    { t: 'exercise', title: 'Advice - نصائح', cols: 1, items: [
-      { q: 'You have a cold. ___ hot tea.', a: 'Drink', options: ['Drink', 'Drinks', 'Drinking'] },
-      { q: 'You have a toothache. ___ eat sweets!', a: "Don't", options: ["Don't", 'Not', 'No'] },
+    { t: 'exercise', title: 'Ask the question - اكتب السؤال', instr: 'اكتب السؤال المناسب لكل جواب.', cols: 1, lines: true, items: [
+      { q: 'It\'s 90 dirhams.', a: 'How much is it?' },
+      { q: 'I\'m medium.', a: 'What size are you?' },
+      { q: 'My stomach hurts.', a: 'Where does it hurt?' },
+      { q: 'I\'m charging my phone.', a: 'What are you doing?' },
     ] },
-    { t: 'bar', title: 'About you - عنك' },
-    { t: 'answers', items: ['What do you buy at the pharmacy?', 'How much is a T-shirt in your town?', 'What are you doing now?'] },
+    { t: 'exercise', title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
+      { q: 'هذا القميص كبير جدًا، هل عندكم مقاس أصغر؟', a: 'This shirt is too big. Do you have a smaller size?' },
+      { q: 'لا تشارك كلمة السر مع شخص غريب.', a: 'Don\'t share your password with a stranger.' },
+      { q: 'خذ هذا الدواء مرتين في اليوم.', a: 'Take this medicine twice a day.' },
+    ] },
+    { t: 'bar', title: 'Your turn - دورك' },
+    { t: 'answers', items: ['What do you do when you are sick?', 'What clothes are you wearing now?', 'How do you use your phone every day?'] },
   ] } },
   { after: 25, lesson: { n: 206, tag: 'Review 6', titleAr: 'مراجعة الدروس 23–25', titleEn: 'Review: lessons 23–25', blocks: [
-    { t: 'banner', title: 'Review 6 - مراجعة الدروس 23 – 25', icons: ['✅', '🏆'] },
-    { t: 'exercise', title: 'The weather - الطقس', bank: ['foggy', 'rainbow', 'forecast', 'degrees'], cols: 1, items: [
-      { q: "I can't see the road. It's ___.", a: 'foggy' }, { q: 'Look! A ___ after the rain!', a: 'rainbow' },
-      { q: 'Watch the weather ___ on TV.', a: 'forecast' }, { q: "It's 35 ___ in Marrakech.", a: 'degrees' },
+    { t: 'banner', title: 'Review 6 - مراجعة الدروس 23 – 25', icons: ['✅', '🧠'] },
+    { t: 'text', label: 'A message from Nadia', plain: true, size: 14, body: 'Dear Ines, I have good news! I\'m working in a hotel in Essaouira now. I start at seven and finish at three. It\'s windy here every afternoon, so I always take a jacket. My brother is getting married on Sunday, the 20th of August. Would you like to come? The party starts at nine. I know you work on Saturdays, but this is a Sunday! Love, Nadia' },
+    { t: 'exercise', title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
+      { q: 'Where does Nadia work?', a: 'She works in a hotel in Essaouira.' },
+      { q: 'How many hours does she work a day?', a: 'Eight hours.' },
+      { q: 'Why does she take a jacket?', a: 'Because it is windy.' },
+      { q: 'Who is getting married?', a: 'Her brother.' },
+      { q: 'Is Ines at work on the wedding day? Why?', a: 'No, because Ines works on Saturdays and the wedding is on a Sunday.' },
     ] },
-    { t: 'exercise', title: 'Work - العمل', bank: ['in', 'for', 'at', 'to be'], cols: 1, items: [
-      { q: 'My sister works ___ a hospital.', a: 'in' }, { q: 'I want ___ a teacher.', a: 'to be' },
-      { q: 'We finish work ___ six.', a: 'at' }, { q: 'He works ___ a big company.', a: 'for' },
+    { t: 'exercise', title: 'Reply to Nadia - ردّ على الدعوة', instr: 'أنت Ines. اكتب جملة لكل مهمة.', cols: 1, lines: true, items: [
+      { q: 'Say congratulations.', a: 'Congratulations to your brother!' },
+      { q: 'Accept the invitation.', a: 'I\'d love to come.' },
+      { q: 'Ask about the place.', a: 'Where is the party?' },
+      { q: 'Ask about clothes.', a: 'What can I wear?' },
     ] },
-    { t: 'exercise', title: 'Choose - اختر', cols: 1, items: [
-      { q: 'Take an umbrella. It ___ now.', a: 'is raining', options: ['is raining', 'rains', 'rain'] },
-      { q: 'A good worker is ___. He is never late.', a: 'punctual', options: ['punctual', 'tired', 'expensive'] },
-      { q: 'Would you like ___ to my party?', a: 'to come', options: ['to come', 'come', 'coming'] },
-      { q: "It's your birthday! ___", a: 'Happy birthday!', options: ['Happy birthday!', 'Eid Mubarak!', 'Get well soon!'] },
+    { t: 'pageBreak' },
+    { t: 'exercise', title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', cols: 1, lines: true, items: [
+      { q: 'It raining now.', a: 'It is raining now.' },
+      { q: 'I want be a pilot.', a: 'I want to be a pilot.' },
+      { q: 'He work for a big company.', a: 'He works for a big company.' },
+      { q: 'Would you like come?', a: 'Would you like to come?' },
+      { q: 'My birthday is in the 3rd of May.', a: 'My birthday is on the 3rd of May.' },
     ] },
-    { t: 'bar', title: 'About you - عنك' },
-    { t: 'answers', items: ["What's the weather like in your city in winter?", 'What is your dream job?', 'How do you celebrate your birthday?'] },
+    { t: 'exercise', title: 'Ask the question - اكتب السؤال', instr: 'اكتب السؤال المناسب لكل جواب.', cols: 1, lines: true, items: [
+      { q: 'It\'s cloudy and cold.', a: 'What\'s the weather like?' },
+      { q: 'I\'m a receptionist.', a: 'What do you do?' },
+      { q: 'It starts at nine.', a: 'What time does it start?' },
+      { q: 'I want to be a nurse.', a: 'What do you want to be?' },
+    ] },
+    { t: 'exercise', title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
+      { q: 'الجو ممطر، خذ مظلّتك.', a: 'It\'s raining. Take your umbrella.' },
+      { q: 'أبحث عن عمل في فندق.', a: 'I\'m looking for a job in a hotel.' },
+      { q: 'آسف، لا أستطيع المجيء لأنني أعمل.', a: 'Sorry, I can\'t come because I\'m working.' },
+    ] },
+    { t: 'bar', title: 'Your turn - دورك' },
+    { t: 'answers', items: ['What\'s the weather like in your city in winter?', 'What is your dream job? Why?', 'Invite a friend to a party: write what you say.'] },
   ] } },
 ]

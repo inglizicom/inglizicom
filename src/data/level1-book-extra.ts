@@ -59,13 +59,27 @@ export const LEVEL1_STARTER: Lesson[] = [
       'I am a man. - أنا رجل.', 'I have a cat. - عندي قط.', 'I have a red pen. - عندي قلم أحمر.', 'My cat is big. - قطّي كبير.',
       'You have a dog. - عندك كلب.', 'Your bag is on the bed. - حقيبتك فوق السرير.', 'I can hop. - أستطيع القفز.', 'I sit in the sun. - أجلس في الشمس.',
     ] },
-    { t: 'exercise', title: 'Read and match - اقرأ واربط', instr: 'اكتب الحرف المناسب.', lettered: true, bank: ['🐱', '☀️', '🛏️', '🐷', '🚌', '🦊'], cols: 2, items: [
-      { q: 'pig → ___', a: 'd' }, { q: 'sun → ___', a: 'b' }, { q: 'fox → ___', a: 'f' },
-      { q: 'cat → ___', a: 'a' }, { q: 'bus → ___', a: 'e' }, { q: 'bed → ___', a: 'c' },
+    { t: 'pageBreak' },
+    { t: 'banner', title: 'Practice - تمرّن دون النظر إلى الدرس', icons: ['✍️', '🧠'] },
+    { t: 'exercise', title: 'Odd sound out - الدخيل', instr: 'ثلاث كلمات لها نفس الصوت في الوسط. اكتب الكلمة المختلفة.', cols: 2, lines: true, items: [
+      { q: 'bad · map · leg · jam', a: 'leg' },
+      { q: 'net · red · lip · bed', a: 'lip' },
+      { q: 'pot · fox · log · mud', a: 'mud' },
+      { q: 'sit · bun · lid · pin', a: 'bun' },
     ] },
-    { t: 'exercise', title: 'Find the missing letter - الحرف الناقص', cols: 2, items: [
-      { q: 'c _ t  🐱', a: 'a' }, { q: 'd _ g  🐶', a: 'o' }, { q: 'p _ n  🖊️', a: 'e' }, { q: 's _ n  ☀️', a: 'u' },
-      { q: 'p _ g  🐷', a: 'i' }, { q: 'b _ x  📦', a: 'o' }, { q: 'h _ n  🐔', a: 'e' }, { q: 'c _ p  ☕', a: 'u' },
+    { t: 'exercise', title: 'Change one letter - غيّر حرفًا واحدًا', instr: 'غيّر حرفًا واحدًا لتحصل على كلمة جديدة بالمعنى المطلوب.', cols: 2, lines: true, items: [
+      { q: 'cat → (قبعة)', a: 'hat' },
+      { q: 'pen → (دجاجة)', a: 'hen' },
+      { q: 'bag → (حشرة)', a: 'bug' },
+      { q: 'dog → (حطبة)', a: 'log' },
+      { q: 'sun → (يجري)', a: 'run' },
+      { q: 'bed → (أحمر)', a: 'red' },
+    ] },
+    { t: 'exercise', title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
+      { q: 'عندي كلب كبير.', a: 'I have a big dog.' },
+      { q: 'قلمي في الحقيبة.', a: 'My pen is in the bag.' },
+      { q: 'أنت رجل.', a: 'You are a man.' },
+      { q: 'عندك قط أحمر.', a: 'You have a red cat.' },
     ] },
   ] },
 
@@ -114,13 +128,34 @@ export const LEVEL1_STARTER: Lesson[] = [
       'I have a frog. - عندي ضفدع.', 'I drink milk. - أشرب الحليب.', 'My hand is on the desk. - يدي فوق المكتب.', 'I like my bike. - أحب درّاجتي.',
       'You have a big cake. - عندك كعكة كبيرة.', 'Your home is nice. - بيتك جميل.', 'I am a teacher. - أنا أستاذ.', 'My ship is in the sea. - سفينتي في البحر.',
     ] },
-    { t: 'exercise', title: 'Read and write - اقرأ واكتب الكلمة', cols: 2, items: [
-      { q: 'fr + og = ___  🐸', a: 'frog' }, { q: 'ha + nd = ___  ✋', a: 'hand' }, { q: 'sh + ip = ___  🚢', a: 'ship' },
-      { q: 'du + ck = ___  🦆', a: 'duck' }, { q: 'ca + ke = ___  🎂', a: 'cake' }, { q: 'bi + ke = ___  🚲', a: 'bike' },
+    { t: 'pageBreak' },
+    { t: 'banner', title: 'Practice - تمرّن دون النظر إلى الدرس', icons: ['✍️', '🧠'] },
+    { t: 'exercise', title: 'Which sound is missing? - ما الصوت الناقص؟', instr: 'أكمل بـ sh أو ch أو th أو ck.', cols: 2, items: [
+      { q: '___op (متجر)', a: 'sh' },
+      { q: 'lun___ (غداء)', a: 'ch' },
+      { q: 'clo___ (ساعة)', a: 'ck' },
+      { q: 'tee___ (أسنان)', a: 'th' },
+      { q: 'bru___ (فرشاة)', a: 'sh' },
+      { q: '___air (كرسي)', a: 'ch' },
     ] },
-    { t: 'exercise', title: 'How many syllables? - كم مقطعًا؟', cols: 2, items: [
-      { q: 'banana', a: '3' }, { q: 'pen', a: '1' }, { q: 'window', a: '2' }, { q: 'computer', a: '3' },
-      { q: 'doctor', a: '2' }, { q: 'milk', a: '1' },
+    { t: 'exercise', title: 'Add the magic e - أضف e', instr: 'أضف e، اكتب الكلمة الجديدة ثم اقرأها بصوت عالٍ.', cols: 2, items: [
+      { q: 'plan → ___', a: 'plane' },
+      { q: 'rid → ___', a: 'ride' },
+      { q: 'not → ___', a: 'note' },
+      { q: 'tap → ___', a: 'tape' },
+      { q: 'pin → ___', a: 'pine' },
+      { q: 'cap → ___', a: 'cape' },
+    ] },
+    { t: 'exercise', title: 'Split the word - قسّم إلى مقاطع', instr: 'اكتب المقاطع مفصولة بخط، ثم عددها.', cols: 2, lines: true, items: [
+      { q: 'sandwich', a: 'sand - wich (2)' },
+      { q: 'umbrella', a: 'um - brel - la (3)' },
+      { q: 'market', a: 'mar - ket (2)' },
+      { q: 'tomato', a: 'to - ma - to (3)' },
+    ] },
+    { t: 'exercise', title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
+      { q: 'عندي دراجة وكعكة.', a: 'I have a bike and a cake.' },
+      { q: 'أشرب الحليب في بيتي.', a: 'I drink milk in my home.' },
+      { q: 'سمكتك كبيرة.', a: 'Your fish is big.' },
     ] },
   ] },
 
@@ -149,11 +184,27 @@ export const LEVEL1_STARTER: Lesson[] = [
       'I study English on Tuesday. - أدرس الإنجليزية يوم الثلاثاء.', 'I go to the hammam on Friday. - أذهب إلى الحمّام يوم الجمعة.',
       'I rest on the weekend. - أرتاح في نهاية الأسبوع.', 'I work from Monday to Friday. - أعمل من الإثنين إلى الجمعة.',
     ] },
-    { t: 'exercise', title: 'Complete the week - أكمل الأسبوع', cols: 2, items: [
-      { q: 'Monday → ___', a: 'Tuesday' }, { q: 'Wednesday → ___', a: 'Thursday' }, { q: 'Friday → ___', a: 'Saturday' },
-      { q: 'Saturday → ___', a: 'Sunday' }, { q: 'Sunday → ___', a: 'Monday' }, { q: 'Tuesday → ___', a: 'Wednesday' },
-    ] },
     { t: 'answers', items: ['What day is it today?', "What's your favourite day?", 'What do you do on Sunday?'] },
+    { t: 'pageBreak' },
+    { t: 'banner', title: 'Practice - تمرّن دون النظر إلى الدرس', icons: ['✍️', '🧠'] },
+    { t: 'exercise', title: 'Think about the days - فكّر', instr: 'أغلق الصفحات السابقة، ثم أجب.', cols: 1, items: [
+      { q: 'Today is Tuesday. Tomorrow is ___.', a: 'Wednesday' },
+      { q: 'Yesterday was Friday. Today is ___.', a: 'Saturday' },
+      { q: 'Tomorrow is Monday. Yesterday was ___.', a: 'Saturday' },
+      { q: 'Two days after Thursday is ___.', a: 'Saturday' },
+      { q: 'Two days before Wednesday is ___.', a: 'Monday' },
+    ] },
+    { t: 'exercise', title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', cols: 1, lines: true, items: [
+      { q: 'I go to the gym in monday.', a: 'I go to the gym on Monday.' },
+      { q: 'What day it is today?', a: 'What day is it today?' },
+      { q: 'My favourite day is the friday.', a: 'My favourite day is Friday.' },
+      { q: 'I work from Monday at Friday.', a: 'I work from Monday to Friday.' },
+    ] },
+    { t: 'exercise', title: 'Your week - أسبوعك', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
+      { q: 'أدرس يوم الأربعاء ويوم الخميس.', a: 'I study on Wednesday and Thursday.' },
+      { q: 'لا أعمل يوم الأحد.', a: 'I don\'t work on Sunday.' },
+      { q: 'هل تعمل يوم السبت؟', a: 'Do you work on Saturday?' },
+    ] },
   ] },
 
   /* S4 · The months */
@@ -178,11 +229,30 @@ export const LEVEL1_STARTER: Lesson[] = [
       'I travel in August. - أسافر في غشت.', 'My exams are in June. - امتحاناتي في يونيو.',
       'I am very busy in December. - أنا مشغول جدًا في دجنبر.', 'I love April. - أحب شهر أبريل.',
     ] },
-    { t: 'exercise', title: 'Which month comes next? - ما الشهر التالي؟', cols: 2, items: [
-      { q: 'January → ___', a: 'February' }, { q: 'March → ___', a: 'April' }, { q: 'June → ___', a: 'July' },
-      { q: 'August → ___', a: 'September' }, { q: 'October → ___', a: 'November' }, { q: 'December → ___', a: 'January' },
-    ] },
     { t: 'answers', items: ['When is your birthday?', "What's your favourite month?"] },
+    { t: 'pageBreak' },
+    { t: 'banner', title: 'Practice - تمرّن دون النظر إلى الدرس', icons: ['✍️', '🧠'] },
+    { t: 'exercise', title: 'Which month? - أيّ شهر؟', instr: 'أغلق الصفحات السابقة، ثم أجب.', cols: 1, items: [
+      { q: 'It is two months after March: ___', a: 'May' },
+      { q: 'It is just before October: ___', a: 'September' },
+      { q: 'It is usually the shortest month: ___', a: 'February' },
+      { q: 'It is the seventh month: ___', a: 'July' },
+      { q: 'It is two months before January: ___', a: 'November' },
+    ] },
+    { t: 'exercise', title: 'Ask the question - اكتب السؤال', instr: 'اكتب السؤال المناسب لكل جواب.', cols: 1, lines: true, items: [
+      { q: 'My birthday is in April.', a: 'When is your birthday?' },
+      { q: 'My favourite month is July.', a: 'What\'s your favourite month?' },
+      { q: 'Yes, it is. My birthday is in January.', a: 'Is your birthday in winter?' },
+    ] },
+    { t: 'exercise', title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', cols: 1, lines: true, items: [
+      { q: 'My birthday is on june.', a: 'My birthday is in June.' },
+      { q: 'I start school at September.', a: 'I start school in September.' },
+      { q: 'When your birthday is?', a: 'When is your birthday?' },
+    ] },
+    { t: 'exercise', title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
+      { q: 'أسافر في شهر يوليوز.', a: 'I travel in July.' },
+      { q: 'أنا مشغول جدًا في يونيو.', a: 'I am very busy in June.' },
+    ] },
   ] },
 
   /* S5 · The seasons and the weather */
@@ -210,9 +280,24 @@ export const LEVEL1_STARTER: Lesson[] = [
       'I swim in summer. - أسبح في الصيف.', 'I wear a coat in winter. - ألبس معطفًا في الشتاء.',
       'I love spring. - أحب الربيع.', 'It is rainy in autumn. - الجو ممطر في الخريف.',
     ] },
-    { t: 'exercise', title: 'Which season? - أيّ فصل؟', cols: 2, items: [
-      { q: 'August → ___', a: 'summer' }, { q: 'January → ___', a: 'winter' }, { q: 'April → ___', a: 'spring' },
-      { q: 'October → ___', a: 'autumn' }, { q: 'December → ___', a: 'winter' }, { q: 'June → ___', a: 'summer' },
+    { t: 'pageBreak' },
+    { t: 'banner', title: 'Practice - تمرّن دون النظر إلى الدرس', icons: ['✍️', '🧠'] },
+    { t: 'exercise', title: 'What is the weather like? - كيف الطقس؟', instr: 'اقرأ الموقف واكتب جملة أولها It\'s', cols: 1, lines: true, items: [
+      { q: 'You take an umbrella.', a: 'It\'s rainy.' },
+      { q: 'You wear a coat and gloves.', a: 'It\'s cold.' },
+      { q: 'Your hat flies away.', a: 'It\'s windy.' },
+      { q: 'You see no sun and no blue sky.', a: 'It\'s cloudy.' },
+      { q: 'Everything is white outside.', a: 'It\'s snowy.' },
+    ] },
+    { t: 'exercise', title: 'Ask the question - اكتب السؤال', instr: 'اكتب السؤال المناسب لكل جواب.', cols: 1, lines: true, items: [
+      { q: 'My favourite season is autumn.', a: 'What\'s your favourite season?' },
+      { q: 'It\'s warm and sunny.', a: 'What\'s the weather like?' },
+      { q: 'No, I don\'t. It is too cold.', a: 'Do you like winter?' },
+    ] },
+    { t: 'exercise', title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
+      { q: 'أحب الصيف لأنني أسبح.', a: 'I like summer because I swim.' },
+      { q: 'لا أحب الشتاء لأن الجو بارد.', a: 'I don\'t like winter because it is cold.' },
+      { q: 'الجو دافئ في الربيع.', a: 'It is warm in spring.' },
     ] },
   ] },
 
@@ -235,11 +320,31 @@ export const LEVEL1_STARTER: Lesson[] = [
       'I have a red pen. - عندي قلم أحمر.', 'My phone is black. - هاتفي أسود.', 'I like green tea. - أحب الشاي الأخضر.', 'My eyes are brown. - عيناي بنّيتان.',
       'Your shirt is blue. - قميصك أزرق.', 'Your house is white. - بيتك أبيض.',
     ] },
-    { t: 'exercise', title: 'What colour? - أيّ لون؟', cols: 2, items: [
-      { q: 'the sun ☀️ → ___', a: 'yellow' }, { q: 'the sky ☁️ → ___', a: 'blue' }, { q: 'a banana 🍌 → ___', a: 'yellow' },
-      { q: 'grass 🌱 → ___', a: 'green' }, { q: 'milk 🥛 → ___', a: 'white' }, { q: 'an orange 🍊 → ___', a: 'orange' },
-    ] },
     { t: 'answers', items: ["What's your favourite colour?", 'What colour is your phone?'] },
+    { t: 'pageBreak' },
+    { t: 'banner', title: 'Practice - تمرّن دون النظر إلى الدرس', icons: ['✍️', '🧠'] },
+    { t: 'exercise', title: 'Mix the colours - امزج الألوان', instr: 'أغلق الصفحات السابقة، ثم أجب.', cols: 2, items: [
+      { q: 'blue + yellow = ___', a: 'green' },
+      { q: 'red + white = ___', a: 'pink' },
+      { q: 'red + yellow = ___', a: 'orange' },
+      { q: 'black + white = ___', a: 'grey' },
+      { q: 'red + blue = ___', a: 'purple' },
+    ] },
+    { t: 'exercise', title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', cols: 1, lines: true, items: [
+      { q: 'I have a car red.', a: 'I have a red car.' },
+      { q: 'What colour your bag is?', a: 'What colour is your bag?' },
+      { q: 'My eyes is brown.', a: 'My eyes are brown.' },
+      { q: 'It is a orange bag.', a: 'It is an orange bag.' },
+    ] },
+    { t: 'exercise', title: 'Ask the question - اكتب السؤال', instr: 'اكتب السؤال المناسب لكل جواب.', cols: 1, lines: true, items: [
+      { q: 'My phone is black.', a: 'What colour is your phone?' },
+      { q: 'My favourite colour is green.', a: 'What\'s your favourite colour?' },
+      { q: 'No, it isn\'t. It\'s grey.', a: 'Is your car white?' },
+    ] },
+    { t: 'exercise', title: 'Describe - صف', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
+      { q: 'عندي قميص أزرق غامق.', a: 'I have a dark blue shirt.' },
+      { q: 'بيتك أبيض وكبير.', a: 'Your house is white and big.' },
+    ] },
   ] },
 
   /* S7 · The five senses */
@@ -263,9 +368,27 @@ export const LEVEL1_STARTER: Lesson[] = [
       ['What do you see?', 'I see a big tree.', 'ماذا ترى؟', 'أرى شجرة كبيرة.'],
       ['What do you hear?', 'I hear music.', 'ماذا تسمع؟', 'أسمع موسيقى.'],
     ] },
-    { t: 'exercise', title: 'Which sense? - أيّ حاسة؟', cols: 2, items: [
-      { q: 'music 🎵 → I ___', a: 'hear' }, { q: 'a flower 🌹 → I ___', a: 'smell' }, { q: 'a film 🎬 → I ___', a: 'see' },
-      { q: 'chocolate 🍫 → I ___', a: 'taste' }, { q: 'my cat 🐱 → I ___', a: 'touch' }, { q: 'the sea 🌊 → I ___', a: 'see' },
+    { t: 'pageBreak' },
+    { t: 'banner', title: 'Practice - تمرّن دون النظر إلى الدرس', icons: ['✍️', '🧠'] },
+    { t: 'exercise', title: 'Which sense? - أيّ حاسة؟', instr: 'اكتب جملة كاملة أولها I can', cols: 1, lines: true, items: [
+      { q: 'You are in a bakery with your eyes closed.', a: 'I can smell the bread.' },
+      { q: 'The radio is on in the next room.', a: 'I can hear the radio.' },
+      { q: 'You put sugar in your mouth.', a: 'I can taste the sugar.' },
+      { q: 'Someone turns on the light.', a: 'I can see.' },
+    ] },
+    { t: 'exercise', title: 'The opposite - العكس', instr: 'اكتب الجملة بعكس الصفة.', cols: 1, lines: true, items: [
+      { q: 'My tea is hot.', a: 'My tea is cold.' },
+      { q: 'The music is loud.', a: 'The music is quiet.' },
+      { q: 'The bed is soft.', a: 'The bed is hard.' },
+      { q: 'Your bag is big.', a: 'Your bag is small.' },
+    ] },
+    { t: 'exercise', title: 'Ask the question - اكتب السؤال', instr: 'اكتب السؤال المناسب لكل جواب.', cols: 1, lines: true, items: [
+      { q: 'I see two birds.', a: 'What do you see?' },
+      { q: 'I hear a baby.', a: 'What do you hear?' },
+    ] },
+    { t: 'exercise', title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
+      { q: 'أشمّ رائحة القهوة بأنفي.', a: 'I smell coffee with my nose.' },
+      { q: 'هذه الكعكة مالحة.', a: 'This cake is salty.' },
     ] },
   ] },
 
@@ -290,9 +413,25 @@ export const LEVEL1_STARTER: Lesson[] = [
       'Touch your nose! - المس أنفك!', 'Raise your hand! - ارفع يدك!', 'Close your eyes! - أغمض عينيك!', 'Open your mouth! - افتح فمك!',
     ] },
     { t: 'callout', text: 'لعبة Simon says: الأستاذ يقول "Simon says: touch your nose!" فتلمس أنفك. إذا لم يقل "Simon says" لا تتحرك!' },
-    { t: 'exercise', title: 'Two of them - اكتب الجمع', cols: 2, items: [
-      { q: 'one eye → two ___', a: 'eyes' }, { q: 'one hand → two ___', a: 'hands' }, { q: 'one foot → two ___', a: 'feet' },
-      { q: 'one ear → two ___', a: 'ears' }, { q: 'one leg → two ___', a: 'legs' }, { q: 'one tooth → many ___', a: 'teeth' },
+    { t: 'pageBreak' },
+    { t: 'banner', title: 'Practice - تمرّن دون النظر إلى الدرس', icons: ['✍️', '🧠'] },
+    { t: 'exercise', title: 'Which part of the body? - أيّ عضو؟', instr: 'أغلق الصفحات السابقة، ثم أجب.', cols: 2, lines: true, items: [
+      { q: 'You wear a hat on it.', a: 'head' },
+      { q: 'You wear shoes on them.', a: 'feet' },
+      { q: 'You wear a ring on it.', a: 'finger' },
+      { q: 'The dentist looks at them.', a: 'teeth' },
+      { q: 'You carry a school bag on it.', a: 'back' },
+    ] },
+    { t: 'exercise', title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', cols: 1, lines: true, items: [
+      { q: 'I have two foots.', a: 'I have two feet.' },
+      { q: 'My hair are black.', a: 'My hair is black.' },
+      { q: 'I have ten finger.', a: 'I have ten fingers.' },
+      { q: 'I brush my tooths.', a: 'I brush my teeth.' },
+    ] },
+    { t: 'exercise', title: 'Give the order - أعطِ الأمر', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
+      { q: 'أغلق فمك!', a: 'Close your mouth!' },
+      { q: 'ارفع ذراعيك!', a: 'Raise your arms!' },
+      { q: 'المس أذنك!', a: 'Touch your ear!' },
     ] },
   ] },
 ]
@@ -301,111 +440,193 @@ export const LEVEL1_STARTER: Lesson[] = [
 
 /** After the Starter: reading, days, months, seasons, colours, senses, body. */
 export const STARTER_REVIEW: Lesson = { n: 109, tag: 'Starter Review', titleAr: 'مراجعة البداية', titleEn: 'Starter review', blocks: [
-  { t: 'banner', title: 'Starter Review - مراجعة', icons: ['✅', '🔁'] },
-  { t: 'exercise', title: 'Read and write the word - اقرأ واكتب', cols: 2, items: [
-    { q: 'd – o – g = ___', a: 'dog' }, { q: 'fr – og = ___', a: 'frog' }, { q: 'sh – ip = ___', a: 'ship' }, { q: 'c – a – ke = ___', a: 'cake' },
-    { q: 's – u – n = ___', a: 'sun' }, { q: 'mi – lk = ___', a: 'milk' },
+  { t: 'banner', title: 'Starter Review - مراجعة البداية', icons: ['✅', '🧠'] },
+  { t: 'text', label: 'Meet Rim', plain: true, size: 14, body: 'My name is Rim. Today is Friday and I am very happy, because tomorrow I don\'t work. It is April. The sun is warm and the trees are green. I sit in my garden with my black cat. I can smell the flowers and hear the birds. My birthday is next month!' },
+  { t: 'exercise', title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
+    { q: 'What day is tomorrow?', a: 'Tomorrow is Saturday.' },
+    { q: 'What season is it?', a: 'It is spring.' },
+    { q: 'In which month is Rim\'s birthday?', a: 'Rim\'s birthday is in May.' },
+    { q: 'What colour is the cat?', a: 'The cat is black.' },
+    { q: 'Which two senses are in the text?', a: 'Smell and hearing.' },
   ] },
-  { t: 'exercise', title: 'Days and months - الأيام والشهور', cols: 2, items: [
-    { q: 'The day after Friday: ___', a: 'Saturday' }, { q: 'The day before Monday: ___', a: 'Sunday' },
-    { q: 'The month after April: ___', a: 'May' }, { q: 'The month before September: ___', a: 'August' },
-    { q: 'The first month: ___', a: 'January' }, { q: 'The last month: ___', a: 'December' },
+  { t: 'exercise', title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', cols: 1, lines: true, items: [
+    { q: 'I have a bag blue.', a: 'I have a blue bag.' },
+    { q: 'My birthday is on march.', a: 'My birthday is in March.' },
+    { q: 'I see with my ear.', a: 'I see with my eyes.' },
+    { q: 'I rest in sunday.', a: 'I rest on Sunday.' },
   ] },
-  { t: 'exercise', title: 'Seasons and colours - الفصول والألوان', cols: 2, items: [
-    { q: 'It is hot in ___.', a: 'summer' }, { q: 'It is cold in ___.', a: 'winter' }, { q: 'Flowers are in ___.', a: 'spring' },
-    { q: 'The sky is ___.', a: 'blue' }, { q: 'Grass is ___.', a: 'green' }, { q: 'Snow is ___.', a: 'white' },
+  { t: 'pageBreak' },
+  { t: 'exercise', title: 'Put the words in order - رتّب', instr: 'رتّب الكلمات لتكوّن جملة صحيحة.', cols: 1, lines: true, items: [
+    { q: 'is / favourite / your / what / season / ?', a: 'What is your favourite season?' },
+    { q: 'a / I / big / have / dog', a: 'I have a big dog.' },
+    { q: 'in / is / it / winter / cold', a: 'It is cold in winter.' },
+    { q: 'on / do / you / Saturday / work / ?', a: 'Do you work on Saturday?' },
   ] },
-  { t: 'exercise', title: 'The senses and the body - الحواس والجسم', cols: 2, items: [
-    { q: 'I hear with my ___.', a: 'ears' }, { q: 'I see with my ___.', a: 'eyes' }, { q: 'I smell with my ___.', a: 'nose' },
-    { q: 'I touch with my ___.', a: 'hands' }, { q: 'one foot → two ___', a: 'feet' }, { q: 'I taste with my ___.', a: 'tongue' },
+  { t: 'exercise', title: 'Complete the conversation - أكمل المحادثة', instr: 'أكمل المحادثة بكلمة من عندك. لا توجد قائمة كلمات.', cols: 1, items: [
+    { q: 'A: ___ day is it today? — B: It\'s Thursday.', a: 'What' },
+    { q: 'A: ___ is your birthday? — B: In August.', a: 'When' },
+    { q: 'A: ___ colour is your bag? — B: It\'s brown.', a: 'What' },
+    { q: 'A: Do you like summer? — B: Yes, I ___.', a: 'do' },
+    { q: 'A: Is your car red? — B: No, it ___.', a: 'isn\'t' },
   ] },
-  { t: 'bar', title: 'About you - عنك' },
-  { t: 'answers', items: ["What's your favourite day?", 'When is your birthday?', "What's your favourite season?", "What's your favourite colour?"] },
+  { t: 'exercise', title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
+    { q: 'عيد ميلادي في دجنبر.', a: 'My birthday is in December.' },
+    { q: 'لوني المفضل هو الأخضر.', a: 'My favourite colour is green.' },
+    { q: 'عندي عينان بنيتان وشعر أسود.', a: 'I have brown eyes and black hair.' },
+  ] },
+  { t: 'bar', title: 'Your turn - دورك' },
+  { t: 'answers', items: ['What\'s your favourite day? Why?', 'Describe the weather today.', 'Describe your face and hair.'] },
 ] }
 
 /** Reviews inside the nineteen lessons: `after` = the lesson they follow. */
 export const LEVEL1_REVIEWS: { after: number; lesson: Lesson }[] = [
   { after: 9, lesson: { n: 201, tag: 'Review 1', titleAr: 'مراجعة الدروس 7–9', titleEn: 'Review: lessons 7–9', blocks: [
-    { t: 'banner', title: 'Review 1 - مراجعة الدروس 7 – 9', icons: ['✅', '🔁'] },
-    { t: 'exercise', title: 'I → He / She - أضف s أو es', cols: 2, items: [
-      { q: 'I work. → She ___.', a: 'works' }, { q: 'I watch TV. → He ___ TV.', a: 'watches' }, { q: 'I go home. → She ___ home.', a: 'goes' },
-      { q: 'I study. → He ___.', a: 'studies' }, { q: 'I have lunch. → She ___ lunch.', a: 'has' }, { q: 'I wash my face. → He ___ his face.', a: 'washes' },
+    { t: 'banner', title: 'Review 1 - مراجعة الدروس 7 – 9', icons: ['✅', '🧠'] },
+    { t: 'text', label: 'Omar\'s morning', plain: true, size: 14, body: 'Omar is a nurse. He gets up at six o\'clock. He washes his face, has breakfast and goes to the hospital by bus. In his bag, he has a notebook, two pens and an apple. He doesn\'t drink coffee, but he drinks a lot of water. He is tired in the evening because he works a lot, but he likes his job.' },
+    { t: 'exercise', title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
+      { q: 'What is Omar\'s job?', a: 'He is a nurse.' },
+      { q: 'How does he go to work?', a: 'He goes by bus.' },
+      { q: 'What does he have in his bag?', a: 'He has a notebook, two pens and an apple.' },
+      { q: 'Does he drink coffee?', a: 'No, he doesn\'t.' },
+      { q: 'Why is he tired in the evening?', a: 'Because he works a lot.' },
     ] },
-    { t: 'exercise', title: 'Classroom words: a or an? - a أم an؟', cols: 2, items: [
-      { q: '___ pen', a: 'a' }, { q: '___ eraser', a: 'an' }, { q: '___ notebook', a: 'a' },
-      { q: '___ exam', a: 'an' }, { q: '___ ruler', a: 'a' }, { q: '___ English book', a: 'an' },
+    { t: 'exercise', title: 'You are Omar - تكلّم مكانه', instr: 'أعد كتابة الجملة بالضمير I مكان He', cols: 1, lines: true, items: [
+      { q: 'He gets up at six.', a: 'I get up at six.' },
+      { q: 'He washes his face.', a: 'I wash my face.' },
+      { q: 'He is a nurse.', a: 'I am a nurse.' },
+      { q: 'He has a notebook in his bag.', a: 'I have a notebook in my bag.' },
     ] },
-    { t: 'exercise', title: 'am / is / are - have / has', cols: 2, items: [
-      { q: 'I ___ a student.', a: 'am' }, { q: 'You ___ my friend.', a: 'are' }, { q: 'She ___ a doctor.', a: 'is' },
-      { q: 'I ___ two brothers.', a: 'have' }, { q: 'He ___ a car.', a: 'has' }, { q: 'We ___ Moroccan.', a: 'are' },
+    { t: 'pageBreak' },
+    { t: 'exercise', title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', cols: 1, lines: true, items: [
+      { q: 'She go to school every day.', a: 'She goes to school every day.' },
+      { q: 'I am have two brothers.', a: 'I have two brothers.' },
+      { q: 'He is a engineer.', a: 'He is an engineer.' },
+      { q: 'My sister study English.', a: 'My sister studies English.' },
+      { q: 'We doesn\'t work on Sunday.', a: 'We don\'t work on Sunday.' },
     ] },
-    { t: 'exercise', title: 'Small words - and / but / or / because', bank: ['and', 'but', 'or', 'because'], cols: 1, items: [
-      { q: 'I drink tea ___ I eat bread.', a: 'and' }, { q: 'I am tired ___ I work a lot.', a: 'because' },
-      { q: 'Do you want tea ___ coffee?', a: 'or' }, { q: 'I am happy, ___ I am tired.', a: 'but' },
+    { t: 'exercise', title: 'Join the two sentences - اربط الجملتين', instr: 'استعمل and أو but أو or أو because، واختر بنفسك.', cols: 1, lines: true, items: [
+      { q: 'I like tea. I don\'t like coffee.', a: 'I like tea, but I don\'t like coffee.' },
+      { q: 'I am happy. It is Friday.', a: 'I am happy because it is Friday.' },
+      { q: 'I have a pen. I have a ruler.', a: 'I have a pen and a ruler.' },
+      { q: 'Do you walk? Do you take the bus?', a: 'Do you walk or take the bus?' },
     ] },
-    { t: 'bar', title: 'About you - عنك' },
-    { t: 'answers', items: ['What time do you get up?', "What's in your school bag?", 'Do you have a car?'] },
+    { t: 'exercise', title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
+      { q: 'أستيقظ في السابعة ثم أغسل وجهي.', a: 'I get up at seven, then I wash my face.' },
+      { q: 'أمي تطبخ وأبي يقرأ.', a: 'My mother cooks and my father reads.' },
+      { q: 'عندي ممحاة ولكن ليس عندي قلم.', a: 'I have an eraser, but I don\'t have a pen.' },
+    ] },
+    { t: 'bar', title: 'Your turn - دورك' },
+    { t: 'answers', items: ['What time do you get up?', 'What\'s in your school bag?', 'What does your best friend do every day?'] },
   ] } },
   { after: 12, lesson: { n: 202, tag: 'Review 2', titleAr: 'مراجعة الدروس 10–12', titleEn: 'Review: lessons 10–12', blocks: [
-    { t: 'banner', title: 'Review 2 - مراجعة الدروس 10 – 12', icons: ['✅', '🔁'] },
-    { t: 'exercise', title: 'My house - بيتي', bank: ['kitchen', 'bedroom', 'bathroom', 'living room'], cols: 1, items: [
-      { q: 'I sleep in my ___.', a: 'bedroom' }, { q: 'I cook in the ___.', a: 'kitchen' },
-      { q: 'I take a shower in the ___.', a: 'bathroom' }, { q: 'I watch TV in the ___.', a: 'living room' },
+    { t: 'banner', title: 'Review 2 - مراجعة الدروس 10 – 12', icons: ['✅', '🧠'] },
+    { t: 'text', label: 'Salma\'s flat', plain: true, size: 14, body: 'Salma lives in a small flat. There is one bedroom, a kitchen and a bathroom. The sofa is between the window and the door. Her cat usually sleeps under the table. Salma always gets up at quarter to seven. She never has breakfast in the kitchen: she sits next to the window and looks at the street.' },
+    { t: 'exercise', title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
+      { q: 'How many bedrooms are there?', a: 'There is one bedroom.' },
+      { q: 'Where is the sofa?', a: 'It is between the window and the door.' },
+      { q: 'Where does the cat usually sleep?', a: 'It sleeps under the table.' },
+      { q: 'Write Salma\'s wake-up time in numbers.', a: '6:45' },
+      { q: 'Where does Salma have breakfast?', a: 'Next to the window.' },
     ] },
-    { t: 'exercise', title: 'Prepositions - حروف الجر', bank: ['on', 'under', 'next to', 'between'], cols: 1, items: [
-      { q: 'My phone is ___ the table. (فوق)', a: 'on' }, { q: 'My cat is ___ the bed. (تحت)', a: 'under' },
-      { q: 'The lamp is ___ the sofa. (بجانب)', a: 'next to' }, { q: 'The plant is ___ the door and the window. (بين)', a: 'between' },
+    { t: 'exercise', title: 'Write the time in words - اكتب الوقت بالحروف', instr: 'ابدأ كل جملة بـ It\'s', cols: 2, lines: true, items: [
+      { q: '3:00', a: 'It\'s three o\'clock.' },
+      { q: '8:30', a: 'It\'s half past eight.' },
+      { q: '5:15', a: 'It\'s quarter past five.' },
+      { q: '10:45', a: 'It\'s quarter to eleven.' },
     ] },
-    { t: 'exercise', title: 'What time is it? - كم الساعة؟', cols: 2, items: [
-      { q: '7:00 → It\'s seven ___.', a: "o'clock" }, { q: '7:30 → It\'s half ___ seven.', a: 'past' },
-      { q: '7:15 → It\'s quarter ___ seven.', a: 'past' }, { q: '7:45 → It\'s quarter ___ eight.', a: 'to' },
+    { t: 'pageBreak' },
+    { t: 'exercise', title: 'Put the words in order - رتّب', instr: 'رتّب الكلمات لتكوّن جملة صحيحة.', cols: 1, lines: true, items: [
+      { q: 'tea / I / drink / always / morning / in the', a: 'I always drink tea in the morning.' },
+      { q: 'is / late / never / my / teacher', a: 'My teacher is never late.' },
+      { q: 'do / you / how often / the gym / go to / ?', a: 'How often do you go to the gym?' },
+      { q: 'phone / is / where / your / ?', a: 'Where is your phone?' },
     ] },
-    { t: 'exercise', title: 'How often? - كم مرة؟', instr: 'رتّب الكلمات.', cols: 1, items: [
-      { q: 'drink / I / always / tea →', a: 'I always drink tea.' },
-      { q: 'never / I / late / am →', a: 'I am never late.' },
-      { q: 'go / I / to the gym / sometimes →', a: 'I sometimes go to the gym.' },
+    { t: 'exercise', title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', cols: 1, lines: true, items: [
+      { q: 'The picture is in the wall.', a: 'The picture is on the wall.' },
+      { q: 'I go sometimes to the beach.', a: 'I sometimes go to the beach.' },
+      { q: 'It\'s seven and half.', a: 'It\'s half past seven.' },
+      { q: 'I cook in the bathroom.', a: 'I cook in the kitchen.' },
     ] },
-    { t: 'bar', title: 'About you - عنك' },
-    { t: 'answers', items: ['Where is your bed?', 'What time do you go to bed?', 'How often do you visit your family?'] },
+    { t: 'exercise', title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
+      { q: 'هاتفي تحت السرير.', a: 'My phone is under the bed.' },
+      { q: 'أنام عادة في الحادية عشرة.', a: 'I usually go to bed at eleven.' },
+      { q: 'المطبخ بجانب الحمّام.', a: 'The kitchen is next to the bathroom.' },
+    ] },
+    { t: 'bar', title: 'Your turn - دورك' },
+    { t: 'answers', items: ['Describe your bedroom in two sentences.', 'What time do you go to bed?', 'What do you always do on Friday?'] },
   ] } },
   { after: 15, lesson: { n: 203, tag: 'Review 3', titleAr: 'مراجعة الدروس 13–15', titleEn: 'Review: lessons 13–15', blocks: [
-    { t: 'banner', title: 'Review 3 - مراجعة الدروس 13 – 15', icons: ['✅', '🔁'] },
-    { t: 'exercise', title: 'Food and drinks - الطعام والمشروبات', bank: ['bread', 'fish', 'mint tea', 'orange juice', 'rice', 'water'], cols: 2, items: [
-      { q: '🍞 → ___', a: 'bread' }, { q: '🐟 → ___', a: 'fish' }, { q: '🍵 → ___', a: 'mint tea' },
-      { q: '🍊 → ___', a: 'orange juice' }, { q: '🍚 → ___', a: 'rice' }, { q: '💧 → ___', a: 'water' },
+    { t: 'banner', title: 'Review 3 - مراجعة الدروس 13 – 15', icons: ['✅', '🧠'] },
+    { t: 'text', label: 'Lunch in town', plain: true, size: 14, body: 'Waiter: What would you like? Hind: I\'d like fish with rice, please. Waiter: And to drink? Hind: A bottle of water. I don\'t like soda. Karim: Chicken for me, and a glass of orange juice. Waiter: Would you like some bread? Karim: Yes, please. Hind: Karim, I only have half an hour! I go back to work on foot.' },
+    { t: 'exercise', title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
+      { q: 'Where are Hind and Karim?', a: 'They are in a restaurant.' },
+      { q: 'What does Karim drink?', a: 'He drinks orange juice.' },
+      { q: 'Why doesn\'t Hind order soda?', a: 'Because she doesn\'t like it.' },
+      { q: 'Does Karim want bread?', a: 'Yes, he does.' },
+      { q: 'How does Hind go back to work?', a: 'She goes on foot.' },
     ] },
-    { t: 'exercise', title: 'Do you like…? - هل تحب؟', cols: 1, items: [
-      { q: 'Do you like pizza? 🙂 → Yes, I ___.', a: 'do' }, { q: 'Do you like fish? 🙁 → No, I ___.', a: "don't" },
-      { q: 'Would you like a drink? → Yes, ___.', a: 'please' },
+    { t: 'exercise', title: 'You are the customer - أنت الزبون', instr: 'اكتب جوابك أو سؤالك بجملة كاملة.', cols: 1, lines: true, items: [
+      { q: 'Waiter: What would you like? (سمك)', a: 'I\'d like fish, please.' },
+      { q: 'Waiter: Anything to drink? (كأس عصير)', a: 'A glass of juice, please.' },
+      { q: 'You want to know the price.', a: 'How much is it?' },
+      { q: 'Waiter: Would you like some salad? (لا)', a: 'No, thank you.' },
     ] },
-    { t: 'exercise', title: 'a cup / a glass / a bottle / a can', bank: ['cup', 'glass', 'bottle', 'can'], cols: 2, items: [
-      { q: 'a ___ of coffee', a: 'cup' }, { q: 'a ___ of water', a: 'glass' }, { q: 'a ___ of juice', a: 'bottle' }, { q: 'a ___ of soda', a: 'can' },
+    { t: 'pageBreak' },
+    { t: 'exercise', title: 'this / that / these / those', instr: 'القريب: this أو these. البعيد: that أو those.', cols: 2, items: [
+      { q: '___ shoes here are mine.', a: 'These' },
+      { q: 'Look at ___ bus over there.', a: 'that' },
+      { q: '___ is my cup, in my hand.', a: 'This' },
+      { q: 'Who are ___ people over there?', a: 'those' },
     ] },
-    { t: 'exercise', title: 'Transport - this / that / these / those', cols: 1, items: [
-      { q: 'I go to work ___ bus.', a: 'by' }, { q: 'I go to school ___ foot.', a: 'on' },
-      { q: '___ is my car. (قريبة، واحدة)', a: 'This' }, { q: '___ are my keys. (قريبة، عدّة)', a: 'These' },
+    { t: 'exercise', title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', cols: 1, lines: true, items: [
+      { q: 'I like a coffee with milk.', a: 'I like coffee with milk.' },
+      { q: 'Do you like fish? Yes, I like.', a: 'Do you like fish? Yes, I do.' },
+      { q: 'I go to work with the bus.', a: 'I go to work by bus.' },
+      { q: 'These is my keys.', a: 'These are my keys.' },
     ] },
-    { t: 'bar', title: 'About you - عنك' },
-    { t: 'answers', items: ["What's your favourite food?", "What's your favourite drink?", 'How do you go to work?'] },
+    { t: 'exercise', title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
+      { q: 'أريد فنجان قهوة من فضلك.', a: 'I\'d like a cup of coffee, please.' },
+      { q: 'لا أحب الحليب، لكنني أحب الشاي.', a: 'I don\'t like milk, but I like tea.' },
+      { q: 'هل تذهب إلى المدرسة مشيًا؟', a: 'Do you go to school on foot?' },
+    ] },
+    { t: 'bar', title: 'Your turn - دورك' },
+    { t: 'answers', items: ['What\'s your favourite meal? What is in it?', 'What do you drink in the morning?', 'How do you go to work or school?'] },
   ] } },
   { after: 19, lesson: { n: 204, tag: 'Review 4', titleAr: 'مراجعة الدروس 16–19', titleEn: 'Review: lessons 16–19', blocks: [
-    { t: 'banner', title: 'Review 4 - مراجعة الدروس 16 – 19', icons: ['✅', '🏆'] },
-    { t: 'exercise', title: 'In town - في المدينة', bank: ['pharmacy', 'bakery', 'bank', 'hospital'], cols: 1, items: [
-      { q: 'I buy bread at the ___.', a: 'bakery' }, { q: 'I buy medicine at the ___.', a: 'pharmacy' },
-      { q: 'I get money at the ___.', a: 'bank' }, { q: 'A doctor works at the ___.', a: 'hospital' },
+    { t: 'banner', title: 'Review 4 - مراجعة الدروس 16 – 19', icons: ['✅', '🧠'] },
+    { t: 'text', label: 'My neighbourhood', plain: true, size: 14, body: 'I live in a quiet part of Fes. There is a bakery on my street and there are two cafés. There isn\'t a cinema, so on Saturday I stay at home or I visit my friend Anas. I like cooking, but I can\'t make bread. Anas can! He likes helping people too: he works at the hospital.' },
+    { t: 'exercise', title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
+      { q: 'Is there a cinema near the writer?', a: 'No, there isn\'t.' },
+      { q: 'How many cafés are there?', a: 'There are two cafés.' },
+      { q: 'What can Anas do that the writer can\'t?', a: 'He can make bread.' },
+      { q: 'Where does Anas work?', a: 'He works at the hospital.' },
+      { q: 'Why does the writer stay at home on some Saturdays?', a: 'Because there is no cinema.' },
     ] },
-    { t: 'exercise', title: 'There is / There are', cols: 1, items: [
-      { q: 'There ___ a park near my house.', a: 'is' }, { q: 'There ___ two cafés on my street.', a: 'are' },
-      { q: 'There ___ a cinema in my village. (✗)', a: "isn't" }, { q: '___ there a bus stop near you? — Yes, there is.', a: 'Is' },
+    { t: 'exercise', title: 'Where do you go? - أين تذهب؟', instr: 'اكتب المكان.', cols: 2, lines: true, items: [
+      { q: 'You need medicine.', a: 'the pharmacy' },
+      { q: 'You need money from your account.', a: 'the bank' },
+      { q: 'You want fresh bread.', a: 'the bakery' },
+      { q: 'You want to take a train.', a: 'the train station' },
     ] },
-    { t: 'exercise', title: "can / can't", cols: 1, items: [
-      { q: 'I ___ swim. ✓', a: 'can' }, { q: 'I ___ drive. ✗', a: "can't" }, { q: '___ you speak English? — Yes, I can.', a: 'Can' },
+    { t: 'pageBreak' },
+    { t: 'exercise', title: 'Correct the mistake - صحّح الخطأ', instr: 'كل جملة فيها خطأ واحد. اكتبها صحيحة.', cols: 1, lines: true, items: [
+      { q: 'There is two banks here.', a: 'There are two banks here.' },
+      { q: 'I can to swim.', a: 'I can swim.' },
+      { q: 'She cans drive.', a: 'She can drive.' },
+      { q: 'I like read books.', a: 'I like reading books.' },
+      { q: 'Is there a park here? Yes, it is.', a: 'Is there a park here? Yes, there is.' },
     ] },
-    { t: 'exercise', title: 'like + -ing', cols: 2, items: [
-      { q: 'I like ___ (read).', a: 'reading' }, { q: 'I like ___ (swim).', a: 'swimming' },
-      { q: 'I like ___ (cook).', a: 'cooking' }, { q: "I don't like ___ (run).", a: 'running' },
+    { t: 'exercise', title: 'Ask the question - اكتب السؤال', instr: 'اكتب السؤال المناسب لكل جواب.', cols: 1, lines: true, items: [
+      { q: 'Yes, there is. It is next to the bank.', a: 'Is there a pharmacy near here?' },
+      { q: 'No, I can\'t. But I can ride a bike.', a: 'Can you drive?' },
+      { q: 'I like playing football.', a: 'What do you like doing?' },
     ] },
-    { t: 'bar', title: 'About you - عنك' },
-    { t: 'answers', items: ['Is there a park near your house?', 'Can you swim?', 'What do you like doing in your free time?'] },
+    { t: 'exercise', title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
+      { q: 'لا يوجد مستشفى في قريتي.', a: 'There isn\'t a hospital in my village.' },
+      { q: 'أستطيع أن أتكلم العربية والإنجليزية.', a: 'I can speak Arabic and English.' },
+      { q: 'أحب السباحة لكنني لا أحب الجري.', a: 'I like swimming, but I don\'t like running.' },
+    ] },
+    { t: 'bar', title: 'Your turn - دورك' },
+    { t: 'answers', items: ['Describe your neighbourhood: what is there?', 'What can you do well?', 'What do you like doing at the weekend?'] },
   ] } },
 ]

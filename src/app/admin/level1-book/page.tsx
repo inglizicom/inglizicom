@@ -21,7 +21,8 @@ import { PLAY } from '@/components/QrLink'
  * months, seasons, colours, the senses, the body — data/level1-book-extra.ts),
  * lets a lesson run over several pages (a `pageBreak` block), adds a review
  * after every three lessons from Lesson 7 on, and ends with an answer key
- * built from every exercise. The Starter's pages are numbered i, ii, iii…, so the
+ * built from every exercise. Exercises sit on pages of their own, or ask for
+ * something the page does not print, so no answer is there to copy. The Starter's pages are numbered i, ii, iii…, so the
  * main pages still start at 1 and Lessons 1–6 keep the pages they were
  * recorded on. Conversations and exercises are numbered across the book.
  *
@@ -65,6 +66,19 @@ function* walk(blocks: Block[]): Generator<Block> {
     yield b
     if (b.t === 'row') for (const col of b.blocks) yield* walk(col)
   }
+}
+
+/** The answer key cut into pages, by the lines each exercise's answers will take. */
+function keyPages<T extends { answers: string[] }>(items: T[]): T[][] {
+  const out: T[][] = []
+  let used = Infinity
+  for (const it of items) {
+    const rows = Math.ceil(it.answers.reduce((sum, a) => sum + a.length + 5, 0) / 85)
+    if (used + rows > 46) { out.push([]); used = 0 }
+    out[out.length - 1].push(it)
+    used += rows
+  }
+  return out
 }
 
 const slug = (s: string) => s.trim().toLowerCase().replace(/[^a-z0-9؀-ۿ]+/gi, '-').replace(/^-|-$/g, '')
@@ -131,13 +145,22 @@ export default function Level1BookPage() {
         keyItems.push({ label: `Ex. ${exNo.size} · p. ${p.label}`, answers: b.items.map(i => i.a) })
       }
     }
-    const key: Page | null = keyItems.length ? {
-      key: 'answer-key', pageNo: out.length - startMain + 1, label: two(out.length - startMain + 1), filename: `${prefix}-answer-key`, first: true, sign: 'Answer Key',
-      lesson: { n: 300, tag: 'Answer Key', titleAr: 'الأجوبة', blocks: [{ t: 'banner', title: 'Answer Key - الأجوبة', icons: ['🔑', '✅'] }, { t: 'key', items: keyItems }] },
-    } : null
+    // The key runs over as many pages as its answers need.
+    const keys: Page[] = keyPages(keyItems).map((items, k) => {
+      const n = out.length - startMain + 1 + k
+      return {
+        key: `answer-key-${k}`, pageNo: n, label: two(n), filename: `${prefix}-answer-key-${k + 1}`, first: k === 0, sign: 'Answer Key',
+        lesson: { n: 300 + k, tag: 'Answer Key', titleAr: 'الأجوبة', blocks: [
+          { t: 'banner', title: 'Answer Key - الأجوبة', icons: ['🔑', '✅'] },
+          ...(k === 0 ? [{ t: 'callout', text: 'حاول أولًا، ثم صحّح. في الأسئلة المفتوحة الجواب المكتوب هنا مثال، وقد يصحّ غيره.' } as Block] : []),
+          { t: 'key', items },
+        ] },
+      }
+    })
 
-    const contents: ContentsEntry[] = [...out, ...(key ? [key] : [])].filter(p => p.first).map(p => ({ sign: p.sign, title: p.lesson.titleAr, page: p.label }))
-    return { pages: key ? [...out, key] : out, contents, talkNo, exNo }
+    const all = [...out, ...keys]
+    const contents: ContentsEntry[] = all.filter(p => p.first).map(p => ({ sign: p.sign, title: p.lesson.titleAr, page: p.label }))
+    return { pages: all, contents, talkNo, exNo }
   }, [edition, prefix])
 
   const showFront = view === 'book' || view === 'front'

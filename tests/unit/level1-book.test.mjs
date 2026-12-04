@@ -55,6 +55,14 @@ test('a review after every three lessons from Lesson 7, and every exercise has i
   }
 })
 
+test('Starter exercises are on a page of their own, after the words they practise', () => {
+  for (const l of LEVEL1_STARTER) {
+    const first = l.blocks.findIndex(b => b.t === 'exercise')
+    const lastBreak = l.blocks.findLastIndex(b => b.t === 'pageBreak')
+    assert.ok(lastBreak >= 0 && first > lastBreak, `${l.tag}: an exercise shares a page with the lesson`)
+  }
+})
+
 test('lessons 1–6 ask about "I / you / your" only (conversations are as recorded)', () => {
   const thirdPerson = /\bHow old (is|are) (he|she|they|your)\b|\bWhat'?s? (is )?(his|her|their) (name|job|number|phone|nationality)\b|\bhe \/ she\b|\bhis \/ her\b/i
   for (const l of LEVEL1_V2_LESSONS.filter(l => l.n <= 6)) {
