@@ -83,7 +83,9 @@ export type Block =
    *  `lines` adds a writing line under each item. */
   | { t: 'exercise'; title: string; instr?: string; items: ExerciseItem[]; cols?: 1 | 2; lines?: boolean; size?: number
       /** Words to choose from, printed above the items; `lettered` lists them a), b), c)… (a matching exercise). */
-      bank?: string[]; lettered?: boolean }
+      bank?: string[]; lettered?: boolean
+      /** Words the book has not taught yet, with their meaning: ["flowers 🌸", "زهور"]. */
+      help?: [en: string, ar: string][] }
   /** Large picture tiles: a vocabulary page's words, each with its picture and meaning. */
   | { t: 'tiles'; items: [icon: string, en: string, ar: string][]; cols?: number
       /** A photograph per word (URL), in place of its picture; `start` numbers a continued list. */

@@ -6,8 +6,9 @@ import { LEVEL1_V2_LESSONS } from '@/data/level1-book-v2'
 import { LEVEL1_REVIEWS, LEVEL1_STARTER, STARTER_REVIEW } from '@/data/level1-book-extra'
 import { LEVEL1_MORE_LESSONS, LEVEL1_MORE_REVIEWS } from '@/data/level1-book-more'
 import { LEVEL1_TALKS } from '@/data/level1-book-talks'
+import { LEVEL1_TESTS } from '@/data/level1-book-tests'
 import { Field, GamesHeader, INP, PrintAllButton } from '../games/_shared'
-import { ContentsPage, DEFAULT_INFO, LessonPage, PALETTE, ThanksPage, type BookInfo, type ContentsEntry } from './_blocks'
+import { ContentsPage, DEFAULT_INFO, DividerPage, LessonPage, PALETTE, ThanksPage, type BookInfo, type ContentsEntry } from './_blocks'
 import { SeriesCover } from '../level2-book/_cover'
 import { PLAY } from '@/components/QrLink'
 
@@ -25,7 +26,10 @@ import { PLAY } from '@/components/QrLink'
  * built from every exercise. Exercises sit on pages of their own, or ask for
  * something the page does not print, so no answer is there to copy. After every
  * five lessons come three speaking pages (data/level1-book-talks.ts), numbered
- * on their own (C1, C2…) so the lessons' page numbers stay put. The Starter's pages are numbered i, ii, iii…, so the
+ * on their own (C1, C2…) so the lessons' page numbers stay put; so are the
+ * one-page tests after Lessons 1–19 (T1…, data/level1-book-tests.ts), which
+ * stay off the contents page. Every Starter unit and lesson opens on a title
+ * page of its own, which takes no number either. The Starter's pages are numbered i, ii, iii…, so the
  * main pages still start at 1 and Lessons 1–6 keep the pages they were
  * recorded on. Conversations and exercises are numbered across the book.
  *
@@ -46,12 +50,17 @@ const PART_COLOUR: Record<string, { m: string; s: string }> = {
 const toneOf = (first: Block) => (first.t === 'bar' && first.tone ? PART_COLOUR[first.tone] : undefined)
 
 /** The page list, grouped as the book is (the Starter, the lessons, the reviews). */
-const groupOf = (p: { sign: string; key: string }) => p.key.startsWith('s-') ? 'البداية (Starter)' : p.sign.startsWith('Speaking') ? 'المحادثات' : /^Review|^Answer/.test(p.sign) ? 'المراجعات والأجوبة' : 'الدروس'
+const groupOf = (p: { sign: string; key: string }) => p.key.startsWith('s-') ? 'البداية (Starter)' : p.sign.startsWith('Speaking') ? 'المحادثات' : p.sign.startsWith('Test') ? 'الاختبارات' : /^Review|^Answer/.test(p.sign) ? 'المراجعات والأجوبة' : 'الدروس'
 
 type View = 'book' | 'front' | string
 
 /** One printed page. */
-interface Page { key: string; lesson: Lesson; pageNo: number; label: string; filename: string; qr?: string; first: boolean; sign: string }
+interface Page { key: string; lesson: Lesson; pageNo: number; label: string; filename: string; qr?: string; first: boolean; sign: string
+  /** A unit's title page: not numbered, so the pages after it keep their numbers. */
+  divider?: { word: string; number: number; parts: string[]; colour: { m: string; s: string } } }
+
+/** What a unit holds, from its headings. */
+const partsInside = (l: Lesson) => [...new Set(l.blocks.flatMap(b => (b.t === 'bar' ? [b.title] : [])))].slice(0, 6)
 
 /** A lesson's printed pages: it splits at each `pageBreak` block. */
 function partsOf(l: Lesson): Lesson[] {
@@ -117,16 +126,26 @@ export default function Level1BookPage() {
   const { pages, contents, talkNo, exNo } = useMemo(() => {
     const out: Page[] = []
     const sign = (l: Lesson) => l.tag ?? `الدرس ${l.n}`
+    let dividers = 0
+    const divide = (l: Lesson, word: string, number: number, key: string, colourAt: number) => {
+      dividers += 1
+      out.push({ key, lesson: { ...l, blocks: [] }, pageNo: 0, label: '—', filename: `${prefix}-${word.toLowerCase()}-${two(number)}-title`, first: false, sign: sign(l),
+        divider: { word, number, parts: partsInside(l), colour: PALETTE[colourAt % PALETTE.length] } })
+    }
     if (edition === 2) {
-      ;[...LEVEL1_STARTER, STARTER_REVIEW].forEach(l => partsOf(l).forEach((p, k) => {
-        const s = out.length + 1
-        out.push({ key: `s-${l.n}-${k}`, lesson: p, pageNo: s, label: roman(s), filename: `${prefix}-starter-${two(s)}`, first: k === 0, sign: sign(l) })
-      }))
+      ;[...LEVEL1_STARTER, STARTER_REVIEW].forEach((l, i) => {
+        if (i < LEVEL1_STARTER.length) divide(l, 'Starter', i + 1, `s-title-${l.n}`, out.length - dividers)
+        partsOf(l).forEach((p, k) => {
+          const s = out.length - dividers + 1
+          out.push({ key: `s-${l.n}-${k}`, lesson: p, pageNo: s, label: roman(s), filename: `${prefix}-starter-${two(s)}`, first: k === 0, sign: sign(l) })
+        })
+      })
     }
     const startMain = out.length
-    // Speaking pages sit among the lessons but are not counted in their numbering.
-    let talkPages = 0
-    const nextMain = () => out.length - startMain - talkPages + 1
+    const starterDividers = dividers
+    // Tests and speaking pages sit among the lessons but are not counted in their numbering.
+    let talkPages = 0, testPages = 0
+    const nextMain = () => out.length - startMain - talkPages - testPages - (dividers - starterDividers) + 1
     // The new edition runs on past the recorded nineteen with Lessons 20–24 and Reviews 5–6.
     const book = edition === 2 ? [...LEVEL1_V2_LESSONS, ...LEVEL1_MORE_LESSONS] : LEVEL1_LESSONS
     const reviews = [...LEVEL1_REVIEWS, ...LEVEL1_MORE_REVIEWS]
@@ -135,8 +154,13 @@ export default function Level1BookPage() {
       out.push({ key: `${file}-${k}`, lesson: p, pageNo: n, label: two(n), filename: `${prefix}-${file}${k ? `-${k + 1}` : ''}`, qr, first: k === 0, sign: sign(l) })
     })
     for (const l of book) {
+      if (edition === 2) divide(l, 'Lesson', l.n, `title-${l.n}`, nextMain() - 1)
       // Audio is recorded for Lessons 1–19 only: no QR code (a dead link) on the later ones yet.
       addMain(l, edition === 2 && l.n <= 19 ? PLAY.book(l.n) : undefined, `lesson-${two(l.n)}`)
+      if (edition === 2) for (const t of LEVEL1_TESTS.filter(x => x.after === l.n)) {
+        testPages += 1
+        out.push({ key: `test-${t.after}`, lesson: t.lesson, pageNo: testPages, label: `T${testPages}`, filename: `${prefix}-test-${two(testPages)}`, first: false, sign: sign(t.lesson) })
+      }
       if (edition === 2) for (const r of reviews.filter(x => x.after === l.n)) addMain(r.lesson, undefined, `review-${r.lesson.n - 200}`)
       if (edition === 2) for (const t of LEVEL1_TALKS.filter(x => x.after === l.n)) partsOf(t.lesson).forEach((p, k) => {
         talkPages += 1
@@ -194,7 +218,7 @@ export default function Level1BookPage() {
             <select value={view} onChange={e => setView(e.target.value)} className={INP}>
               <option value="book">الكتاب كاملًا ({pages.length + 3} صفحة)</option>
               <option value="front">البداية (الغلاف، الشكر، الفهرس)</option>
-              {['البداية (Starter)', 'الدروس', 'المحادثات', 'المراجعات والأجوبة'].map(g => {
+              {['البداية (Starter)', 'الدروس', 'الاختبارات', 'المحادثات', 'المراجعات والأجوبة'].map(g => {
                 const inGroup = pages.filter(p => groupOf(p) === g)
                 return inGroup.length ? (
                   <optgroup key={g} label={g}>
@@ -205,7 +229,7 @@ export default function Level1BookPage() {
             </select>
           </Field>
 
-          <Field label="النسخة" hint="النسخة الجديدة: البداية (S1–S8)، 25 درسًا، مراجعة كل 3 دروس، 3 صفحات محادثة بعد كل 5 دروس، والأجوبة.">
+          <Field label="النسخة" hint="النسخة الجديدة: البداية (S1–S8)، 25 درسًا، مراجعة كل 3 دروس، اختبار بعد كل درس من 1 إلى 19، محادثات بعد كل 5 دروس، والأجوبة.">
             <div className="grid grid-cols-2 gap-1.5">
               {([2, 1] as const).map(e => (
                 <button key={e} type="button" onClick={() => { setEdition(e); setView('book') }} aria-pressed={edition === e}
@@ -291,9 +315,11 @@ export default function Level1BookPage() {
             <ThanksPage info={info} filename={`${prefix}-00-thanks`} />
             <ContentsPage info={info} entries={contents} filename={`${prefix}-00-contents`} />
           </>}
-          {shown.map(p => (
+          {shown.map(p => p.divider ? (
+            <DividerPage key={p.key} info={info} {...p.divider} titleAr={p.lesson.titleAr} filename={p.filename} />
+          ) : (
             <LessonPage key={p.key} info={info} lesson={p.lesson} pageNo={p.pageNo} pageLabel={p.label} talkNo={talkNo} exNo={exNo}
-              filename={p.filename} qr={p.qr} toneOf={toneOf} stackCards />
+              filename={p.filename} qr={p.qr} toneOf={toneOf} stackCards spread={edition === 2} />
           ))}
           {view === 'book' && <SeriesCover series="lakaart" book="book" side="back" filename={`${prefix}-99-back-cover`} />}
         </div>

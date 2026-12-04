@@ -40,12 +40,12 @@ export const LEVEL1_STARTER: Lesson[] = [
     { t: 'callout', text: 'اقرأ كل صوت ببطء: c… a… t… ثم أسرِع حتى تسمع الكلمة كاملة: cat!' },
     { t: 'bar', title: 'Word families - عائلات الكلمات' },
     { t: 'boxes', cols: 3, items: [
-      { title: '-at', lines: ['cat', 'hat', 'bat', 'mat', 'rat'] },
-      { title: '-an', lines: ['can', 'fan', 'man', 'pan', 'van'] },
-      { title: '-en', lines: ['hen', 'pen', 'ten', 'men'] },
-      { title: '-ig', lines: ['big', 'dig', 'pig', 'wig', 'fig'] },
-      { title: '-op', lines: ['hop', 'mop', 'top', 'pop'] },
-      { title: '-ug', lines: ['bug', 'hug', 'mug', 'rug', 'jug'] },
+      { title: '-at', lines: ['cat 🐱 قط', 'hat 🎩 قبعة', 'bat 🦇 خفاش', 'mat 🧘 حصير', 'rat 🐀 جرذ'] },
+      { title: '-an', lines: ['can 🥫 علبة', 'fan 🪭 مروحة', 'man 👨 رجل', 'pan 🍳 مقلاة', 'van 🚐 شاحنة صغيرة'] },
+      { title: '-en', lines: ['hen 🐔 دجاجة', 'pen 🖊️ قلم', 'ten 🔟 عشرة', 'men 👬 رجال'] },
+      { title: '-ig', lines: ['big 🐘 كبير', 'dig ⛏️ يحفر', 'pig 🐷 خنزير', 'wig 💇 شعر مستعار', 'fig 🟣 تين'] },
+      { title: '-op', lines: ['hop 🐇 يقفز', 'mop 🧹 ممسحة', 'top 🔝 قمة', 'pop 🎈 يفرقع'] },
+      { title: '-ug', lines: ['bug 🐛 حشرة', 'hug 🤗 عناق', 'mug ☕ كوب', 'rug 🟫 زربية', 'jug 🏺 إبريق'] },
     ] },
     { t: 'pageBreak' },
     { t: 'bar', title: 'Read and say - اقرأ وقل' },
@@ -61,19 +61,19 @@ export const LEVEL1_STARTER: Lesson[] = [
     ] },
     { t: 'pageBreak' },
     { t: 'banner', title: 'Practice - تمرّن دون النظر إلى الدرس', icons: ['✍️', '🧠'] },
-    { t: 'exercise', title: 'Odd sound out - الدخيل', instr: 'ثلاث كلمات لها نفس الصوت في الوسط. اكتب الكلمة المختلفة.', cols: 2, lines: true, items: [
+    { t: 'exercise', help: [['bad 👎', 'سيئ'], ['leg 🦵', 'رجل'], ['net 🥅', 'شبكة'], ['red 🔴', 'أحمر'], ['lip 👄', 'شفة'], ['pot 🍲', 'قِدر'], ['log 🪵', 'حطبة'], ['mud 🟤', 'طين'], ['sit 🪑', 'يجلس'], ['bun 🥯', 'خبزة صغيرة'], ['lid 🫙', 'غطاء'], ['pin 📌', 'دبوس']], title: 'Odd sound out - الدخيل', instr: 'ثلاث كلمات لها نفس الصوت في الوسط. اكتب الكلمة المختلفة.', cols: 2, lines: true, items: [
       { q: 'bad · map · leg · jam', a: 'leg' },
       { q: 'net · red · lip · bed', a: 'lip' },
       { q: 'pot · fox · log · mud', a: 'mud' },
       { q: 'sit · bun · lid · pin', a: 'bun' },
     ] },
     { t: 'exercise', title: 'Change one letter - غيّر حرفًا واحدًا', instr: 'غيّر حرفًا واحدًا لتحصل على كلمة جديدة بالمعنى المطلوب.', cols: 2, lines: true, items: [
-      { q: 'cat → (قبعة)', a: 'hat' },
-      { q: 'pen → (دجاجة)', a: 'hen' },
-      { q: 'bag → (حشرة)', a: 'bug' },
-      { q: 'dog → (حطبة)', a: 'log' },
-      { q: 'sun → (يجري)', a: 'run' },
-      { q: 'bed → (أحمر)', a: 'red' },
+      { q: 'cat 🐱 → 🎩 (قبعة)', a: 'hat' },
+      { q: 'pen 🖊️ → 🐔 (دجاجة)', a: 'hen' },
+      { q: 'bag 👜 → 🐛 (حشرة)', a: 'bug' },
+      { q: 'dog 🐶 → 🪵 (حطبة)', a: 'log' },
+      { q: 'sun ☀️ → 🏃 (يجري)', a: 'run' },
+      { q: 'bed 🛏️ → 🔴 (أحمر)', a: 'red' },
     ] },
     { t: 'exercise', title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
       { q: 'عندي كلب كبير.', a: 'I have a big dog.' },
@@ -103,24 +103,24 @@ export const LEVEL1_STARTER: Lesson[] = [
     { t: 'grid', boxed: true, rows: [
       { dark: true, cells: ['sh = "ش"', 'ch = "تش"', 'th', 'ck = "ك"'] },
       { cells: ['fish 🐟', 'chip 🍟', 'bath 🛁', 'duck 🦆'], size: 12 },
-      { cells: ['ship 🚢', 'chin', 'this', 'sock 🧦'], size: 12 },
-      { cells: ['shop 🛍️', 'much', 'that', 'back'], size: 12 },
+      { cells: ['ship 🚢', 'chin 🧔 ذقن', 'this 👇 هذا', 'sock 🧦'], size: 12 },
+      { cells: ['shop 🛍️', 'much 💰 كثير', 'that 👉 ذلك', 'back 🔙 ظهر'], size: 12 },
     ] },
     { t: 'callout', text: 'الحرفان th لهما صوتان: خفيف مثل "ث" في bath، وقوي مثل "ذ" في this و that.' },
     { t: 'bar', title: 'The magic e - الـ e السحرية' },
     { t: 'grid', rows: [
       { dark: true, cells: ['can → cane', 'kit → kite', 'hop → hope', 'cub → cube'] },
-      { cells: ['cake 🎂', 'bike 🚲', 'home 🏠', 'tube'] },
-      { cells: ['game 🎮', 'five 5️⃣', 'nose 👃', 'cute'] },
+      { cells: ['cake 🎂', 'bike 🚲', 'home 🏠', 'tube 🧪 أنبوب'] },
+      { cells: ['game 🎮', 'five 5️⃣', 'nose 👃', 'cute 🥰 لطيف'] },
     ] },
     { t: 'callout', text: 'الـ e في آخر الكلمة لا تُنطق، لكنها تجعل الحرف المتحرك يقول اسمه: a = "إيه" في cake، i = "آي" في bike، o = "أو" في home.' },
     { t: 'pageBreak' },
     { t: 'bar', title: 'Syllables - المقاطع: صفّق مع كل مقطع 👏' },
     { t: 'grid', rows: [
       { dark: true, cells: ['1 👏', '2 👏👏', '2 👏👏', '3 👏👏👏'] },
-      { cells: ['book', 'ta – ble', 'pen – cil', 'ba – na – na'], size: 13 },
-      { cells: ['cat', 'win – dow', 'rab – bit', 'com – pu – ter'], size: 13 },
-      { cells: ['milk', 'doc – tor', 'tea – cher', 'tel – e – phone'], size: 13 },
+      { cells: ['book 📖', 'ta – ble 🍽️', 'pen – cil ✏️', 'ba – na – na 🍌'], size: 13 },
+      { cells: ['cat 🐱', 'win – dow 🪟', 'rab – bit 🐇', 'com – pu – ter 💻'], size: 13 },
+      { cells: ['milk 🥛', 'doc – tor 🧑‍⚕️', 'tea – cher 🧑‍🏫', 'tel – e – phone ☎️'], size: 13 },
     ] },
     { t: 'callout', text: 'الكلمة الطويلة سهلة إذا قسّمتها: com… pu… ter = computer.' },
     { t: 'bar', title: 'Read the sentences - اقرأ الجمل' },
@@ -131,26 +131,26 @@ export const LEVEL1_STARTER: Lesson[] = [
     { t: 'pageBreak' },
     { t: 'banner', title: 'Practice - تمرّن دون النظر إلى الدرس', icons: ['✍️', '🧠'] },
     { t: 'exercise', title: 'Which sound is missing? - ما الصوت الناقص؟', instr: 'أكمل بـ sh أو ch أو th أو ck.', cols: 2, items: [
-      { q: '___op (متجر)', a: 'sh' },
-      { q: 'lun___ (غداء)', a: 'ch' },
-      { q: 'clo___ (ساعة)', a: 'ck' },
-      { q: 'tee___ (أسنان)', a: 'th' },
-      { q: 'bru___ (فرشاة)', a: 'sh' },
-      { q: '___air (كرسي)', a: 'ch' },
+      { q: '___op 🛍️ (متجر)', a: 'sh' },
+      { q: 'lun___ 🍲 (غداء)', a: 'ch' },
+      { q: 'clo___ 🕒 (ساعة)', a: 'ck' },
+      { q: 'tee___ 🦷 (أسنان)', a: 'th' },
+      { q: 'bru___ 🪥 (فرشاة)', a: 'sh' },
+      { q: '___air 🪑 (كرسي)', a: 'ch' },
     ] },
-    { t: 'exercise', title: 'Add the magic e - أضف e', instr: 'أضف e، اكتب الكلمة الجديدة ثم اقرأها بصوت عالٍ.', cols: 2, items: [
-      { q: 'plan → ___', a: 'plane' },
-      { q: 'rid → ___', a: 'ride' },
-      { q: 'not → ___', a: 'note' },
-      { q: 'tap → ___', a: 'tape' },
-      { q: 'pin → ___', a: 'pine' },
-      { q: 'cap → ___', a: 'cape' },
+    { t: 'exercise', help: [['plan 🗺️', 'خطة'], ['rid 🗑️', 'يتخلص'], ['not ❌', 'ليس'], ['tap 🚰', 'صنبور'], ['pin 📌', 'دبوس'], ['cap 🧢', 'قبعة']], title: 'Add the magic e - أضف e', instr: 'أضف e، اكتب الكلمة الجديدة ثم اقرأها بصوت عالٍ.', cols: 2, items: [
+      { q: 'plan → ___ ✈️ (طائرة)', a: 'plane' },
+      { q: 'rid → ___ 🚴 (يركب)', a: 'ride' },
+      { q: 'not → ___ 📝 (ملاحظة)', a: 'note' },
+      { q: 'tap → ___ 📼 (شريط)', a: 'tape' },
+      { q: 'pin → ___ 🌲 (صنوبر)', a: 'pine' },
+      { q: 'cap → ___ 🦸 (رداء)', a: 'cape' },
     ] },
     { t: 'exercise', title: 'Split the word - قسّم إلى مقاطع', instr: 'اكتب المقاطع مفصولة بخط، ثم عددها.', cols: 2, lines: true, items: [
-      { q: 'sandwich', a: 'sand - wich (2)' },
-      { q: 'umbrella', a: 'um - brel - la (3)' },
-      { q: 'market', a: 'mar - ket (2)' },
-      { q: 'tomato', a: 'to - ma - to (3)' },
+      { q: 'sandwich 🥪', a: 'sand - wich (2)' },
+      { q: 'umbrella ☂️', a: 'um - brel - la (3)' },
+      { q: 'market 🛒 (سوق)', a: 'mar - ket (2)' },
+      { q: 'tomato 🍅', a: 'to - ma - to (3)' },
     ] },
     { t: 'exercise', title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
       { q: 'عندي دراجة وكعكة.', a: 'I have a bike and a cake.' },
@@ -442,7 +442,7 @@ export const LEVEL1_STARTER: Lesson[] = [
 export const STARTER_REVIEW: Lesson = { n: 109, tag: 'Starter Review', titleAr: 'مراجعة البداية', titleEn: 'Starter review', blocks: [
   { t: 'banner', title: 'Starter Review - مراجعة البداية', icons: ['✅', '🧠'] },
   { t: 'text', label: 'Meet Rim', plain: true, size: 14, body: 'My name is Rim. Today is Friday and I am very happy, because tomorrow I don\'t work. It is April. The sun is warm and the trees are green. I sit in my garden with my black cat. I can smell the flowers and hear the birds. My birthday is next month!' },
-  { t: 'exercise', title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
+  { t: 'exercise', help: [['because', 'لأن'], ['trees 🌳', 'أشجار'], ['garden 🏡', 'حديقة'], ['flowers 🌸', 'زهور'], ['birds 🐦', 'طيور'], ['next month 📅', 'الشهر القادم']], title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
     { q: 'What day is tomorrow?', a: 'Tomorrow is Saturday.' },
     { q: 'What season is it?', a: 'It is spring.' },
     { q: 'In which month is Rim\'s birthday?', a: 'Rim\'s birthday is in May.' },
@@ -483,7 +483,7 @@ export const LEVEL1_REVIEWS: { after: number; lesson: Lesson }[] = [
   { after: 9, lesson: { n: 201, tag: 'Review 1', titleAr: 'مراجعة الدروس 7–9', titleEn: 'Review: lessons 7–9', blocks: [
     { t: 'banner', title: 'Review 1 - مراجعة الدروس 7 – 9', icons: ['✅', '🧠'] },
     { t: 'text', label: 'Omar\'s morning', plain: true, size: 14, body: 'Omar is a nurse. He gets up at six o\'clock. He washes his face, has breakfast and goes to the hospital by bus. In his bag, he has a notebook, two pens and an apple. He doesn\'t drink coffee, but he drinks a lot of water. He is tired in the evening because he works a lot, but he likes his job.' },
-    { t: 'exercise', title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
+    { t: 'exercise', help: [['nurse 🧑‍⚕️', 'ممرض'], ['apple 🍎', 'تفاحة'], ['a lot of', 'الكثير من'], ['tired 😴', 'متعب'], ['job 💼', 'عمل']], title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
       { q: 'What is Omar\'s job?', a: 'He is a nurse.' },
       { q: 'How does he go to work?', a: 'He goes by bus.' },
       { q: 'What does he have in his bag?', a: 'He has a notebook, two pens and an apple.' },
@@ -521,7 +521,7 @@ export const LEVEL1_REVIEWS: { after: number; lesson: Lesson }[] = [
   { after: 12, lesson: { n: 202, tag: 'Review 2', titleAr: 'مراجعة الدروس 10–12', titleEn: 'Review: lessons 10–12', blocks: [
     { t: 'banner', title: 'Review 2 - مراجعة الدروس 10 – 12', icons: ['✅', '🧠'] },
     { t: 'text', label: 'Salma\'s flat', plain: true, size: 14, body: 'Salma lives in a small flat. There is one bedroom, a kitchen and a bathroom. The sofa is between the window and the door. Her cat usually sleeps under the table. Salma always gets up at quarter to seven. She never has breakfast in the kitchen: she sits next to the window and looks at the street.' },
-    { t: 'exercise', title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
+    { t: 'exercise', help: [['flat 🏢', 'شقة'], ['window 🪟', 'نافذة'], ['usually', 'عادة'], ['never', 'أبدًا'], ['street 🛣️', 'شارع']], title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
       { q: 'How many bedrooms are there?', a: 'There is one bedroom.' },
       { q: 'Where is the sofa?', a: 'It is between the window and the door.' },
       { q: 'Where does the cat usually sleep?', a: 'It sleeps under the table.' },
@@ -558,7 +558,7 @@ export const LEVEL1_REVIEWS: { after: number; lesson: Lesson }[] = [
   { after: 15, lesson: { n: 203, tag: 'Review 3', titleAr: 'مراجعة الدروس 13–15', titleEn: 'Review: lessons 13–15', blocks: [
     { t: 'banner', title: 'Review 3 - مراجعة الدروس 13 – 15', icons: ['✅', '🧠'] },
     { t: 'text', label: 'Lunch in town', plain: true, size: 14, body: 'Waiter: What would you like? Hind: I\'d like fish with rice, please. Waiter: And to drink? Hind: A bottle of water. I don\'t like soda. Karim: Chicken for me, and a glass of orange juice. Waiter: Would you like some bread? Karim: Yes, please. Hind: Karim, I only have half an hour! I go back to work on foot.' },
-    { t: 'exercise', title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
+    { t: 'exercise', help: [['waiter 🤵', 'نادل'], ['chicken 🍗', 'دجاج'], ['half an hour ⏳', 'نصف ساعة'], ['on foot 🚶', 'مشيًا']], title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
       { q: 'Where are Hind and Karim?', a: 'They are in a restaurant.' },
       { q: 'What does Karim drink?', a: 'He drinks orange juice.' },
       { q: 'Why doesn\'t Hind order soda?', a: 'Because she doesn\'t like it.' },
@@ -595,7 +595,7 @@ export const LEVEL1_REVIEWS: { after: number; lesson: Lesson }[] = [
   { after: 19, lesson: { n: 204, tag: 'Review 4', titleAr: 'مراجعة الدروس 16–19', titleEn: 'Review: lessons 16–19', blocks: [
     { t: 'banner', title: 'Review 4 - مراجعة الدروس 16 – 19', icons: ['✅', '🧠'] },
     { t: 'text', label: 'My neighbourhood', plain: true, size: 14, body: 'I live in a quiet part of Fes. There is a bakery on my street and there are two cafés. There isn\'t a cinema, so on Saturday I stay at home or I visit my friend Anas. I like cooking, but I can\'t make bread. Anas can! He likes helping people too: he works at the hospital.' },
-    { t: 'exercise', title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
+    { t: 'exercise', help: [['quiet 🤫', 'هادئ'], ['visit', 'يزور'], ['bread 🍞', 'خبز'], ['helping people 🤝', 'مساعدة الناس']], title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
       { q: 'Is there a cinema near the writer?', a: 'No, there isn\'t.' },
       { q: 'How many cafés are there?', a: 'There are two cafés.' },
       { q: 'What can Anas do that the writer can\'t?', a: 'He can make bread.' },

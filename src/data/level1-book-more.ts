@@ -38,7 +38,7 @@ interface Guide {
   /** 4 · "Name: line"; `steps` labels the line where each part of the conversation starts. */
   talk: { title: string; lines: string; steps: Record<number, string> }
   /** 5 · the passage and questions that need a written answer; then a practice page (mistakes, a situation, translation) and questions about the student. */
-  reading: { title: string; body: string }
+  reading: { title: string; body: string; help: [en: string, ar: string][] }
   questions: ExerciseItem[]
   /** On their own page, away from the lesson's words and rule: nothing there to copy from. */
   drills: { title: string; instr: string; lines?: boolean; items: ExerciseItem[] }[]
@@ -84,7 +84,7 @@ function guideLesson(g: Guide): Lesson {
     // Page 4 — Reading
     { t: 'bar', title: 'Reading - نص للقراءة', icon: '5', tone: 'reading' },
     { t: 'text', label: g.reading.title, plain: true, size: 14, body: g.reading.body, mark: markOf(g.words) },
-    { t: 'exercise', title: 'Read, think, answer - اقرأ وفكّر وأجب', instr: 'أجب بجملة كاملة من عندك.', lines: true, items: g.questions },
+    { t: 'exercise', title: 'Read, think, answer - اقرأ وفكّر وأجب', instr: 'أجب بجملة كاملة من عندك.', lines: true, items: g.questions, help: g.reading.help },
     { t: 'pageBreak' },
     // Page 5 — Practice, with the lesson out of sight
     { t: 'banner', title: 'Practice - تمرّن دون النظر إلى الدرس', icons: ['✍️', '🧠'] },
@@ -143,7 +143,7 @@ const GUIDES: Guide[] = [
       Pharmacist: The tablets and the syrup are 45 dirhams.
       Yassine: Here you are. Thank you!
       Pharmacist: You're welcome. Get well soon!` },
-    reading: { title: 'A visit to the doctor', body: "Amine is twelve. Today he is sick. He has a bad headache and a fever, so he doesn't go to school. In the afternoon, his mother takes him to the doctor. The doctor asks him questions. She checks his throat and his ears. Amine has an ear infection. The doctor writes a prescription. 'Take this medicine after meals, rest at home for two days and drink a lot of water,' she says. Amine is happy: no school for two days!" },
+    reading: { title: 'A visit to the doctor', help: [['checks 🔍', 'يفحص'], ['infection 🦠', 'التهاب'], ['prescription 📄', 'وصفة طبية'], ['rest 🛌', 'يرتاح']], body: "Amine is twelve. Today he is sick. He has a bad headache and a fever, so he doesn't go to school. In the afternoon, his mother takes him to the doctor. The doctor asks him questions. She checks his throat and his ears. Amine has an ear infection. The doctor writes a prescription. 'Take this medicine after meals, rest at home for two days and drink a lot of water,' she says. Amine is happy: no school for two days!" },
     questions: [
       { q: 'Why doesn\'t Amine go to school?', a: 'Because he has a headache and a fever.' },
       { q: 'Who goes to the doctor with him?', a: 'His mother.' },
@@ -219,7 +219,7 @@ const GUIDES: Guide[] = [
       Assistant: They're 230 dirhams.
       Karim: Can I pay by card?
       Assistant: Yes, of course. Here's your receipt.` },
-    reading: { title: 'Shopping for Eid', body: "Next week is Eid. The whole family goes to the old medina to buy new clothes. My mother buys a blue djellaba. My father buys a white shirt and a grey jacket. My little brother wants black trainers and a red cap. I choose a green sweater and a striped scarf. We try everything on. The jacket is too small for my father, so he exchanges it. The clothes are not cheap, but everyone is happy for Eid!" },
+    reading: { title: 'Shopping for Eid', help: [['old medina 🕌', 'المدينة القديمة'], ['sweater 🧶', 'كنزة'], ['choose 👉', 'يختار'], ['everyone 👨‍👩‍👧', 'الجميع']], body: "Next week is Eid. The whole family goes to the old medina to buy new clothes. My mother buys a blue djellaba. My father buys a white shirt and a grey jacket. My little brother wants black trainers and a red cap. I choose a green sweater and a striped scarf. We try everything on. The jacket is too small for my father, so he exchanges it. The clothes are not cheap, but everyone is happy for Eid!" },
     questions: [
       { q: 'Why does the family go to the medina?', a: 'To buy new clothes for Eid.' },
       { q: 'Who buys something to wear around the neck?', a: 'The writer.' },
@@ -294,7 +294,7 @@ const GUIDES: Guide[] = [
       Mum: OK. My battery is low. I'm charging my phone.
       Adam: No problem. I'm sending you a photo of the tagine!
       Mum: Thank you, my son. Bye!` },
-    reading: { title: "Grandpa's first smartphone", body: "My grandfather Hassan is seventy years old. This month, he has his first smartphone. At first, he is afraid of it. My cousin Karim shows him how to make a video call. Now Grandpa calls us every evening on WhatsApp. He takes photos of his garden and sends them to the family. He also listens to the Quran on YouTube. He says, 'Technology is not only for young people. It helps me stay close to my family!'" },
+    reading: { title: "Grandpa's first smartphone", help: [['grandfather 👴', 'جدّ'], ['afraid 😨', 'خائف'], ['shows', 'يُري ويعلّم'], ['stay close ❤️', 'يبقى قريبًا']], body: "My grandfather Hassan is seventy years old. This month, he has his first smartphone. At first, he is afraid of it. My cousin Karim shows him how to make a video call. Now Grandpa calls us every evening on WhatsApp. He takes photos of his garden and sends them to the family. He also listens to the Quran on YouTube. He says, 'Technology is not only for young people. It helps me stay close to my family!'" },
     questions: [
       { q: 'How old is Hassan?', a: 'He is seventy years old.' },
       { q: 'How does he feel at first?', a: 'He is afraid of the phone.' },
@@ -368,7 +368,7 @@ const GUIDES: Guide[] = [
       Fatima: OK. I'm taking my raincoat and my boots too.
       Ali: And sunglasses for Sunday!
       Fatima: Great. Let's go on Saturday morning.` },
-    reading: { title: "Morocco's weather", body: "Morocco has many kinds of weather. On the coast, in Casablanca and Rabat, the weather is mild: it isn't very hot in summer or very cold in winter. In the mountains, in Ifrane and Azilal, it snows in winter, and people go skiing. In the south, in Zagora and Merzouga, it is very hot and dry. The desert is beautiful, but it is cold at night. In the north, in Tangier and Tetouan, it rains a lot in winter. Every region has its own weather!" },
+    reading: { title: "Morocco's weather", help: [['mild 🌤️', 'معتدل'], ['region 📍', 'جهة'], ['kinds', 'أنواع'], ['own', 'خاص به']], body: "Morocco has many kinds of weather. On the coast, in Casablanca and Rabat, the weather is mild: it isn't very hot in summer or very cold in winter. In the mountains, in Ifrane and Azilal, it snows in winter, and people go skiing. In the south, in Zagora and Merzouga, it is very hot and dry. The desert is beautiful, but it is cold at night. In the north, in Tangier and Tetouan, it rains a lot in winter. Every region has its own weather!" },
     questions: [
       { q: 'Where is the weather mild?', a: 'On the coast, in Casablanca and Rabat.' },
       { q: 'Where can you go skiing?', a: 'In the mountains, in Ifrane and Azilal.' },
@@ -443,7 +443,7 @@ const GUIDES: Guide[] = [
       Sara: Yes. I start work at eight every day, and I'm never late.
       Manager: Great. You start on Monday!
       Sara: Thank you very much!` },
-    reading: { title: "Youssef's goal", body: "Youssef is twenty-four. He is an intern in a small company in Tangier. He starts work at eight and finishes at five. He is punctual and hardworking, and he always asks questions. He learns a lot from his colleagues. In the evening, he takes English classes online. His manager is very happy with him. Youssef has a goal: he wants to be a project manager. He says, 'I learn something new every day.'" },
+    reading: { title: "Youssef's goal", help: [['intern 🎓', 'متدرّب'], ['learns 📚', 'يتعلّم'], ['online 💻', 'على الإنترنت'], ['always', 'دائمًا']], body: "Youssef is twenty-four. He is an intern in a small company in Tangier. He starts work at eight and finishes at five. He is punctual and hardworking, and he always asks questions. He learns a lot from his colleagues. In the evening, he takes English classes online. His manager is very happy with him. Youssef has a goal: he wants to be a project manager. He says, 'I learn something new every day.'" },
     questions: [
       { q: 'How many hours is Youssef at work?', a: 'Nine hours, from eight to five.' },
       { q: 'Is he a manager now?', a: 'No, he is an intern.' },
@@ -519,7 +519,7 @@ const GUIDES: Guide[] = [
       Nora: Perfect. I have a green kaftan!
       Salma: There's music, dancing and a big dinner.
       Nora: I can't wait. Thank you for the invitation!` },
-    reading: { title: 'Eid in our house', body: "On the morning of Eid, everybody in our house gets up early. My father and my brothers wear white djellabas and go to the mosque. My mother and my sisters prepare the table: tea, sweets, msemmen and dates. When the men come back, we say 'Eid Mubarak!' to each other. Then we visit our grandparents, our aunts and our uncles. The children get money and presents. In the evening, the whole family has dinner together. It's my favourite day of the year!" },
+    reading: { title: 'Eid in our house', help: [['mosque 🕌', 'المسجد'], ['prepare 🫖', 'تحضّر'], ['dates 🌴', 'تمر'], ['each other 🤝', 'بعضنا البعض']], body: "On the morning of Eid, everybody in our house gets up early. My father and my brothers wear white djellabas and go to the mosque. My mother and my sisters prepare the table: tea, sweets, msemmen and dates. When the men come back, we say 'Eid Mubarak!' to each other. Then we visit our grandparents, our aunts and our uncles. The children get money and presents. In the evening, the whole family has dinner together. It's my favourite day of the year!" },
     questions: [
       { q: 'Who gets up early?', a: 'Everybody in the house.' },
       { q: 'Where do the men go in the morning?', a: 'They go to the mosque.' },
@@ -556,7 +556,7 @@ export const LEVEL1_MORE_REVIEWS: { after: number; lesson: Lesson }[] = [
   { after: 22, lesson: { n: 205, tag: 'Review 5', titleAr: 'مراجعة الدروس 20–22', titleEn: 'Review: lessons 20–22', blocks: [
     { t: 'banner', title: 'Review 5 - مراجعة الدروس 20 – 22', icons: ['✅', '🧠'] },
     { t: 'text', label: 'A bad day', plain: true, size: 14, body: 'Hi Mum! I\'m not at work today. I\'m lying on the sofa with a blanket. My head hurts and I\'m very hot: 39 degrees. My battery is at 5%, and my charger is at the office! Sami is going to the pharmacy now. He\'s also buying me some socks, because my feet are cold. Don\'t call, I want to sleep.' },
-    { t: 'exercise', title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
+    { t: 'exercise', help: [['lying 🛋️', 'مستلقٍ'], ['blanket 🛌', 'بطانية'], ['charger 🔌', 'شاحن'], ['feet 🦶', 'قدمان']], title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
       { q: 'Why isn\'t the writer at work?', a: 'Because the writer is sick.' },
       { q: 'What is the matter? Name two things.', a: 'A headache and a fever.' },
       { q: 'What problem does the phone have?', a: 'The battery is low.' },
@@ -592,7 +592,7 @@ export const LEVEL1_MORE_REVIEWS: { after: number; lesson: Lesson }[] = [
   { after: 25, lesson: { n: 206, tag: 'Review 6', titleAr: 'مراجعة الدروس 23–25', titleEn: 'Review: lessons 23–25', blocks: [
     { t: 'banner', title: 'Review 6 - مراجعة الدروس 23 – 25', icons: ['✅', '🧠'] },
     { t: 'text', label: 'A message from Nadia', plain: true, size: 14, body: 'Dear Ines, I have good news! I\'m working in a hotel in Essaouira now. I start at seven and finish at three. It\'s windy here every afternoon, so I always take a jacket. My brother is getting married on Sunday, the 20th of August. Would you like to come? The party starts at nine. I know you work on Saturdays, but this is a Sunday! Love, Nadia' },
-    { t: 'exercise', title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
+    { t: 'exercise', help: [['news 📰', 'أخبار'], ['every afternoon', 'كل مساء'], ['getting married 💍', 'سيتزوج'], ['starts ▶️', 'يبدأ']], title: 'Read and answer - اقرأ وأجب', instr: 'أجب بجملة كاملة. بعض الأجوبة تحتاج إلى تفكير.', cols: 1, lines: true, items: [
       { q: 'Where does Nadia work?', a: 'She works in a hotel in Essaouira.' },
       { q: 'How many hours does she work a day?', a: 'Eight hours.' },
       { q: 'Why does she take a jacket?', a: 'Because it is windy.' },

@@ -208,14 +208,14 @@ test.describe('flows', () => {
 
   test('level 1 book: every lesson fits its page, a copy carries its buyer, one PDF page per sheet', async ({ page }, info) => {
     test.skip(info.project.name !== 'desktop', 'one PDF run is enough')
-    test.setTimeout(120_000)
+    test.setTimeout(240_000)
     await mockSupabase(page, { role: 'founder' })
     await page.goto('/admin/level1-book')
     const sheets = page.locator('.print-sheet')
-    // cover, thank-you, contents · the Starter (i–xx) · 78 numbered pages (Lessons 1–19, 6 reviews of two pages, Lessons 20–25 on five pages each, four of answer key) · 15 speaking pages (C1–C15) · back cover
-    await expect(sheets).toHaveCount(3 + 20 + 78 + 15 + 1)
+    // cover, thank-you, contents · the Starter (i–xx) · 78 numbered pages (Lessons 1–19, 6 reviews of two pages, Lessons 20–25 on five pages each, five of answer key) · 15 speaking pages (C1–C15) · 19 tests (T1–T19) · 33 unit title pages (8 Starter, 25 lessons) · back cover
+    await expect(sheets).toHaveCount(3 + 20 + 79 + 15 + 19 + 33 + 1)
     // a code slot on every page without a lesson's own audio QR: thank-you, contents, the Starter, the reviews, Lessons 20–25 (no audio yet), the key's pages
-    await expect(page.getByText('QR / CODE')).toHaveCount(2 + 20 + 12 + 30 + 4 + 15)
+    await expect(page.getByText('QR / CODE')).toHaveCount(2 + 20 + 12 + 30 + 5 + 15 + 19)
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(500)
     const tooLong = await page.evaluate(() => [...document.querySelectorAll('.lb-body')].flatMap((b, i) => {

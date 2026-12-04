@@ -7,7 +7,10 @@ import type { Block, Lesson } from './level1-book.ts'
  * Each set is cumulative: it reuses everything taught from the Starter up to
  * its lesson, and nothing taught later. Two long conversations to read and act,
  * then a page of role cards the pair speaks without a script (so there is no
- * answer to copy). The first set follows the rule of Lessons 1–6: questions
+ * answer to copy).
+ *
+ * Writing a conversation: one situation, a beginning, a middle and an end;
+ * short lines of everyday English; each line answers or follows the one before. The first set follows the rule of Lessons 1–6: questions
  * are about "I / you / your" only.
  *
  * The book page numbers them on their own (C1, C2…), so the lessons keep the
@@ -51,40 +54,39 @@ export const LEVEL1_TALKS: { after: number; lesson: Lesson }[] = [
   /* ── 1 · greetings, spelling, numbers, countries, jobs, family ──── */
   speaking(1, 5, {
     talks: [
-      { title: 'A new member at the club', steps: { 0: 'Hello', 4: 'Your name', 8: 'About you', 14: 'Goodbye' }, lines: `
-        Meryem: Good evening! Welcome to the English club.
-        Anas: Good evening! Thank you.
-        Meryem: I'm Meryem. What's your name?
+      { title: 'A new student', steps: { 0: 'Hello', 4: 'Where are you from?', 8: 'Your job', 12: 'Goodbye' }, lines: `
+        Meryem: Hi! Are you new here?
+        Anas: Yes, I am. It's my first day.
+        Meryem: Welcome! I'm Meryem. What's your name?
         Anas: My name is Anas. Nice to meet you.
-        Meryem: Nice to meet you too. How do you spell your name?
-        Anas: A-N-A-S.
-        Meryem: And your family name?
-        Anas: Idrissi. I-D-R-I-S-S-I.
-        Meryem: Where are you from, Anas?
-        Anas: I'm from Kenitra. I'm Moroccan. And you?
-        Meryem: I'm from Safi. How old are you?
-        Anas: I'm 22. I'm a student.
-        Meryem: What's your phone number?
-        Anas: It's 0661 27 05 94.
-        Meryem: Thank you. The club is on Friday. See you!
-        Anas: See you on Friday. Good night!` },
-      { title: 'Talking about your family', steps: { 0: 'How are you?', 2: 'Your family', 9: 'Your parents', 13: 'And you?' }, lines: `
-        Hajar: Hi Mehdi! How are you today?
-        Mehdi: I'm great, thanks. And you?
-        Hajar: I'm fine. Is this a photo of your family?
-        Mehdi: Yes, it is. This is my father and this is my mother.
+        Meryem: Nice to meet you too. Where are you from?
+        Anas: I'm from Kenitra. And you?
+        Meryem: I'm from Safi.
+        Anas: Oh, Safi is nice!
+        Meryem: Thank you. What do you do, Anas?
+        Anas: I'm a student. And you?
+        Meryem: I'm a teacher.
+        Anas: Really? That's great!
+        Meryem: Well, the class starts now.
+        Anas: OK. See you later!
+        Meryem: See you, Anas.` },
+      { title: 'A family photo', steps: { 0: 'The photo', 4: 'Parents', 8: 'Brothers and sisters', 12: 'And you?' }, lines: `
+        Hajar: What a nice photo! Is this your family?
+        Mehdi: Yes, it is.
+        Hajar: Is this your father?
+        Mehdi: Yes. And this is my mother.
         Hajar: What do your parents do?
-        Mehdi: My father is a farmer and my mother is a teacher.
-        Hajar: Do you have brothers and sisters?
-        Mehdi: Yes, I have one brother and two sisters.
-        Hajar: Is this your brother? He is tall!
-        Mehdi: Yes. He is tall and very funny.
-        Hajar: And this is your sister?
-        Mehdi: Yes. She is a nurse. She is friendly and calm.
-        Hajar: Your family is lovely.
-        Mehdi: Thank you! Are you married, Hajar?
-        Hajar: No, I'm single. I live with my parents.
-        Mehdi: Say hello to your family!` },
+        Mehdi: My father is a farmer. My mother is a teacher.
+        Hajar: That's nice.
+        Mehdi: Do you have brothers and sisters?
+        Hajar: Yes, I do. I have one brother.
+        Mehdi: Is your brother tall, like you?
+        Hajar: Yes, he is. He's very tall and very funny.
+        Mehdi: I have two sisters.
+        Hajar: Are you married, Mehdi?
+        Mehdi: No, I'm not. I'm single.
+        Hajar: Well, you have a lovely family.
+        Mehdi: Thank you!` },
     ],
     roles: [
       { title: '1 · At the reception - في الاستقبال', lines: ['A: ask for the name, spelling, age and phone number.', 'B: answer, then ask "And what\'s your name?".'] },
@@ -96,40 +98,38 @@ export const LEVEL1_TALKS: { after: number; lesson: Lesson }[] = [
   /* ── 2 · wh-questions, classroom, verbs, house, prepositions ────── */
   speaking(2, 10, {
     talks: [
-      { title: 'After class', steps: { 0: 'In class', 5: 'Where is it?', 9: 'Your home' }, lines: `
-        Soufiane: Excuse me, is this your notebook?
-        Lina: No, it isn't. My notebook is in my school bag.
-        Soufiane: What's your name? You are new here.
-        Lina: I'm Lina. I'm from Taza, but I live in Fez now.
-        Soufiane: I'm Soufiane. Do you have a dictionary?
-        Lina: Yes, I do. Wait… where is it?
-        Soufiane: Look! It's under your chair.
-        Lina: Thank you! And my pen?
-        Soufiane: It's on the table, next to your book.
-        Lina: Where do you live, Soufiane?
-        Soufiane: I live near the school, with my parents.
-        Lina: Is your house big?
-        Soufiane: No, it isn't. It's small, but it has a nice balcony.
-        Lina: What do you do in the evening?
-        Soufiane: I do my homework and I help my mother.
-        Lina: You are a good son! See you tomorrow.` },
-      { title: 'A visit to the new flat', steps: { 0: 'Welcome', 3: 'The rooms', 11: 'Family and work' }, lines: `
-        Zineb: Hello, Aunt Naima! Welcome to my new flat.
-        Naima: Thank you, my dear. How are you?
-        Zineb: I'm very happy. Come in, please.
-        Naima: Oh, what a nice living room! Your sofa is beautiful.
-        Zineb: Thank you. It's new. The TV is in front of the sofa.
-        Naima: And where is the kitchen?
-        Zineb: It's next to the living room. It's small.
-        Naima: Do you have a washing machine?
-        Zineb: Yes, I do. It's in the bathroom.
-        Naima: Where is your bedroom?
-        Zineb: Here. My bed is between the window and the wardrobe.
-        Naima: Who do you live with?
-        Zineb: With my sister. She studies at the university.
-        Naima: And what do you do now?
-        Zineb: I work in a school. I'm a teacher.
-        Naima: Well done! Your mother is proud of you.` },
+      { title: 'Where is my pen?', steps: { 0: 'The problem', 4: 'Looking for it', 9: 'Thank you' }, lines: `
+        Lina: Oh no! Where is my pen?
+        Soufiane: Is it in your school bag?
+        Lina: No, it isn't.
+        Soufiane: Is it in your pencil case?
+        Lina: Let me see… No, it's not there.
+        Soufiane: What colour is it?
+        Lina: It's blue.
+        Soufiane: Look! There it is. It's under your chair.
+        Lina: Oh, yes! Thank you so much.
+        Soufiane: You're welcome.
+        Lina: By the way, what's your name?
+        Soufiane: I'm Soufiane.
+        Lina: I'm Lina. Nice to meet you.
+        Soufiane: Nice to meet you too, Lina.` },
+      { title: 'My new flat', steps: { 0: 'Welcome', 4: 'The living room', 8: 'The other rooms', 12: 'Who lives here?' }, lines: `
+        Zineb: Hi, Naima! Come in, please.
+        Naima: Thank you. Is this your new flat?
+        Zineb: Yes, it is. Do you like it?
+        Naima: Yes, I do. It's very nice.
+        Zineb: This is the living room.
+        Naima: I love your sofa. Is it new?
+        Zineb: Yes, it is. Please sit down.
+        Naima: Thanks. Where is the kitchen?
+        Zineb: It's next to the living room.
+        Naima: And your bedroom?
+        Zineb: It's here. It's small, but I like it.
+        Naima: Do you live alone?
+        Zineb: No, I don't. I live with my sister.
+        Naima: What does your sister do?
+        Zineb: She studies at the university.
+        Naima: Good for her!` },
     ],
     roles: [
       { title: '1 · Lost things - أشياء ضائعة', lines: ['A: you can\'t find your keys, phone and book. Ask where they are.', 'B: look around your real room and answer with on, under, next to.'] },
@@ -141,40 +141,40 @@ export const LEVEL1_TALKS: { after: number; lesson: Lesson }[] = [
   /* ── 3 · time, days, frequency, food, drinks, transport, this ───── */
   speaking(3, 15, {
     talks: [
-      { title: 'A busy week', steps: { 0: 'The morning', 6: 'Going to work', 10: 'The weekend' }, lines: `
-        Reda: You look tired, Samira. What time do you get up?
-        Samira: I usually get up at half past five.
-        Reda: That's early! Do you have breakfast?
-        Samira: Always. Bread, eggs and a glass of mint tea.
-        Reda: I never have breakfast. I only drink coffee.
-        Samira: With milk? And a lot of sugar?
-        Reda: Yes! How do you go to work?
-        Samira: I take the tram. And you?
-        Reda: I go by motorbike. It's in front of the café. Look!
-        Samira: Is that your motorbike? It's very nice.
-        Reda: Thank you. What do you do on Saturday?
-        Samira: I often visit my parents. They live in a small house near the sea.
-        Reda: How often do you cook for them?
-        Samira: Once a week. My father loves my fish and rice.
-        Reda: I like fish too!
-        Samira: Then come for lunch on Sunday at one o'clock.` },
-      { title: 'Lunch together', steps: { 0: 'Ordering', 6: 'Drinks', 10: 'This and that', 13: 'Time to go' }, lines: `
-        Waiter: Good afternoon. A table for two?
-        Othmane: Yes, please. Next to the window.
-        Waiter: Here you are. What would you like?
-        Othmane: I'd like chicken and salad, please.
-        Chaimae: For me, vegetable soup and some bread.
+      { title: 'You look tired', steps: { 0: 'The problem', 4: 'The morning', 8: 'Going to work', 12: 'Advice' }, lines: `
+        Reda: You look tired, Samira.
+        Samira: Yes, I am. I get up very early.
+        Reda: What time do you get up?
+        Samira: At half past five.
+        Reda: Wow, that's early! Do you have breakfast?
+        Samira: Yes, always. Bread, eggs and mint tea.
+        Reda: And what time do you start work?
+        Samira: At seven o'clock.
+        Reda: How do you go to work?
+        Samira: I go by bus. It takes a long time.
+        Reda: What time do you go to bed?
+        Samira: At twelve o'clock.
+        Reda: That's very late!
+        Samira: Yes, you're right.
+        Reda: Go to bed at ten tonight.
+        Samira: Good idea. Thank you!` },
+      { title: 'Ordering lunch', steps: { 0: 'The food', 6: 'The drink', 10: 'The bill' }, lines: `
+        Waiter: Good afternoon. What would you like?
+        Chaimae: Chicken and rice, please.
+        Waiter: Would you like some salad too?
+        Chaimae: Yes, please.
         Waiter: Do you like spicy food?
         Chaimae: No, I don't. Not spicy, please.
         Waiter: And to drink?
-        Othmane: A bottle of water and two glasses.
-        Chaimae: And an apple juice for me.
-        Othmane: What are those on that table?
-        Waiter: Those are our chocolate cakes. They are very good.
-        Chaimae: We'd like two, please!
-        Othmane: What time is it? I start work at two.
-        Chaimae: It's quarter to two!
-        Othmane: Oh! The bill, please. I take a taxi today.` },
+        Chaimae: An orange juice, please.
+        Waiter: With sugar?
+        Chaimae: No sugar, thank you.
+        Waiter: Here you are. Enjoy your meal!
+        Chaimae: Thank you. It's very good.
+        Chaimae: Excuse me, how much is it?
+        Waiter: It's sixty dirhams.
+        Chaimae: Here you are. Goodbye!
+        Waiter: Goodbye. Have a nice day!` },
     ],
     roles: [
       { title: '1 · Your day - يومك', lines: ['A: interview B about a normal day, with times.', 'B: use always, usually, sometimes, never.'] },
@@ -186,40 +186,37 @@ export const LEVEL1_TALKS: { after: number; lesson: Lesson }[] = [
   /* ── 4 · town, directions, there is, can, hobbies, health ───────── */
   speaking(4, 20, {
     talks: [
-      { title: 'New in town', steps: { 0: 'Asking the way', 7: 'The neighbourhood', 11: 'Free time' }, lines: `
-        Ilyas: Excuse me, can you help me? Where is the pharmacy?
-        Aya: Go straight on and turn left at the traffic lights.
-        Ilyas: Is it far? I have a bad headache.
-        Aya: No, it's five minutes on foot. I can go with you.
-        Ilyas: Thank you very much. I'm new here.
-        Aya: Welcome! Where are you from?
-        Ilyas: From Ouarzazate. I start a new job on Monday.
-        Aya: There is a lot to see in this neighbourhood.
-        Ilyas: Is there a gym?
-        Aya: No, there isn't. But there is a stadium and a big park.
-        Ilyas: Great. I like running.
-        Aya: Me too! I usually run on Sunday morning at eight.
-        Ilyas: Can you swim? Is there a swimming pool?
-        Aya: There is one next to the school. I can't swim, but I can ride a bike.
-        Ilyas: Look, this is the pharmacy.
-        Aya: Take your medicine and drink a lot of water. Get well soon!` },
-      { title: 'Calling a sick friend', steps: { 0: 'What\'s the matter?', 6: 'Advice', 10: 'Next week' }, lines: `
-        Basma: Hello Taha! Where are you? The class starts at six.
-        Taha: Sorry, Basma. I can't come. I'm sick.
-        Basma: Oh no. What's the matter?
-        Taha: I have a fever and my throat hurts.
-        Basma: Can you eat?
-        Taha: I can drink tea, but I don't like soup.
-        Basma: Drink hot tea and stay in bed. Is there a doctor near you?
-        Taha: Yes, there is a clinic opposite the bakery.
-        Basma: Don't go on your motorbike. Take a taxi.
+      { title: 'Asking the way', steps: { 0: 'The question', 4: 'The directions', 10: 'Thank you' }, lines: `
+        Ilyas: Excuse me, can you help me?
+        Aya: Yes, of course.
+        Ilyas: Is there a pharmacy near here?
+        Aya: Yes, there is. It's next to the school.
+        Ilyas: How can I get there?
+        Aya: Go straight on. Then turn left.
+        Ilyas: Straight on, then left?
+        Aya: Yes. The pharmacy is opposite the park.
+        Ilyas: Is it far?
+        Aya: No, it isn't. It's five minutes on foot.
+        Ilyas: Thank you very much.
+        Aya: You're welcome. Are you OK?
+        Ilyas: I have a headache.
+        Aya: Oh, I'm sorry. Get well soon!` },
+      { title: 'A sick friend', steps: { 0: 'On the phone', 3: 'What\'s the matter?', 8: 'Advice', 12: 'Saturday' }, lines: `
+        Basma: Hi, Taha. Where are you?
+        Taha: I'm at home. I can't come to class.
+        Basma: Why? What's the matter?
+        Taha: I'm sick. I have a fever.
+        Basma: Oh no! Do you have a headache too?
+        Taha: Yes, I do. And my throat hurts.
+        Basma: Is there a doctor near your house?
+        Taha: Yes, there is.
+        Basma: Go to the doctor and drink a lot of water.
         Taha: OK. Can you send me the homework?
-        Basma: Of course. What do you like doing at home?
-        Taha: I like reading and playing chess. But I'm too tired today.
-        Basma: We have a picnic on Saturday. Can you come?
-        Taha: I think so. Can my sister come too?
-        Basma: Yes, she can. She makes very good cakes!
-        Taha: Thank you, Basma. See you on Saturday.` },
+        Basma: Yes, I can. No problem.
+        Taha: Thank you, Basma.
+        Basma: Can you come on Saturday?
+        Taha: I think so. I like Saturdays!
+        Basma: Great. Get well soon!` },
     ],
     roles: [
       { title: '1 · The way to… - الطريق', lines: ['A: you are a visitor. Ask for three places in your own town.', 'B: give directions and say what there is near each place.'] },
@@ -231,40 +228,39 @@ export const LEVEL1_TALKS: { after: number; lesson: Lesson }[] = [
   /* ── 5 · clothes, phones, weather, work, invitations ────────────── */
   speaking(5, 25, {
     talks: [
-      { title: 'A phone call before the wedding', steps: { 0: 'What are you doing?', 4: 'The weather', 8: 'What to wear', 13: 'The plan' }, lines: `
-        Hamza: Hi Ikram! What are you doing?
-        Ikram: I'm looking for a dress in a shop near the station.
-        Hamza: For Salma's wedding on Saturday?
-        Ikram: Yes. Are you going too?
-        Hamza: Of course. But look at the weather. It's raining!
-        Ikram: The forecast says it's sunny on Saturday, 25 degrees.
-        Hamza: Good. What are you wearing?
-        Ikram: I can't choose. This green kaftan is beautiful, but it's expensive.
+      { title: 'Buying a dress', steps: { 0: 'On the phone', 4: 'The dress', 8: 'The price', 12: 'The wedding' }, lines: `
+        Hamza: Hi, Ikram. What are you doing?
+        Ikram: I'm shopping. I'm looking for a dress.
+        Hamza: Is it for the wedding?
+        Ikram: Yes, it is. It's on Saturday.
+        Hamza: Do you see a nice one?
+        Ikram: Yes. I'm trying on a green dress now.
+        Hamza: Is it your size?
+        Ikram: Yes, it is. It's perfect!
         Hamza: How much is it?
-        Ikram: It's 600 dirhams. Wait, I'm sending you a photo.
-        Hamza: I like it! Can you try it on?
-        Ikram: I'm in the fitting room now. It isn't too big. I'll take it.
-        Hamza: Great. I have a white shirt, but I need new shoes.
-        Ikram: How do we go to the hall?
-        Hamza: I finish work at five. We can take my brother's car.
-        Ikram: Perfect. Call me on Saturday at six!` },
-      { title: 'A job interview on video', steps: { 0: 'Hello', 4: 'About you', 9: 'Skills and habits', 13: 'The job' }, lines: `
-        Manager: Good morning. Can you hear me?
-        Younes: Yes, I can. Good morning!
-        Manager: Please tell me about yourself.
-        Younes: My name is Younes. I'm 26 and I'm from Nador. I'm not married.
-        Manager: Where do you work now?
-        Younes: I work in a café. I want to work in a hotel.
-        Manager: Why?
-        Younes: I like meeting people and I like speaking English.
-        Manager: What languages can you speak?
-        Younes: Arabic, Spanish and some English.
-        Manager: What time do you usually get up?
-        Younes: At six. I'm punctual and I'm never late.
-        Manager: Is there a bus near your house?
-        Younes: Yes, there is. It takes twenty minutes to your hotel.
-        Manager: Very good. Would you like to start next week?
-        Younes: I'd love to! Thank you very much.` },
+        Ikram: It's three hundred dirhams.
+        Hamza: That's a good price.
+        Ikram: You're right. I'll take it.
+        Hamza: What time is the wedding?
+        Ikram: At eight o'clock. Can you drive me?
+        Hamza: Sure. See you on Saturday!
+        Ikram: Thank you. Bye!` },
+      { title: 'A job interview', steps: { 0: 'Hello', 4: 'Your job', 8: 'English', 12: 'The answer' }, lines: `
+        Manager: Good morning. Please sit down.
+        Younes: Good morning. Thank you.
+        Manager: What's your name?
+        Younes: My name is Younes Alami.
+        Manager: What do you do now, Younes?
+        Younes: I work in a café.
+        Manager: Why do you want to work in our hotel?
+        Younes: I like meeting people.
+        Manager: Can you speak English?
+        Younes: Yes, I can. I'm learning every day.
+        Manager: Very good. Can you start on Monday?
+        Younes: Yes, I can.
+        Manager: Great. You have the job!
+        Younes: Really? Thank you very much!
+        Manager: See you on Monday.` },
     ],
     roles: [
       { title: '1 · The interview - المقابلة', lines: ['A: you are the manager. Ask about name, city, family, work, skills and daily routine.', 'B: choose a job and convince the manager.'] },

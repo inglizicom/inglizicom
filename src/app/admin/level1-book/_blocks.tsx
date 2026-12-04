@@ -252,6 +252,8 @@ function useFillPage(deps: unknown[], spread = false, fitWords = false) {
       const apply = (z: number) => { inner.style.zoom = String(z) }
       const height = () => inner.getBoundingClientRect().height
       inner.style.rowGap = ''
+      const notes = inner.querySelector<HTMLElement>(':scope > [data-notes]')
+      if (notes) notes.style.display = 'none'
       const grow = inner.querySelector<HTMLElement>('[data-grow]')
       const base = grow ? Number(grow.dataset.grow) : 0
       if (grow) grow.style.height = `${base}px`
@@ -279,8 +281,16 @@ function useFillPage(deps: unknown[], spread = false, fitWords = false) {
         const extra = Math.floor((avail - height() - 2) / z / 24) * 24
         if (extra > 0) grow.style.height = `${base + extra}px`
       }
-      const gaps = inner.children.length - 1, left = avail - height() - 2
-      if (gaps > 0 && left > 0) inner.style.rowGap = `${16 + Math.min(80, left / z / gaps)}px`
+      let left = avail - height() - 2
+      // Real room left: rule it for the student's own notes, so no page stops half way.
+      if (notes && left > 110) {
+        notes.style.display = 'flex'
+        notes.style.height = `${(left - 4) / z - 15}px`
+        for (let k = 0; k < 20 && height() > avail; k++) notes.style.height = `${notes.offsetHeight - 6}px`
+        return
+      }
+      const gaps = inner.children.length - (notes ? 2 : 1)
+      if (gaps > 0 && left > 0) inner.style.rowGap = `${15 + Math.min(80, left / z / gaps)}px`
     }
     void document.fonts?.ready.then(fit)
     fit()
@@ -332,6 +342,9 @@ export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new
 }) {
   const { bodyRef, innerRef } = useFillPage([lesson, info.title, info.level, info.showCode, info.fontEn], spread, stackCards)
   const sections = sectionsOf(lesson.blocks)
+  // Exercises climb: the first on a page is one star, the third and later three.
+  const levels = new Map<Block, number>()
+  if (spread) lesson.blocks.filter(b => b.t === 'exercise').forEach((b, i) => levels.set(b, Math.min(3, i + 1)))
   // Headings are numbered within the lesson: ① Greetings, ② Goodbye…
   const barNo = new Map<Block, number>()
   sections.forEach(s => { if (s[0].t === 'bar') barNo.set(s[0], barNo.size + 1) })
@@ -343,9 +356,15 @@ export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new
         <div ref={innerRef} className="flex flex-col gap-[15px]">
           {sections.map((sec, k) => (
             <section key={k} className="flex flex-col gap-[9px]" style={colourVars(info.mono, toneOf?.(sec[0]) ?? colour ?? pick(info.palette ?? PALETTE, base + k))}>
-              {sec.map((b, i) => <BlockView key={i} b={b} ctx={{ talkNo, barNo, exNo, toneOf, mono: info.mono, stackCards }} />)}
+              {sec.map((b, i) => <BlockView key={i} b={b} ctx={{ talkNo, barNo, exNo, toneOf, mono: info.mono, stackCards, levels }} />)}
             </section>
           ))}
+          {spread && (
+            <div data-notes className="hidden flex-col min-h-0 overflow-hidden rounded-xl border-[1.5px] border-dashed border-[#B8C2D3] px-3 py-1.5">
+              <div className="text-[13px] font-extrabold text-[#64748B]" style={{ fontFamily: HEAD }}>✏️ <Mixed text="My notes - ملاحظاتي" /></div>
+              <div className="flex-1" style={{ backgroundImage: 'repeating-linear-gradient(to bottom, transparent 0 25px, #D5DCE8 25px 26px)' }} />
+            </div>
+          )}
         </div>
       </div>
       <Footer info={info} page={`Page ${pageLabel ?? pad(pageNo)}`} />
@@ -384,7 +403,9 @@ function PhotoCard({ src, icon, en, ar, small }: { src: string; icon: string; en
 
 type Ctx = { talkNo: Map<Block, number>; barNo: Map<Block, number>; exNo: Map<Block, number>
   /** For blocks that colour their items by part (`steps`): the page's toneOf, and black-and-white. */
-  toneOf?: (first: Block) => { m: string; s: string } | undefined; mono?: boolean; stackCards?: boolean }
+  toneOf?: (first: Block) => { m: string; s: string } | undefined; mono?: boolean; stackCards?: boolean
+  /** An exercise's difficulty on its page: one star for the first, up to three. */
+  levels?: Map<Block, number> }
 
 function Blocks({ blocks, ctx }: { blocks: Block[]; ctx: Ctx }) {
   return <div className="flex flex-col gap-[7px]">{blocks.map((b, i) => <BlockView key={i} b={b} ctx={ctx} />)}</div>
@@ -671,8 +692,19 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         <div className="flex items-baseline gap-2 flex-wrap">
           <span className="rounded-md bg-[var(--m)] text-white px-2 py-[1px] text-[12.5px] font-extrabold" style={{ fontFamily: HEAD }}>Exercise {ctx.exNo.get(b) ?? ''}</span>
           <span className="text-[14.5px] font-extrabold text-[var(--m)] leading-tight" style={{ fontFamily: HEAD }}><Mixed text={b.title} /></span>
+          {ctx.levels?.has(b) && <span className="ml-auto text-[11px] leading-none" style={EMOJI} title="level">{'⭐'.repeat(ctx.levels.get(b)!)}</span>}
         </div>
         {b.instr && <div className="text-[12px] font-bold" style={{ color: GREY_TEXT }} dir={isAr(b.instr) ? 'rtl' : 'ltr'}><Txt s={b.instr} /></div>}
+        {b.help && (
+          <div dir="rtl" className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-dashed border-[var(--m)] px-2.5 py-1">
+            <span className="text-[11.5px] font-extrabold text-[var(--m)]" style={{ fontFamily: AR }}>كلمات مساعدة:</span>
+            {b.help.map(([en, ar], k) => (
+              <span key={k} className="inline-flex items-baseline gap-1 rounded-md bg-[var(--s)] px-1.5 text-[11.5px] font-bold">
+                <bdi dir="ltr">{en}</bdi><span style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</span>
+              </span>
+            ))}
+          </div>
+        )}
         {b.bank && (
           <div dir="ltr" className={`rounded-lg bg-[var(--s)] px-3 py-1.5 font-bold leading-snug ${b.lettered ? `grid ${b.bank.some(w => w.length > 36) ? 'grid-cols-1' : 'grid-cols-2'} gap-x-5 gap-y-[3px]` : 'flex flex-wrap gap-x-2 gap-y-1'}`} style={{ fontSize: (b.size ?? 13) - 0.5, ...CARD }}>
             {b.bank.map((w, k) => b.lettered
@@ -1251,6 +1283,32 @@ export function CoverPage({ info, filename }: { info: BookInfo; filename: string
 const DOODLES: LucideIcon[] = [BookOpen, Pencil, Ruler, FlaskConical, Globe, Lightbulb, GraduationCap, Calculator, Microscope, Palette, Music, Atom, NotebookPen, Paperclip, Scissors, Compass]
 
 /** The school doodles behind the thank-you and contents pages. */
+/** The page before a unit: its number large, its name, and what is inside, so no lesson runs into the next. */
+export function DividerPage({ info, word, number, titleAr, parts, filename, colour }: {
+  info: BookInfo; word: string; number: number; titleAr: string; parts: string[]; filename: string; colour: { m: string; s: string }
+}) {
+  return (
+    <Frame info={info} colour={colour} label={`${word} ${number} — ${titleAr}`} filename={filename}>
+      <Doodles />
+      <div className="absolute inset-x-[50px] top-[110px] bottom-[80px] flex flex-col items-center justify-center gap-6 text-center" dir="ltr">
+        <div className="rounded-3xl bg-[var(--m)] text-white px-16 py-7 flex flex-col items-center">
+          <span className="text-[34px] font-extrabold uppercase tracking-[0.2em]" style={{ fontFamily: HEAD }}>{word}</span>
+          <span className="text-[170px] font-extrabold leading-none" style={{ fontFamily: HEAD }}>{pad(number)}</span>
+        </div>
+        <div dir="rtl" className="text-[34px] font-extrabold leading-snug text-[var(--m)]" style={{ fontFamily: AR }}><RtlMixed text={titleAr} /></div>
+        {parts.length > 0 && (
+          <div className="w-full max-w-[560px] flex flex-col gap-2">
+            {parts.map((p, i) => (
+              <div key={i} className="rounded-xl bg-[var(--s)] px-4 py-2 text-[17px] font-bold text-[var(--k)]"><Mixed text={p} /></div>
+            ))}
+          </div>
+        )}
+      </div>
+      <Footer info={info} page={`${word} ${pad(number)}`} />
+    </Frame>
+  )
+}
+
 function Doodles() {
   let seed = 7
   const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 }

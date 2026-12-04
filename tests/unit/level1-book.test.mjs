@@ -4,6 +4,7 @@ import { LEVEL1_LESSONS } from '../../src/data/level1-book.ts'
 import { LEVEL1_V2_LESSONS } from '../../src/data/level1-book-v2.ts'
 import { LEVEL1_REVIEWS, LEVEL1_STARTER, STARTER_REVIEW } from '../../src/data/level1-book-extra.ts'
 import { LEVEL1_TALKS } from '../../src/data/level1-book-talks.ts'
+import { LEVEL1_TESTS } from '../../src/data/level1-book-tests.ts'
 
 /** Every block, rows and talk asides included. */
 function* blocks(list) {
@@ -73,6 +74,18 @@ test('three speaking pages after every five lessons, conversation only', () => {
   }
   // The first set stays within the rule of Lessons 1–6: no "What's his name?" style questions.
   assert.doesNotMatch(JSON.stringify(LEVEL1_TALKS[0]), /How old (is|are) (he|she|they)|What'?s (his|her|their)/i)
+})
+
+test('a three-step test after each of Lessons 1–19, every choice offering its answer', () => {
+  assert.deepEqual(LEVEL1_TESTS.map(t => t.after), Array.from({ length: 19 }, (_, i) => i + 1))
+  for (const { lesson } of LEVEL1_TESTS) {
+    const exercises = lesson.blocks.filter(b => b.t === 'exercise')
+    assert.equal(exercises.length, 3, lesson.tag)
+    for (const it of exercises.flatMap(b => b.items)) {
+      assert.ok(it.q && it.a, `${lesson.tag}: ${it.q}`)
+      if (it.options) assert.ok(it.options.includes(it.a), `${lesson.tag}: ${it.q} lacks "${it.a}"`)
+    }
+  }
 })
 
 test('lessons 1–6 ask about "I / you / your" only (conversations are as recorded)', () => {
