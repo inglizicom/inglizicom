@@ -37,7 +37,8 @@ export const AR_DISPLAY = "var(--book-display, 'Lalezar'), 'Baloo Bhaijaan 2', s
 const EMOJI: CSSProperties = { filter: 'var(--e)' }
 /** Cards: an edge in the section colour and a shadow, when the book sets --card-bw and --card-shadow (none otherwise). */
 const CARD: CSSProperties = { border: 'var(--card-bw, 0px) solid color-mix(in srgb, var(--m) 32%, white)', boxShadow: 'var(--card-shadow, none)' }
-const GREY_TEXT = '#374151'
+/** Arabic glosses and notes: near-black (slate-800), so they read as text, not as a faded caption. */
+const GREY_TEXT = '#1F2937'
 
 /**
  * Colours come from CSS variables: --m a colour (headings, names, rules),
@@ -154,8 +155,13 @@ function QuestionText({ text }: { text: string }) {
 }
 
 /** An Arabic gloss under an English word, aligned with it. */
+/**
+ * Arabic reads smaller than Latin at the same size. A book can set --ar-up
+ * (e.g. 1px) on a parent to print every Arabic gloss that much larger; the
+ * denser books leave it unset and keep their layout.
+ */
 export const Gloss = ({ s, size = 12.5, className = '' }: { s: string; size?: number; className?: string }) => (
-  <div dir="rtl" className={`text-left font-bold leading-snug ${className}`} style={{ fontFamily: AR, fontSize: size, color: GREY_TEXT }}><RtlMixed text={s} /></div>
+  <div dir="rtl" className={`text-left font-bold leading-snug ${className}`} style={{ fontFamily: AR, fontSize: `calc(${size}px + var(--ar-up, 0px))`, color: GREY_TEXT }}><RtlMixed text={s} /></div>
 )
 
 /* ── Page frame ──────────────────────────────────────────────────────── */
@@ -210,7 +216,7 @@ export function Footer({ info, page }: { info: BookInfo; page: string }) {
   return (
     <div className="lb-foot absolute inset-x-[22px] bottom-[10px] h-[22px] bg-[var(--k)] text-white rounded-md flex items-center justify-between px-3 text-[11px] font-bold" dir="ltr">
       <span>{info.website}</span>
-      <span>{page}{info.stamp && info.buyer.trim() ? <span className="opacity-70" style={{ fontFamily: AR }}> · {info.buyer.trim()}</span> : null}</span>
+      <span>{page}{info.stamp && info.buyer.trim() ? <span className="opacity-90" style={{ fontFamily: AR }}> · {info.buyer.trim()}</span> : null}</span>
       <span>{info.phone}</span>
     </div>
   )
@@ -307,7 +313,7 @@ export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new
         <div ref={innerRef} className="flex flex-col gap-[15px]">
           {sections.map((sec, k) => (
             <section key={k} className="flex flex-col gap-[9px]" style={colourVars(info.mono, toneOf?.(sec[0]) ?? colour ?? pick(info.palette ?? PALETTE, base + k))}>
-              {sec.map((b, i) => <BlockView key={i} b={b} ctx={{ talkNo, barNo, exNo }} />)}
+              {sec.map((b, i) => <BlockView key={i} b={b} ctx={{ talkNo, barNo, exNo, toneOf, mono: info.mono }} />)}
             </section>
           ))}
         </div>
@@ -338,7 +344,7 @@ function PhotoCard({ src, icon, en, ar, small }: { src: string; icon: string; en
       </div>
       <div className={`px-1 text-center ${small ? 'pt-1' : 'pt-1.5'}`}>
         <div className={`font-extrabold leading-tight text-[var(--m)] ${small ? 'text-[12px]' : 'text-[15px]'}`}>{en}</div>
-        <div dir="rtl" className={`mt-0.5 font-bold leading-tight ${small ? 'text-[11px]' : 'text-[13px]'}`} style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</div>
+        <div dir="rtl" className={`mt-0.5 font-bold leading-tight ${small ? 'text-[length:calc(11px_+_var(--ar-up,0px))]' : 'text-[length:calc(13px_+_var(--ar-up,0px))]'}`} style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</div>
       </div>
     </div>
   )
@@ -346,7 +352,9 @@ function PhotoCard({ src, icon, en, ar, small }: { src: string; icon: string; en
 
 /* ── Blocks ──────────────────────────────────────────────────────────── */
 
-type Ctx = { talkNo: Map<Block, number>; barNo: Map<Block, number>; exNo: Map<Block, number> }
+type Ctx = { talkNo: Map<Block, number>; barNo: Map<Block, number>; exNo: Map<Block, number>
+  /** For blocks that colour their items by part (`steps`): the page's toneOf, and black-and-white. */
+  toneOf?: (first: Block) => { m: string; s: string } | undefined; mono?: boolean }
 
 function Blocks({ blocks, ctx }: { blocks: Block[]; ctx: Ctx }) {
   return <div className="flex flex-col gap-[7px]">{blocks.map((b, i) => <BlockView key={i} b={b} ctx={ctx} />)}</div>
@@ -394,6 +402,20 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
       <div className="flex justify-end text-[12.5px] font-bold"><Bullet>{b.text}</Bullet></div>
     )
     case 'gap': return <div style={{ height: b.h }} />
+    case 'steps': return (
+      // The lesson's map: each step in the colour its section will have, so the page reads as a guide.
+      <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${b.items.length}, minmax(0, 1fr))` }}>
+        {b.items.map(([en, ar, tone], i) => (
+          // Number above the words: five steps share the width, and "Conversation" must fit its box.
+          <div key={en} className="flex flex-col items-center text-center gap-0.5 rounded-xl bg-[var(--s)] px-1 py-1.5 border-[1.5px] border-[var(--m)]"
+            style={colourVars(!!ctx.mono, ctx.toneOf?.({ t: 'bar', title: en, tone }) ?? { m: 'var(--m)', s: 'var(--s)' })}>
+            <span className="w-[22px] h-[22px] rounded-full bg-[var(--m)] text-white flex items-center justify-center text-[12px] font-extrabold" style={{ fontFamily: HEAD }}>{i + 1}</span>
+            <div className="text-[11.5px] font-extrabold leading-tight text-[var(--m)]" style={{ fontFamily: HEAD }}>{en}</div>
+            <div dir="rtl" className="text-[11.5px] font-bold leading-tight" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</div>
+          </div>
+        ))}
+      </div>
+    )
     case 'bar': return <SectionHead title={b.title} badge={b.icon ? <span style={EMOJI}>{b.icon}</span> : ctx.barNo.get(b) ?? '•'} />
     case 'banner': return (
       <div className="flex items-center justify-center gap-3 rounded-2xl bg-[var(--s)] py-1.5">
@@ -469,12 +491,12 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         <div className="flex items-end gap-1.5 flex-wrap">
           {b.cols.map((col, i) => (
             <div key={i} className="flex flex-col items-stretch gap-[3px]">
-              {b.over?.[i] ? <div className="text-[10px] font-bold text-center leading-none" style={{ fontFamily: AR, color: GREY_TEXT }} dir="rtl">{b.over[i]}</div> : null}
+              {b.over?.[i] ? <div className="text-[length:calc(10px_+_var(--ar-up,0px))] font-bold text-center leading-none" style={{ fontFamily: AR, color: GREY_TEXT }} dir="rtl">{b.over[i]}</div> : null}
               {col.map(c => <Chip key={c} size={col.length > 1 ? 12 : 14} className="whitespace-nowrap py-[3px]">{c}</Chip>)}
             </div>
           ))}
         </div>
-        {b.note && <div className="text-[11.5px] font-bold mt-1" style={{ fontFamily: AR, color: GREY_TEXT }} dir={isAr(b.note) ? 'rtl' : 'ltr'}><Txt s={b.note} /></div>}
+        {b.note && <div className="text-[length:calc(11.5px_+_var(--ar-up,0px))] font-bold mt-1" style={{ fontFamily: AR, color: GREY_TEXT }} dir={isAr(b.note) ? 'rtl' : 'ltr'}><Txt s={b.note} /></div>}
       </div>
     )
     case 'row': return (
@@ -491,7 +513,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
           <div key={i} className="flex flex-col items-center gap-0.5 min-w-0 rounded-xl bg-[var(--s)] px-1.5 py-2 text-center" style={CARD}>
             <span className="text-[30px] leading-none" style={EMOJI}>{icon}</span>
             <div className="mt-0.5 text-[13.5px] font-extrabold leading-tight text-[var(--m)]">{en}</div>
-            <div dir="rtl" className="text-[12.5px] font-bold leading-snug" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</div>
+            <div dir="rtl" className="text-[length:calc(12.5px_+_var(--ar-up,0px))] font-bold leading-snug" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</div>
           </div>
         ) : (
           <div key={i} className="flex items-center gap-2 min-w-0 rounded-xl bg-[var(--s)] px-2 py-1.5" style={CARD}>
@@ -510,7 +532,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
           const size = b.size ?? 12.5
           if (b.arTop) return (
             <div key={i} className="rounded-lg bg-[var(--s)] px-1.5 py-1 text-center">
-              <div className="font-bold leading-tight text-[11px]" dir="rtl" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</div>
+              <div className="font-bold leading-tight text-[length:calc(11px_+_var(--ar-up,0px))]" dir="rtl" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</div>
               <div className="font-extrabold leading-tight text-[var(--m)]" style={{ fontSize: size }}>{en}</div>
             </div>
           )
@@ -519,7 +541,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
             <div key={i} className="flex items-baseline gap-2 border-b border-dotted border-[#CBD5E1] py-[2px]" style={{ fontSize: size }}>
               <span className="font-extrabold text-[var(--m)] whitespace-nowrap">{en}</span>
               <span className="flex-1" />
-              <span className="font-bold text-right" dir="rtl" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</span>
+              <span className="font-bold text-right" dir="rtl" style={{ fontFamily: AR, color: GREY_TEXT, fontSize: 'calc(1em + var(--ar-up, 0px))' }}>{ar}</span>
             </div>
           )
           return (
@@ -602,7 +624,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
       <div className="flex justify-between gap-2">
         {b.items.map(([label, above]) => (
           <div key={label} className="flex-1 flex flex-col items-stretch gap-[3px]">
-            <div className="text-center text-[11px] font-bold leading-none" dir="rtl" style={{ fontFamily: AR, color: GREY_TEXT }}>{above}</div>
+            <div className="text-center text-[length:calc(11px_+_var(--ar-up,0px))] font-bold leading-none" dir="rtl" style={{ fontFamily: AR, color: GREY_TEXT }}>{above}</div>
             <Chip size={14} className="rounded-full">{label}</Chip>
           </div>
         ))}
@@ -635,7 +657,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
               <div className="flex-1 min-w-0">
                 <QuestionText text={it.q} />
                 {it.options && (
-                  <div className="flex flex-wrap gap-x-4 gap-y-0.5 text-[12px] mt-0.5" style={{ color: GREY_TEXT }}>
+                  <div className="flex flex-wrap gap-x-4 gap-y-0.5 text-[length:calc(12px_+_var(--ar-up,0px))] mt-0.5" style={{ color: GREY_TEXT }}>
                     {it.options.map((o, k) => <span key={k}><b className="text-[var(--m)]">{'abcd'[k]})</b> {o}</span>)}
                   </div>
                 )}
@@ -655,16 +677,16 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
           <div key={i} className="rounded-2xl bg-[var(--s)] px-1.5 py-2 flex flex-col items-center text-center">
             <span className="text-[30px] leading-none" style={EMOJI}>{icon}</span>
             <div className="mt-1 text-[12.5px] font-extrabold leading-tight text-[var(--m)]">{en}</div>
-            <div dir="rtl" className="mt-0.5 text-[11.5px] font-bold leading-tight" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</div>
+            <div dir="rtl" className="mt-0.5 text-[length:calc(11.5px_+_var(--ar-up,0px))] font-bold leading-tight" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</div>
           </div>
         ) : (
           <div key={i} className="rounded-2xl bg-white border-[1.5px] border-[var(--s)] shadow-[0_3px_0_var(--s)] overflow-hidden flex flex-col items-center text-center pb-2">
             <div className="relative w-full flex items-center justify-center py-2.5 bg-[var(--s)]">
-              <span className="absolute left-2 top-1.5 text-[10px] font-extrabold text-[var(--m)] opacity-70">{pad(i + 1)}</span>
+              <span className="absolute left-2 top-1.5 text-[10px] font-extrabold text-[var(--m)]">{pad(i + 1)}</span>
               <span className="text-[38px] leading-none" style={EMOJI}>{icon}</span>
             </div>
             <div className="px-2 pt-1.5 text-[14px] font-extrabold leading-tight text-[var(--k)]">{en}</div>
-            <div dir="rtl" className="px-2 mt-0.5 text-[12.5px] font-bold leading-tight text-[var(--m)]" style={{ fontFamily: AR }}>{ar}</div>
+            <div dir="rtl" className="px-2 mt-0.5 text-[length:calc(12.5px_+_var(--ar-up,0px))] font-bold leading-tight text-[var(--m)]" style={{ fontFamily: AR }}>{ar}</div>
           </div>
         ))}
       </div>
@@ -679,7 +701,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
             </div>
             <div className="self-end max-w-[94%] rounded-2xl rounded-br-[4px] bg-[var(--m)] px-3 py-1.5 text-white">
               <div className="text-[12.5px] font-extrabold leading-snug"><Mixed text={a} /></div>
-              {aAr && <div dir="rtl" className="text-[11.5px] font-bold leading-snug text-white/85" style={{ fontFamily: AR }}><RtlMixed text={aAr} /></div>}
+              {aAr && <div dir="rtl" className="text-[length:calc(11.5px_+_var(--ar-up,0px))] font-bold leading-snug text-white" style={{ fontFamily: AR }}><RtlMixed text={aAr} /></div>}
             </div>
           </div>
         ))}
@@ -777,9 +799,9 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
             <div key={i} className="rounded-xl bg-[var(--s)] px-3 py-1.5" style={CARD}>
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-[15px] font-extrabold leading-tight text-[var(--m)]">{en}</span>
-                <span dir="rtl" className="text-[13px] font-bold leading-tight text-right" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</span>
+                <span dir="rtl" className="text-[length:calc(13px_+_var(--ar-up,0px))] font-bold leading-tight text-right" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</span>
               </div>
-              <div className="mt-0.5 text-[12.5px] font-semibold leading-snug text-[var(--k)] opacity-90"><Marked text={example} re={re} color="var(--m)" /></div>
+              <div className="mt-0.5 text-[12.5px] font-semibold leading-snug text-[var(--k)]"><Marked text={example} re={re} color="var(--m)" /></div>
             </div>
           )
         })}

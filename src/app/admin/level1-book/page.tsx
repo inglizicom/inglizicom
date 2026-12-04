@@ -6,7 +6,7 @@ import { LEVEL1_V2_LESSONS } from '@/data/level1-book-v2'
 import { LEVEL1_REVIEWS, LEVEL1_STARTER, STARTER_REVIEW } from '@/data/level1-book-extra'
 import { LEVEL1_MORE_LESSONS, LEVEL1_MORE_REVIEWS } from '@/data/level1-book-more'
 import { Field, GamesHeader, INP, PrintAllButton } from '../games/_shared'
-import { ContentsPage, DEFAULT_INFO, LessonPage, ThanksPage, type BookInfo, type ContentsEntry } from './_blocks'
+import { ContentsPage, DEFAULT_INFO, LessonPage, PALETTE, ThanksPage, type BookInfo, type ContentsEntry } from './_blocks'
 import { SeriesCover } from '../level2-book/_cover'
 import { PLAY } from '@/components/QrLink'
 
@@ -30,6 +30,19 @@ import { PLAY } from '@/components/QrLink'
  */
 
 const INFO_KEY = 'level1-book-info-v1'
+
+/**
+ * The five parts of a guide lesson (Lessons 20 on, data/level1-book-more.ts)
+ * keep one colour each through the book, so a student finds "Common Answers"
+ * by its colour; the lessons without tones keep a new colour per section.
+ */
+const PART_COLOUR: Record<string, { m: string; s: string }> = {
+  vocab: PALETTE[0], expressions: PALETTE[2], answers: PALETTE[3], conversation: PALETTE[1], reading: PALETTE[5],
+}
+const toneOf = (first: Block) => (first.t === 'bar' && first.tone ? PART_COLOUR[first.tone] : undefined)
+
+/** The page list, grouped as the book is (the Starter, the lessons, the reviews). */
+const groupOf = (p: { sign: string; key: string }) => p.key.startsWith('s-') ? 'البداية (Starter)' : /^Review|^Answer/.test(p.sign) ? 'المراجعات والأجوبة' : 'الدروس'
 
 type View = 'book' | 'front' | string
 
@@ -148,7 +161,14 @@ export default function Level1BookPage() {
             <select value={view} onChange={e => setView(e.target.value)} className={INP}>
               <option value="book">الكتاب كاملًا ({pages.length + 3} صفحة)</option>
               <option value="front">البداية (الغلاف، الشكر، الفهرس)</option>
-              {pages.map(p => <option key={p.key} value={p.key}>{p.label} — {p.sign} — {p.lesson.titleAr}</option>)}
+              {['البداية (Starter)', 'الدروس', 'المراجعات والأجوبة'].map(g => {
+                const inGroup = pages.filter(p => groupOf(p) === g)
+                return inGroup.length ? (
+                  <optgroup key={g} label={g}>
+                    {inGroup.map(p => <option key={p.key} value={p.key}>{p.label} — {p.sign} — {p.lesson.titleAr}</option>)}
+                  </optgroup>
+                ) : null
+              })}
             </select>
           </Field>
 
@@ -231,7 +251,8 @@ export default function Level1BookPage() {
           <PrintAllButton count={count} />
         </aside>
 
-        <div className="space-y-8 min-w-0">
+        {/* --ar-up: this book prints its Arabic glosses a size up (see Gloss in _blocks.tsx). */}
+        <div className="space-y-8 min-w-0" style={{ ['--ar-up' as string]: '1px' }}>
           {showFront && <>
             <SeriesCover series="lakaart" book="book" side="front" filename={`${prefix}-00-cover`} />
             <ThanksPage info={info} filename={`${prefix}-00-thanks`} />
@@ -239,7 +260,7 @@ export default function Level1BookPage() {
           </>}
           {shown.map(p => (
             <LessonPage key={p.key} info={info} lesson={p.lesson} pageNo={p.pageNo} pageLabel={p.label} talkNo={talkNo} exNo={exNo}
-              filename={p.filename} qr={p.qr} />
+              filename={p.filename} qr={p.qr} toneOf={toneOf} />
           ))}
           {view === 'book' && <SeriesCover series="lakaart" book="book" side="back" filename={`${prefix}-99-back-cover`} />}
         </div>

@@ -118,6 +118,8 @@ export type Block =
   | { t: 'key'; items: { label: string; answers: string[] }[] }
   /** Space. */
   | { t: 'gap'; h: number }
+  /** A lesson's parts as numbered steps across the page ("1 Vocabulary · 2 Expressions…"), each in its part's colour (`tone`, see LessonPage's toneOf). */
+  | { t: 'steps'; items: [en: string, ar: string, tone: string][] }
   /** The lesson continues on a new printed page (same lesson number, same QR code). */
   | { t: 'pageBreak' }
   /* ── one-off pictures ── */
