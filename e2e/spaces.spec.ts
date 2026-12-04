@@ -429,3 +429,75 @@ test.describe('PIIRMI interactive · signed in', () => {
     expect(errors).toEqual([])
   })
 })
+
+/* LA KAART interactive (/lakart): the Level 1 book as an app, same sign-in,
+ * its own access date. */
+test.describe('LA KAART interactive', () => {
+  test('home: Starter and 25 lessons, lesson 1 open, the rest locked, fits a phone', async ({ page }) => {
+    const errors = collectErrors(page)
+    await mockSupabase(page, { role: 'student' })
+    await page.goto('/lakart')
+    await expect(page.getByText('Greetings').first()).toBeVisible({ timeout: 60_000 })
+    await expect(page.getByText('LOCKED', { exact: true })).toHaveCount(32)
+    await fits(page)
+    expect(errors).toEqual([])
+  })
+
+  test('a locked lesson sends you back to sign in', async ({ page }) => {
+    await mockSupabase(page, { role: 'student' })
+    await page.goto('/lakart/5')
+    await expect(page).toHaveURL(/\/lakart\?locked=5/)
+  })
+
+  test('the sample lesson: words, conversation, an exercise, sticker and book view', async ({ page }) => {
+    const errors = collectErrors(page)
+    await mockSupabase(page, { role: 'student' })
+    await page.goto('/lakart/1')
+    await expect(page.getByText('LESSON 1 · 1 OF')).toBeVisible({ timeout: 60_000 })
+    await fits(page)
+    await page.locator('[data-sec="talk"]').click()
+    await expect(page.getByRole('button', { name: 'Play' }).first()).toBeVisible()
+    await fits(page)
+    await page.locator('[data-sec="practice"]').click()
+    await page.getByPlaceholder('Write your answer').first().fill('x')
+    await page.getByRole('button', { name: 'Check' }).first().click()
+    await expect(page.getByText(/COMPARE WITH THE MODEL ANSWER/).first()).toBeVisible()
+    await fits(page)
+    await page.getByRole('button', { name: /Stick the sticker/ }).click()
+    await expect(page.getByText('Sticker in your album!')).toBeVisible()
+    await page.getByRole('button', { name: /Book/ }).first().click()
+    await expect(page.getByText(/Page 1 of \d+/)).toBeVisible()
+    await expect(page.locator('.vz-bookpage .print-sheet')).toBeVisible()
+    await page.goto('/lakart')
+    await expect(page.getByText('DONE').first()).toBeVisible({ timeout: 60_000 })
+    expect(errors).toEqual([])
+  })
+})
+
+test.describe('LA KAART interactive · signed in', () => {
+  test.beforeEach(async ({ page, baseURL }) => {
+    await page.context().addCookies([{ name: 'viiza_session', value: 'e2e', url: baseURL! }])
+  })
+
+  test('lessons and the Starter open, and a review check is taken to the end', async ({ page }) => {
+    const errors = collectErrors(page)
+    await mockSupabase(page, { role: 'student' })
+    await page.goto('/lakart')
+    await expect(page.getByText('Review 1 check')).toBeVisible({ timeout: 60_000 })
+    await expect(page.getByText('LOCKED', { exact: true })).toHaveCount(0)
+    for (const slug of ['s1', '4', '25']) {
+      await page.goto(`/lakart/${slug}`)
+      await expect(page.locator('[data-sec="practice"]')).toBeVisible({ timeout: 60_000 })
+      await fits(page)
+    }
+    await page.goto('/lakart/check/1')
+    await expect(page.getByText('QUESTION 1 OF 10')).toBeVisible({ timeout: 60_000 })
+    for (let q = 0; q < 10; q++) {
+      await page.locator('main button.rounded-2xl').first().click()
+      await page.getByRole('button', { name: /Next question|See my score/ }).click()
+    }
+    await expect(page.getByText(/\d+ \/ 10/).first()).toBeVisible()
+    expect(errors).toEqual([])
+  })
+})
+

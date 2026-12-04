@@ -1,0 +1,139 @@
+/**
+ * The Level 1 book cut into its printed pages, in order: the Starter, the
+ * lessons with their tests, reviews and speaking pages, and the answer key,
+ * with the numbering of pages, conversations and exercises. Plain data, no
+ * React: /admin/level1-book prints these pages and /lakart (the interactive
+ * book) shows the same ones, so a student sees the page the class is on.
+ */
+import { LEVEL1_LESSONS, type Block, type Lesson } from './level1-book.ts'
+import { LEVEL1_V2_LESSONS } from './level1-book-v2.ts'
+import { LEVEL1_REVIEWS, LEVEL1_STARTER, STARTER_REVIEW } from './level1-book-extra.ts'
+import { LEVEL1_MORE_LESSONS, LEVEL1_MORE_REVIEWS } from './level1-book-more.ts'
+import { LEVEL1_TALKS } from './level1-book-talks.ts'
+import { LEVEL1_TESTS } from './level1-book-tests.ts'
+
+export interface ContentsEntry { sign: string; title: string; page: string }
+
+/** One printed page. */
+export interface Page { key: string; lesson: Lesson; pageNo: number; label: string; filename: string; qr?: string; first: boolean; sign: string
+  /** A unit's title page: not numbered, so the pages after it keep their numbers. */
+  divider?: { word: string; number: number; parts: string[]; /** Which of the series colours (PALETTE), cycling. */ colourAt: number }
+  /** The unit the page belongs to: a lesson 1–25 or a Starter unit 101–109 (the answer key has none). */
+  unit?: number }
+
+/** What a unit holds, from its headings. */
+const partsInside = (l: Lesson) => [...new Set(l.blocks.flatMap(b => (b.t === 'bar' ? [b.title] : [])))].slice(0, 6)
+
+/** A lesson's printed pages: it splits at each `pageBreak` block. */
+export function partsOf(l: Lesson): Lesson[] {
+  const parts: Block[][] = [[]]
+  for (const b of l.blocks) {
+    if (b.t === 'pageBreak') parts.push([])
+    else parts[parts.length - 1].push(b)
+  }
+  return parts.filter(p => p.length).map(blocks => ({ ...l, blocks }))
+}
+
+/** Every block of a page, rows included, in reading order. */
+export function* walk(blocks: Block[]): Generator<Block> {
+  for (const b of blocks) {
+    yield b
+    if (b.t === 'row') for (const col of b.blocks) yield* walk(col)
+  }
+}
+
+/** The answer key cut into pages, by the lines each exercise's answers will take. */
+function keyPages<T extends { answers: string[] }>(items: T[]): T[][] {
+  const out: T[][] = []
+  let used = Infinity
+  for (const it of items) {
+    const rows = Math.ceil(it.answers.reduce((sum, a) => sum + a.length + 5, 0) / 85)
+    if (used + rows > 46) { out.push([]); used = 0 }
+    out[out.length - 1].push(it)
+    used += rows
+  }
+  return out
+}
+
+const two = (n: number) => String(n).padStart(2, '0')
+/** Front-matter numbering for the Starter (i, ii, iii…): "S07" read as "507" in the footer font. */
+const roman = (n: number) => [['x', 10], ['ix', 9], ['v', 5], ['iv', 4], ['i', 1]].reduce((s, [r, v]) => {
+  let out = s
+  while (n >= (v as number)) { out += r; n -= v as number }
+  return out
+}, '')
+
+/** `prefix` starts each page's file name; `audioUrl` is the link behind a lesson's QR code. */
+export function buildLevel1Pages(edition: 1 | 2, prefix: string, audioUrl: (lesson: number) => string) {
+  const out: Page[] = []
+  const sign = (l: Lesson) => l.tag ?? `الدرس ${l.n}`
+  let dividers = 0
+  const divide = (l: Lesson, word: string, number: number, key: string, colourAt: number) => {
+    dividers += 1
+    out.push({ key, lesson: { ...l, blocks: [] }, pageNo: 0, label: '—', filename: `${prefix}-${word.toLowerCase()}-${two(number)}-title`, first: false, sign: sign(l),
+      divider: { word, number, parts: partsInside(l), colourAt }, unit: l.n })
+  }
+  if (edition === 2) {
+    ;[...LEVEL1_STARTER, STARTER_REVIEW].forEach((l, i) => {
+      if (i < LEVEL1_STARTER.length) divide(l, 'Starter', i + 1, `s-title-${l.n}`, out.length - dividers)
+      partsOf(l).forEach((p, k) => {
+        const s = out.length - dividers + 1
+        out.push({ key: `s-${l.n}-${k}`, lesson: p, pageNo: s, label: roman(s), filename: `${prefix}-starter-${two(s)}`, first: k === 0, sign: sign(l), unit: l.n })
+      })
+    })
+  }
+  const startMain = out.length
+  const starterDividers = dividers
+  // Tests and speaking pages sit among the lessons but are not counted in their numbering.
+  let talkPages = 0, testPages = 0
+  const nextMain = () => out.length - startMain - talkPages - testPages - (dividers - starterDividers) + 1
+  // The new edition runs on past the recorded nineteen with Lessons 20–24 and Reviews 5–6.
+  const book = edition === 2 ? [...LEVEL1_V2_LESSONS, ...LEVEL1_MORE_LESSONS] : LEVEL1_LESSONS
+  const reviews = [...LEVEL1_REVIEWS, ...LEVEL1_MORE_REVIEWS]
+  const addMain = (l: Lesson, qr: string | undefined, file: string, unit: number) => partsOf(l).forEach((p, k) => {
+    const n = nextMain()
+    out.push({ key: `${file}-${k}`, lesson: p, pageNo: n, label: two(n), filename: `${prefix}-${file}${k ? `-${k + 1}` : ''}`, qr, first: k === 0, sign: sign(l), unit })
+  })
+  for (const l of book) {
+    if (edition === 2) divide(l, 'Lesson', l.n, `title-${l.n}`, nextMain() - 1)
+    // Audio is recorded for Lessons 1–19 only: no QR code (a dead link) on the later ones yet.
+    addMain(l, edition === 2 && l.n <= 19 ? audioUrl(l.n) : undefined, `lesson-${two(l.n)}`, l.n)
+    if (edition === 2) for (const t of LEVEL1_TESTS.filter(x => x.after === l.n)) {
+      testPages += 1
+      out.push({ key: `test-${t.after}`, lesson: t.lesson, pageNo: testPages, label: `T${testPages}`, filename: `${prefix}-test-${two(testPages)}`, first: false, sign: sign(t.lesson), unit: l.n })
+    }
+    if (edition === 2) for (const r of reviews.filter(x => x.after === l.n)) addMain(r.lesson, undefined, `review-${r.lesson.n - 200}`, l.n)
+    if (edition === 2) for (const t of LEVEL1_TALKS.filter(x => x.after === l.n)) partsOf(t.lesson).forEach((p, k) => {
+      talkPages += 1
+      out.push({ key: `speaking-${t.after}-${k}`, lesson: p, pageNo: talkPages, label: `C${talkPages}`, filename: `${prefix}-speaking-${two(talkPages)}`, first: k === 0, sign: sign(t.lesson), unit: l.n })
+    })
+  }
+
+  // Conversations and exercises are numbered across the book, in reading order.
+  const talkNo = new Map<Block, number>()
+  const exNo = new Map<Block, number>()
+  const keyItems: { label: string; answers: string[] }[] = []
+  for (const p of out) for (const b of walk(p.lesson.blocks)) {
+    if (b.t === 'talk' && !b.full) talkNo.set(b, talkNo.size + 1)
+    if (b.t === 'exercise') {
+      exNo.set(b, exNo.size + 1)
+      keyItems.push({ label: `Ex. ${exNo.size} · p. ${p.label}`, answers: b.items.map(i => i.a) })
+    }
+  }
+  // The key runs over as many pages as its answers need.
+  const keys: Page[] = keyPages(keyItems).map((items, k) => {
+    const n = nextMain() + k
+    return {
+      key: `answer-key-${k}`, pageNo: n, label: two(n), filename: `${prefix}-answer-key-${k + 1}`, first: k === 0, sign: 'Answer Key',
+      lesson: { n: 300 + k, tag: 'Answer Key', titleAr: 'الأجوبة', blocks: [
+        { t: 'banner', title: 'Answer Key - الأجوبة', icons: ['🔑', '✅'] },
+        ...(k === 0 ? [{ t: 'callout', text: 'حاول أولًا، ثم صحّح. في الأسئلة المفتوحة الجواب المكتوب هنا مثال، وقد يصحّ غيره.' } as Block] : []),
+        { t: 'key', items },
+      ] },
+    }
+  })
+
+  const all = [...out, ...keys]
+  const contents: ContentsEntry[] = all.filter(p => p.first).map(p => ({ sign: p.sign, title: p.lesson.titleAr, page: p.label }))
+  return { pages: all, contents, talkNo, exNo }
+}

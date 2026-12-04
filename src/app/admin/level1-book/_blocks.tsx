@@ -99,6 +99,16 @@ export interface BookInfo {
   palette?: { m: string; s: string }[]
 }
 
+/**
+ * The five parts of a guide lesson (Lessons 20 on, data/level1-book-more.ts)
+ * keep one colour each through the book, so a student finds "Common Answers"
+ * by its colour; the lessons without tones keep a new colour per section.
+ */
+const PART_COLOUR: Record<string, { m: string; s: string }> = {
+  vocab: PALETTE[0], expressions: PALETTE[2], answers: PALETTE[3], conversation: PALETTE[1], reading: PALETTE[5],
+}
+export const partTone = (first: Block) => (first.t === 'bar' && first.tone ? PART_COLOUR[first.tone] : undefined)
+
 export const DEFAULT_INFO: BookInfo = {
   title: 'الإنجليزية من الصفر (الدارجة)', level: 'Level 1 - (A0 - A1)', teacher: 'Hamza El Qasraoui', teacherAr: 'حمزة القصراوي',
   phone: '0707902091', website: 'www.inglizi.com', buyer: '', buyerFemale: false, stamp: true, mono: false,

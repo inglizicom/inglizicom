@@ -1,14 +1,9 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { LEVEL1_LESSONS, type Block, type Lesson } from '@/data/level1-book'
-import { LEVEL1_V2_LESSONS } from '@/data/level1-book-v2'
-import { LEVEL1_REVIEWS, LEVEL1_STARTER, STARTER_REVIEW } from '@/data/level1-book-extra'
-import { LEVEL1_MORE_LESSONS, LEVEL1_MORE_REVIEWS } from '@/data/level1-book-more'
-import { LEVEL1_TALKS } from '@/data/level1-book-talks'
-import { LEVEL1_TESTS } from '@/data/level1-book-tests'
+import { buildLevel1Pages } from '@/data/level1-book-pages'
 import { Field, GamesHeader, INP, PrintAllButton } from '../games/_shared'
-import { ContentsPage, DEFAULT_INFO, DividerPage, LessonPage, PALETTE, ThanksPage, type BookInfo, type ContentsEntry } from './_blocks'
+import { ContentsPage, DEFAULT_INFO, DividerPage, LessonPage, PALETTE, partTone, ThanksPage, type BookInfo } from './_blocks'
 import { SeriesCover } from '../level2-book/_cover'
 import { PLAY } from '@/components/QrLink'
 
@@ -39,68 +34,12 @@ import { PLAY } from '@/components/QrLink'
 
 const INFO_KEY = 'level1-book-info-v1'
 
-/**
- * The five parts of a guide lesson (Lessons 20 on, data/level1-book-more.ts)
- * keep one colour each through the book, so a student finds "Common Answers"
- * by its colour; the lessons without tones keep a new colour per section.
- */
-const PART_COLOUR: Record<string, { m: string; s: string }> = {
-  vocab: PALETTE[0], expressions: PALETTE[2], answers: PALETTE[3], conversation: PALETTE[1], reading: PALETTE[5],
-}
-const toneOf = (first: Block) => (first.t === 'bar' && first.tone ? PART_COLOUR[first.tone] : undefined)
-
 /** The page list, grouped as the book is (the Starter, the lessons, the reviews). */
 const groupOf = (p: { sign: string; key: string }) => p.key.startsWith('s-') ? 'البداية (Starter)' : p.sign.startsWith('Speaking') ? 'المحادثات' : p.sign.startsWith('Test') ? 'الاختبارات' : /^Review|^Answer/.test(p.sign) ? 'المراجعات والأجوبة' : 'الدروس'
 
 type View = 'book' | 'front' | string
 
-/** One printed page. */
-interface Page { key: string; lesson: Lesson; pageNo: number; label: string; filename: string; qr?: string; first: boolean; sign: string
-  /** A unit's title page: not numbered, so the pages after it keep their numbers. */
-  divider?: { word: string; number: number; parts: string[]; colour: { m: string; s: string } } }
-
-/** What a unit holds, from its headings. */
-const partsInside = (l: Lesson) => [...new Set(l.blocks.flatMap(b => (b.t === 'bar' ? [b.title] : [])))].slice(0, 6)
-
-/** A lesson's printed pages: it splits at each `pageBreak` block. */
-function partsOf(l: Lesson): Lesson[] {
-  const parts: Block[][] = [[]]
-  for (const b of l.blocks) {
-    if (b.t === 'pageBreak') parts.push([])
-    else parts[parts.length - 1].push(b)
-  }
-  return parts.filter(p => p.length).map(blocks => ({ ...l, blocks }))
-}
-
-/** Every block of a page, rows included, in reading order. */
-function* walk(blocks: Block[]): Generator<Block> {
-  for (const b of blocks) {
-    yield b
-    if (b.t === 'row') for (const col of b.blocks) yield* walk(col)
-  }
-}
-
-/** The answer key cut into pages, by the lines each exercise's answers will take. */
-function keyPages<T extends { answers: string[] }>(items: T[]): T[][] {
-  const out: T[][] = []
-  let used = Infinity
-  for (const it of items) {
-    const rows = Math.ceil(it.answers.reduce((sum, a) => sum + a.length + 5, 0) / 85)
-    if (used + rows > 46) { out.push([]); used = 0 }
-    out[out.length - 1].push(it)
-    used += rows
-  }
-  return out
-}
-
 const slug = (s: string) => s.trim().toLowerCase().replace(/[^a-z0-9؀-ۿ]+/gi, '-').replace(/^-|-$/g, '')
-const two = (n: number) => String(n).padStart(2, '0')
-/** Front-matter numbering for the Starter (i, ii, iii…): "S07" read as "507" in the footer font. */
-const roman = (n: number) => [['x', 10], ['ix', 9], ['v', 5], ['iv', 4], ['i', 1]].reduce((s, [r, v]) => {
-  let out = s
-  while (n >= (v as number)) { out += r; n -= v as number }
-  return out
-}, '')
 
 export default function Level1BookPage() {
   const [view, setView] = useState<View>('book')
@@ -122,80 +61,8 @@ export default function Level1BookPage() {
 
   const prefix = `level1${info.buyer.trim() ? `-${slug(info.buyer)}` : ''}`
 
-  // The whole book as printed pages, in order.
-  const { pages, contents, talkNo, exNo } = useMemo(() => {
-    const out: Page[] = []
-    const sign = (l: Lesson) => l.tag ?? `الدرس ${l.n}`
-    let dividers = 0
-    const divide = (l: Lesson, word: string, number: number, key: string, colourAt: number) => {
-      dividers += 1
-      out.push({ key, lesson: { ...l, blocks: [] }, pageNo: 0, label: '—', filename: `${prefix}-${word.toLowerCase()}-${two(number)}-title`, first: false, sign: sign(l),
-        divider: { word, number, parts: partsInside(l), colour: PALETTE[colourAt % PALETTE.length] } })
-    }
-    if (edition === 2) {
-      ;[...LEVEL1_STARTER, STARTER_REVIEW].forEach((l, i) => {
-        if (i < LEVEL1_STARTER.length) divide(l, 'Starter', i + 1, `s-title-${l.n}`, out.length - dividers)
-        partsOf(l).forEach((p, k) => {
-          const s = out.length - dividers + 1
-          out.push({ key: `s-${l.n}-${k}`, lesson: p, pageNo: s, label: roman(s), filename: `${prefix}-starter-${two(s)}`, first: k === 0, sign: sign(l) })
-        })
-      })
-    }
-    const startMain = out.length
-    const starterDividers = dividers
-    // Tests and speaking pages sit among the lessons but are not counted in their numbering.
-    let talkPages = 0, testPages = 0
-    const nextMain = () => out.length - startMain - talkPages - testPages - (dividers - starterDividers) + 1
-    // The new edition runs on past the recorded nineteen with Lessons 20–24 and Reviews 5–6.
-    const book = edition === 2 ? [...LEVEL1_V2_LESSONS, ...LEVEL1_MORE_LESSONS] : LEVEL1_LESSONS
-    const reviews = [...LEVEL1_REVIEWS, ...LEVEL1_MORE_REVIEWS]
-    const addMain = (l: Lesson, qr: string | undefined, file: string) => partsOf(l).forEach((p, k) => {
-      const n = nextMain()
-      out.push({ key: `${file}-${k}`, lesson: p, pageNo: n, label: two(n), filename: `${prefix}-${file}${k ? `-${k + 1}` : ''}`, qr, first: k === 0, sign: sign(l) })
-    })
-    for (const l of book) {
-      if (edition === 2) divide(l, 'Lesson', l.n, `title-${l.n}`, nextMain() - 1)
-      // Audio is recorded for Lessons 1–19 only: no QR code (a dead link) on the later ones yet.
-      addMain(l, edition === 2 && l.n <= 19 ? PLAY.book(l.n) : undefined, `lesson-${two(l.n)}`)
-      if (edition === 2) for (const t of LEVEL1_TESTS.filter(x => x.after === l.n)) {
-        testPages += 1
-        out.push({ key: `test-${t.after}`, lesson: t.lesson, pageNo: testPages, label: `T${testPages}`, filename: `${prefix}-test-${two(testPages)}`, first: false, sign: sign(t.lesson) })
-      }
-      if (edition === 2) for (const r of reviews.filter(x => x.after === l.n)) addMain(r.lesson, undefined, `review-${r.lesson.n - 200}`)
-      if (edition === 2) for (const t of LEVEL1_TALKS.filter(x => x.after === l.n)) partsOf(t.lesson).forEach((p, k) => {
-        talkPages += 1
-        out.push({ key: `speaking-${t.after}-${k}`, lesson: p, pageNo: talkPages, label: `C${talkPages}`, filename: `${prefix}-speaking-${two(talkPages)}`, first: k === 0, sign: sign(t.lesson) })
-      })
-    }
-
-    // Conversations and exercises are numbered across the book, in reading order.
-    const talkNo = new Map<Block, number>()
-    const exNo = new Map<Block, number>()
-    const keyItems: { label: string; answers: string[] }[] = []
-    for (const p of out) for (const b of walk(p.lesson.blocks)) {
-      if (b.t === 'talk' && !b.full) talkNo.set(b, talkNo.size + 1)
-      if (b.t === 'exercise') {
-        exNo.set(b, exNo.size + 1)
-        keyItems.push({ label: `Ex. ${exNo.size} · p. ${p.label}`, answers: b.items.map(i => i.a) })
-      }
-    }
-    // The key runs over as many pages as its answers need.
-    const keys: Page[] = keyPages(keyItems).map((items, k) => {
-      const n = nextMain() + k
-      return {
-        key: `answer-key-${k}`, pageNo: n, label: two(n), filename: `${prefix}-answer-key-${k + 1}`, first: k === 0, sign: 'Answer Key',
-        lesson: { n: 300 + k, tag: 'Answer Key', titleAr: 'الأجوبة', blocks: [
-          { t: 'banner', title: 'Answer Key - الأجوبة', icons: ['🔑', '✅'] },
-          ...(k === 0 ? [{ t: 'callout', text: 'حاول أولًا، ثم صحّح. في الأسئلة المفتوحة الجواب المكتوب هنا مثال، وقد يصحّ غيره.' } as Block] : []),
-          { t: 'key', items },
-        ] },
-      }
-    })
-
-    const all = [...out, ...keys]
-    const contents: ContentsEntry[] = all.filter(p => p.first).map(p => ({ sign: p.sign, title: p.lesson.titleAr, page: p.label }))
-    return { pages: all, contents, talkNo, exNo }
-  }, [edition, prefix])
+  // The whole book as printed pages, in order (the same pages /lakart shows).
+  const { pages, contents, talkNo, exNo } = useMemo(() => buildLevel1Pages(edition, prefix, PLAY.book), [edition, prefix])
 
   const showFront = view === 'book' || view === 'front'
   const shown = pages.filter(p => view === 'book' || view === p.key)
@@ -316,10 +183,10 @@ export default function Level1BookPage() {
             <ContentsPage info={info} entries={contents} filename={`${prefix}-00-contents`} />
           </>}
           {shown.map(p => p.divider ? (
-            <DividerPage key={p.key} info={info} {...p.divider} titleAr={p.lesson.titleAr} filename={p.filename} />
+            <DividerPage key={p.key} info={info} {...p.divider} colour={PALETTE[p.divider.colourAt % PALETTE.length]} titleAr={p.lesson.titleAr} filename={p.filename} />
           ) : (
             <LessonPage key={p.key} info={info} lesson={p.lesson} pageNo={p.pageNo} pageLabel={p.label} talkNo={talkNo} exNo={exNo}
-              filename={p.filename} qr={p.qr} toneOf={toneOf} stackCards spread={edition === 2} workbook={edition === 2} />
+              filename={p.filename} qr={p.qr} toneOf={partTone} stackCards spread={edition === 2} workbook={edition === 2} />
           ))}
           {view === 'book' && <SeriesCover series="lakaart" book="book" side="back" filename={`${prefix}-99-back-cover`} />}
         </div>

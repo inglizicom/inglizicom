@@ -96,7 +96,8 @@ export function middleware(request: NextRequest) {
       pathname.startsWith('/auth') ||
       pathname.startsWith('/certificate') ||   // public certificate/print page
       pathname.startsWith('/viiza') ||         // the interactive books: VIIZA (travel guide)
-      pathname.startsWith('/piirmi') ||        // and PIIRMI (everyday English)
+      pathname.startsWith('/piirmi') ||        // PIIRMI (everyday English)
+      pathname.startsWith('/lakart') ||        // and LA KAART (Level 1)
       pathname.startsWith('/student-space')
     ) {
       return NextResponse.next()

@@ -2,7 +2,8 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import { createClient } from '@supabase/supabase-js'
 
 /**
- * Who may open the interactive books: VIIZA (/viiza) and PIIRMI (/piirmi).
+ * Who may open the interactive books: VIIZA (/viiza), PIIRMI (/piirmi) and
+ * LA KAART (/lakart).
  * Server only: it holds the
  * service-role key, so import it from server components and API routes,
  * never from a client component.
@@ -15,18 +16,18 @@ import { createClient } from '@supabase/supabase-js'
  * staff taking access away, or freeing the student's devices, takes effect
  * on the next page the student opens.
  *
- * One sign-in serves both books (the cookie names the student); each book is
+ * One sign-in serves every book (the cookie names the student); each book is
  * bought on its own, with its own date: crm_students.viiza_access_until (066)
- * and piirmi_access_until (068).
+ * piirmi_access_until (068) and lakart_access_until (069).
  */
 
-export type Product = 'viiza' | 'piirmi'
-export const PRODUCTS: Product[] = ['viiza', 'piirmi']
-const UNTIL: Record<Product, string> = { viiza: 'viiza_access_until', piirmi: 'piirmi_access_until' }
-/** Each book's progress table (067, 068). */
-export const PROGRESS_TABLE: Record<Product, string> = { viiza: 'viiza_progress', piirmi: 'piirmi_progress' }
+export type Product = 'viiza' | 'piirmi' | 'lakart'
+export const PRODUCTS: Product[] = ['viiza', 'piirmi', 'lakart']
+const UNTIL: Record<Product, string> = { viiza: 'viiza_access_until', piirmi: 'piirmi_access_until', lakart: 'lakart_access_until' }
+/** Each book's progress table (067, 068, 069). */
+export const PROGRESS_TABLE: Record<Product, string> = { viiza: 'viiza_progress', piirmi: 'piirmi_progress', lakart: 'lakart_progress' }
 /** Units anyone may open, to taste each app before buying. Empty a list to close its sample. */
-export const FREE: Record<Product, number[]> = { viiza: [1], piirmi: [1] }
+export const FREE: Record<Product, number[]> = { viiza: [1], piirmi: [1], lakart: [1] }
 
 export const COOKIE = 'viiza_session'
 export const FREE_STOPS = FREE.viiza

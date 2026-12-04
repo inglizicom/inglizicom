@@ -349,7 +349,7 @@ export function CoinsSection({ studentId, by }: { studentId: string; by: string 
   )
 }
 
-/* The interactive books (/viiza, /piirmi): staff unlock each one for this student until a day. */
+/* The interactive books (/viiza, /piirmi, /lakart): staff unlock each one for this student until a day. */
 const moroccoDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Casablanca' }).format(d)
 function addMonths(day: string, months: number): string {
   const [y, m, d] = day.split('-').map(Number)
@@ -360,6 +360,7 @@ function addMonths(day: string, months: number): string {
 const BOOKS: Record<InteractiveBook, { title: string; name: string; units: number; unitWord: string; parts: number; partWord: string; accent: string }> = {
   viiza: { title: 'VIIZA التفاعلي · دليل السفر', name: 'VIIZA ENGLISH التفاعلي (دليل السفر)', units: 34, unitWord: 'محطات مختومة', parts: 6, partWord: 'أجزاء ناجحة', accent: 'text-amber-600' },
   piirmi: { title: 'PIIRMI التفاعلي · المواقف اليومية', name: 'PIIRMI ENGLISH التفاعلي (الإنجليزية للمواقف اليومية)', units: 19, unitWord: 'وحدات منتهية', parts: 4, partWord: 'مراجعات ناجحة', accent: 'text-emerald-700' },
+  lakart: { title: 'LA KAART التفاعلي · المستوى الأول', name: 'LA KAART ENGLISH التفاعلي (الإنجليزية من الصفر)', units: 33, unitWord: 'وحدات منتهية', parts: 5, partWord: 'مراجعات ناجحة', accent: 'text-blue-800' },
 }
 
 export function BookAccessSection({ book, studentId, until, token, phone }: { book: InteractiveBook; studentId: string; until: string | null; token: string | null; phone: string | null }) {

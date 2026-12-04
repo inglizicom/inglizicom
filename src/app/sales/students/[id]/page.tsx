@@ -463,9 +463,10 @@ export default function StudentProfilePage() {
           {/* Device security */}
           <DevicesSection studentId={student.id} limit={(student as any).device_limit ?? 1} />
 
-          {/* The interactive books: VIIZA (the travel guide) and PIIRMI (everyday English) */}
+          {/* The interactive books: VIIZA (the travel guide), PIIRMI (everyday English) and LA KAART (Level 1) */}
           <BookAccessSection book="viiza" studentId={student.id} until={(student as any).viiza_access_until ?? null} token={student.verification_token ?? null} phone={student.phone_number ?? null} />
           <BookAccessSection book="piirmi" studentId={student.id} until={(student as any).piirmi_access_until ?? null} token={student.verification_token ?? null} phone={student.phone_number ?? null} />
+          <BookAccessSection book="lakart" studentId={student.id} until={(student as any).lakart_access_until ?? null} token={student.verification_token ?? null} phone={student.phone_number ?? null} />
 
           {/* Coins & rewards */}
           <CoinsSection studentId={student.id} by={staff.id} />
