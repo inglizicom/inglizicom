@@ -222,7 +222,7 @@ export function Home({ parts, stops, access, free, locked }: { parts: PartCard[]
 }
 
 export function SignIn({ locked, onDone, product = 'viiza', unitWord = 'المحطة', title = 'افتح دليل السفر كاملًا', blurb = 'اكتب رمز الطالب الذي وصلك مع الكتاب (يبدأ بـ ING-). 34 محطة، كل جملة بصوتها، تمارين تصحّح نفسها، وألعاب.', whatsapp = WHATSAPP }: {
-  locked?: number; onDone: () => void; product?: 'viiza' | 'piirmi' | 'lakart'; unitWord?: string; title?: string; blurb?: string; whatsapp?: string
+  locked?: number; onDone: () => void; product?: 'viiza' | 'piirmi' | 'lakart' | 'mossafir'; unitWord?: string; title?: string; blurb?: string; whatsapp?: string
 }) {
   const [token, setToken] = useState('')
   const [busy, setBusy] = useState(false)

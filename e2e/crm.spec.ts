@@ -45,6 +45,7 @@ const FOUNDER_PAGES = [
   '/admin/bac-pack',
   '/admin/everyday-book',
   '/admin/level2-book',
+  '/admin/viiza-speaking',
   '/admin/level2-workbook',
   '/admin/level1-cards',
   '/admin/level1-vocab',

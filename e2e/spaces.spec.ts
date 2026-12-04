@@ -501,3 +501,69 @@ test.describe('LA KAART interactive · signed in', () => {
   })
 })
 
+
+/* MOSSAFIR interactive (/mossafir): the conversation book as an app, same
+ * sign-in, its own access date. */
+test.describe('MOSSAFIR interactive', () => {
+  test('home: 24 units, unit 1 open, the rest locked, fits a phone', async ({ page }) => {
+    const errors = collectErrors(page)
+    await mockSupabase(page, { role: 'student' })
+    await page.goto('/mossafir')
+    await expect(page.getByText('Nice to meet you, again').first()).toBeVisible({ timeout: 60_000 })
+    await expect(page.getByText('LOCKED', { exact: true })).toHaveCount(23)
+    await fits(page)
+    expect(errors).toEqual([])
+  })
+
+  test('a locked unit sends you back to sign in', async ({ page }) => {
+    await mockSupabase(page, { role: 'student' })
+    await page.goto('/mossafir/5')
+    await expect(page).toHaveURL(/\/mossafir\?locked=5/)
+  })
+
+  test('the sample unit: every tab, then book view', async ({ page }) => {
+    const errors = collectErrors(page)
+    await mockSupabase(page, { role: 'student' })
+    await page.goto('/mossafir/1')
+    await expect(page.getByText('UNIT 1 · 1 OF 8')).toBeVisible({ timeout: 60_000 })
+    for (const sec of ['start', 'voices', 'words', 'say', 'talk', 'debate', 'games', 'speak']) {
+      await page.locator(`[data-sec="${sec}"]`).click()
+      await fits(page)
+    }
+    await page.getByRole('button', { name: /Finish the unit/ }).click()
+    await expect(page.getByText('Unit finished')).toBeVisible()
+    await page.getByRole('button', { name: /Book/ }).first().click()
+    await expect(page.getByText(/Page 1 of 10/)).toBeVisible()
+    await expect(page.locator('.vz-bookpage .print-sheet')).toBeVisible()
+    expect(errors).toEqual([])
+  })
+})
+
+test.describe('MOSSAFIR interactive · signed in', () => {
+  test.beforeEach(async ({ page, baseURL }) => {
+    await page.context().addCookies([{ name: 'viiza_session', value: 'e2e', url: baseURL! }])
+  })
+
+  test('units open with their pictures and review talk, and a check is taken to the end', async ({ page }) => {
+    const errors = collectErrors(page)
+    await mockSupabase(page, { role: 'student' })
+    await page.goto('/mossafir')
+    await expect(page.getByText('Review 1 check')).toBeVisible({ timeout: 60_000 })
+    await expect(page.getByText('LOCKED', { exact: true })).toHaveCount(0)
+    for (const n of [5, 4, 24]) {
+      await page.goto(`/mossafir/${n}#talk`)
+      await expect(page.getByRole('button', { name: 'Play' })).toBeVisible({ timeout: 60_000 })
+      await fits(page)
+    }
+    await page.getByRole('button', { name: 'Review 6' }).click()
+    await expect(page.getByText('Find it in the conversation')).toBeVisible()
+    await page.goto('/mossafir/check/1')
+    await expect(page.getByText('QUESTION 1 OF 10')).toBeVisible({ timeout: 60_000 })
+    for (let q = 0; q < 10; q++) {
+      await page.locator('main button.rounded-2xl').first().click()
+      await page.getByRole('button', { name: /Next question|See my score/ }).click()
+    }
+    await expect(page.getByText(/\d+ \/ 10/).first()).toBeVisible()
+    expect(errors).toEqual([])
+  })
+})

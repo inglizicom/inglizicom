@@ -9,6 +9,7 @@ const TITLES: [string, string][] = [
   ['/level1-book', 'LA KAART · كتاب الطالب'],
   ['/bac-pack', 'حقيبة الباك'],
   ['/everyday-book', 'PIIRMI · كتاب الطالب'],
+  ['/viiza-speaking', 'MOSSAFIR · كتاب الطالب'],
   ['/level2-book', 'VIIZA · كتاب الطالب'],
   ['/level2-workbook', 'VIIZA · التمارين'],
   ['/level1-cards', 'LA KAART · بطاقات اللعب'],

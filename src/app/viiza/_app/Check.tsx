@@ -14,7 +14,7 @@ import { Ar, AudioProvider, Btn, EN, Ico, Say, useAudio, useFonts, useProgress, 
  */
 
 /** Which book the check belongs to, and how it names its parts and units. */
-export interface CheckBook { product: 'viiza' | 'piirmi' | 'lakart'; base: string; part: string; unit: string; reviewHash: string }
+export interface CheckBook { product: 'viiza' | 'piirmi' | 'lakart' | 'mossafir'; base: string; part: string; unit: string; reviewHash: string }
 const VIIZA_BOOK: CheckBook = { product: 'viiza', base: '/viiza', part: 'Part', unit: 'Stop', reviewHash: 'exchanges' }
 
 export interface CheckPool {

@@ -197,7 +197,7 @@ export function readProgress(product = 'viiza'): Progress {
  * they are signed in (/api/viiza/progress), merged both ways so a second
  * phone or a laptop picks up where the first left off.
  */
-export function useProgress(product: 'viiza' | 'piirmi' | 'lakart' = 'viiza') {
+export function useProgress(product: 'viiza' | 'piirmi' | 'lakart' | 'mossafir' = 'viiza') {
   const [p, setP] = useState<Progress>(EMPTY)
   const writeLocal = useCallback((x: Progress) => { try { localStorage.setItem(keyOf(product), JSON.stringify(x)) } catch {} }, [product])
   const api = `/api/viiza/progress?product=${product}`

@@ -59,6 +59,7 @@ const GROUPS: { title: string; founder?: boolean; items: NavDef[] }[] = [
     { id: 'level1cards', labelAr: 'LA KAART · بطاقات اللعب', icon: Puzzle, path: '/level1-cards', founder: true },
     { id: 'everydaybook', labelAr: 'PIIRMI · كتاب الطالب', icon: BookOpen, path: '/everyday-book', founder: true },
     { id: 'vocabbook', labelAr: 'PIIRMI · المفردات',      icon: Library,   path: '/vocab-book', founder: true },
+    { id: 'mossafirbook', labelAr: 'MOSSAFIR · كتاب الطالب', icon: BookOpen, path: '/viiza-speaking', founder: true },
     { id: 'level2book', labelAr: 'VIIZA · كتاب الطالب', icon: BookOpen, path: '/level2-book', founder: true },
     { id: 'level2workbook', labelAr: 'VIIZA · التمارين', icon: Puzzle, path: '/level2-workbook', founder: true },
     { id: 'level2vocab', labelAr: 'VIIZA · الكلمات والمحادثات', icon: Library, path: '/level2-vocab', founder: true },

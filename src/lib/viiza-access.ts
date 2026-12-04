@@ -2,8 +2,8 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import { createClient } from '@supabase/supabase-js'
 
 /**
- * Who may open the interactive books: VIIZA (/viiza), PIIRMI (/piirmi) and
- * LA KAART (/lakart).
+ * Who may open the interactive books: VIIZA (/viiza), PIIRMI (/piirmi),
+ * LA KAART (/lakart) and MOSSAFIR (/mossafir).
  * Server only: it holds the
  * service-role key, so import it from server components and API routes,
  * never from a client component.
@@ -18,16 +18,17 @@ import { createClient } from '@supabase/supabase-js'
  *
  * One sign-in serves every book (the cookie names the student); each book is
  * bought on its own, with its own date: crm_students.viiza_access_until (066)
- * piirmi_access_until (068) and lakart_access_until (069).
+ * piirmi_access_until (068), lakart_access_until (069) and
+ * mossafir_access_until (070).
  */
 
-export type Product = 'viiza' | 'piirmi' | 'lakart'
-export const PRODUCTS: Product[] = ['viiza', 'piirmi', 'lakart']
-const UNTIL: Record<Product, string> = { viiza: 'viiza_access_until', piirmi: 'piirmi_access_until', lakart: 'lakart_access_until' }
-/** Each book's progress table (067, 068, 069). */
-export const PROGRESS_TABLE: Record<Product, string> = { viiza: 'viiza_progress', piirmi: 'piirmi_progress', lakart: 'lakart_progress' }
+export type Product = 'viiza' | 'piirmi' | 'lakart' | 'mossafir'
+export const PRODUCTS: Product[] = ['viiza', 'piirmi', 'lakart', 'mossafir']
+const UNTIL: Record<Product, string> = { viiza: 'viiza_access_until', piirmi: 'piirmi_access_until', lakart: 'lakart_access_until', mossafir: 'mossafir_access_until' }
+/** Each book's progress table (067, 068, 069, 070). */
+export const PROGRESS_TABLE: Record<Product, string> = { viiza: 'viiza_progress', piirmi: 'piirmi_progress', lakart: 'lakart_progress', mossafir: 'mossafir_progress' }
 /** Units anyone may open, to taste each app before buying. Empty a list to close its sample. */
-export const FREE: Record<Product, number[]> = { viiza: [1], piirmi: [1], lakart: [1] }
+export const FREE: Record<Product, number[]> = { viiza: [1], piirmi: [1], lakart: [1], mossafir: [1] }
 
 export const COOKIE = 'viiza_session'
 export const FREE_STOPS = FREE.viiza

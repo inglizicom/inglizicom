@@ -428,8 +428,8 @@ export function daysInactive(e?: Engagement): number | null {
   return Math.floor((Date.now() - new Date(e.last_activity_at).getTime()) / 86400000)
 }
 
-/* ── The interactive books: VIIZA (/viiza, 066, 067), PIIRMI (/piirmi, 068) and LA KAART (/lakart, 069) ── */
-export type InteractiveBook = 'viiza' | 'piirmi' | 'lakart'
+/* ── The interactive books: VIIZA (/viiza, 066, 067), PIIRMI (/piirmi, 068) LA KAART (/lakart, 069) and MOSSAFIR (/mossafir, 070) ── */
+export type InteractiveBook = 'viiza' | 'piirmi' | 'lakart' | 'mossafir'
 /** Staff: unlock an interactive book for a student until a day (YYYY-MM-DD, Morocco), or take it away (null). */
 export async function setBookAccess(studentId: string, book: InteractiveBook, until: string | null): Promise<boolean> {
   const { error } = await supabase.from('crm_students').update({ [`${book}_access_until`]: until }).eq('id', studentId)

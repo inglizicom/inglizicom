@@ -5,7 +5,7 @@ import { mergeProgress } from '@/app/viiza/_app/progress-merge'
 
 /**
  * The interactive books: the signed-in student's progress in their account
- * (?product=viiza → viiza_progress, 067; ?product=piirmi → piirmi_progress, 068; ?product=lakart → lakart_progress, 069). GET reads it; PUT merges what a device
+ * (?product=viiza → viiza_progress, 067; ?product=piirmi → piirmi_progress, 068; ?product=lakart → lakart_progress, 069; ?product=mossafir → mossafir_progress, 070). GET reads it; PUT merges what a device
  * sends with what is saved (united, best scores kept) and returns the
  * result. Only for a valid session with access to that book.
  */

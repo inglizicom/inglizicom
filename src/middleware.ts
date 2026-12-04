@@ -44,6 +44,7 @@ const ADMIN_ROUTES: Record<string, string> = {
   '/bac-pack': '/admin/bac-pack',
   '/everyday-book': '/admin/everyday-book',
   '/level2-book': '/admin/level2-book',
+  '/viiza-speaking': '/admin/viiza-speaking',
   '/level2-workbook': '/admin/level2-workbook',
   '/level1-cards': '/admin/level1-cards',
   '/level1-vocab': '/admin/level1-vocab',
@@ -97,7 +98,8 @@ export function middleware(request: NextRequest) {
       pathname.startsWith('/certificate') ||   // public certificate/print page
       pathname.startsWith('/viiza') ||         // the interactive books: VIIZA (travel guide)
       pathname.startsWith('/piirmi') ||        // PIIRMI (everyday English)
-      pathname.startsWith('/lakart') ||        // and LA KAART (Level 1)
+      pathname.startsWith('/lakart') ||        // LA KAART (Level 1)
+      pathname.startsWith('/mossafir') ||      // and MOSSAFIR (conversation, B1)
       pathname.startsWith('/student-space')
     ) {
       return NextResponse.next()

@@ -2301,3 +2301,27 @@ describe('LA KAART interactive (069)', () => {
     assert.equal((await q(ctx.db, `select 1 from lakart_progress where student_id = $1`, [s.id])).length, 0)
   })
 })
+
+describe('MOSSAFIR interactive (070)', () => {
+  let ctx
+  before(async () => { ctx = await setup() })
+
+  it('staff unlock MOSSAFIR on its own date, apart from the other books', async () => {
+    const s = await makeStudent(ctx.db, 'Speaker')
+    await as(ctx.db, ctx.assistant, () => q(ctx.db, `update crm_students set mossafir_access_until = '2027-06-30' where id = $1`, [s.id]))
+    const row = await one(ctx.db, `select mossafir_access_until::text as m, lakart_access_until as l from crm_students where id = $1`, [s.id])
+    assert.equal(row.m, '2027-06-30')
+    assert.equal(row.l, null)
+  })
+
+  it('its progress is read by staff only, written by nobody from the browser, and goes with the student', async () => {
+    const s = await makeStudent(ctx.db, 'Speaker 2')
+    await q(ctx.db, `insert into mossafir_progress (student_id, data) values ($1, $2)`, [s.id, JSON.stringify({ done: [1], seen: {}, best: {} })])
+    assert.equal((await as(ctx.db, ctx.founder, () => q(ctx.db, `select 1 from mossafir_progress where student_id = $1`, [s.id]))).length, 1)
+    assert.equal((await as(ctx.db, ctx.teacherA, () => q(ctx.db, `select 1 from mossafir_progress where student_id = $1`, [s.id]))).length, 0)
+    await rejects(as(ctx.db, ctx.assistant, () => q(ctx.db, `delete from mossafir_progress where student_id = $1`, [s.id])), /permission denied/)
+    await rejects(as(ctx.db, 'anon', () => q(ctx.db, `select * from mossafir_progress`)), /permission denied/)
+    await q(ctx.db, `delete from crm_students where id = $1`, [s.id])
+    assert.equal((await q(ctx.db, `select 1 from mossafir_progress where student_id = $1`, [s.id])).length, 0)
+  })
+})

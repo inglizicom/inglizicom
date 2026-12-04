@@ -3,7 +3,7 @@ import { COOKIE, PRODUCTS, login, makeSession, type Product } from '@/lib/viiza-
 
 /**
  * Sign-in to an interactive book. POST { token, deviceId, label, product }
- * (product: viiza, piirmi or lakart) checks the student's token, that book's date and
+ * (product: viiza, piirmi, lakart or mossafir) checks the student's token, that book's date and
  * their device limit
  * (lib/viiza-access.ts), then sets the signed session cookie. DELETE signs
  * out of this browser.
