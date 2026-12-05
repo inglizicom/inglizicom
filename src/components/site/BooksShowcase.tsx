@@ -9,7 +9,7 @@ import {
   MessagesSquare, X, ZoomIn, type LucideIcon,
 } from 'lucide-react'
 import { BOOK_LEVELS, insidePages, orderLink, type BookLevel, type LevelId } from '@/data/books'
-import { CARD, CTA_GOLD, ICON_TILE, SectionTitle } from './kit'
+import { CTA_GOLD } from './kit'
 
 /**
  * The home page's books section: the printed series, sold on what it does
@@ -24,12 +24,27 @@ import { CARD, CTA_GOLD, ICON_TILE, SectionTitle } from './kit'
  * through next/image, so a phone gets a small file of a print-size JPG.
  */
 
+const SAFF_BTN =
+  'inline-flex items-center justify-center gap-2 bg-[#F2B300] text-[#0E1240] font-extrabold no-underline border-b-4 border-[#8A6400] transition hover:bg-[#FFC21A]'
+const CARD = 'border-t-[6px] border-[#0E1240] bg-white'
+const ICON_TILE = 'flex items-center justify-center bg-[#0E1240] text-[#F2B300]'
+
+function SectionTitle({ kicker, title, sub }: { kicker: string; title: string; sub: string }) {
+  return (
+    <div className="ig-reveal">
+      <p className="flex items-center gap-3 text-[13px] font-extrabold text-[#A3262A]"><span aria-hidden className="h-[3px] w-10 bg-current" /> {kicker}</p>
+      <h2 className="mt-3 text-[27px] sm:text-[40px] font-extrabold leading-[1.35] text-[#0E1240]">{title}</h2>
+      <p className="mt-2 max-w-[40rem] text-[15.5px] sm:text-[17px] leading-loose text-[#454B6B]">{sub}</p>
+    </div>
+  )
+}
+
 export default function BooksShowcase() {
   const [lv, setLv] = useState<LevelId>('lakaart')
   const level = BOOK_LEVELS.find(l => l.id === lv)!
 
   return (
-    <section id="books" className="scroll-mt-20 relative bg-gradient-to-b from-white via-[#FFF8EC] to-white py-16 sm:py-24 px-5 sm:px-6" dir="rtl">
+    <section id="books" className="scroll-mt-20 relative bg-[#FBF6EC] py-16 sm:py-24 px-5 sm:px-6" dir="rtl">
       <div className="max-w-[1200px] mx-auto">
         <SectionTitle kicker="كتب Inglizi.com" title="كتبك من الصفر… إلى السفر"
           sub="ثلاثة مستويات، وفي كل مستوى ثلاثة كتب تكمّل بعضها. شرح بالعربية، وأمثلة من حياتك، والصوت في كل صفحة." />
@@ -39,7 +54,7 @@ export default function BooksShowcase() {
             const on = l.id === lv
             return (
               <button key={l.id} type="button" role="tab" aria-selected={on} onClick={() => setLv(l.id)}
-                className={`rounded-2xl px-2 py-3 sm:p-4 text-center ring-2 transition-all duration-300 ${on ? 'text-white shadow-lg -translate-y-0.5' : 'bg-white text-[#0B1B4D] ring-slate-200 hover:ring-slate-300'}`}
+                className={`px-2 py-3 sm:p-4 text-center ring-2 transition-all duration-300 ${on ? 'text-white shadow-lg -translate-y-0.5' : 'bg-white text-[#0E1240] ring-slate-200 hover:ring-slate-300'}`}
                 style={on ? { background: l.colour, ['--tw-ring-color' as string]: l.colour } : undefined}>
                 <span className="block text-[11px] sm:text-[12px] font-bold opacity-80" dir="ltr">{l.cefr}</span>
                 <span className="block text-[14px] sm:text-[19px] font-black tracking-tight leading-tight" dir="ltr">{l.name.replace(' ENGLISH', '')}</span>
@@ -74,7 +89,7 @@ function LevelPanel({ level }: { level: BookLevel }) {
           <div className="mt-5 flex flex-wrap justify-center gap-2" role="tablist" aria-label="كتب المستوى">
             {level.books.map((b, i) => (
               <button key={b.kind} type="button" role="tab" aria-selected={i === front} onClick={() => setFront(i)}
-                className={`rounded-full px-3.5 py-1.5 text-[13px] font-bold ring-1 transition ${i === front ? 'text-white' : 'bg-white text-slate-700 ring-slate-200 hover:ring-slate-300'}`}
+                className={`px-3.5 py-1.5 text-[13px] font-bold ring-1 transition ${i === front ? 'text-white' : 'bg-white text-slate-700 ring-slate-200 hover:ring-slate-300'}`}
                 style={i === front ? { background: level.colour, ['--tw-ring-color' as string]: level.colour } : undefined}>
                 {b.ar}
               </button>
@@ -83,14 +98,14 @@ function LevelPanel({ level }: { level: BookLevel }) {
         </div>
 
         <div className="ig-pop [animation-delay:80ms] lg:order-1">
-          <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[12.5px] font-extrabold text-white" style={{ background: level.colour }}>
+          <span className="inline-flex items-center gap-2 px-3 py-1 text-[12.5px] font-extrabold text-white" style={{ background: level.colour }}>
             <span dir="ltr">{level.cefr}</span> · {level.levelAr}
           </span>
-          <h3 className="mt-3 text-[30px] sm:text-[40px] font-black tracking-tight leading-none text-[#0B1B4D]" dir="ltr" style={{ textAlign: 'right' }}>{level.name}</h3>
+          <h3 className="mt-3 text-[30px] sm:text-[40px] font-black tracking-tight leading-none text-[#0E1240]" dir="ltr" style={{ textAlign: 'right' }}>{level.name}</h3>
           <p className="mt-2 text-[17px] font-extrabold" style={{ color: level.colour }}>{level.tag}</p>
           <p className="mt-3 text-[15.5px] leading-relaxed text-slate-700"><b className="text-slate-900">لمن؟ </b>{level.forWho}</p>
 
-          <div className="mt-5 rounded-2xl bg-white ring-1 ring-slate-200 p-4 shadow-[0_10px_26px_-16px_rgba(15,23,42,0.35)]" aria-live="polite">
+          <div className="mt-5 bg-white ring-1 ring-slate-200 p-4 shadow-[0_10px_26px_-16px_rgba(15,23,42,0.35)]" aria-live="polite">
             <p className="text-[13px] font-bold text-slate-500">
               {book.ar} · <span dir="ltr">{book.en}</span>
             </p>
@@ -101,21 +116,24 @@ function LevelPanel({ level }: { level: BookLevel }) {
           <ul className="mt-3 space-y-2.5">
             {level.outcomes.map(o => (
               <li key={o} className="flex gap-2.5 text-[15px] leading-relaxed text-slate-700">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white" style={{ background: level.colour }}><Check size={13} strokeWidth={3} /></span>
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center text-white" style={{ background: level.colour }}><Check size={13} strokeWidth={3} /></span>
                 {o}
               </li>
             ))}
           </ul>
 
           <div className="mt-7 flex flex-col sm:flex-row gap-3">
-            <a href={order} target="_blank" rel="noopener" className={`${CTA_GOLD} px-6 py-3.5 text-[16px]`}>
+            <a href={order} target="_blank" rel="noopener" className={`${SAFF_BTN} px-6 py-3.5 text-[16px]`}>
               <MessageCircle size={18} /> اطلب الكتب عبر واتساب
             </a>
             <button type="button" onClick={() => setViewing(0)}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-[15px] font-extrabold text-[#0B1B4D] ring-1 ring-slate-300 transition hover:ring-slate-400 hover:-translate-y-0.5">
+              className="inline-flex items-center justify-center gap-2 bg-white px-6 py-3.5 text-[15px] font-extrabold text-[#0E1240] ring-1 ring-slate-300 transition hover:ring-slate-400 hover:-translate-y-0.5">
               <BookOpen size={18} /> تصفّح الكتاب من الداخل
             </button>
           </div>
+          <Link href={`/${level.id === 'lakaart' ? 'lakart' : level.id}`} className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-extrabold text-[#A3262A] underline underline-offset-4">
+            عندك الكتاب؟ افتح نسخته التفاعلية <ArrowLeft size={15} />
+          </Link>
         </div>
       </div>
 
@@ -181,7 +199,7 @@ function InsideStrip({ level, onOpen }: { level: BookLevel; onOpen: (i: number) 
     <div className="mt-14">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-[20px] sm:text-[24px] font-black text-slate-950">نظرة من الداخل</p>
+          <p className="text-[20px] sm:text-[24px] font-black text-[#0E1240]">نظرة من الداخل</p>
           <p className="text-[14px] text-slate-600">صفحات حقيقية من {level.books[0].ar} · <span dir="ltr" className="whitespace-nowrap">{level.name}</span></p>
         </div>
         <button type="button" onClick={() => onOpen(0)} className="shrink-0 inline-flex items-center gap-1.5 text-[14px] font-extrabold" style={{ color: level.colour }}>
@@ -191,9 +209,9 @@ function InsideStrip({ level, onOpen }: { level: BookLevel; onOpen: (i: number) 
       <div className="-mx-5 sm:mx-0 mt-5 flex gap-4 overflow-x-auto snap-x snap-mandatory px-5 sm:px-1 pb-6 pt-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {pages.map((src, i) => (
           <button key={src} type="button" onClick={() => onOpen(i)} aria-label={`افتح الصفحة ${i + 1}`}
-            className={`group relative shrink-0 snap-start w-[150px] sm:w-[180px] aspect-[794/1123] rounded-lg bg-white ring-1 ring-slate-200 shadow-[0_16px_30px_-14px_rgba(15,23,42,0.45)] transition duration-300 hover:-translate-y-1.5 hover:rotate-0 hover:shadow-[0_24px_40px_-14px_rgba(15,23,42,0.55)] ${i % 2 ? 'rotate-[1.5deg]' : '-rotate-[1.5deg]'}`}>
-            <Image src={src} alt="" fill sizes="180px" className="rounded-lg object-cover" />
-            <span className="absolute inset-x-2 bottom-2 flex items-center justify-center gap-1 rounded-full bg-[#0B1B4D]/85 py-1 text-[12px] font-bold text-white opacity-0 transition group-hover:opacity-100">
+            className={`group relative shrink-0 snap-start w-[150px] sm:w-[180px] aspect-[794/1123] bg-white ring-1 ring-slate-200 shadow-[0_16px_30px_-14px_rgba(15,23,42,0.45)] transition duration-300 hover:-translate-y-1.5 hover:rotate-0 hover:shadow-[0_24px_40px_-14px_rgba(15,23,42,0.55)] ${i % 2 ? 'rotate-[1.5deg]' : '-rotate-[1.5deg]'}`}>
+            <Image src={src} alt="" fill sizes="180px" className="object-cover" />
+            <span className="absolute inset-x-2 bottom-2 flex items-center justify-center gap-1 bg-[#0E1240]/85 py-1 text-[12px] font-bold text-white opacity-0 transition group-hover:opacity-100">
               <ZoomIn size={13} /> افتح
             </span>
           </button>
@@ -293,7 +311,7 @@ function WhyThese() {
         {WHY.map(({ Icon, title, text }) => (
           <div key={title} className={`ig-reveal ${CARD} p-5 sm:p-6`}>
             <span className={`${ICON_TILE} h-12 w-12`}><Icon size={22} /></span>
-            <p className="mt-4 text-[18px] font-black text-slate-950">{title}</p>
+            <p className="mt-4 text-[18px] font-black text-[#0E1240]">{title}</p>
             <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">{text}</p>
           </div>
         ))}
@@ -315,12 +333,12 @@ const ROWS: [string, string, string][] = [
 function Compare() {
   return (
     <div className="ig-reveal mt-16 sm:mt-20 max-w-[860px] mx-auto">
-      <p className="text-center text-[22px] sm:text-[28px] font-black text-slate-950">ما الفرق عن كتاب عادي؟</p>
-      <div className="mt-6 overflow-hidden rounded-3xl bg-white ring-1 ring-slate-200 shadow-[0_20px_44px_-22px_rgba(15,23,42,0.4)]">
+      <p className="text-center text-[22px] sm:text-[28px] font-black text-[#0E1240]">ما الفرق عن كتاب عادي؟</p>
+      <div className="mt-6 overflow-hidden bg-white ring-1 ring-slate-200 shadow-[0_20px_44px_-22px_rgba(15,23,42,0.4)]">
         <div className="grid grid-cols-[0.8fr_1fr_1.15fr] text-[12.5px] sm:text-[14px] font-extrabold">
           <span className="px-3 sm:px-5 py-3 bg-slate-50" />
           <span className="px-3 sm:px-5 py-3 bg-slate-50 text-slate-500">كتاب عادي</span>
-          <span className="px-3 sm:px-5 py-3 bg-[#0B1B4D] text-amber-300">كتب Inglizi.com</span>
+          <span className="px-3 sm:px-5 py-3 bg-[#0E1240] text-amber-300">كتب Inglizi.com</span>
         </div>
         {ROWS.map(([what, other, ours]) => (
           <div key={what} className="grid grid-cols-[0.8fr_1fr_1.15fr] border-t border-slate-100 text-[13px] sm:text-[15px]">
@@ -332,7 +350,7 @@ function Compare() {
       </div>
       <p className="mt-6 text-center text-[15px] text-slate-700">
         لا تعرف من أين تبدأ؟{' '}
-        <Link href="/level-test" className="font-extrabold text-brand-700 underline-offset-4 hover:underline">اجتز الاختبار المجاني</Link>
+        <Link href="/level-test" className="font-extrabold text-[#A3262A] underline-offset-4 hover:underline">اجتز الاختبار المجاني</Link>
         {' '}وسنقترح عليك المستوى المناسب.
       </p>
     </div>

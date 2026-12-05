@@ -12,6 +12,8 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
   return (
     <>
       <Analytics />
+      {/* The books' two faces (.book-face / .book-en in globals.css). */}
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" />
       <Header />
       {/* clip, not hidden: nothing may widen the page on a phone (an entrance
           animation starting 40px to the side made browsers zoom the whole

@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${course.title} (${course.fromLevel}→${course.toLevel}) | إنجليزي`,
     description: `${course.hook} — ${course.description}`,
-    alternates: { canonical: `https://inglizi.com/courses/${course.slug}` },
+    alternates: { canonical: `https://www.inglizi.com/courses/${course.slug}` },
   }
 }
 

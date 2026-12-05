@@ -35,7 +35,7 @@ export default function HeaderAuthButton({ variant = 'desktop' }: { variant?: 'd
       return (
         <Link
           href="/login"
-          className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-base font-bold no-underline border border-brand-700 text-brand-700 bg-white"
+          className="flex items-center justify-center gap-2 w-full py-3 text-base font-bold no-underline border-2 border-[#0E1240] text-[#0E1240] bg-white"
         >
           <LogIn size={16} />
           تسجيل الدخول
@@ -45,7 +45,7 @@ export default function HeaderAuthButton({ variant = 'desktop' }: { variant?: 'd
     return (
       <Link
         href="/login"
-        className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-[14px] font-bold no-underline text-slate-700 hover:bg-slate-100 transition-colors"
+        className="flex items-center gap-2 px-4 py-2.5 text-[14px] font-bold no-underline text-[#0E1240] hover:bg-[#0E1240]/5 transition-colors"
       >
         <LogIn size={14} />
         تسجيل الدخول
@@ -62,21 +62,21 @@ export default function HeaderAuthButton({ variant = 'desktop' }: { variant?: 'd
       <div className="flex flex-col gap-2">
         <Link
           href="/billing"
-          className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-base font-bold no-underline border border-brand-700 text-brand-700 bg-white"
+          className="flex items-center justify-center gap-2 w-full py-3 text-base font-bold no-underline border-2 border-[#0E1240] text-[#0E1240] bg-white"
         >
           <CreditCard size={16} />
           اشتراكي
         </Link>
         <Link
           href="/support"
-          className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-base font-bold no-underline border border-gray-200 text-gray-700 bg-white"
+          className="flex items-center justify-center gap-2 w-full py-3 text-base font-bold no-underline border border-gray-200 text-gray-700 bg-white"
         >
           <MessageCircle size={16} />
           الدعم
         </Link>
         <button
           onClick={() => signOut()}
-          className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-base font-bold border border-gray-200 text-gray-700 bg-white"
+          className="flex items-center justify-center gap-2 w-full py-3 text-base font-bold border border-gray-200 text-gray-700 bg-white"
         >
           <LogOut size={16} />
           تسجيل الخروج
@@ -115,7 +115,7 @@ export default function HeaderAuthButton({ variant = 'desktop' }: { variant?: 'd
         {avatar ? (
           <img src={avatar} alt="" className="w-8 h-8 rounded-full object-cover" />
         ) : (
-          <div className="w-8 h-8 rounded-full bg-brand-700 text-white font-black text-sm flex items-center justify-center">
+          <div className="w-8 h-8 rounded-full bg-[#0E1240] text-white font-black text-sm flex items-center justify-center">
             {initial}
           </div>
         )}
@@ -123,7 +123,7 @@ export default function HeaderAuthButton({ variant = 'desktop' }: { variant?: 'd
 
       {open && (
         <div
-          className="absolute top-full mt-2 left-0 min-w-[220px] bg-white rounded-2xl shadow-[0_12px_40px_rgba(0,0,0,0.18)] overflow-hidden z-50"
+          className="absolute top-full mt-2 left-0 min-w-[220px] bg-white border-t-4 border-[#F2B300] shadow-[0_12px_40px_rgba(0,0,0,0.18)] overflow-hidden z-50"
           dir="rtl"
         >
           <div className="px-4 py-3 border-b border-gray-100">

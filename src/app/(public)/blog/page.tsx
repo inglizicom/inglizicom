@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'المدونة — نصائح لتعلّم الإنجليزية والتحدث بثقة',
   description: 'مقالات عملية لتعلّم الإنجليزية للناطقين بالعربية: النطق، المحادثة، المفردات، وكيف تتخلّص من الخوف من الكلام — من الأستاذ حمزة القصراوي.',
-  alternates: { canonical: 'https://inglizi.com/blog' },
+  alternates: { canonical: 'https://www.inglizi.com/blog' },
 }
 
 interface PageProps {

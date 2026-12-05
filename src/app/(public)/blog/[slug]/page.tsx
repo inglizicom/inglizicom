@@ -172,7 +172,7 @@ function describe(text: string): string {
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const article = await fetchArticleBySlug(params.slug)
   if (!article || article.status !== 'published') return { title: 'المقال غير موجود', robots: { index: false } }
-  const url = `https://inglizi.com/blog/${article.slug}`
+  const url = `https://www.inglizi.com/blog/${article.slug}`
   const description = describe(article.excerpt)
   const images = article.img ? [{ url: article.img, alt: article.title }] : undefined
   return {
@@ -198,9 +198,9 @@ export default async function ArticlePage({ params }: { params: { slug: string }
     description: describe(article.excerpt),
     image: article.img || undefined,
     inLanguage: 'ar',
-    mainEntityOfPage: `https://inglizi.com/blog/${article.slug}`,
+    mainEntityOfPage: `https://www.inglizi.com/blog/${article.slug}`,
     author: { '@type': 'Person', name: article.author || 'حمزة القصراوي' },
-    publisher: { '@type': 'Organization', name: 'إنجليزي.كوم', logo: { '@type': 'ImageObject', url: 'https://inglizi.com/icons/icon-192.png' } },
+    publisher: { '@type': 'Organization', name: 'إنجليزي.كوم', logo: { '@type': 'ImageObject', url: 'https://www.inglizi.com/icons/icon-192.png' } },
     keywords: article.tags?.join(', ') || undefined,
   }
 

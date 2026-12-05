@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'الأسئلة الشائعة',
   description:
     'كل الأسئلة الشائعة عن منصة إنجليزي.كوم — المنهج، المتابعة الشخصية مع الأستاذ حمزة، الفرق بين الباقات، طرق الدفع، والضمان. إجابات صريحة قبل أن تسأل.',
-  alternates: { canonical: 'https://inglizi.com/faq' },
+  alternates: { canonical: 'https://www.inglizi.com/faq' },
 }
 
 type QA = { q: string; a: string }

@@ -1,42 +1,60 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
-import {
-  ArrowLeft, BriefcaseBusiness, Check, ChevronDown, GraduationCap, Headphones, Mic, PlayCircle, Quote,
-  ShieldCheck, Sparkles, Star, UserRound, type LucideIcon,
-} from 'lucide-react'
+import { ArrowLeft, Check, MessageCircle, Plus, ShieldCheck, Star } from 'lucide-react'
 import { TESTIMONIALS, STATS } from '@/data/testimonials'
 import { BUSINESS_PLANS, CLASS_PLANS, INDIVIDUAL_PLANS } from '@/data/plans'
-import { BTN_NAVY, CARD, CTA_GOLD as CTA, FaqList, FinalCall, ICON_TILE, NavyGround, SectionTitle } from '@/components/site/kit'
+import { challengeOf, dayPlan, stepsOf, TOTAL_DAYS } from '@/data/challenge/days'
+import SubscribeButton from '@/components/SubscribeButton'
 import BooksShowcase from '@/components/site/BooksShowcase'
 
 /**
- * The home page — one story, one action.
+ * The home page — one story, one action, in the look of the books and apps:
+ * navy, saffron and red on paper, sharp corners, heavy rules.
  *
  * Most visitors arrive from Instagram / TikTok / Facebook on a phone and decide
- * on the first screen. So: what you get and the free level test above the
- * fold, on a deep navy ground where the gold button cannot be missed; then how
- * it works, the three ways to learn (one recommended), the printed books
- * (BooksShowcase), what students say, four honest answers, and the same
+ * on the first screen. So: the promise and the free level test above the fold,
+ * with free Day 1 of the 30-day challenge as the second way in; then what a day
+ * of that challenge is, the three ways to learn (one recommended), the printed
+ * books (BooksShowcase), what students say, four honest answers, and the same
  * single action again.
  *
- * The visual is the product itself (a lesson, a voice note being corrected),
- * gently alive: the cards float, the waveform plays, the progress bar fills.
- * Sections rise in as they scroll into view (globals.css, .ig-*). Prices come
- * from src/data/plans.ts.
+ * The visual in the hero is the real Day 1 (its steps and its video task, read
+ * from src/data/challenge/days.ts), not a mock-up. Prices come from
+ * src/data/plans.ts.
  */
+
+export const metadata: Metadata = { alternates: { canonical: 'https://www.inglizi.com' } }
 
 const minPrice = (xs: { amount_mad: number }[]) => Math.min(...xs.map(x => x.amount_mad))
 const fmt = (n: number) => n.toLocaleString('en-US')
 
+const SAFF_BTN =
+  'inline-flex items-center justify-center gap-2 bg-[#F2B300] text-[#0E1240] font-extrabold no-underline border-b-4 border-[#8A6400] transition hover:bg-[#FFC21A] active:translate-y-px active:border-b-2'
+const NAVY_BTN =
+  'inline-flex items-center justify-center gap-2 bg-[#0E1240] text-white font-extrabold no-underline border-b-4 border-[#F2B300] transition hover:bg-[#232A72] active:translate-y-px active:border-b-2'
+
 export default function HomePage() {
   return (
-    <div dir="rtl" className="bg-white text-slate-950">
+    <div dir="rtl" className="book-face bg-[#FBF6EC] text-[#0E1240]">
       <Hero />
-      <HowItWorks />
+      <Challenge />
       <Offers />
       <BooksShowcase />
       <Voices />
       <Answers />
-      <div className="pt-4"><FinalCall source="home_final_whatsapp" /></div>
+      <Closing />
+    </div>
+  )
+}
+
+function Title({ kicker, title, sub, onDark = false }: { kicker: string; title: string; sub?: string; onDark?: boolean }) {
+  return (
+    <div className="ig-reveal">
+      <p className={`flex items-center gap-3 text-[13px] font-extrabold ${onDark ? 'text-[#F2B300]' : 'text-[#A3262A]'}`}>
+        <span aria-hidden className="h-[3px] w-10 bg-current" /> {kicker}
+      </p>
+      <h2 className={`mt-3 text-[27px] sm:text-[40px] font-extrabold leading-[1.35] ${onDark ? 'text-white' : 'text-[#0E1240]'}`}>{title}</h2>
+      {sub && <p className={`mt-2 max-w-[40rem] text-[15.5px] sm:text-[17px] leading-loose ${onDark ? 'text-white/80' : 'text-[#454B6B]'}`}>{sub}</p>}
     </div>
   )
 }
@@ -45,123 +63,123 @@ export default function HomePage() {
 
 function Hero() {
   return (
-    <NavyGround className="pt-[88px] sm:pt-[118px] pb-16 sm:pb-24 px-5 sm:px-6">
-      <div className="max-w-[1200px] mx-auto grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-14 items-center">
+    <section className="bg-[#0E1240] px-5 sm:px-6 pt-[92px] sm:pt-[124px] pb-14 sm:pb-20 text-white border-b-[8px] border-[#F2B300]">
+      <div className="max-w-[1200px] mx-auto grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 items-center">
         <div>
-          <div className="ig-pop inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/20 backdrop-blur px-3.5 py-1.5 text-[13px] font-bold text-blue-50">
-            <span className="flex">{[0, 1, 2, 3, 4].map(i => <Star key={i} size={13} className="fill-amber-300 text-amber-300" />)}</span>
-            {STATS.rating} · أكثر من {fmt(STATS.students)} طالب من {STATS.countries} دولة
-          </div>
-
-          <h1 className="ig-pop mt-6 text-[36px] leading-[1.15] sm:text-[52px] lg:text-[60px] font-black tracking-tight text-white [animation-delay:80ms]">
+          <p className="ig-pop book-en text-[12px] sm:text-[13px] font-extrabold tracking-[0.22em] text-[#F2B300] text-right" dir="ltr">
+            LA KAART · PIIRMI · VIIZA
+          </p>
+          <h1 className="ig-pop mt-4 text-[34px] sm:text-[52px] lg:text-[58px] font-extrabold leading-[1.35] text-white [animation-delay:80ms]">
             تكلّم الإنجليزية بثقة
-            <span className="relative block w-fit">
-              <span className="bg-gradient-to-l from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent">في 30 يومًا</span>
-              <svg aria-hidden viewBox="0 0 300 14" className="absolute -bottom-2 right-0 w-full h-3 text-amber-400/80" preserveAspectRatio="none">
-                <path d="M2 10 C 80 2, 200 2, 298 8" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-              </svg>
-            </span>
+            <span className="mt-2 block w-fit bg-[#F2B300] px-3 text-[#0E1240]">في 30 يومًا</span>
           </h1>
-          <p className="ig-pop mt-6 text-[17px] sm:text-[19px] leading-relaxed text-blue-100/90 max-w-[34rem] [animation-delay:160ms]">
+          <p className="ig-pop mt-6 max-w-[34rem] text-[16px] sm:text-[18px] leading-loose text-white/85 [animation-delay:160ms]">
             دروس قصيرة بشرح عربي، تصحيح صوتي لنطقك، ومتابعة شخصية من الأستاذ حمزة على واتساب — من الصفر إلى الطلاقة.
           </p>
 
-          <div className="ig-pop mt-8 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 [animation-delay:240ms]">
-            <div className="flex flex-col items-stretch sm:items-start">
-              <Link href="/level-test" className={`${CTA} text-[17.5px] px-8 py-4`}>
-                اختبر مستواك مجانًا <ArrowLeft size={19} />
-              </Link>
-              <p className="mt-2.5 text-center sm:text-right text-[13px] font-semibold text-blue-200/80">مجاني · يتوقف عند مستواك الحقيقي · ويقترح عليك المسار</p>
-            </div>
-            <a href="#offers" className="inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-4 text-[15px] font-bold text-white/90 no-underline hover:text-white">
-              شوف طرق التعلّم <ChevronDown size={16} className="animate-bounce" />
-            </a>
+          <div className="ig-pop mt-8 flex flex-col sm:flex-row gap-3 [animation-delay:240ms]">
+            <Link href="/level-test" className={`${SAFF_BTN} px-7 py-4 text-[17px]`}>
+              اختبر مستواك مجانًا <ArrowLeft size={19} />
+            </Link>
+            <Link href="/challenge" className="inline-flex items-center justify-center gap-2 border-2 border-white/40 px-6 py-4 text-[15.5px] font-extrabold text-white no-underline transition hover:border-white hover:bg-white/5">
+              جرّب اليوم الأول من التحدي
+            </Link>
           </div>
+          <p className="mt-3 text-[13px] font-semibold text-white/65">الاختبار واليوم الأول مجانيان.</p>
 
-          <div className="ig-pop mt-7 inline-flex items-center gap-2 rounded-xl bg-white/10 ring-1 ring-amber-300/30 px-3.5 py-2 text-[14px] font-semibold text-blue-50 [animation-delay:320ms]">
-            <ShieldCheck size={18} className="text-amber-300 shrink-0" />
-            لم تحسّ بالفرق في الأسبوع الأول؟ نعيد لك المبلغ كاملًا.
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-[13.5px] font-bold text-white/85">
+            <span className="flex items-center gap-2">
+              <span className="flex">{[0, 1, 2, 3, 4].map(i => <Star key={i} size={14} className="fill-[#F2B300] text-[#F2B300]" />)}</span>
+              {STATS.rating} · أكثر من {fmt(STATS.students)} طالب من {STATS.countries} دولة
+            </span>
+            <span className="flex items-center gap-2">
+              <ShieldCheck size={18} className="shrink-0 text-[#F2B300]" />
+              لم تحسّ بالفرق في الأسبوع الأول؟ نعيد لك المبلغ كاملًا.
+            </span>
           </div>
         </div>
 
-        <ProductPreview />
+        <DayOne />
       </div>
-    </NavyGround>
+    </section>
   )
 }
 
-/** The product itself: today's lesson and a voice note being corrected — gently alive. */
-function ProductPreview() {
+/** The real first day of the challenge, as a printed card. */
+function DayOne() {
+  const steps = stepsOf(dayPlan(1)!)
+  const task = challengeOf(1)
   return (
-    <div aria-hidden="true" className="relative mx-auto w-full max-w-[440px] select-none">
-      <div className="relative space-y-4">
-        <div className="ig-float rounded-3xl bg-white p-4 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)] ring-1 ring-white/40">
-          <div className="flex items-center justify-between text-[12.5px] font-bold text-slate-500">
-            <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" /> درسك اليوم</span>
-            <span className="rounded-full bg-brand-50 text-brand-700 px-2.5 py-0.5">المستوى A1</span>
-          </div>
-          <div className="mt-3 aspect-[16/8] rounded-2xl bg-gradient-to-br from-brand-600 via-brand-700 to-[#0B1B4D] flex items-center justify-center relative overflow-hidden">
-            <div className="absolute -top-10 -left-10 w-40 h-40 rounded-full bg-amber-400/25 blur-2xl" />
-            <span className="absolute top-3 right-4 text-white/85 text-[13px] font-bold" dir="ltr">Introduce yourself</span>
-            <span className="relative w-16 h-16 rounded-full bg-white/15 ring-1 ring-white/30 backdrop-blur flex items-center justify-center">
-              <span className="absolute inset-0 rounded-full ring-2 ring-white/40 animate-ping" />
-              <PlayCircle size={40} className="text-white" strokeWidth={1.6} />
-            </span>
-            <span className="absolute bottom-3 left-4 rounded-md bg-black/35 text-white text-[11.5px] font-bold px-2 py-0.5">6 دقائق</span>
-          </div>
-          <div className="mt-3 font-extrabold text-[15px] text-slate-900">عرّف بنفسك بثقة — بدون ترجمة في رأسك</div>
-          <div className="mt-2.5 h-2 rounded-full bg-slate-100 overflow-hidden"><div className="ig-fill h-full w-[42%] rounded-full bg-gradient-to-l from-amber-300 to-amber-500" /></div>
-          <div className="mt-1.5 text-[12px] font-semibold text-slate-500">الدرس 5 من 12</div>
-        </div>
-
-        <div className="ig-float-late rounded-3xl bg-white p-3.5 space-y-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)] ring-1 ring-white/40 mr-6 sm:mr-10">
-          <div className="mr-auto w-[80%] rounded-2xl rounded-tl-md bg-brand-50 ring-1 ring-brand-100 px-3 py-2.5 flex items-center gap-2.5">
-            <span className="w-8 h-8 rounded-full bg-gradient-to-br from-brand-500 to-brand-800 text-white flex items-center justify-center shrink-0"><Mic size={15} /></span>
-            <span className="ig-wave flex-1 flex items-center gap-[3px] h-6" dir="ltr">
-              {[8, 14, 20, 11, 17, 22, 9, 15, 19, 7, 13, 18, 10, 16, 12].map((h, i) => (
-                <span key={i} className="w-[3px] rounded-full bg-brand-600/70" style={{ height: h }} />
-              ))}
-            </span>
-            <span className="text-[11px] font-bold text-slate-500">0:24</span>
-          </div>
-          <div className="ml-auto w-[88%] rounded-2xl rounded-tr-md bg-gradient-to-br from-brand-700 to-[#0B1B4D] px-3.5 py-2.5 shadow-md">
-            <div className="text-[12px] font-extrabold text-amber-300 flex items-center gap-1"><Headphones size={12} /> الأستاذ حمزة</div>
-            <div className="text-[14px] leading-relaxed text-white mt-0.5">ممتاز! ركّز فقط على نطق <b dir="ltr">th</b> في <b dir="ltr">think</b> — اسمع التسجيل وأعِد 👌</div>
-          </div>
-        </div>
-
-        <div className="ig-float absolute -top-4 -left-3 sm:-left-6 rounded-2xl bg-amber-300 text-slate-950 px-3.5 py-2 text-[12.5px] font-extrabold shadow-[0_14px_30px_-10px_rgba(245,158,11,0.8)] flex items-center gap-1.5 [animation-delay:-1.2s]">
-          <Sparkles size={14} /> +12 كلمة جديدة اليوم
-        </div>
+    <Link href="/challenge/1" className="ig-pop group block bg-[#FBF6EC] text-[#0E1240] no-underline shadow-[10px_10px_0_0_#A3262A] [animation-delay:200ms]">
+      <div className="flex items-baseline justify-between gap-3 border-b-4 border-[#0E1240] px-5 py-4" dir="ltr">
+        <span className="book-en text-[13px] font-extrabold tracking-[0.16em]">ENGLISH SHORTCUT</span>
+        <span className="book-en bg-[#0E1240] px-2.5 py-1 text-[13px] font-extrabold text-white">DAY 1 / {TOTAL_DAYS}</span>
       </div>
-    </div>
+      <ol className="px-5">
+        {steps.map((s, i) => (
+          <li key={s.key} className="flex items-center gap-3 border-b border-[#E6E1D7] py-3">
+            <span className="book-en flex h-8 w-8 shrink-0 items-center justify-center border-2 border-[#0E1240] text-[14px] font-extrabold">{i + 1}</span>
+            <span className="flex-1 text-[14.5px] font-extrabold">{s.ar}</span>
+            <span className="book-en text-[12px] font-bold text-[#5B6474]" dir="ltr">{s.min} min</span>
+          </li>
+        ))}
+      </ol>
+      <div className="m-5 border-r-[6px] border-[#F2B300] bg-white px-4 py-3">
+        <p className="text-[12px] font-extrabold text-[#A3262A]">تحدي اليوم بالفيديو</p>
+        <p className="book-en mt-1 text-[16px] font-extrabold leading-snug" dir="ltr">{task.en}</p>
+        <p className="mt-1 text-[13px] font-semibold leading-relaxed text-[#454B6B]">{task.ar}</p>
+      </div>
+      <p className="flex items-center justify-center gap-2 bg-[#F2B300] py-3 text-[15px] font-extrabold">
+        ابدأ اليوم الأول مجانًا <ArrowLeft size={18} className="transition group-hover:-translate-x-1" />
+      </p>
+    </Link>
   )
 }
 
-/* ── 2. How it works ─────────────────────────────────────── */
+/* ── 2. The 30-day challenge ─────────────────────────────── */
 
-function HowItWorks() {
-  const STEPS = [
-    { n: 1, title: 'اختبر مستواك', text: 'اختبار مجاني يتوقف عند مستواك الحقيقي، ويقترح عليك المسار المناسب.' },
-    { n: 2, title: 'تعلّم بدروس قصيرة', text: 'فيديوهات من 5 إلى 8 دقائق بشرح عربي، وتمارين بعد كل درس.' },
-    { n: 3, title: 'تكلّم وصحّح نطقك', text: 'ترسل تسجيلاتك الصوتية، والأستاذ يصحّحها ويتابعك شخصيًا.' },
+function Challenge() {
+  const DAY = [
+    { title: 'تسمع قبل أن تقرأ', text: 'محادثة قصيرة من الحياة اليومية، وأسئلة تجيب عنها بأذنك فقط.' },
+    { title: 'تردّد حتى يطاوعك لسانك', text: 'جملة بجملة خلف الصوت، ثم تأخذ دور أحد المتحدثين.' },
+    { title: 'تنهي اليوم أمام الكاميرا', text: 'تحدٍّ قصير تصوّره بالفيديو، بوجهك أو بدونه. دون قراءة.' },
   ]
   return (
-    <section className="py-16 sm:py-24 px-5 sm:px-6">
-      <div className="max-w-[1200px] mx-auto">
-        <SectionTitle kicker="كيف تشتغل" title="ثلاث خطوات، وتبدأ تتكلّم" />
-        <ol className="relative mt-10 grid gap-4 md:grid-cols-3 md:gap-6">
-          <div aria-hidden className="hidden md:block absolute top-11 right-[16%] left-[16%] h-[3px] rounded-full bg-gradient-to-l from-brand-200 via-amber-300 to-brand-200" />
-          {STEPS.map(s => (
-            <li key={s.n} className={`ig-reveal relative flex md:flex-col md:items-center md:text-center gap-4 p-5 sm:p-6 ${CARD}`}>
-              <span className="relative w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 font-black text-[20px] flex items-center justify-center shadow-[0_10px_22px_-8px_rgba(245,158,11,0.8)]">{s.n}</span>
-              <div>
-                <h3 className="font-extrabold text-[18px] text-slate-950">{s.title}</h3>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700">{s.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+    <section id="challenge" className="scroll-mt-20 px-5 sm:px-6 py-16 sm:py-24">
+      <div className="max-w-[1200px] mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16">
+        <div>
+          <Title kicker="تحدي 30 يومًا" title="كل يوم جلسة قصيرة، وكل يوم تتكلّم" sub="خمسة أيام دروس ثم يوم مراجعة بالكلام، خمس مرات. مبني على كتاب LA KAART." />
+          <ol className="mt-8 border-t-4 border-[#0E1240]">
+            {DAY.map((d, i) => (
+              <li key={d.title} className="ig-reveal flex gap-4 border-b border-[#D9D2C3] py-5">
+                <span className="book-en text-[34px] font-extrabold leading-none text-[#A3262A]">{i + 1}</span>
+                <div>
+                  <h3 className="text-[17px] font-extrabold text-[#0E1240]">{d.title}</h3>
+                  <p className="mt-1 text-[14.5px] leading-loose text-[#454B6B]">{d.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="ig-reveal self-center">
+          <div className="grid grid-cols-6 gap-1.5 sm:gap-2" dir="ltr" aria-label="خطة الثلاثين يومًا">
+            {Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1).map(day => (
+              <span key={day} className={`book-en flex aspect-square items-center justify-center text-[15px] sm:text-[19px] font-extrabold ${
+                day === 1 ? 'bg-[#F2B300] text-[#0E1240]' : day % 6 === 0 ? 'bg-[#A3262A] text-white' : 'border-2 border-[#0E1240]/20 bg-white text-[#0E1240]'
+              }`}>{day}</span>
+            ))}
+          </div>
+          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-bold text-[#454B6B]">
+            <span className="flex items-center gap-2"><span className="h-3.5 w-3.5 bg-[#F2B300]" /> مجاني</span>
+            <span className="flex items-center gap-2"><span className="h-3.5 w-3.5 border-2 border-[#0E1240]/20 bg-white" /> درس جديد</span>
+            <span className="flex items-center gap-2"><span className="h-3.5 w-3.5 bg-[#A3262A]" /> مراجعة بالكلام</span>
+          </div>
+          <Link href="/challenge" className={`${NAVY_BTN} mt-6 w-full py-4 text-[16px]`}>
+            ادخل التحدي <ArrowLeft size={18} />
+          </Link>
+          <p className="mt-3 text-center text-[13px] font-semibold text-[#5B6474]">اليوم الأول مجاني، وباقي الأيام تُفتح مع كتاب LA KAART.</p>
+        </div>
       </div>
     </section>
   )
@@ -170,28 +188,28 @@ function HowItWorks() {
 /* ── 3. The three ways to learn ──────────────────────────── */
 
 interface Door {
-  href: string; icon: LucideIcon; title: string; lead: string; points: string[]
-  price: string; priceNote?: string; cta: string; recommended?: boolean
+  href: string; title: string; lead: string; points: string[]
+  price: string; priceNote: string; cta: string; recommended?: boolean
 }
 
 function Offers() {
   const DOORS: Door[] = [
     {
-      href: '/courses', icon: GraduationCap, title: 'الدورة + المتابعة', recommended: true,
+      href: '/courses', title: 'الدورة + المتابعة', recommended: true,
       lead: 'تتعلّم بوتيرتك بدروس مسجّلة، ومعك متابعة أسبوعية من الأستاذ.',
       points: ['من الصفر (A0) إلى الطلاقة (B2)', 'تصحيح صوتي لتسجيلاتك', 'مجموعة واتساب ولايفات للمشتركين'],
       price: `${fmt(minPrice(INDIVIDUAL_PLANS.filter(p => p.courseSlug)))} د.م`, priceNote: 'ابتداءً من · المستوى الواحد',
       cta: 'اكتشف الدورة',
     },
     {
-      href: '/classes', icon: UserRound, title: 'حصص خاصة 1:1',
+      href: '/classes', title: 'حصص خاصة 1:1',
       lead: 'حصة مباشرة مدتها ساعة ونصف، وجهًا لوجه مع الأستاذ.',
       points: ['برنامج مخصص لهدفك', 'تصحيح فوري في كل حصة', 'متابعة بين الحصص على واتساب'],
       price: `${fmt(minPrice(CLASS_PLANS))} د.م`, priceNote: 'للحصة · أقل مع الباقات',
       cta: 'اكتشف الحصص',
     },
     {
-      href: '/business', icon: BriefcaseBusiness, title: 'الإنجليزية المهنية',
+      href: '/business', title: 'الإنجليزية المهنية',
       lead: 'للاجتماعات والعروض والمكالمات في بيئة العمل.',
       points: ['مفردات العمل والتفاوض', 'محاكاة اجتماعات حقيقية', 'تصحيح شخصي من الأستاذ'],
       price: `${fmt(minPrice(BUSINESS_PLANS))} د.م`, priceNote: 'البرنامج كاملًا',
@@ -199,15 +217,15 @@ function Offers() {
     },
   ]
   return (
-    <section id="offers" className="scroll-mt-20 relative bg-gradient-to-b from-brand-50 via-[#F3F7FF] to-white py-16 sm:py-24 px-5 sm:px-6">
+    <section id="offers" className="scroll-mt-20 bg-[#F5EFE3] px-5 sm:px-6 py-16 sm:py-24">
       <div className="max-w-[1200px] mx-auto">
-        <SectionTitle kicker="طرق التعلّم" title="اختر طريقتك في التعلّم" sub="ثلاث طرق واضحة — والاختبار المجاني يقترح عليك الأنسب." />
-        <div className="mt-12 grid gap-5 lg:grid-cols-3 lg:gap-6 items-stretch">
+        <Title kicker="طرق التعلّم" title="اختر طريقتك في التعلّم" sub="ثلاث طرق واضحة — والاختبار المجاني يقترح عليك الأنسب." />
+        <div className="mt-10 grid gap-5 lg:grid-cols-3 items-stretch">
           {DOORS.map(d => <DoorCard key={d.href} d={d} />)}
         </div>
-        <p className="ig-reveal mt-8 text-center text-[15px] font-semibold text-slate-700">
+        <p className="ig-reveal mt-8 text-center text-[15px] font-semibold text-[#454B6B]">
           محتار؟{' '}
-          <Link href="/level-test" className="font-extrabold text-brand-700 no-underline underline-offset-4 hover:underline">اختبر مستواك مجانًا</Link>
+          <Link href="/level-test" className="font-extrabold text-[#A3262A] underline underline-offset-4">اختبر مستواك مجانًا</Link>
           {' '}— ونقترح عليك الطريقة المناسبة.
         </p>
       </div>
@@ -215,85 +233,48 @@ function Offers() {
   )
 }
 
-/** Same language as the pack cards (components/site/OfferOptions): the
- *  recommended way is the navy card — white type, gold ticks, the gold
- *  button — the others are white cards with a solid navy button. */
 function DoorCard({ d }: { d: Door }) {
   const dark = !!d.recommended
-  const body = (
-    <div className="relative flex flex-col h-full p-6 sm:p-7">
-      {dark && (
-        <span className="absolute top-0 left-6 inline-flex items-center gap-1 rounded-b-xl bg-gradient-to-b from-amber-200 to-amber-400 px-3 py-1.5 text-[12px] font-extrabold text-[#0B1B4D] shadow-[0_8px_18px_-6px_rgba(245,158,11,0.8)]">
-          <Star size={12} className="fill-[#0B1B4D]" /> الأكثر اختيارًا
-        </span>
-      )}
-      <div className="flex items-center gap-3">
-        <span className={`w-12 h-12 ${dark
-          ? 'flex items-center justify-center rounded-2xl bg-gradient-to-br from-amber-200 to-amber-400 text-[#0B1B4D] shadow-[0_8px_18px_-6px_rgba(245,158,11,0.8)]'
-          : ICON_TILE}`}><d.icon size={22} /></span>
-        <h3 className={`text-[22px] font-black ${dark ? 'text-white' : 'text-slate-950'}`}>{d.title}</h3>
-      </div>
-      <p className={`mt-4 text-[15px] leading-relaxed ${dark ? 'text-blue-100/90' : 'text-slate-700'}`}>{d.lead}</p>
-
-      <div className={`my-5 h-px ${dark ? 'bg-white/15' : 'bg-slate-100'}`} />
-
-      <ul className="space-y-2.5">
+  return (
+    <article className={`ig-reveal flex flex-col p-6 sm:p-7 ${dark ? 'bg-[#0E1240] text-white border-t-[10px] border-[#F2B300]' : 'bg-white border-t-[10px] border-[#0E1240]'}`}>
+      {dark && <p className="mb-3 w-fit bg-[#F2B300] px-2.5 py-1 text-[12px] font-extrabold text-[#0E1240]">الأكثر اختيارًا</p>}
+      <h3 className={`text-[22px] font-extrabold ${dark ? 'text-white' : 'text-[#0E1240]'}`}>{d.title}</h3>
+      <p className={`mt-3 text-[14.5px] leading-loose ${dark ? 'text-white/80' : 'text-[#454B6B]'}`}>{d.lead}</p>
+      <ul className={`mt-5 space-y-3 border-t pt-5 ${dark ? 'border-white/15' : 'border-[#E6E1D7]'}`}>
         {d.points.map(p => (
-          <li key={p} className={`flex items-start gap-2.5 text-[14.5px] font-semibold ${dark ? 'text-blue-50' : 'text-slate-800'}`}>
-            <span className={`mt-0.5 w-5 h-5 shrink-0 rounded-full flex items-center justify-center ${dark ? 'bg-amber-300 text-[#0B1B4D]' : 'bg-brand-100 text-brand-800'}`}>
-              <Check size={12} strokeWidth={3.2} />
-            </span>
-            {p}
+          <li key={p} className="flex items-start gap-2.5 text-[14px] font-bold">
+            <Check size={17} strokeWidth={3} className={`mt-1 shrink-0 ${dark ? 'text-[#F2B300]' : 'text-[#A3262A]'}`} /> {p}
           </li>
         ))}
       </ul>
-
       <div className="mt-auto pt-7">
-        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <span className={`text-[36px] leading-none font-black tracking-tight ${dark ? 'text-white' : 'text-brand-900'}`}>{d.price}</span>
-          {d.priceNote && <span className={`text-[13px] font-semibold ${dark ? 'text-blue-100/80' : 'text-slate-500'}`}>{d.priceNote}</span>}
-        </div>
-        <Link href={d.href} className={`mt-5 w-full py-4 text-[16px] ${dark ? CTA : BTN_NAVY}`}>
+        <p className="text-[34px] font-extrabold leading-none">{d.price}</p>
+        <p className={`mt-2 text-[12.5px] font-semibold ${dark ? 'text-white/70' : 'text-[#5B6474]'}`}>{d.priceNote}</p>
+        <Link href={d.href} className={`${dark ? SAFF_BTN : NAVY_BTN} mt-5 w-full py-4 text-[15.5px]`}>
           {d.cta} <ArrowLeft size={18} />
         </Link>
       </div>
-    </div>
-  )
-  return dark ? (
-    <article className="ig-reveal relative rounded-[28px] overflow-hidden ring-2 ring-amber-300/70 shadow-[0_34px_70px_-26px_rgba(11,27,77,0.85)] transition-transform duration-300 hover:-translate-y-1 lg:scale-[1.03]">
-      <NavyGround className="h-full">{body}</NavyGround>
     </article>
-  ) : (
-    <article className={`ig-reveal relative ${CARD}`}>{body}</article>
   )
 }
 
-/* ── 4. What students say ────────────────────────────────── */
+/* ── 5. What students say ────────────────────────────────── */
 
 function Voices() {
   return (
-    <section className="py-16 sm:py-24">
+    <section className="bg-[#F5EFE3] py-16 sm:py-24">
       <div className="max-w-[1200px] mx-auto">
         <div className="px-5 sm:px-6">
-          <SectionTitle kicker="آراء الطلاب" title="ماذا يقول الطلاب" />
-          <div className="ig-reveal mt-4 flex items-center justify-center gap-2 text-[14.5px] font-bold text-slate-700">
-            <span className="flex">{[0, 1, 2, 3, 4].map(i => <Star key={i} size={18} className="fill-amber-400 text-amber-400" />)}</span>
-            {STATS.rating} من 5 · {STATS.reviews} تقييم
-          </div>
+          <Title kicker="آراء الطلاب" title="ماذا يقول الطلاب" sub={`${STATS.rating} من 5 · ${STATS.reviews} تقييم`} />
         </div>
         {/* Phone: swipe sideways inside the strip; desktop: three columns. */}
-        <div className="mt-10 flex lg:grid lg:grid-cols-3 gap-5 overflow-x-auto snap-x snap-mandatory px-5 sm:px-6 pb-4 pt-2 [scrollbar-width:none]">
-          {TESTIMONIALS.slice(0, 3).map((t, i) => (
-            <figure key={t.name} className={`ig-reveal snap-start shrink-0 w-[84%] sm:w-[60%] lg:w-auto relative p-6 sm:p-7 ${CARD}`}>
-              <Quote aria-hidden size={40} className={`absolute top-5 left-5 ${i === 1 ? 'text-amber-300' : 'text-brand-100'}`} />
-              <div className="flex">{[0, 1, 2, 3, 4].map(k => <Star key={k} size={15} className="fill-amber-400 text-amber-400" />)}</div>
-              <blockquote className="relative mt-4 text-[16px] leading-[1.9] text-slate-800">«{t.text}»</blockquote>
-              <figcaption className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-3">
-                <span className={`w-11 h-11 rounded-full font-black text-[17px] flex items-center justify-center ${ICON_TILE}`}>{t.name.trim().charAt(0)}</span>
-                <span>
-                  <span className="block font-extrabold text-[15px] text-slate-950">{t.name}</span>
-                  <span className="block text-[13px] font-semibold text-brand-700">وصل إلى مستوى {t.level}</span>
-                </span>
+        <div className="mt-8 flex lg:grid lg:grid-cols-3 gap-4 overflow-x-auto snap-x snap-mandatory px-5 sm:px-6 pb-4 [scrollbar-width:none]">
+          {TESTIMONIALS.slice(0, 3).map(t => (
+            <figure key={t.name} className="ig-reveal snap-start shrink-0 w-[84%] sm:w-[60%] lg:w-auto flex flex-col border-t-[6px] border-[#A3262A] bg-white p-6">
+              <blockquote className="text-[15.5px] leading-[2.1] text-[#0E1240]">«{t.text}»</blockquote>
+              <figcaption className="mt-auto pt-5">
+                <span className="block text-[15px] font-extrabold">{t.name}</span>
+                <span className="block text-[13px] font-semibold text-[#5B6474]">وصل إلى مستوى {t.level}</span>
               </figcaption>
             </figure>
           ))}
@@ -303,7 +284,7 @@ function Voices() {
   )
 }
 
-/* ── 5. Honest answers ───────────────────────────────────── */
+/* ── 6. Honest answers ───────────────────────────────────── */
 
 function Answers() {
   const QA = [
@@ -313,10 +294,45 @@ function Answers() {
     { q: 'هل يوجد ضمان؟', a: 'نعم. إن لم تقتنع خلال الأسبوع الأول نعيد لك المبلغ كاملًا، بلا أسئلة.' },
   ]
   return (
-    <section className="bg-slate-50 py-16 sm:py-24 px-5 sm:px-6">
+    <section className="px-5 sm:px-6 py-16 sm:py-24">
       <div className="max-w-[760px] mx-auto">
-        <SectionTitle kicker="أسئلة" title="قبل أن تبدأ" />
-        <div className="mt-10"><FaqList items={QA} /></div>
+        <Title kicker="أسئلة" title="قبل أن تبدأ" />
+        <div className="mt-8 border-t-4 border-[#0E1240]">
+          {QA.map(x => (
+            <details key={x.q} className="group border-b border-[#D9D2C3]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[15.5px] font-extrabold">
+                {x.q}
+                <Plus size={20} strokeWidth={3} className="shrink-0 text-[#A3262A] transition-transform group-open:rotate-45" />
+              </summary>
+              <p className="pb-5 text-[15px] leading-loose text-[#454B6B]">{x.a}</p>
+            </details>
+          ))}
+        </div>
+        <Link href="/faq" className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-extrabold text-[#A3262A] no-underline">
+          كل الأسئلة الشائعة <ArrowLeft size={15} />
+        </Link>
+      </div>
+    </section>
+  )
+}
+
+/* ── 7. The same action again ────────────────────────────── */
+
+function Closing() {
+  return (
+    <section className="bg-[#0E1240] border-t-[8px] border-[#F2B300] px-5 sm:px-6 py-16 sm:py-20 text-center text-white">
+      <h2 className="ig-reveal text-[28px] sm:text-[42px] font-extrabold leading-[1.4] text-white">جاهز تبدأ تتكلّم؟</h2>
+      <p className="mx-auto mt-3 max-w-[34rem] text-[15.5px] sm:text-[17px] leading-loose text-white/80">
+        ابدأ باختبار مستواك المجاني: يتوقف عند مستواك الحقيقي، ويقترح عليك من أين تبدأ وما الطريقة الأنسب لك.
+      </p>
+      <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <Link href="/level-test" className={`${SAFF_BTN} w-full sm:w-auto px-9 py-4 text-[17px]`}>
+          اختبر مستواك مجانًا <ArrowLeft size={18} />
+        </Link>
+        <SubscribeButton source="home_final_whatsapp"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border-2 border-white/40 px-6 py-4 text-[15.5px] font-extrabold text-white transition hover:border-white hover:bg-white/5">
+          <MessageCircle size={19} /> أو اسألنا على واتساب
+        </SubscribeButton>
       </div>
     </section>
   )

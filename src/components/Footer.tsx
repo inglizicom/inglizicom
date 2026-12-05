@@ -17,6 +17,7 @@ function TikTokIcon({ size = 18 }: { size?: number }) {
 }
 
 const LINKS = [
+  { href: '/challenge',  label: 'تحدي 30 يومًا' },
   { href: '/courses',    label: 'الدورة' },
   { href: '/classes',    label: 'الحصص الخاصة' },
   { href: '/business',   label: 'الإنجليزية المهنية' },
@@ -36,18 +37,18 @@ const SOCIAL = [
 
 export default function Footer() {
   return (
-    <footer dir="rtl" className="bg-brand-950 text-white">
+    <footer dir="rtl" className="book-face bg-[#0E1240] text-white border-t-[8px] border-[#A3262A]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-6 pt-12 pb-8">
         <div className="flex flex-col lg:flex-row gap-8 lg:gap-16">
           <div className="lg:w-[320px] shrink-0">
             <Link href="/" className="no-underline inline-block"><Logo onDark /></Link>
-            <p className="text-blue-100/70 text-[14px] leading-relaxed mt-4">
+            <p className="text-white/70 text-[14px] leading-relaxed mt-4">
               تعلّم الإنجليزية بالمحادثة والنطق، بشرح عربي ومتابعة شخصية من الأستاذ حمزة القصراوي.
             </p>
             <div className="flex items-center gap-2 mt-5">
               {SOCIAL.map(s => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
-                  className="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">
+                  className="w-10 h-10 border border-white/25 hover:bg-[#F2B300] hover:text-[#0E1240] flex items-center justify-center transition-colors">
                   {s.icon}
                 </a>
               ))}
@@ -56,7 +57,7 @@ export default function Footer() {
 
           <nav aria-label="روابط الموقع" className="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-3 content-start">
             {LINKS.map(l => (
-              <Link key={l.href} href={l.href} className="text-[14px] text-blue-100/75 hover:text-white no-underline transition-colors">
+              <Link key={l.href} href={l.href} className="text-[14px] text-white/75 hover:text-white no-underline transition-colors">
                 {l.label}
               </Link>
             ))}
@@ -64,16 +65,16 @@ export default function Footer() {
 
           <div className="space-y-2.5 text-[14px]">
             <a href="https://wa.me/212764189311" target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-2 text-blue-100/75 hover:text-white no-underline">
+              className="flex items-center gap-2 text-white/75 hover:text-white no-underline">
               <span className="font-bold text-white">واتساب</span> <span dir="ltr">+212 764 189 311</span>
             </a>
-            <a href="mailto:hamza@inglizi.com" className="flex items-center gap-2 text-blue-100/75 hover:text-white no-underline">
+            <a href="mailto:hamza@inglizi.com" className="flex items-center gap-2 text-white/75 hover:text-white no-underline">
               <Mail size={15} /> hamza@inglizi.com
             </a>
           </div>
         </div>
 
-        <div className="mt-10 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[13px] text-blue-100/55">
+        <div className="mt-10 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[13px] text-white/55">
           <p>© {new Date().getFullYear()} إنجليزي.كوم — جميع الحقوق محفوظة</p>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="hover:text-white no-underline">سياسة الخصوصية</Link>

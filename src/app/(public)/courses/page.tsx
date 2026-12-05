@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: 'الدورة — 4 مستويات من الصفر إلى الطلاقة',
   description:
     'دورة إنجليزية بأربعة مستويات من A0 إلى B2: دروس فيديو قصيرة بشرح عربي، تصحيح صوتي شخصي من الأستاذ، تمارين، واختبار محادثة LIVE. ابدأ باختبار مستواك المجاني.',
-  alternates: { canonical: 'https://inglizi.com/courses' },
+  alternates: { canonical: 'https://www.inglizi.com/courses' },
 }
 
 /* One Course entry per level so each shows up in Arabic search with its own
@@ -35,9 +35,9 @@ const jsonLd = {
         '@type': 'Course',
         name: `${c.title} (${c.fromLevel} → ${c.toLevel})`,
         description: c.hook,
-        url: `https://inglizi.com/courses/${c.slug}`,
+        url: `https://www.inglizi.com/courses/${c.slug}`,
         inLanguage: 'ar',
-        provider: { '@type': 'Organization', name: 'Inglizi.com', sameAs: 'https://inglizi.com' },
+        provider: { '@type': 'Organization', name: 'Inglizi.com', sameAs: 'https://www.inglizi.com' },
         offers: { '@type': 'Offer', price: plan?.amount_mad ?? c.price, priceCurrency: 'MAD', availability: 'https://schema.org/InStock' },
       },
     }

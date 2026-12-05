@@ -10,7 +10,7 @@ const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'EducationalOrganization',
   name: 'إنجليزي.كوم',
-  url: 'https://inglizi.com',
+  url: 'https://www.inglizi.com',
   description:
     'دورات إنجليزية عملية بالمحادثة والنطق مع الأستاذ حمزة القصراوي، مع متابعة شخصية ونتائج محسوسة من أول أسبوع.',
   inLanguage: ['ar', 'en'],
@@ -18,7 +18,7 @@ const organizationSchema = {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://inglizi.com'),
+  metadataBase: new URL('https://www.inglizi.com'),
   title: {
     default: 'إنجليزي.كوم | تعلم الإنجليزية بالمحادثة مع حمزة القصراوي',
     template: '%s | إنجليزي.كوم',
@@ -27,12 +27,11 @@ export const metadata: Metadata = {
     'تعلم الإنجليزية من الصفر إلى الطلاقة مع دروس قصيرة، محادثة عملية، ومتابعة شخصية من الأستاذ حمزة القصراوي. اختبر مستواك مجاناً.',
   keywords:
     'تعلم الإنجليزية, تعلم اللغة الإنجليزية من الصفر, دورة انجليزي اون لاين, تحسين النطق بالانجليزية, محادثة انجليزية, دورات إنجليزية بالعربية, حمزة القصراوي, انجليزي للمبتدئين, تعلم الإنجليزية بالمحادثة',
-  alternates: { canonical: 'https://inglizi.com' },
   openGraph: {
     title: 'إنجليزي.كوم | تعلم الإنجليزية بالمحادثة مع حمزة القصراوي',
     description:
       'دورات إنجليزية عملية بالمحادثة والنطق للناطقين بالعربية — متابعة شخصية من الأستاذ حمزة القصراوي. اختبر مستواك مجاناً.',
-    url: 'https://inglizi.com',
+    url: 'https://www.inglizi.com',
     siteName: 'إنجليزي.كوم',
     locale: 'ar_MA',
     type: 'website',

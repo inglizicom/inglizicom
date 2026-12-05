@@ -19,7 +19,7 @@ export function generateMetadata({ params }: { params: { plan: string } }): Meta
   const page  = getPlanPage(plan)
   const level = plan.levelFrom && plan.levelTo ? ` (${plan.levelFrom} → ${plan.levelTo})` : ''
   const title = `${plan.title_ar}${level} — ${plan.amount_mad.toLocaleString('en-US')} درهم`
-  const url   = `https://inglizi.com/pricing/${plan.id}`
+  const url   = `https://www.inglizi.com/pricing/${plan.id}`
 
   return {
     title,
@@ -57,7 +57,7 @@ export default function PlanDetailPage({ params }: { params: { plan: string } })
           price: plan.amount_mad,
           priceCurrency: 'MAD',
           availability: 'https://schema.org/InStock',
-          url: `https://inglizi.com/pricing/${plan.id}`,
+          url: `https://www.inglizi.com/pricing/${plan.id}`,
         },
       },
       {
@@ -71,8 +71,8 @@ export default function PlanDetailPage({ params }: { params: { plan: string } })
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'الأسعار', item: 'https://inglizi.com/pricing' },
-          { '@type': 'ListItem', position: 2, name: plan.title_ar, item: `https://inglizi.com/pricing/${plan.id}` },
+          { '@type': 'ListItem', position: 1, name: 'الأسعار', item: 'https://www.inglizi.com/pricing' },
+          { '@type': 'ListItem', position: 2, name: plan.title_ar, item: `https://www.inglizi.com/pricing/${plan.id}` },
         ],
       },
     ],

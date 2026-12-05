@@ -3,11 +3,14 @@ import { fetchPublishedArticles } from '@/lib/articles-db'
 import { PLANS } from '@/data/plans'
 import { COURSES } from '@/data/courses'
 
-const BASE = 'https://inglizi.com'
+const BASE = 'https://www.inglizi.com'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${BASE}/`,           changeFrequency: 'weekly',  priority: 1 },
+    { url: `${BASE}/challenge`,  changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE}/free`,       changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE}/gcc`,        changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE}/level-test`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE}/pricing`,    changeFrequency: 'weekly',  priority: 0.9 },
     { url: `${BASE}/classes`,    changeFrequency: 'weekly',  priority: 0.8 },

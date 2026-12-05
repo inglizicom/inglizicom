@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/admin/', '/sales/', '/crm-login', '/student-space', '/teacher', '/private/', '/api/'],
       },
     ],
-    sitemap: 'https://inglizi.com/sitemap.xml',
+    sitemap: 'https://www.inglizi.com/sitemap.xml',
   }
 }
