@@ -208,7 +208,7 @@ function InsideStrip({ level, onOpen }: { level: BookLevel; onOpen: (i: number) 
  * a swipe or the keyboard (the next page comes from the left, as in the strip),
  * tap a page to zoom in and read it, then order on WhatsApp.
  */
-function PageViewer({ level, start, order, onClose }: { level: BookLevel; start: number; order: string; onClose: () => void }) {
+export function PageViewer({ level, start, order, onClose }: { level: BookLevel; start: number; order: string; onClose: () => void }) {
   const pages = insidePages(level.id)
   const [i, setI] = useState(start)
   const [zoom, setZoom] = useState(false)

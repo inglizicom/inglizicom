@@ -54,6 +54,9 @@ The one-off AI content generators in `scripts/gen-*.mjs` write straight to the p
   - `TeacherGuard` protects `/teacher`, except `/teacher/login`. It admits teachers, and founders as a read-only "preview". It creates the `teacher_profiles` row the first time a teacher visits.
 - The student portal has its own login flow with codes, device IDs and WhatsApp OTP (`/api/auth/send-otp`, `/api/auth/verify-otp`).
 
+### Student space (`src/app/student-space`)
+- Two versions while the redesign rolls out (migration 071): `page.tsx` asks `student_new_space(token)` and opens `NewSpace.tsx` (with `tabs/`) or `classic/ClassicSpace.tsx` (frozen; delete it once everyone is switched). Staff switch one student on their CRM profile; a founder switches everyone in `/admin/settings`. The demo shows the classic one unless the URL has `new=1`.
+
 ### Teacher space (`src/app/teacher`)
 - [TeacherRoot.tsx](src/app/teacher/TeacherRoot.tsx) wraps every page in `TeacherGuard`, then `TeacherShell`, which holds the nav. Its sections are today, groups, classes, students, reports, materials, earnings, schedule, reviews and profile.
 - The dashboard and profile pages are built from `_kit.tsx`: `Surface`, `Kpi`, `CardHead`, `Btn`/`ShareBtn`, `Face` and `profileChecklist`. The look is ivory ground, white soft-shadow cards and one dark hero, with gold `#C8973F` as the accent. Its private design system lives in underscore files: `_ds.tsx` (tokens `T`, `GRAD`, motion presets, primitives), `_paper.tsx` (editorial "Band"/figure layout), `_ui.tsx`, `_charts.tsx` (Recharts) and `_motion.tsx`. The look is warm paper: the `paper.*` and `domain.*` colours plus the `font-paper` and `font-plex` families in [tailwind.config.js](tailwind.config.js).

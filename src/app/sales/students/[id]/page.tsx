@@ -33,6 +33,7 @@ import {
   MAD, fmtDate, TABS, InfoLine, SINP, SField, StatCard, DevicesSection, BookAccessSection, AvatarUpload,
   CertificatesSection, CoinsSection, BAC_TAB, type Tab,
 } from './_parts'
+import { StudentSpaceSwitch } from '@/components/crm/SpaceRollout'
 import OverviewTab from './tabs/OverviewTab'
 import PaymentsTab from './tabs/PaymentsTab'
 import NotesTab from './tabs/NotesTab'
@@ -462,6 +463,9 @@ export default function StudentProfilePage() {
 
           {/* Device security */}
           <DevicesSection studentId={student.id} limit={(student as any).device_limit ?? 1} />
+
+          {/* Which student space this student opens (071) */}
+          <StudentSpaceSwitch studentId={student.id} />
 
           {/* The interactive books: VIIZA (the travel guide), PIIRMI (everyday English), LA KAART (Level 1) and MOSSAFIR (conversation) */}
           <BookAccessSection book="viiza" studentId={student.id} until={(student as any).viiza_access_until ?? null} token={student.verification_token ?? null} phone={student.phone_number ?? null} />

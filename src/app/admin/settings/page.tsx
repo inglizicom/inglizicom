@@ -12,6 +12,7 @@ import {
 } from '@/lib/staff-db'
 import { logActivity } from '@/lib/activity-log-db'
 import { useStaff } from '@/lib/staff-context'
+import { SpaceRolloutCard } from '@/components/crm/SpaceRollout'
 
 /**
  * Settings — founder-only management of who is staff.
@@ -139,6 +140,8 @@ export default function SettingsPage() {
           </div>
         )}
       </section>
+
+      {isFounder && <SpaceRolloutCard />}
 
       {/* Add-assistant modal (create new OR promote existing) */}
       {showAdd && isFounder && (

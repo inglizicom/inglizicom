@@ -53,13 +53,13 @@ export function InitAva({ name, className }: { name: string; className?: string 
 }
 export const DAY_AR = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']
 
-export type Tab = 'home' | 'courses' | 'profile' | 'path' | 'tasks' | 'rewards' | 'files' | 'progress' | 'bac'
-export const TABS: Tab[] = ['home', 'courses', 'profile', 'path', 'tasks', 'rewards', 'files', 'progress', 'bac']
+export type Tab = 'home' | 'courses' | 'profile' | 'path' | 'videos' | 'tasks' | 'games' | 'rewards' | 'books' | 'files' | 'progress' | 'bac'
+export const TABS: Tab[] = ['home', 'courses', 'profile', 'path', 'videos', 'tasks', 'games', 'rewards', 'books', 'files', 'progress', 'bac']
 export const tabFromHash = (): Tab | null => { const b = (typeof window !== 'undefined' ? (location.hash || '').replace('#', '').split('/')[0] : '') as Tab; return TABS.includes(b) ? b : null }
 export const TOKEN_KEY = 'inglizi.student_token'
 export const HEARTBEAT_AR: Record<Tab, string> = {
   home: 'الرئيسية', courses: 'دوراتي', profile: 'ملفي', path: 'مسار التعلّم', tasks: 'المهام',
-  rewards: 'المكافآت', files: 'الملفات', progress: 'صفحة التقدّم', bac: 'حقيبة الباك',
+  videos: 'الفيديوهات', games: 'الألعاب', books: 'كتبي', rewards: 'المكافآت', files: 'الملفات', progress: 'صفحة التقدّم', bac: 'حقيبة الباك',
 }
 
 /** Students preparing the Bac: enrolled in a course whose title or level names it. */
@@ -419,32 +419,42 @@ export function ExerciseChip({ item }: { item: ExerciseItem }) {
   )
 }
 
-export function LessonRow({ l, unlocked, onOpen, onComplete, onQuiz, items }: { l: PortalLesson; unlocked: boolean; onOpen: (l: PortalLesson, url?: string | null) => void; onComplete: (l: PortalLesson) => void; onQuiz?: (l: PortalLesson) => void; items?: ExerciseItem[] }) {
+export function LessonRow({ l, unlocked, onOpen, onComplete, items }: { l: PortalLesson; unlocked: boolean; onOpen: (l: PortalLesson, url?: string | null) => void; onComplete: (l: PortalLesson) => void; onQuiz?: (l: PortalLesson) => void; items?: ExerciseItem[] }) {
   const Icon = LTYPE_ICON[l.type] ?? Video
   const url = l.video_url || l.exercise_url || l.file_url
+  const video = ytId(l.video_url)
+  const done = l.status === 'completed'
+  // the picture is shown whole (mqdefault is 16:9, like the box)
+  const picture = (
+    <span className={`relative w-24 sm:w-28 shrink-0 aspect-video flex items-center justify-center ${video ? 'bg-[#0F1240]' : 'bg-[#F5EEE3]'}`}>
+      {video
+        /* eslint-disable-next-line @next/next/no-img-element */
+        ? <img src={`https://i.ytimg.com/vi/${video}/mqdefault.jpg`} alt="" loading="lazy" className={`w-full h-full object-contain ${unlocked ? '' : 'opacity-30'}`} />
+        : <Icon size={19} className="text-[#4F5373]" />}
+      {!unlocked && <Lock size={16} className={`absolute ${video ? 'text-white' : 'text-[#4F5373] bottom-1 left-1'}`} />}
+    </span>
+  )
   if (!unlocked) return (
-    <div className="flex items-center gap-3 px-4 py-3 opacity-60"><Lock size={16} className="text-zinc-300 flex-shrink-0" /><div className="flex-1 min-w-0"><div className="text-[13px] font-semibold text-zinc-500 truncate">{l.title}</div><div className="text-[11px] text-zinc-400">{l.is_locked ? 'مقفل' : 'أكمل الدرس السابق لفتحه'}</div></div></div>
+    <div className="flex items-center gap-3 px-3 py-2.5">
+      {picture}
+      <div className="flex-1 min-w-0"><div className="text-[13.5px] font-bold text-[#4F5373] leading-snug break-words">{l.title}</div><div className="text-[11.5px] text-[#4F5373]/70">{l.is_locked ? 'مقفل' : 'أكمل الدرس السابق لفتحه'}</div></div>
+    </div>
   )
   // whole row is clickable → opens the lesson
   return (
-    <div onClick={() => onOpen(l, url)} className="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-zinc-50 transition-colors">
-      {l.status === 'completed' ? <CheckCircle2 size={17} className="text-emerald-500 flex-shrink-0" /> : l.status === 'opened' ? <PlayCircle size={17} className="text-yellow-500 flex-shrink-0" /> : <Icon size={17} className="text-zinc-400 flex-shrink-0" />}
-      {/* play button right next to the title */}
-      <button onClick={e => { e.stopPropagation(); onOpen(l, url) }} aria-label="تشغيل الدرس"
-        className="w-8 h-8 rounded-full bg-[var(--ic-gold)] text-black flex items-center justify-center flex-shrink-0 shadow-sm hover:bg-[var(--ic-gold)] active:scale-95 transition">
-        <Play size={15} fill="currentColor" style={{ marginInlineStart: 2 }} />
-      </button>
+    <div onClick={() => onOpen(l, url)} className={`flex items-center gap-3 px-3 py-2.5 cursor-pointer transition-colors ${l.status === 'opened' ? 'bg-[#FDF1CC]/60' : 'hover:bg-[#F5EEE3]/60'}`}>
+      {picture}
       <div className="flex-1 min-w-0">
-        <div className="text-[13px] font-semibold text-zinc-800 truncate">{l.title}</div>
-        <div className="text-[11px] text-zinc-400">{LTYPE_AR[l.type] ?? l.type}{l.status === 'completed' ? ' · مكتمل' : l.status === 'opened' ? ' · قيد التقدم' : ''}</div>
+        <button onClick={e => { e.stopPropagation(); onOpen(l, url) }} className="block text-right text-[13.5px] font-extrabold text-[#0F1240] leading-snug break-words">{l.title}</button>
+        <div className="text-[11.5px] text-[#4F5373]">{LTYPE_AR[l.type] ?? l.type}{done ? ' · مكتمل' : l.status === 'opened' ? ' · قيد التقدم' : ''}</div>
         {items && items.length > 0 && <div className="flex flex-wrap gap-1 mt-1">{items.map(i => <ExerciseChip key={i.kind} item={i} />)}</div>}
       </div>
-      {/* the quiz launches automatically after the lesson — no 'اختبار' label that intimidates */}
-      {l.has_quiz
-        ? (l.status === 'completed' ? <span className="text-[11px] font-bold text-emerald-600 flex-shrink-0">✓</span> : null)
-        : (l.status !== 'completed'
-            ? <button onClick={e => { e.stopPropagation(); onComplete(l) }} className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg flex-shrink-0">تم</button>
-            : <span className="text-[11px] font-bold text-emerald-600 flex-shrink-0">✓</span>)}
+      {/* a lesson with a quiz is completed by passing it, so it has no manual button */}
+      {done
+        ? <CheckCircle2 size={19} className="shrink-0 text-[#0E6B4E]" aria-label="مكتمل" />
+        : !l.has_quiz
+          ? <button onClick={e => { e.stopPropagation(); onComplete(l) }} className="shrink-0 border border-[#0E6B4E] px-2.5 py-1 text-[11.5px] font-bold text-[#0E6B4E]">تم</button>
+          : <span aria-hidden className="shrink-0 w-8 h-8 flex items-center justify-center bg-[#F2B705] text-[#0F1240]"><Play size={14} fill="currentColor" /></span>}
     </div>
   )
 }

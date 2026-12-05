@@ -42,7 +42,7 @@ export interface PathTabProps {
 export default function PathTab({ course, examModules, examOk, examPassed, fmtDate, isUnlocked, itemsByLesson, markStep, modProg, notifs, onCompleteLesson, onOpenLesson, readingUnits, reviewedModules, setExamUnit, setQuizLesson, setReadingUnit, setSubmitUnit, stepDone, submissions, token, unitDeadlineMs }: PathTabProps) {
   return (
     <div className="max-w-2xl mx-auto space-y-4">
-      <SectionTitle icon={Route} color="text-amber-700">مسار الدورة</SectionTitle>
+      <SectionTitle icon={Route} color="text-[#A3262A]">مسار الدورة</SectionTitle>
       {!course ? <Empty text="لم يتم تسجيلك في دورة بعد" />
         : course.modules.length === 0 ? <Empty text="سيظهر محتوى دورتك هنا قريبًا" />
         : course.modules.map((m, mi) => {
@@ -61,28 +61,27 @@ export default function PathTab({ course, examModules, examOk, examPassed, fmtDa
             : !examOk(prev.id) ? 'اجتَز اختبار الوحدة السابقة أولًا'
             : 'بانتظار تصحيح الفريق لتمرين الوحدة السابقة'
           return (
-          <div key={m.id} className={`rounded-2xl border overflow-hidden shadow-sm ${unitLocked ? 'bg-zinc-50/70 border-zinc-200' : overdue ? 'bg-white border-rose-300' : soon ? 'bg-white border-amber-300' : 'bg-white border-zinc-100'}`}>
-            <div className={`px-4 py-3 border-b flex items-center gap-2 ${unitLocked ? 'bg-zinc-100 border-zinc-200' : overdue ? 'bg-rose-50 border-rose-100' : soon ? 'bg-amber-50 border-amber-100' : 'bg-[#f5ecdc] border-amber-100/70'}`}>
-              <span className={`w-6 h-6 rounded-full text-[11px] font-black flex items-center justify-center flex-shrink-0 ${unitLocked ? 'bg-zinc-300 text-zinc-600' : 'bg-[var(--ic-dark-2)] text-[var(--ic-gold)]'}`}>{unitLocked ? <Lock size={12} /> : mi + 1}</span>
-              <div className="flex-1 min-w-0">
-                <span className={`font-bold text-[14px] ${unitLocked ? 'text-zinc-500' : 'text-zinc-800'}`}>{m.title}</span>
+          <div key={m.id} className={`overflow-hidden bg-white border ${!unitLocked && overdue ? 'border-[#A3262A]' : 'border-[#E2DACB]'}`}>
+            <div className={`flex items-stretch gap-3 text-white ${unitLocked ? 'bg-[#4F5373]' : 'bg-[#0F1240]'}`}>
+              <span className={`w-12 shrink-0 text-[17px] font-extrabold flex items-center justify-center ${unitLocked ? 'bg-[#3C4060]' : 'bg-[#A3262A]'}`}>{unitLocked ? <Lock size={16} /> : mi + 1}</span>
+              <div className="flex-1 min-w-0 py-2.5">
+                <span className="font-extrabold text-[14.5px]">{m.title}</span>
                 {unitLocked
-                  ? <span className="block text-[10px] font-bold text-zinc-400">🔒 {lockReason}</span>
-                  : dl != null && <span className={`block text-[10px] font-bold ${overdue ? 'text-rose-600' : soon ? 'text-amber-700' : 'text-zinc-400 font-normal'}`}>
-                  {p.pct >= 100 ? '✓ مكتملة'
-                    : overdue ? `⚠️ متأخّر · كان الموعد ${fmtDate(dl)}`
-                    : soon ? `⏰ ينتهي ${daysTo! <= 0 ? 'اليوم' : daysTo === 1 ? 'غدًا' : `خلال ${daysTo} يوم`} — سارع بالإنجاز`
+                  ? <span className="block text-[11px] text-white/70">{lockReason}</span>
+                  : dl != null && <span className={`block text-[11px] ${overdue || soon ? 'font-bold text-[#F2B705]' : 'text-white/60'}`}>
+                  {p.pct >= 100 ? 'مكتملة'
+                    : overdue ? `متأخّر · كان الموعد ${fmtDate(dl)}`
+                    : soon ? `ينتهي ${daysTo! <= 0 ? 'اليوم' : daysTo === 1 ? 'غدًا' : `خلال ${daysTo} يوم`}`
                     : `الموعد النهائي: ${fmtDate(dl)}`}
                 </span>}
               </div>
-              {soon && !unitLocked && <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse flex-shrink-0" />}
-              <span className="text-[11px] font-bold text-zinc-400">{p.d}/{p.t}</span>
+              <span dir="ltr" className="self-center pl-3 text-[12px] font-bold text-white/70">{p.d}/{p.t}</span>
             </div>
             {unitLocked ? (
               <div className="px-4 py-7 text-center text-[12px] text-zinc-400 flex flex-col items-center gap-2"><Lock size={22} className="text-zinc-300" /> هذه الوحدة مقفلة — {lockReason}.</div>
             ) : (
             <>
-            <div className="divide-y divide-zinc-50">{m.lessons.map(l => <LessonRow key={l.id} l={l} unlocked={isUnlocked(l)} onOpen={onOpenLesson} onComplete={onCompleteLesson} onQuiz={setQuizLesson} items={itemsByLesson.get(l.id)} />)}</div>
+            <div className="divide-y divide-[#E2DACB]">{m.lessons.map(l => <LessonRow key={l.id} l={l} unlocked={isUnlocked(l)} onOpen={onOpenLesson} onComplete={onCompleteLesson} onQuiz={setQuizLesson} items={itemsByLesson.get(l.id)} />)}</div>
             {/* Sequential steps — each lights up once the student reaches it */}
             {(() => {
               const lessonsDone = p.pct === 100

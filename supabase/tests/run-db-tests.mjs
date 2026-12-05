@@ -2325,3 +2325,37 @@ describe('MOSSAFIR interactive (070)', () => {
     assert.equal((await q(ctx.db, `select 1 from mossafir_progress where student_id = $1`, [s.id])).length, 0)
   })
 })
+
+describe('new student space rollout (071)', () => {
+  let ctx, chosen, other
+  before(async () => {
+    ctx = await setup()
+    chosen = await makeStudent(ctx.db, 'Early')
+    other = await makeStudent(ctx.db, 'Later')
+  })
+  const sees = async s => {
+    const { verification_token: t } = await one(ctx.db, `select verification_token from crm_students where id = $1`, [s.id])
+    return (await as(ctx.db, 'anon', () => one(ctx.db, `select student_new_space($1) as v`, [` ${t.toLowerCase()} `]))).v
+  }
+
+  it('nobody has it until staff switch it on for a student', async () => {
+    assert.equal(await sees(chosen), false)
+    await as(ctx.db, ctx.assistant, () => q(ctx.db, `update crm_students set new_space = true where id = $1`, [chosen.id]))
+    assert.equal(await sees(chosen), true)
+    assert.equal(await sees(other), false)
+  })
+
+  it('only a founder turns it on for everyone', async () => {
+    await as(ctx.db, ctx.assistant, () => q(ctx.db, `update student_space_settings set new_for_all = true`))
+    await as(ctx.db, ctx.teacherA, () => q(ctx.db, `update student_space_settings set new_for_all = true`))
+    assert.equal(await sees(other), false)
+    await as(ctx.db, ctx.founder, () => q(ctx.db, `update student_space_settings set new_for_all = true`))
+    assert.equal(await sees(other), true)
+  })
+
+  it('the switches are closed to the public, and an unknown code gets no', async () => {
+    await rejects(as(ctx.db, 'anon', () => q(ctx.db, `select * from student_space_settings`)), /permission denied/)
+    assert.equal((await as(ctx.db, 'anon', () => one(ctx.db, `select student_new_space('ING-NOSUCH') as v`))).v, false)
+  })
+})
+

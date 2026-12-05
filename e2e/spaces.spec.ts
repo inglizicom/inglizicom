@@ -50,26 +50,128 @@ test.describe('teacher space (demo)', () => {
   })
 })
 
+// ?_student=1 is the student host for local runs: on the main host, the
+// middleware sends any ?demo=1 URL to the CRM.
+const STUDENT = '/student-space?_student=1&demo=1&new=1'   // new=1: the redesign (migration 071)
+
+/** The books announcement is shown once per device; this device has seen it. */
+const seenBooksNews = (page: Page) => page.addInitScript(() => { localStorage.setItem('inglizi.books_news_v1', '1') })
+
 test.describe('student space (demo)', () => {
-  test('home shows the two entry buttons', async ({ page }) => {
+  test('home: the next lesson first, the five places, games and books', async ({ page }) => {
     const errors = collectErrors(page)
     await mockSupabase(page, { role: null })
-    await page.goto('/student-space?demo=1')
-    await expect(page.getByText('دوراتي').first()).toBeVisible({ timeout: 90_000 })
-    await expect(page.getByText('ملفي').first()).toBeVisible()
+    await seenBooksNews(page)
+    await page.goto(STUDENT)
+    await expect(page.getByRole('button', { name: 'ابدأ الدرس' })).toBeInViewport({ timeout: 90_000 })
+    const nav = page.locator('nav[aria-label^="القائمة"]:visible')
+    for (const place of ['الرئيسية', 'التعلم', 'الألعاب', 'كتبي', 'ملفي']) await expect(nav.getByRole('button', { name: place })).toBeVisible()
+    await expect(page.getByText('تصفحها من الداخل واطلب نسختك')).toBeVisible()
     expect(errors).toEqual([])
     await fits(page)
   })
 
+  test('books news: shown once, and it opens the books', async ({ page }) => {
+    const errors = collectErrors(page)
+    await mockSupabase(page, { role: null })
+    await page.goto(STUDENT)
+    const news = page.getByRole('dialog', { name: 'كتبنا المطبوعة' })
+    await news.getByRole('button', { name: 'تصفح الكتب' }).click({ timeout: 90_000 })
+    await expect(page).toHaveURL(/#books$/)
+    await page.getByRole('tab', { name: /PIIRMI/ }).click()
+    await expect(page.getByRole('link', { name: /اطلب النسخة المطبوعة/ })).toHaveAttribute('href', /wa\.me\/212707902091/)
+    await expect(page.getByRole('link', { name: 'الكتاب التفاعلي' })).toHaveAttribute('href', '/piirmi')
+    await fits(page)
+    await page.getByRole('button', { name: 'تصفح الكتاب من الداخل' }).click()
+    await expect(page.getByRole('dialog', { name: /PIIRMI ENGLISH/ })).toContainText('1 / 6')
+    await page.keyboard.press('Escape')
+    await page.reload()
+    await expect(page.getByRole('tab', { name: /PIIRMI/ })).toBeVisible({ timeout: 90_000 })
+    await expect(news).toHaveCount(0)
+    expect(errors).toEqual([])
+  })
+
+  test('games: a missed word is kept for revision, then learnt', async ({ page }) => {
+    const errors = collectErrors(page)
+    await mockSupabase(page, { role: null })
+    await seenBooksNews(page)
+    await page.goto(`${STUDENT}#games`)
+    await expect(page.getByRole('button', { name: 'ابدأ المراجعة' })).toBeDisabled({ timeout: 90_000 })
+
+    // cards: miss the first word, know the other eleven
+    await page.getByRole('button', { name: /Food and drink/ }).click()
+    await page.getByRole('button', { name: /بطاقات الكلمات/ }).click()
+    const game = page.getByRole('dialog', { name: 'بطاقات الكلمات' })
+    await fits(page)
+    for (let i = 0; i < 12; i++) {
+      await game.getByRole('button', { name: 'أظهر المعنى' }).click()
+      await game.getByRole('button', { name: i === 0 ? 'أراجعها لاحقا' : 'أعرفها' }).click()
+    }
+    await expect(game.getByText('11 / 12')).toBeVisible()
+    await game.getByRole('button', { name: 'إنهاء' }).click()
+    await expect(page.getByText('1 كلمة تنتظر المراجعة · تعرف 11 كلمة')).toBeVisible()
+
+    // the word box survives a refresh, and Back closes an open game
+    await page.reload()
+    await page.getByRole('button', { name: 'ابدأ المراجعة' }).click({ timeout: 90_000 })
+    await expect(page.getByRole('dialog', { name: 'اختر المعنى' })).toBeVisible()
+    await page.goBack()
+    await expect(page.getByRole('dialog', { name: 'اختر المعنى' })).toHaveCount(0)
+    await expect(page).toHaveURL(/#games$/)
+
+    // pairs: six words, each with its meaning
+    await page.getByRole('button', { name: /At home/ }).click()
+    await page.getByRole('button', { name: /طابق الأزواج/ }).click()
+    await expect(page.getByRole('dialog', { name: 'طابق الأزواج' }).locator('button[aria-pressed]')).toHaveCount(12)
+    await fits(page)
+    expect(errors).toEqual([])
+  })
+
+  test('without the switch the demo is the current student space', async ({ page }) => {
+    const errors = collectErrors(page)
+    await mockSupabase(page, { role: null })
+    await page.goto('/student-space?_student=1&demo=1')
+    await expect(page.getByText('ألعاب المفردات')).toBeVisible({ timeout: 90_000 })
+    await expect(page.locator('nav[aria-label^="القائمة"]')).toHaveCount(0)
+    expect(errors).toEqual([])
+    await fits(page)
+  })
+
+  for (const chosen of [true, false]) {
+    test(`a signed-in student ${chosen ? 'chosen for' : 'not chosen for'} the new space opens the right one`, async ({ page }) => {
+      const errors = collectErrors(page)
+      const calls = await mockSupabase(page, {
+        role: null,
+        rpc: {
+          student_new_space: chosen,
+          student_login: { ok: true },
+          student_device_valid: true,
+          student_space: { found: true, student: { id: 's1', full_name: 'طالب مختار', is_active: true, verification_token: 'ING-E2E' }, courses: [] },
+        },
+      })
+      await seenBooksNews(page)
+      await page.goto('/student-space?_student=1&token=ING-E2E')
+      const menu = page.locator('nav[aria-label^="القائمة"]:visible')
+      if (chosen) await expect(menu).toBeVisible({ timeout: 90_000 })
+      else {
+        await expect(page.getByText('طالب مختار').first()).toBeAttached({ timeout: 90_000 })
+        await expect(menu).toHaveCount(0)
+      }
+      expect(calls.find(x => x.path.endsWith('/rpc/student_new_space'))?.body).toMatchObject({ p_token: 'ING-E2E' })
+      expect(errors).toEqual([])
+    })
+  }
+
   const TAB_MARKER: Record<string, string> = {
     courses: 'مساراتي', profile: 'الحضور', path: 'مسار الدورة', tasks: 'تمارين المنهج',
     rewards: 'رصيدك من الكوينات', files: 'ملفاتي', progress: 'تقدّمي', bac: 'حقيبة الباك',
+    videos: 'Unit 1', games: 'راجع كلماتك', books: 'الكتب الثلاثة',
   }
   for (const [tab, marker] of Object.entries(TAB_MARKER)) {
     test(`#${tab} renders`, async ({ page }) => {
       const errors = collectErrors(page)
       await mockSupabase(page, { role: null })
-      await page.goto(`/student-space?demo=1#${tab}`)
+      await page.goto(`${STUDENT}#${tab}`)
       await expect(page.getByText(marker).first()).toBeVisible({ timeout: 90_000 })
       expect(errors).toEqual([])
       await fits(page)
@@ -79,7 +181,7 @@ test.describe('student space (demo)', () => {
   test('bac pack: exercises are done in place, checked, and remembered on the device', async ({ page }) => {
     const errors = collectErrors(page)
     await mockSupabase(page, { role: null })
-    await page.goto('/student-space?demo=1#bac')
+    await page.goto(`${STUDENT}#bac`)
     await page.getByRole('button', { name: /Vocab 01/ }).click({ timeout: 90_000 })
     await expect(page).toHaveURL(/#bac\/vocab-01$/)
 
@@ -99,7 +201,7 @@ test.describe('student space (demo)', () => {
     await expect(page.locator('section', { hasText: 'Complete with a word from the list.' }).getByText('4/6', { exact: true })).toBeVisible({ timeout: 90_000 })
 
     // mock exam: answer True/False and tap the sentence that proves it (only the first is right)
-    await page.goto('/student-space?demo=1#bac/mock-exam-1')
+    await page.goto(`${STUDENT}#bac/mock-exam-1`)
     const tf = page.locator('section', { hasText: 'A. True or false? Justify.' })
     for (let i = 0; i < 4; i++) {
       await tf.getByRole('button', { name: 'False', exact: true }).nth(i).click({ timeout: 90_000 })
@@ -184,7 +286,8 @@ test.describe('notifications (062)', () => {
 
   test('a student writes to their teacher from the bell', async ({ page }) => {
     const calls = await mockSupabase(page, { role: null })
-    await page.goto('/student-space?demo=1')
+    await seenBooksNews(page)
+    await page.goto(STUDENT)
     await expect(page.getByText('دوراتي').first()).toBeVisible({ timeout: 90_000 })
     await page.getByRole('button', { name: 'الإشعارات' }).click()
     await page.getByRole('button', { name: /راسل أستاذك/ }).click()
