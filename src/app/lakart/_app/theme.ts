@@ -1,5 +1,5 @@
-/** LA KAART interactive's own colours, from the LA KAART ENGLISH covers and the book's series blue; navy, saffron and the rest come from the shared kit. */
+/** LA KAART interactive's colours: the same navy and paper as the other books. `blue` is its main colour's old name. */
 export const L = {
-  blue: '#1E3A8A', blueD: '#152A66', blueS: '#E8EEFC',
-  paper: '#F3F5FB',
+  blue: '#0E1240', blueD: '#080B2C', blueS: '#EEF0F8',
+  paper: '#F5EFE3',
 } as const

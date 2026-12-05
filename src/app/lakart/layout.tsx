@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export const viewport: Viewport = { themeColor: '#1E3A8A', width: 'device-width', initialScale: 1 }
+export const viewport: Viewport = { themeColor: '#0E1240', width: 'device-width', initialScale: 1 }
 
 export default function LakartLayout({ children }: { children: ReactNode }) {
   return (

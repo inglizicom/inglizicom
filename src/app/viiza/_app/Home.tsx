@@ -60,9 +60,9 @@ export function Home({ parts, stops, access, free, locked }: { parts: PartCard[]
       {/* Top bar */}
       <header className="sticky top-0 z-30" style={{ background: V.navy }}>
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6" dir="ltr">
-          <div className="flex items-baseline gap-2">
-            <span className="text-[22px] font-extrabold tracking-[-0.02em]" style={{ color: V.saff }}>VIIZA</span>
-            <span className="text-[11px] font-extrabold tracking-[0.3em] text-white">ENGLISH</span>
+          <div className="flex items-baseline gap-2 whitespace-nowrap">
+            <span className="text-[19px] sm:text-[22px] font-extrabold tracking-[-0.02em]" style={{ color: V.saff }}>VIIZA</span>
+            <span className="text-[10px] font-extrabold tracking-[0.2em] text-white sm:text-[11px] sm:tracking-[0.3em]">ENGLISH</span>
             <Ar as="span" className="hidden text-[12px] font-bold text-white/70 sm:inline">· دليل السفر التفاعلي</Ar>
           </div>
           <div className="flex items-center gap-2">
@@ -74,7 +74,7 @@ export function Home({ parts, stops, access, free, locked }: { parts: PartCard[]
           {access ? (
             <div className="flex items-center gap-3">
               <Ar as="span" className="hidden max-w-[180px] truncate text-[13px] font-bold text-white sm:inline">{`أهلًا ${access.name.split(' ')[0]}`}</Ar>
-              <button onClick={signOut} className="flex items-center gap-1.5 rounded-full border border-white/25 px-3 py-1.5 text-[12px] font-bold text-white/85 hover:bg-white/10"><LogOut size={14} /> Sign out</button>
+              <button onClick={signOut} className="flex items-center gap-1.5 rounded-full border border-white/25 px-3 py-1.5 text-[12px] font-bold text-white/85 hover:bg-white/10"><LogOut size={14} /> <span className="sr-only sm:not-sr-only">Sign out</span></button>
             </div>
           ) : (
             <a href="#signin" className="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-extrabold" style={{ background: V.saff, color: V.navy }}><KeyRound size={14} /> Enter your code</a>
@@ -85,7 +85,6 @@ export function Home({ parts, stops, access, free, locked }: { parts: PartCard[]
 
       {/* Hero */}
       <section style={{ background: `linear-gradient(160deg, ${V.navy} 0%, ${V.navy2} 55%, ${V.redD} 140%)` }} className="relative overflow-hidden text-white">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-[320px] w-[320px] rounded-full opacity-[0.07]" style={{ border: '40px solid #fff' }} />
         <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-10 pt-8 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:pb-14 lg:pt-12">
           <div dir="ltr">
             <div className="text-[11px] font-extrabold tracking-[0.25em]" style={{ color: V.saff }}>YOUR JOURNEY · 34 STOPS</div>
@@ -145,7 +144,7 @@ export function Home({ parts, stops, access, free, locked }: { parts: PartCard[]
                         <span className="w-[30px] text-[15px] font-extrabold tabular-nums" style={{ color: V.saff, fontFamily: 'ui-monospace, Consolas, monospace' }}>{pad2(s.n)}</span>
                         <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg bg-white/10"><Ico name={s.icon} size={16} color="#fff" /></span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[14px] font-bold text-white">{s.titleEn}</span>
+                          <span className="block text-[14px] font-bold leading-snug text-white sm:truncate">{s.titleEn}</span>
                           <Ar as="span" className="block truncate text-left text-[11.5px] font-semibold text-white/55">{s.titleAr}</Ar>
                         </span>
                         <span className="shrink-0 rounded-md px-2 py-[3px] text-[10.5px] font-extrabold tracking-[0.08em]" style={

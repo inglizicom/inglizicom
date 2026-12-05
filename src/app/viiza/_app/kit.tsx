@@ -257,11 +257,11 @@ export function Card({ children, className = '', style }: { children: ReactNode;
 /** A section heading: English, a rule, Arabic. */
 export function Head({ icon, en, ar, color = V.red }: { icon: string; en: string; ar: string; color?: string }) {
   return (
-    <div className="mb-3 flex items-center gap-2.5" dir="ltr">
+    <div className="mb-3 flex flex-wrap items-center gap-x-2.5 gap-y-1" dir="ltr">
       <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-lg" style={{ background: color }}><Ico name={icon} size={16} color="#fff" stroke={2.3} /></span>
       <span className="text-[13px] font-extrabold uppercase tracking-[0.08em]" style={{ fontFamily: EN, color }}>{en}</span>
-      <span className="h-[1.5px] flex-1" style={{ background: V.line }} />
-      <Ar as="span" className="text-[15px] font-bold" style={{ color }}>{ar}</Ar>
+      <span className="h-[1.5px] min-w-[12px] flex-1" style={{ background: V.line }} />
+      <Ar as="span" className="ml-auto text-[15px] font-bold" style={{ color }}>{ar}</Ar>
     </div>
   )
 }

@@ -74,7 +74,7 @@ function Quiz({ part, stops, pool, book }: { part: { n: number; titleEn: string;
       <header style={{ background: V.navy }}>
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3" dir="ltr">
           <Link href={book.base} className="flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] font-bold text-white/85 hover:bg-white/10"><ChevronLeft size={16} /> Journey</Link>
-          <span className="min-w-0 flex-1 truncate text-[15px] font-extrabold text-white">{book.part} {part.n} check · {part.titleEn}</span>
+          <span className="min-w-0 flex-1 text-[14px] font-extrabold leading-tight text-white sm:truncate sm:text-[15px]">{book.part} {part.n} check · {part.titleEn}</span>
           {best !== undefined && <span className="rounded-full px-2.5 py-1 text-[11.5px] font-extrabold" style={{ background: V.saff, color: V.navy }}>Best {best}/10</span>}
         </div>
         {!end && <div className="h-1.5" style={{ background: V.navy3 }}><div className="h-full transition-all" style={{ width: `${(i / qs.length) * 100}%`, background: V.saff }} /></div>}

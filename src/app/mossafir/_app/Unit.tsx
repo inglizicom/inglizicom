@@ -105,17 +105,18 @@ function Player({ unit: u, review, prev, next, sample, firstPage }: Props) {
         prev={prev ? { href: `/mossafir/${prev}#book`, label: `Unit ${prev}` } : null} next={next ? { href: `/mossafir/${next}#book`, label: `Unit ${next}` } : null} />}
       <div className="min-h-screen" style={{ background: V.paper, color: V.ink, fontFamily: EN, zoom }}>
         <header className="sticky top-0 z-30" style={{ background: V.navy }}>
-          <div className="mx-auto flex max-w-5xl items-center gap-2.5 px-3 py-2.5 sm:px-5" dir="ltr">
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-2.5 gap-y-1.5 sm:flex-nowrap px-3 py-2.5 sm:px-5" dir="ltr">
             <Link href="/mossafir" className="flex shrink-0 items-center gap-1 px-2 py-1.5 text-[12px] font-bold text-white/90 hover:bg-white/10"><ChevronLeft size={16} /> Units</Link>
             <span className="shrink-0 px-2 py-1 text-[12px] font-extrabold text-white" style={{ background: V.red }}>UNIT {pad(u.n)}</span>
-            <span className="min-w-0 flex-1 truncate text-[14px] font-extrabold text-white sm:text-[16px]">{u.title}</span>
+            <span className="order-last w-full min-w-0 truncate text-[15px] font-extrabold text-white sm:order-none sm:w-auto sm:flex-1 sm:text-[16px]">{u.title}</span>
+            <span className="flex-1 sm:hidden" />
             <button onClick={() => setSlow(!slow)} title="Slow audio" className="flex shrink-0 items-center gap-1.5 px-2.5 py-1.5 text-[12px] font-extrabold"
               style={slow ? { background: V.saff, color: V.navy } : { color: '#fff', border: '1px solid rgba(255,255,255,0.35)' }}>
               <Gauge size={14} /> <span className="hidden sm:inline">{slow ? 'Slow' : 'Normal'}</span>
             </button>
             <button onClick={openBook} title="Book view: the printed pages" className="flex shrink-0 items-center gap-1.5 bg-white px-3 py-1.5 text-[12px] font-extrabold" style={{ color: V.navy }}><BookOpen size={14} /> Book</button>
             {fs.can && (
-              <button onClick={fs.toggle} title={fs.on ? 'Exit full screen' : 'Full screen'} className="hidden shrink-0 items-center px-2.5 py-1.5 text-white sm:flex" style={{ border: '1px solid rgba(255,255,255,0.35)' }}>
+              <button onClick={fs.toggle} title={fs.on ? 'Exit full screen' : 'Full screen'} className="hidden shrink-0 items-center px-2.5 py-1.5 text-white min-[400px]:flex" style={{ border: '1px solid rgba(255,255,255,0.35)' }}>
                 {fs.on ? <Minimize size={15} /> : <Maximize size={15} />}
               </button>
             )}

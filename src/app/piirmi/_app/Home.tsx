@@ -39,9 +39,9 @@ export function PiirmiHome({ units, reviews, access, free, locked }: { units: Un
     <div className="min-h-screen" style={{ background: P.paper, fontFamily: EN, color: V.ink, zoom }}>
       <header className="sticky top-0 z-30" style={{ background: P.green }}>
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6" dir="ltr">
-          <div className="flex items-baseline gap-2">
-            <span className="text-[22px] font-extrabold tracking-[-0.02em]" style={{ color: V.saff }}>PIIRMI</span>
-            <span className="text-[11px] font-extrabold tracking-[0.3em] text-white">ENGLISH</span>
+          <div className="flex items-baseline gap-2 whitespace-nowrap">
+            <span className="text-[19px] sm:text-[22px] font-extrabold tracking-[-0.02em]" style={{ color: V.saff }}>PIIRMI</span>
+            <span className="text-[10px] font-extrabold tracking-[0.2em] text-white sm:text-[11px] sm:tracking-[0.3em]">ENGLISH</span>
             <Ar as="span" className="hidden text-[12px] font-bold text-white/75 sm:inline">· الإنجليزية للمواقف اليومية</Ar>
           </div>
           <div className="flex items-center gap-2">
@@ -51,15 +51,14 @@ export function PiirmiHome({ units, reviews, access, free, locked }: { units: Un
               </button>
             )}
             {access
-              ? <button onClick={signOut} className="flex items-center gap-1.5 rounded-full border border-white/30 px-3 py-1.5 text-[12px] font-bold text-white hover:bg-white/10"><LogOut size={14} /> Sign out</button>
+              ? <button onClick={signOut} className="flex items-center gap-1.5 rounded-full border border-white/30 px-3 py-1.5 text-[12px] font-bold text-white hover:bg-white/10"><LogOut size={14} /> <span className="sr-only sm:not-sr-only">Sign out</span></button>
               : <a href="#signin" className="flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-extrabold" style={{ background: V.saff, color: V.navy }}><KeyRound size={14} /> Enter your code</a>}
           </div>
         </div>
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden text-white" style={{ background: `linear-gradient(150deg, ${P.green} 0%, ${P.greenD} 60%, ${V.navy} 140%)` }}>
-        <div className="pointer-events-none absolute -left-16 -top-16 h-[260px] w-[260px] rounded-full opacity-10" style={{ border: '36px solid #fff' }} />
+      <section className="relative overflow-hidden text-white" style={{ borderBottom: `6px solid ${V.red}`, background: `linear-gradient(150deg, ${P.green} 0%, ${P.greenD} 60%, ${V.navy} 140%)` }}>
         <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-12 pt-8 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:pt-12">
           <div dir="ltr">
             <div className="text-[11px] font-extrabold tracking-[0.25em]" style={{ color: V.saff }}>EVERYDAY ENGLISH · A1 → A2 · 19 SITUATIONS</div>

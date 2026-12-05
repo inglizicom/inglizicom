@@ -1,6 +1,7 @@
-/** The CSS every interactive book shares (VIIZA and PIIRMI): scrollbars, the stamp and shake animations, the book view's sheet. */
+/** The CSS every interactive book shares of the four: sharp corners (the printed pages keep their own), scrollbars, the stamp and shake animations, the book view's sheet. */
 export const APP_CSS = `
 body { background: #F5EFE3 }
+[class*="rounded"]:not(.vz-bookpage *) { border-radius: 2px !important }
 .no-scrollbar::-webkit-scrollbar { display: none }
 .no-scrollbar { scrollbar-width: none }
 @keyframes vz-stamp { 0% { transform: scale(2.2) rotate(-12deg); opacity: 0 } 70% { transform: scale(0.92) rotate(-12deg); opacity: 1 } 100% { transform: scale(1) rotate(-12deg) } }

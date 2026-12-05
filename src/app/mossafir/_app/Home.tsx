@@ -58,9 +58,9 @@ export function MossafirHome({ units, parts, access, free, locked }: { units: Mo
     <div className="min-h-screen" style={{ background: V.paper, fontFamily: EN, color: V.ink, zoom }}>
       <header className="sticky top-0 z-30" style={{ background: V.navy }}>
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6" dir="ltr">
-          <div className="flex items-baseline gap-2">
-            <span className="text-[22px] font-extrabold tracking-[-0.02em]" style={{ color: V.saff }}>MOSSAFIR</span>
-            <span className="text-[11px] font-extrabold tracking-[0.3em] text-white">ENGLISH</span>
+          <div className="flex items-baseline gap-2 whitespace-nowrap">
+            <span className="text-[19px] sm:text-[22px] font-extrabold tracking-[-0.02em]" style={{ color: V.saff }}>MOSSAFIR</span>
+            <span className="text-[10px] font-extrabold tracking-[0.2em] text-white sm:text-[11px] sm:tracking-[0.3em]">ENGLISH</span>
           </div>
           <div className="flex items-center gap-2">
             {fs.can && (
@@ -69,7 +69,7 @@ export function MossafirHome({ units, parts, access, free, locked }: { units: Mo
               </button>
             )}
             {access
-              ? <button onClick={signOut} className="flex items-center gap-1.5 border border-white/30 px-3 py-1.5 text-[12px] font-bold text-white hover:bg-white/10"><LogOut size={14} /> Sign out</button>
+              ? <button onClick={signOut} className="flex items-center gap-1.5 border border-white/30 px-3 py-1.5 text-[12px] font-bold text-white hover:bg-white/10"><LogOut size={14} /> <span className="sr-only sm:not-sr-only">Sign out</span></button>
               : <a href="#signin" className="flex items-center gap-1.5 px-3.5 py-1.5 text-[13px] font-extrabold" style={{ background: V.saff, color: V.navy }}><KeyRound size={14} /> Enter your code</a>}
           </div>
         </div>

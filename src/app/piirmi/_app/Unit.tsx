@@ -131,10 +131,11 @@ function Player({ unit: u, opener, extras: x, review, prev, next, sample, pagesJ
         prev={prev && { href: `/piirmi/${prev.n}#book`, label: `Unit ${pad2(prev.n)}` }} next={next && { href: `/piirmi/${next.n}#book`, label: `Unit ${pad2(next.n)}` }} />}
       <div className="min-h-screen" style={{ background: P.paper, color: V.ink, fontFamily: EN, zoom }}>
         <header className="sticky top-0 z-30 shadow-[0_2px_16px_rgba(0,0,0,0.18)]" style={{ background: P.green }}>
-          <div className="mx-auto flex max-w-5xl items-center gap-2.5 px-3 py-2.5 sm:px-5" dir="ltr">
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-2.5 gap-y-1.5 sm:flex-nowrap px-3 py-2.5 sm:px-5" dir="ltr">
             <Link href="/piirmi" className="flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] font-bold text-white/90 hover:bg-white/10"><ChevronLeft size={16} /> Units</Link>
             <span className="shrink-0 rounded-lg px-2 py-1 text-[12px] font-extrabold" style={{ background: V.saff, color: V.navy }}>UNIT {pad2(u.n)}</span>
-            <span className="min-w-0 flex-1 truncate text-[14px] font-extrabold text-white sm:text-[16px]">{u.icons[0]} {u.titleEn}</span>
+            <span className="order-last w-full min-w-0 truncate text-[15px] font-extrabold text-white sm:order-none sm:w-auto sm:flex-1 sm:text-[16px]">{u.icons[0]} {u.titleEn}</span>
+            <span className="flex-1 sm:hidden" />
             <button onClick={() => setSlow(!slow)} title="Slow audio" className="flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12px] font-extrabold"
               style={slow ? { background: V.saff, color: V.navy } : { color: '#fff', border: '1px solid rgba(255,255,255,0.35)' }}>
               <Gauge size={14} /> <span className="hidden sm:inline">{slow ? 'Slow' : 'Normal'}</span>
@@ -143,7 +144,7 @@ function Player({ unit: u, opener, extras: x, review, prev, next, sample, pagesJ
               <BookOpen size={14} /> Book
             </button>
             {fs.can && (
-              <button onClick={fs.toggle} title={fs.on ? 'Exit full screen' : 'Full screen'} className="flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12px] font-extrabold text-white" style={{ border: '1px solid rgba(255,255,255,0.35)' }}>
+              <button onClick={fs.toggle} title={fs.on ? 'Exit full screen' : 'Full screen'} className="hidden shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12px] font-extrabold text-white min-[400px]:flex" style={{ border: '1px solid rgba(255,255,255,0.35)' }}>
                 {fs.on ? <Minimize size={15} /> : <Maximize size={15} />}<span className="hidden md:inline">{fs.on ? 'Exit' : 'Full screen'}</span>
               </button>
             )}
@@ -418,7 +419,7 @@ function Talk({ u }: { u: EverydayUnit }) {
       <Card>
         <div className="flex flex-wrap items-center gap-2" dir="ltr">
           <Btn tone={running ? 'red' : 'navy'} onClick={run}>{running ? <><Pause size={16} /> Stop</> : <><Play size={16} /> {me ? `Act it out as ${me}` : 'Play the conversation'}</>}</Btn>
-          <span className="text-[13px] font-bold" style={{ color: V.grey }}>Role-play: be</span>
+          <span className="w-full text-[13px] font-bold sm:w-auto" style={{ color: V.grey }}>Role-play: be</span>
           {cast.map(who => (
             <Pill key={who} on={me === who} onClick={() => { setMe(m => (m === who ? null : who)); setRevealed([]) }}>{AVATARS[who] ?? '🙂'} {who}</Pill>
           ))}
@@ -523,7 +524,7 @@ function Answer({ id, placeholder }: { id: string; placeholder: string }) {
   return (
     <div className="mt-2 flex items-start gap-2" dir="ltr">
       <textarea value={v} onChange={e => save(e.target.value)} placeholder={placeholder} rows={2}
-        className="min-w-0 flex-1 rounded-xl border-2 bg-white px-3 py-2 text-[15px] font-semibold outline-none focus:border-[#0E6B4E]" style={{ borderColor: V.line, fontFamily: EN }} />
+        className="min-w-0 flex-1 rounded-xl border-2 bg-white px-3 py-2 text-[15px] font-semibold outline-none focus:border-[#0E1240]" style={{ borderColor: V.line, fontFamily: EN }} />
       {ok && <button onClick={async () => { const t = await listen(); if (t) save(v ? `${v} ${t}` : t) }} title="Say it" className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl text-white" style={{ background: busy ? V.red : P.green }}><Mic size={18} /></button>}
     </div>
   )

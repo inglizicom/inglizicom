@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export const viewport: Viewport = { themeColor: '#0E6B4E', width: 'device-width', initialScale: 1 }
+export const viewport: Viewport = { themeColor: '#0E1240', width: 'device-width', initialScale: 1 }
 
 export default function PiirmiLayout({ children }: { children: ReactNode }) {
   return (

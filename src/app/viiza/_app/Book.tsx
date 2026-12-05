@@ -11,7 +11,7 @@ import { Ar, EN, pad2, useAudio, V } from './kit'
 
 /**
  * Book view: the stop's six printed pages exactly as in the book, one per
- * screen, scaled to fit it (or to its width, to read small print), turned
+ * screen, scaled to fit it (or zoomed to read small print), turned
  * with the arrows, the keyboard or a swipe, and full screen where the
  * browser allows it. Every English sentence on the page can be tapped to
  * hear it: the tap is matched to the stop's sentences (and their recorded
@@ -101,13 +101,13 @@ export function PagedBook({ badge, pages, known, start, prev, next, onExit }: {
 
   // Whole page: the page fits the screen. Zoom: about twice the width of a phone (pan to read), the width of a desktop.
   const fitW = (box.w - 16) / PAGE_W
-  const scale = box.w ? (fitWidth ? Math.min(1.6, Math.max(fitW, Math.min(1, fitW * 1.9))) : Math.min((box.w - 24) / PAGE_W, (box.h - 24) / PAGE_H)) : 0.5
+  const scale = box.w ? (fitWidth ? Math.min(1.6, Math.max(fitW, Math.min(1, fitW * 1.9))) : Math.min((box.w - (box.w < 640 ? 8 : 24)) / PAGE_W, (box.h - 24) / PAGE_H)) : 0.5
 
   const turn = useCallback((d: number) => {
     const p = page + d
     if (p < 0 || p >= pages.length) return
     stop(); setDir(d); setPage(p)
-    stage.current?.scrollTo({ top: 0 })
+    stage.current?.scrollTo({ top: 0, left: 0 })
   }, [page, stop, pages.length])
 
   useEffect(() => {
@@ -160,12 +160,12 @@ export function PagedBook({ badge, pages, known, start, prev, next, onExit }: {
       <div className="flex shrink-0 items-center gap-2 px-2 py-2 sm:px-4" dir="ltr" style={{ background: V.navy }}>
         <button onClick={() => onExit(page)} className={`${btn} text-white hover:bg-white/10`} title="Back to the app view"><LayoutGrid size={15} /> <span className="hidden sm:inline">App view</span></button>
         <span className="rounded-lg px-2 py-1 text-[12px] font-extrabold text-white" style={{ background: V.red }}>{badge}</span>
-        <span className="min-w-0 flex-1 truncate text-[13px] font-bold text-white/85">Page {page + 1} of {pages.length} · <span className="text-white">{pages[page].label}</span></span>
+        <span className="min-w-0 flex-1 text-[12px] font-bold leading-tight text-white/85 sm:truncate sm:text-[13px]"><span className="block sm:inline">Page {page + 1} of {pages.length}</span><span className="hidden sm:inline"> · </span><span className="block truncate text-white sm:inline">{pages[page].label}</span></span>
         <button onClick={() => setSlow(!slow)} className={btn} style={slow ? { background: V.saff, color: V.navy } : { color: '#fff', border: '1px solid rgba(255,255,255,0.3)' }} title="Slow audio"><Gauge size={14} /><span className="hidden sm:inline">{slow ? 'Slow' : 'Normal'}</span></button>
         <button onClick={() => setFitWidth(f => !f)} className={btn} style={fitWidth ? { background: V.saff, color: V.navy } : { color: '#fff', border: '1px solid rgba(255,255,255,0.3)' }} title={fitWidth ? 'Fit the whole page' : 'Fit the width (bigger text)'}>
-          {fitWidth ? <Expand size={14} /> : <MoveHorizontal size={14} />}<span className="hidden sm:inline">{fitWidth ? 'Whole page' : 'Zoom'}</span>
+          {fitWidth ? <Expand size={14} /> : <MoveHorizontal size={14} />}<span className="sm:hidden">{fitWidth ? 'Fit' : 'Zoom'}</span><span className="hidden sm:inline">{fitWidth ? 'Whole page' : 'Zoom'}</span>
         </button>
-        {canFull && <button onClick={toggleFull} className={`${btn} text-white hover:bg-white/10`} title="Full screen">{full ? <Minimize size={16} /> : <Maximize size={16} />}</button>}
+        {canFull && <button onClick={toggleFull} className={`${btn} hidden text-white hover:bg-white/10 sm:flex`} title="Full screen">{full ? <Minimize size={16} /> : <Maximize size={16} />}</button>}
       </div>
 
       {/* The page */}
