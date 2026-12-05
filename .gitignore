@@ -38,3 +38,6 @@ playwright-report/
 
 # brainstorming mockups (superpowers visual companion)
 .superpowers/
+
+# the teacher's own photo, used as a drawing reference
+videos/trailer/character/ref-photo.jpg

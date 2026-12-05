@@ -7,7 +7,7 @@ import { BUSINESS_PLANS, CLASS_PLANS, INDIVIDUAL_PLANS } from '@/data/plans'
 import { challengeOf, TOTAL_DAYS } from '@/data/challenge/days'
 import SubscribeButton from '@/components/SubscribeButton'
 import BooksShowcase from '@/components/site/BooksShowcase'
-import HeroLoop from '@/components/site/HeroLoop'
+import Loop from '@/components/site/Loop'
 
 /**
  * The home page — one story, one action, in the look of the books and apps:
@@ -20,9 +20,9 @@ import HeroLoop from '@/components/site/HeroLoop'
  * (one recommended), the printed books (BooksShowcase), what students say, four
  * honest answers, and the same single action again.
  *
- * Pictures live in public/home: our illustrations, real screens of the
- * challenge app, and the hero loop rendered with Remotion (videos/trailer,
- * composition HomeLoop). Day 1's task is read from src/data/challenge/days.ts
+ * Pictures live in public/home: our illustrations, the teacher's portrait,
+ * and the explaining loops rendered with Remotion (videos/trailer,
+ * src/home). Day 1's task is read from src/data/challenge/days.ts
  * and prices from src/data/plans.ts.
  */
 
@@ -43,6 +43,7 @@ export default function HomePage() {
       <Challenge />
       <RealLife />
       <Offers />
+      <Teacher />
       <BooksShowcase />
       <Voices />
       <Answers />
@@ -103,7 +104,7 @@ function Hero() {
           </div>
         </div>
 
-        <HeroLoop />
+        <Loop name="hero" label="اسمع، ردّد، تكلّم: يوم من تحدي 30 يومًا" className="ig-pop mx-auto w-full max-w-[540px] shadow-[12px_12px_0_0_#A3262A] [animation-delay:200ms]" />
       </div>
     </section>
   )
@@ -113,9 +114,9 @@ function Hero() {
 
 function Challenge() {
   const DAY = [
-    { screen: 'app-listen', title: 'تسمع قبل أن تقرأ', text: 'محادثة قصيرة من الحياة اليومية، وأسئلة تجيب عنها بأذنك فقط.' },
-    { screen: 'app-shadow', title: 'تردّد حتى يطاوعك لسانك', text: 'جملة بجملة خلف الصوت، ثم تأخذ دور أحد المتحدثين.' },
-    { screen: 'app-video', title: 'تنهي اليوم أمام الكاميرا', text: 'تحدٍّ قصير تصوّره بالفيديو، بوجهك أو بدونه. دون قراءة.' },
+    { loop: 'step-listen', title: 'تسمع قبل أن تقرأ', text: 'محادثة قصيرة من الحياة اليومية، وأسئلة تجيب عنها بأذنك فقط.' },
+    { loop: 'step-repeat', title: 'تردّد حتى يطاوعك لسانك', text: 'جملة بجملة خلف الصوت، ثم تأخذ دور أحد المتحدثين.' },
+    { loop: 'step-speak', title: 'تنهي اليوم أمام الكاميرا', text: 'تحدٍّ قصير تصوّره بالفيديو، بوجهك أو بدونه. دون قراءة.' },
   ]
   const task = challengeOf(1)
   return (
@@ -125,15 +126,11 @@ function Challenge() {
           <Title kicker="تحدي 30 يومًا" title="كل يوم جلسة قصيرة، وكل يوم تتكلّم" sub="خمسة أيام دروس ثم يوم مراجعة بالكلام، خمس مرات. مبني على كتاب LA KAART." />
         </div>
 
-        {/* Three real screens of a day. Phone: swipe; desktop: side by side. */}
+        {/* The three things a day asks for, each shown happening. Phone: swipe. */}
         <ol className="mt-10 flex md:grid md:grid-cols-3 gap-5 lg:gap-10 overflow-x-auto snap-x snap-mandatory px-5 sm:px-6 pb-6 [scrollbar-width:none]">
           {DAY.map((d, i) => (
-            <li key={d.screen} className={`ig-reveal snap-center shrink-0 w-[76%] sm:w-[46%] md:w-auto ${i === 1 ? 'md:mt-10' : ''}`}>
-              <div className="relative mx-auto max-w-[290px] bg-[#0E1240] p-2.5 pb-0 shadow-[10px_10px_0_0_#F2B300] transition duration-300 hover:-translate-y-2">
-                <div className="relative aspect-[390/600] overflow-hidden">
-                  <Image src={`/home/${d.screen}.jpg`} alt={d.title} fill sizes="(max-width: 768px) 76vw, 290px" className="object-cover object-top" />
-                </div>
-              </div>
+            <li key={d.loop} className={`ig-reveal snap-center shrink-0 w-[80%] sm:w-[46%] md:w-auto ${i === 1 ? 'md:mt-10' : ''}`}>
+              <Loop name={d.loop} label={d.title} className="shadow-[10px_10px_0_0_#F2B300]" />
               <div className="mt-6 flex gap-4">
                 <span className="book-en text-[34px] font-extrabold leading-none text-[#A3262A]">{i + 1}</span>
                 <div>
@@ -294,6 +291,26 @@ function DoorCard({ d }: { d: Door }) {
       </div>
       </div>
     </article>
+  )
+}
+
+/* ── The teacher behind it ───────────────────────────────── */
+
+function Teacher() {
+  return (
+    <section className="bg-[#0E1240] px-5 sm:px-6 py-16 sm:py-24">
+      <div className="max-w-[1000px] mx-auto grid md:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16 items-center">
+        <div className="ig-reveal relative mx-auto w-full max-w-[340px] aspect-[4/5] shadow-[-12px_12px_0_0_#F2B300]">
+          <Image src="/home/teacher.jpg" alt="الأستاذ حمزة القصراوي" fill sizes="340px" className="object-cover" />
+        </div>
+        <div>
+          <Title kicker="أستاذك" title="حمزة القصراوي" onDark sub="تتعلّم بالكتب والتطبيق، والذي يصحّح نطقك ويتابعك إنسان: الأستاذ حمزة، على واتساب." />
+          <Link href="/about" className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-extrabold text-[#F2B300] no-underline">
+            من نحن <ArrowLeft size={15} />
+          </Link>
+        </div>
+      </div>
+    </section>
   )
 }
 
