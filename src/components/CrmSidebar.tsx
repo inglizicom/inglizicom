@@ -8,7 +8,7 @@ import type { LucideIcon } from 'lucide-react'
 import {
   LayoutDashboard, Users, GraduationCap, CalendarCheck, CreditCard,
   BarChart3, Settings, LogOut, X, ShieldCheck, BookOpen, Inbox, Trophy,
-  UserCog, Presentation, Plus, Shield, ExternalLink, Wallet, Bell, Compass, Library, ClipboardCheck,
+  UserCog, Presentation, Plus, Shield, ExternalLink, Wallet, Bell, Compass, Library, ClipboardCheck, Video,
 } from 'lucide-react'
 
 /**
@@ -44,6 +44,7 @@ const GROUPS: { title: string; founder?: boolean; items: NavDef[] }[] = [
     { id: 'teachers',    labelAr: 'الأساتذة',            icon: UserCog,      path: '/teachers' },
     { id: 'submissions', labelAr: 'تصحيح المحادثات',    icon: Inbox,        path: '/submissions', badgeKey: 'submissions' },
     { id: 'bacresults',  labelAr: 'نتائج حقيبة الباك',  icon: ClipboardCheck, path: '/bac-results' },
+    { id: 'challengevideos', labelAr: 'فيديوهات التحدي',  icon: Video,        path: '/challenge-videos' },
     { id: 'verify',      labelAr: 'التحقق من طالب',     icon: ShieldCheck,  path: '/verify' },
   ]},
   { title: 'التواصل والتحفيز', items: [

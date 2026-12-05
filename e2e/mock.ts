@@ -45,7 +45,8 @@ export const LEADS = NAMES.map((n, i) => ({
 }))
 
 export const STUDENTS = NAMES.slice(0, 4).map((n, i) => ({
-  id: `00000000-0000-4000-8000-00000000200${i}`, lead_id: LEADS[i].id, full_name: n, phone_number: `+21262000000${i}`,
+  // Only the paid lead is linked: a lead with a student file is off the leads page.
+  id: `00000000-0000-4000-8000-00000000200${i}`, lead_id: i === 0 ? LEADS[5].id : null, full_name: n, phone_number: `+21262000000${i}`,
   course: 'الدورة التأسيسية A0 - A1', student_type: 'course_student', enrollment_date: day(30),
   payment_status: i === 2 ? 'overdue' : 'paid', total_paid_mad: 900, monthly_fee_mad: 450,
   next_payment_date: day(-10), notes: null, is_active: true, added_by_id: IDS.assistant, created_at: iso(30),

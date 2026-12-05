@@ -55,6 +55,45 @@ export async function sendByKind(to: string, kind: string, params: Record<string
   return sendTemplate(to, template, k.lang, bodyParams)
 }
 
+/** Send an approved template whose header is a document: the file is uploaded
+ *  to Meta first, then referred to by its id (no public link to a student's file). */
+export async function sendDocumentTemplate(
+  to: string, template: string, lang: string, bodyParams: string[],
+  file: { bytes: Buffer; filename: string; mime: string },
+): Promise<boolean> {
+  if (!waConfigured()) return false
+  const num = waNormalize(to)
+  if (!num || !template) return false
+  const base = `https://graph.facebook.com/${API_VER}/${process.env.WHATSAPP_PHONE_ID}`
+  const auth = { Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}` }
+  try {
+    const form = new FormData()
+    form.set('messaging_product', 'whatsapp')
+    form.set('type', file.mime)
+    form.set('file', new Blob([new Uint8Array(file.bytes)], { type: file.mime }), file.filename)
+    const up = await fetch(`${base}/media`, { method: 'POST', headers: auth, body: form })
+    if (!up.ok) { console.error('[whatsapp] upload failed', await up.text()); return false }
+    const { id } = await up.json() as { id: string }
+
+    const r = await fetch(`${base}/messages`, {
+      method: 'POST',
+      headers: { ...auth, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messaging_product: 'whatsapp', to: num, type: 'template',
+        template: {
+          name: template, language: { code: lang },
+          components: [
+            { type: 'header', parameters: [{ type: 'document', document: { id, filename: file.filename } }] },
+            { type: 'body', parameters: bodyParams.map(text => ({ type: 'text', text })) },
+          ],
+        },
+      }),
+    })
+    if (!r.ok) { console.error('[whatsapp] document failed', await r.text()); return false }
+    return true
+  } catch (e) { console.error('[whatsapp] document network', e); return false }
+}
+
 /** Send a login OTP via an Authentication-category template (body code + copy-code button). */
 export async function sendOtp(to: string, code: string): Promise<boolean> {
   if (!waConfigured()) return false

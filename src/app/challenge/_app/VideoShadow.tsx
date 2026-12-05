@@ -6,9 +6,9 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Repeat, RotateCcw, X } from 'lucide-react'
-import type { ShadowVideo } from '@/data/challenge/day-1'
+import type { ShadowVideo } from '@/data/challenge/days'
 import { Ar, V } from '../../viiza/_app/kit'
-import { Button, Hint, Next } from './Day'
+import { Button, Hint, Next } from './ui'
 
 interface Player {
   getCurrentTime(): number
@@ -85,7 +85,7 @@ export function VideoShadow({ videos, next }: { videos: ShadowVideo[]; next: () 
 
   return (
     <>
-      <Hint>شاهد مرة كاملة. ثم اختر جملة قصيرة، حدّد بدايتها ونهايتها، ورددها مع المتكلم خمس مرات.</Hint>
+      <Hint>{video.hint ?? 'شاهد مرة كاملة. ثم اختر جملة قصيرة، حدّد بدايتها ونهايتها، ورددها مع المتكلم خمس مرات.'}</Hint>
       <div ref={box} className="aspect-video w-full bg-black" />
       <div className="mt-1 text-[12px] font-bold" style={{ color: V.grey }}>{video.title} · {video.by} · {video.minutes} min</div>
 

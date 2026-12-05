@@ -28,7 +28,6 @@ import Avatar from '@/app/sales/_components/Avatar'
 import DuesBoard from '@/components/DuesBoard'
 import CertReadyBoard from '@/components/CertReadyBoard'
 import UnifiedDetailDrawer from './UnifiedDetailDrawer'
-import StudentDrawer from './StudentDrawer'
 import FilterDrawer, { type FilterState } from './FilterDrawer'
 import BulkBar from './BulkBar'
 import AddLeadModal from '@/app/sales/leads/AddLeadModal'
@@ -38,6 +37,7 @@ import {
 } from './_parts'
 import LeadQueue, { periodFor, type LeadsView, type Period } from './LeadQueue'
 import { businessToday } from '@/lib/enrollment-metrics'
+import { studentMatcher } from '@/lib/lead-queue'
 
 export default function WorkspaceClient() {
   /* ── useSearchParams drives tab — reactive to any navigation ── */
@@ -67,7 +67,6 @@ export default function WorkspaceClient() {
   const [filters,      setFilters]      = useState<FilterState>(EMPTY_FILTERS)
   const [filterOpen,   setFilterOpen]   = useState(false)
   const [drawerLead,   setDrawerLead]   = useState<SubscriptionLead | null>(null)
-  const [drawerStudent,setDrawerStudent]= useState<CrmStudent | null>(null)
   const [addOpen,      setAddOpen]      = useState(false)
   const [checkedIds,   setCheckedIds]   = useState<Set<string>>(new Set())
   const [bulkBusy,     setBulkBusy]     = useState(false)
@@ -75,10 +74,11 @@ export default function WorkspaceClient() {
   /* Leads tab: the follow-up queue's view (?view=…); "all" = the full table */
   const [leadsView,    setLeadsView]    = useState<LeadsView>(() => {
     const v = sp.get('view') as LeadsView | null
-    return v && ['now', 'scheduled', 'stale', 'closed', 'all'].includes(v) ? v : 'now'
+    if (v && ['new', 'follow', 'all'].includes(v)) return v
+    return sp.get('tab') === 'followups' ? 'follow' : 'new'
   })
-  /* Results period (stats panel) — also narrows the "all leads" table by arrival day */
-  const [period,       setPeriod]       = useState<Period>(() => periodFor('30'))
+  /* One date filter: the results panel, the unanswered list and the full table */
+  const [period,       setPeriod]       = useState<Period>(() => periodFor('all'))
   const [mineOnly,     setMineOnly]     = useState(false)              // only leads assigned to me
   const [leadSort,     setLeadSort]     = useState<LeadSort>('newest')
   /* Students: add modal + bin */
@@ -140,6 +140,12 @@ export default function WorkspaceClient() {
 
   /* ── Derived data ────────────────────────────────────── */
   const q = filters.search.trim().toLowerCase()
+
+  /* Anyone who is already a student is off the follow-up lists. */
+  const openLeads = useMemo(() => {
+    const isStudent = studentMatcher(students)
+    return leads.filter(l => !isStudent(l))
+  }, [leads, students])
 
   const baseLeads = useMemo(() => leads.filter(l => {
     if (filters.status   && normalizeStatus(l.status) !== filters.status) return false
@@ -291,7 +297,7 @@ export default function WorkspaceClient() {
       {/* ═══════════════ LEADS TAB: the follow-up queue ═══ */}
       {!loading && isLeadsTab && (
         <LeadQueue
-          leads={leads}
+          leads={openLeads}
           view={leadsView}
           onView={setLeadsView}
           staffId={staff.id}
@@ -324,7 +330,7 @@ export default function WorkspaceClient() {
                   </button>
                 )}
               </div>
-              <button type="button" onClick={() => router.push('/sales/leads/new')}
+              <button type="button" onClick={() => setAddOpen(true)}
                 className="flex items-center gap-1.5 px-4 py-2 bg-yellow-400 text-black font-bold text-[13px] rounded-xl hover:bg-yellow-300 transition-colors">
                 <Plus size={14} /> إضافة عميل
               </button>
@@ -354,26 +360,6 @@ export default function WorkspaceClient() {
         <div className="flex-1 px-4 py-4">
           {/* Certificate readiness — who is ready to be awarded */}
           <CertReadyBoard />
-
-          {/* Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-4">
-            <div className="bg-white rounded-xl border border-zinc-100 p-3 text-center">
-              <div className="text-[22px] font-black text-zinc-800">{students.length}</div>
-              <div className="text-[11px] text-zinc-400 mt-0.5">إجمالي الطلاب</div>
-            </div>
-            <div className="bg-blue-50 rounded-xl border border-blue-100 p-3 text-center">
-              <div className="text-[22px] font-black text-blue-700">{students.filter(s => s.student_type === 'course_student').length}</div>
-              <div className="text-[11px] text-blue-500 mt-0.5">دورات</div>
-            </div>
-            <div className="bg-purple-50 rounded-xl border border-purple-100 p-3 text-center">
-              <div className="text-[22px] font-black text-purple-700">{students.filter(s => (s.billing_type === 'monthly') || s.student_type === 'private_student').length}</div>
-              <div className="text-[11px] text-purple-500 mt-0.5">اشتراك شهري</div>
-            </div>
-            <div className="bg-amber-50 rounded-xl border border-amber-100 p-3 text-center">
-              <div className="text-[22px] font-black text-amber-700">{students.filter(s => !s.is_active).length}</div>
-              <div className="text-[11px] text-amber-500 mt-0.5">مؤرشف</div>
-            </div>
-          </div>
 
           {/* Action bar */}
           <div className="flex flex-wrap items-center justify-between mb-4 gap-2 sm:flex-nowrap">
@@ -430,7 +416,6 @@ export default function WorkspaceClient() {
 
       {/* ═══════════════ PAYMENTS TAB (transactions ledger) ══ */}
       {!loading && tab === 'payments' && (() => {
-        const paidTotal = payments.filter(p => p.payment_status === 'paid').reduce((s, p) => s + Number(p.amount_mad), 0)
         const counts = {
           all: payments.length,
           paid: payments.filter(p => p.payment_status === 'paid').length,
@@ -448,22 +433,6 @@ export default function WorkspaceClient() {
           <div className="flex-1 px-4 py-4 space-y-4">
             {/* Financial overview + dues board (who has to pay, who hasn't) */}
             <DuesBoard onChanged={refresh} />
-
-            {/* Summary */}
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
-              <div className="bg-zinc-900 rounded-2xl p-4">
-                <div className="text-[11px] text-zinc-400 mb-1">إجمالي الإيراد المقبوض</div>
-                <div className="text-[24px] font-black text-yellow-400">{paidTotal.toLocaleString('en-US')}<span className="text-[12px] font-semibold text-zinc-500 mr-1">د.م</span></div>
-              </div>
-              <div className="bg-white rounded-2xl border border-amber-100 p-4">
-                <div className="text-[11px] text-zinc-400 mb-1">بانتظار الموافقة</div>
-                <div className="text-[24px] font-black text-amber-600">{counts.pending}</div>
-              </div>
-              <div className="bg-white rounded-2xl border border-zinc-100 p-4">
-                <div className="text-[11px] text-zinc-400 mb-1">إجمالي العمليات</div>
-                <div className="text-[24px] font-black text-zinc-900">{counts.all}</div>
-              </div>
-            </div>
 
             {/* Filter pills */}
             <div className="flex gap-2 flex-wrap">
@@ -584,7 +553,6 @@ export default function WorkspaceClient() {
       )}
 
       <UnifiedDetailDrawer lead={drawerLead} onClose={() => setDrawerLead(null)} onUpdated={refresh} isFounder={isFounder} />
-      <StudentDrawer student={drawerStudent} onClose={() => setDrawerStudent(null)} onUpdated={refresh} isFounder={isFounder} />
       <FilterDrawer open={filterOpen} onClose={() => setFilterOpen(false)} filters={filters} onChange={setFilters} staff={staffList} onReset={() => setFilters(EMPTY_FILTERS)} />
       {addOpen && <AddLeadModal onClose={() => setAddOpen(false)} onCreated={() => { setAddOpen(false); refresh() }} />}
       {addStudentOpen && <AddStudentModal onClose={() => setAddStudentOpen(false)} onCreated={() => { setAddStudentOpen(false); refresh() }} />}

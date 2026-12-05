@@ -1,6 +1,6 @@
 /**
- * The follow-up queue: which lead to contact next, and what one tap on an
- * outcome writes. Pure functions (no Supabase) so the rules are unit-tested.
+ * The leads page: who is still waiting for a first answer (newest first), who
+ * needs a follow-up, and what one tap on an outcome writes. Pure functions (no Supabase) so the rules are unit-tested.
  *
  * Every open lead must have a next step. A lead is in exactly one bucket:
  *   overdue    follow-up day already passed
@@ -10,7 +10,9 @@
  *   scheduled  follow-up day in the future
  *   stale      never contacted and older than FRESH_DAYS
  *   closed     paid or cancelled
- * "Now" = overdue + today + fresh + no_step, in that order.
+ * Views: "new" = fresh + stale (nobody has answered them), newest first;
+ * "follow" = overdue + today + no_step + scheduled. Closed leads (paid or not
+ * interested) and people who are already students are in neither.
  *
  * Days are Morocco business days (Africa/Casablanca), never the browser's UTC
  * date; a follow-up is stored as 09:00 Morocco time on its day.
@@ -39,13 +41,11 @@ export interface QueueLead {
 }
 
 export type Bucket = 'overdue' | 'today' | 'fresh' | 'no_step' | 'scheduled' | 'stale' | 'closed'
-export type QueueView = 'now' | 'scheduled' | 'stale' | 'closed'
+export type QueueView = 'new' | 'follow'
 
 export const VIEW_BUCKETS: Record<QueueView, Bucket[]> = {
-  now:       ['overdue', 'today', 'fresh', 'no_step'],
-  scheduled: ['scheduled'],
-  stale:     ['stale'],
-  closed:    ['closed'],
+  new:    ['fresh', 'stale'],
+  follow: ['overdue', 'today', 'no_step', 'scheduled'],
 }
 
 const norm = (s: string | null) => (s === 'converted' ? 'paid' : s === 'rejected' ? 'cancelled' : s ?? 'new')
@@ -85,13 +85,28 @@ export function buildQueue<T extends QueueLead>(leads: T[], view: QueueView, tod
 }
 
 export function countViews(leads: QueueLead[], today: string): Record<QueueView, number> & { doneToday: number } {
-  const c = { now: 0, scheduled: 0, stale: 0, closed: 0, doneToday: 0 }
+  const c = { new: 0, follow: 0, doneToday: 0 }
   for (const l of leads) {
     const b = bucketOf(l, today)
     for (const v of Object.keys(VIEW_BUCKETS) as QueueView[]) if (VIEW_BUCKETS[v].includes(b)) c[v]++
     if (l.last_contact_at && dayOf(l.last_contact_at) === today) c.doneToday++
   }
   return c
+}
+
+/* ── Already a student ───────────────────────────────────────────────── */
+
+const phoneKey = (p?: string | null) => (p ?? '').replace(/\D/g, '').slice(-9)
+const firstName = (n?: string | null) => (n ?? '').trim().split(/\s+/)[0].toLowerCase()
+
+/** True for a lead who is already a student: linked to a student file, or the
+ *  same phone and first name (a student added by hand). A shared phone with
+ *  another name is a relative and stays a lead. */
+export function studentMatcher(students: { lead_id?: string | null; phone_number?: string | null; full_name?: string | null }[]) {
+  const ids = new Set(students.map(s => s.lead_id).filter(Boolean))
+  const people = new Set(students.filter(s => phoneKey(s.phone_number).length === 9).map(s => `${phoneKey(s.phone_number)}|${firstName(s.full_name)}`))
+  return (l: { id: string; phone?: string | null; full_name?: string | null }) =>
+    ids.has(l.id) || people.has(`${phoneKey(l.phone)}|${firstName(l.full_name)}`)
 }
 
 /* ── Outcome filter: the chips over the list ─────────────────────────── */

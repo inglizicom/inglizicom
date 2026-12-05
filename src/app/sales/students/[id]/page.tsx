@@ -28,6 +28,7 @@ import { createSplitPayment, dueWhatsAppLink, markReminded, type DueRow } from '
 import { countryFlag } from '@/lib/geo-currency'
 import Avatar from '@/app/sales/_components/Avatar'
 import { StudentSpaceSwitch } from '@/components/crm/SpaceRollout'
+import WeeklyReportActions from '@/components/crm/WeeklyReportActions'
 import {
   MAD, fmtDate, TABS, BAC_TAB, SINP, SField, Figure, AccessCode, MonthlyCard,
   DevicesSection, BooksAccess, CertificatesSection, CoinsSection, type Tab,
@@ -306,6 +307,7 @@ export default function StudentProfilePage() {
             {phone && <a href={`tel:${phone}`} className={`${act} border-zinc-200 text-zinc-700 hover:bg-zinc-50`}><Phone size={14} /> اتصال</a>}
             {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className={`${act} border-green-200 bg-green-50 text-green-700`}><MessageCircle size={14} /> واتساب</a>}
             <button onClick={() => { setTab('payments'); setShowPayForm(true) }} className={`${act} border-yellow-400 bg-yellow-400 text-black`}><Plus size={14} /> دفعة جديدة</button>
+            <WeeklyReportActions studentId={student.id} name={student.full_name} className={act} />
             <button onClick={() => setEditStudent(v => !v)} className={`${act} border-zinc-200 text-zinc-700 hover:bg-zinc-50`}><Edit3 size={14} /> {editStudent ? 'إلغاء' : 'تعديل'}</button>
             <button onClick={doArchive} title={student.is_active ? 'أرشفة الطالب' : 'تفعيل الطالب'} aria-label={student.is_active ? 'أرشفة الطالب' : 'تفعيل الطالب'} className={`${act} border-zinc-200 text-zinc-500 hover:bg-zinc-50`}><Archive size={14} /></button>
             <button onClick={doRemove} title="نقل إلى سلة المحذوفين" aria-label="نقل إلى سلة المحذوفين" className={`${act} border-zinc-200 text-red-600 hover:bg-red-50`}><Trash2 size={14} /></button>

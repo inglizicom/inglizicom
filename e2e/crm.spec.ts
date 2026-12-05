@@ -24,6 +24,7 @@ const FOUNDER_PAGES = [
   '/sales/courses',
   '/sales/submissions',
   '/sales/bac-results',
+  '/sales/challenge-videos',
   '/sales/announcements',
   '/sales/gamification',
   '/sales/verify',
@@ -52,6 +53,7 @@ const FOUNDER_PAGES = [
   '/admin/level1-vocab',
   '/admin/level2-vocab',
   '/admin/covers',
+  '/admin/shortcut-book',
 ]
 
 /** Against the device width — a phone zooming a too-wide page out also widens innerWidth. */
@@ -105,7 +107,7 @@ test.describe('flows', () => {
     expect((patch?.body as any).next_followup_at).toMatch(/T08:00:00\.000Z$|T09:00:00\.000Z$/)
     expect(calls.some(c => c.path.endsWith('/rpc/log_lead_event'))).toBe(true)
     await expect(page.locator('article').filter({ hasText: 'ياسين العلوي' })).toHaveCount(0)
-    await page.getByRole('tab', { name: /مجدولة/ }).click()
+    await page.getByRole('tab', { name: /للمتابعة/ }).click()
     await expect(page.locator('article').filter({ hasText: 'ياسين العلوي' })).toBeVisible()
     expect(patch?.body).toMatchObject({ last_outcome: 'no_answer', contact_attempts: 1 })
   })
@@ -117,7 +119,9 @@ test.describe('flows', () => {
     await expect.poll(() => calls.find(c => c.path.endsWith('/rpc/staff_followup_report'))?.body).toBeTruthy()
     await page.getByRole('button', { name: 'منذ البداية' }).click()
     await expect.poll(() => calls.filter(c => c.path.endsWith('/rpc/staff_followup_report')).at(-1)?.body).toMatchObject({ p_from: null, p_to: null })
-    await expect(page.locator('article')).not.toHaveCount(0)
+    // It opens on the unanswered only: no paid or contacted lead is listed there.
+    await expect(page.locator('article')).toHaveCount(1)
+    await page.getByRole('tab', { name: /للمتابعة/ }).click()
     await page.getByRole('button', { name: /مهتم/ }).first().click()
     await expect(page.locator('article')).toHaveCount(1)
     await expect(page.locator('article')).toContainText('أمين الإدريسي')
@@ -129,6 +133,7 @@ test.describe('flows', () => {
     await page.getByRole('button', { name: 'منذ البداية' }).click()
     const card = (name: string) => page.locator('article').filter({ hasText: name })
     await expect(card('ياسين العلوي')).toContainText('المستوى الثاني')
+    await page.getByRole('tab', { name: /للمتابعة/ }).click()
     await expect(card('سلمى بنعلي')).toContainText('لم يختر عرضًا')
     await card('سلمى بنعلي').getByRole('button', { name: /فتح/ }).click()
     await expect(page.getByText('اسأله أولًا: أي عرض يهمّه؟')).toBeVisible()
@@ -260,6 +265,27 @@ test.describe('flows', () => {
     expect(marked.filter(n => n < 5)).toEqual([])
     const pdf = (await page.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1')
     expect((pdf.match(/\/Type\s*\/Page[^s]/g) ?? []).length).toBe(await sheets.count())
+  })
+
+  test('English Shortcut mini books: five booklets of sixteen pages, every page fits, one PDF page per sheet', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'one PDF run is enough')
+    test.setTimeout(180_000)
+    await mockSupabase(page, { role: 'founder' })
+    await page.goto('/admin/shortcut-book')
+    const sheets = page.locator('.print-sheet')
+    await expect(sheets).toHaveCount(16)
+    await page.getByRole('combobox').selectOption('0')
+    await expect(sheets).toHaveCount(5 * 16)
+    await page.evaluate(() => document.fonts.ready)
+    await page.waitForTimeout(1000)
+    const tooLong = await page.evaluate(() => [...document.querySelectorAll('.print-sheet')].flatMap((sheet, i) => {
+      const body = sheet.querySelector('.sb-body') ?? sheet.firstElementChild!
+      const inner = (body.classList.contains('sb-body') ? body.firstElementChild! : body) as HTMLElement
+      return inner.scrollHeight > body.clientHeight + 1 ? [i + 1] : []
+    }))
+    expect(tooLong).toEqual([])
+    const pdf = (await page.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1')
+    expect((pdf.match(/\/Type\s*\/Page[^s]/g) ?? []).length).toBe(5 * 16)
   })
 
   test('everyday textbook: every page fits, units are complete, one PDF page per sheet', async ({ page }, info) => {

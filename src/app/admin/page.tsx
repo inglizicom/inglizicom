@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import type { LucideIcon } from 'lucide-react'
 import {
-  BarChart3, Activity, Video, FileText, BookOpen, Presentation, Gauge,
+  BarChart3, Activity, Video, FileText, BookOpen, Presentation,
   Database, Lock, Settings, ArrowUpLeft, KanbanSquare, Shield,
 } from 'lucide-react'
 import { useStaff } from '@/lib/staff-context'
@@ -43,7 +43,6 @@ export default function AdminCommandCenterPage() {
       </header>
 
       <Section title="المؤشرات" subtitle="رؤية شاملة للأعمال.">
-        <Tile icon={Gauge}      href="/admin/command"   title="مركز القيادة"   description="الإيرادات والطلاب والتنبيهات مباشرة" />
         <Tile icon={BarChart3}  href="/admin/analytics" title="التحليلات"      description="الإيرادات، المصادر، التحويل" />
         <Tile icon={Activity}   href="/admin/activity"  title="سجل النشاط"     description="كل إجراء للفريق مع القيمة قبل وبعد" />
       </Section>

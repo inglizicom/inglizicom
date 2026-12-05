@@ -670,3 +670,36 @@ test.describe('MOSSAFIR interactive · signed in', () => {
     expect(errors).toEqual([])
   })
 })
+
+/* English Shortcut (/challenge): the 30-day speaking challenge on LA KAART.
+   Day 1 is free; the rest need the book; days open one after another. */
+test.describe('English Shortcut challenge', () => {
+  test('a guest gets day 1 only', async ({ page }) => {
+    const errors = collectErrors(page)
+    await mockSupabase(page)
+    await page.goto('/challenge')
+    await expect(page.getByRole('link', { name: 'Start day 1' })).toBeVisible()
+    await page.getByRole('link', { name: 'Start day 1' }).click()
+    await expect(page.getByRole('button', { name: 'Start day 1' })).toBeVisible()
+    await page.goto('/challenge/5')
+    await expect(page).toHaveURL(/\/challenge\?locked=5/)
+    await expect(page.getByRole('link', { name: 'Sign in to LA KAART' })).toBeVisible()
+    expect(errors).toEqual([])
+  })
+
+  test('a student with the book: every day opens, and in order', async ({ page, baseURL }) => {
+    test.slow()
+    await page.context().addCookies([{ name: 'viiza_session', value: 'e2e', url: baseURL! }])
+    const errors = collectErrors(page)
+    await mockSupabase(page)
+    await page.goto('/challenge/3')
+    await expect(page.getByRole('link', { name: 'Go to day 2' })).toBeVisible()
+    await page.goto('/challenge?open=1')
+    for (let day = 1; day <= 30; day++) {
+      await page.goto(`/challenge/${day}`)
+      await expect(page.getByRole('button', { name: `Start day ${day}` })).toBeVisible()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+    }
+    expect(errors).toEqual([])
+  })
+})

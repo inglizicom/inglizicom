@@ -13,6 +13,8 @@ import { DURATION_S as BOOKS_S } from "./books/timing";
 import { BooksReal } from "./real/BooksReal";
 import { DURATION_S as REAL_S } from "./real/timing";
 import { Illustrated } from "./illus/Illustrated";
+import { Challenge } from "./challenge/Challenge";
+import { FPS as CH_FPS, duration as challengeFrames } from "./challenge/timeline";
 import { DURATION_S as ILLUS_S } from "./illus/timing";
 
 export const Root: React.FC = () => (
@@ -26,6 +28,7 @@ export const Root: React.FC = () => (
     <Still id="StyleLight" component={StyleFrame} width={1080} height={1920} defaultProps={{ variant: "light" as const }} />
     <Still id="StyleDark" component={StyleFrame} width={1080} height={1920} defaultProps={{ variant: "dark" as const }} />
     <Still id="StyleBrand" component={StyleFrame} width={1080} height={1920} defaultProps={{ variant: "brand" as const }} />
+    <Composition id="Challenge" component={Challenge} durationInFrames={challengeFrames()} fps={CH_FPS} width={1920} height={1080} defaultProps={{ look: "navy" as const }} />
     <Composition id="BooksIllustrated" component={Illustrated} durationInFrames={Math.round(ILLUS_S * FPS)} fps={FPS} width={1080} height={1920} />
   </>
 );

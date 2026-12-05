@@ -37,6 +37,7 @@ const ADMIN_ROUTES: Record<string, string> = {
   '/teachers':    '/sales/teachers',   // founders and assistants (058)
   '/notifications': '/sales/notifications',   // 062
   '/channels':      '/sales/channels',        // 063
+  '/challenge-videos': '/sales/challenge-videos',   // 073
   '/books':       '/admin/books',
   '/games':       '/admin/games',
   '/vocab-book':  '/admin/vocab-book',
@@ -50,6 +51,7 @@ const ADMIN_ROUTES: Record<string, string> = {
   '/level1-vocab': '/admin/level1-vocab',
   '/level2-vocab': '/admin/level2-vocab',
   '/covers': '/admin/covers',
+  '/shortcut-book': '/admin/shortcut-book',
   '/team':        '/admin/team',
   '/analytics':   '/admin/analytics',
   '/activity':    '/admin/activity',
@@ -144,7 +146,8 @@ export function middleware(request: NextRequest) {
     host === 'admin.inglizi.com' ||
     host.startsWith('admin.localhost') ||
     request.nextUrl.searchParams.get('_admin') === '1' ||
-    request.nextUrl.searchParams.get('demo') === '1'
+    // The CRM's demo. The teacher space has its own ?demo=1 and must not be taken for it.
+    (request.nextUrl.searchParams.get('demo') === '1' && !pathname.startsWith('/teacher'))
 
   if (!isAdmin) return NextResponse.next()
 

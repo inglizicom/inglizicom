@@ -2359,3 +2359,70 @@ describe('new student space rollout (071)', () => {
   })
 })
 
+// ════════════════════════════════════════════════════════════
+describe('duplicate lead guard (072)', () => {
+  let ctx
+  before(async () => { ctx = await setup() })
+
+  const send = (name, phone, who = 'anon') => as(ctx.db, who, () => ctx.db.query(
+    `insert into public.subscription_leads (plan_id, full_name, phone, status, source) values ('basic', $1, $2, 'new', 'website')`, [name, phone]))
+  const count = async tail => (await one(ctx.db,
+    `select count(*)::int n from subscription_leads where regexp_replace(phone, '\D', '', 'g') like '%' || $1`, [tail])).n
+
+  it('a second press adds nothing and leaves one dated note', async () => {
+    await send('Sara Alaoui', '0611000001')
+    await send('sara', '+212 611-000001')
+    await send('Sara A', '0611000001')
+    assert.equal(await count('611000001'), 1)
+    const lead = await one(ctx.db, `select notes from subscription_leads where full_name = 'Sara Alaoui'`)
+    assert.equal(lead.notes.split('أعاد التسجيل').length - 1, 1)
+  })
+
+  it('a relative on the same phone, a closed lead and staff entries still get their own row', async () => {
+    await send('Amine', '0611000002')
+    await send('Imane', '0611000002')
+    assert.equal(await count('611000002'), 2)
+    await q(ctx.db, `update subscription_leads set is_archived = true where full_name = 'Amine'`)
+    await send('Amine', '0611000002')
+    assert.equal(await count('611000002'), 3)
+    await send('Amine', '0611000002', ctx.founder)
+    assert.equal(await count('611000002'), 4)
+  })
+
+  it('rows without a phone are never merged', async () => {
+    await send('No Phone', null)
+    await send('No Phone', null)
+    assert.equal((await one(ctx.db, `select count(*)::int n from subscription_leads where full_name = 'No Phone'`)).n, 2)
+  })
+})
+
+// ════════════════════════════════════════════════════════════
+describe('challenge videos (073)', () => {
+  let ctx
+  before(async () => {
+    ctx = await setup()
+    await q(ctx.db, `insert into challenge_videos (full_name, day, mode, path, uploaded_at) values ('Hind', 1, 'face', 'd1/a.mp4', now())`)
+  })
+
+  it('the bucket is private and the table is closed to the public', async () => {
+    assert.equal((await one(ctx.db, `select public from storage.buckets where id = 'challenge-videos'`)).public, false)
+    await rejects(as(ctx.db, 'anon', () => q(ctx.db, `select * from challenge_videos`)), /permission denied/)
+    await rejects(as(ctx.db, 'anon', () => q(ctx.db, `insert into challenge_videos (full_name, day, mode, path) values ('X Y', 1, 'face', 'x')`)), /permission denied/)
+  })
+
+  it('staff see and review, teachers see nothing, only a founder deletes', async () => {
+    const read = who => as(ctx.db, who, () => q(ctx.db, `select id from challenge_videos`))
+    assert.equal((await read(ctx.assistant)).length, 1)
+    assert.equal((await read(ctx.teacherA)).length, 0)
+    await as(ctx.db, ctx.assistant, () => q(ctx.db, `update challenge_videos set reviewed_at = now()`))
+    await as(ctx.db, ctx.assistant, () => q(ctx.db, `delete from challenge_videos`))
+    assert.equal((await read(ctx.founder)).length, 1)
+    await as(ctx.db, ctx.founder, () => q(ctx.db, `delete from challenge_videos`))
+    assert.equal((await read(ctx.founder)).length, 0)
+  })
+
+  it('refuses a day outside the challenge', async () => {
+    await rejects(q(ctx.db, `insert into challenge_videos (full_name, day, mode, path) values ('Hind', 31, 'face', 'z')`), /check/)
+  })
+})
+

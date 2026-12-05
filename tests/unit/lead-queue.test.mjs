@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  bucketOf, buildQueue, countViews, outcomePatch, leadWant, waMessage, matchesOutcome, countOutcomes,
+  bucketOf, buildQueue, countViews, outcomePatch, leadWant, waMessage, matchesOutcome, countOutcomes, studentMatcher,
 } from '../../src/lib/lead-queue.ts'
 
 /*
@@ -33,17 +33,19 @@ describe('lead queue buckets', () => {
     assert.equal(bucketOf(lead({ next_followup_at: '2026-06-14T23:30:00Z' }), TODAY), 'today')
   })
 
-  it('orders "now": overdue, today, fresh (newest first), no next step', () => {
-    const q = buildQueue([
+  it('"new" is the unanswered, newest first; "follow" is the answered, most urgent first', () => {
+    const all = [
       lead({ id: 'nostep', status: 'contacted', last_contact_at: '2026-06-12T10:00:00Z' }),
       lead({ id: 'fresh-old', created_at: '2026-06-10T10:00:00Z' }),
       lead({ id: 'fresh-new', created_at: '2026-06-15T09:00:00Z' }),
+      lead({ id: 'old', created_at: '2026-04-01T09:00:00Z' }),
       lead({ id: 'today', next_followup_at: '2026-06-15T08:00:00Z' }),
       lead({ id: 'overdue', next_followup_at: '2026-06-12T08:00:00Z' }),
       lead({ id: 'later', next_followup_at: '2026-06-20T08:00:00Z' }),
       lead({ id: 'paid', status: 'paid' }),
-    ], 'now', TODAY)
-    assert.deepEqual(q.map(l => l.id), ['overdue', 'today', 'fresh-new', 'fresh-old', 'nostep'])
+    ]
+    assert.deepEqual(buildQueue(all, 'new', TODAY).map(l => l.id), ['fresh-new', 'fresh-old', 'old'])
+    assert.deepEqual(buildQueue(all, 'follow', TODAY).map(l => l.id), ['overdue', 'today', 'nostep', 'later'])
   })
 
   it('counts the views and what was done today', () => {
@@ -51,7 +53,22 @@ describe('lead queue buckets', () => {
       lead(), lead({ status: 'paid' }),
       lead({ status: 'contacted', last_contact_at: '2026-06-15T09:00:00Z', next_followup_at: '2026-06-16T08:00:00Z' }),
     ], TODAY)
-    assert.deepEqual(c, { now: 1, scheduled: 1, stale: 0, closed: 1, doneToday: 1 })
+    assert.deepEqual(c, { new: 1, follow: 1, doneToday: 1 })
+  })
+})
+
+describe('already a student', () => {
+  const is = studentMatcher([
+    { lead_id: 'linked', phone_number: null, full_name: 'A' },
+    { lead_id: null, phone_number: '+212 612-345678', full_name: 'Rania Elatouni' },
+  ])
+  it('matches the linked lead, or the same phone and first name', () => {
+    assert.ok(is({ id: 'linked' }))
+    assert.ok(is({ id: 'x', phone: '0612345678', full_name: 'rania' }))
+  })
+  it('keeps a relative on the same phone, and a lead with no phone', () => {
+    assert.ok(!is({ id: 'x', phone: '0612345678', full_name: 'Hakima' }))
+    assert.ok(!is({ id: 'x', phone: null, full_name: 'Rania' }))
   })
 })
 

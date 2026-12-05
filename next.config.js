@@ -7,6 +7,15 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  // The weekly report prints its PDF with headless Chrome: leave both packages
+  // out of the bundle, and ship Chromium's binary files with those two routes.
+  experimental: {
+    serverComponentsExternalPackages: ['@sparticuz/chromium', 'puppeteer-core'],
+    outputFileTracingIncludes: {
+      '/api/reports/weekly': ['./node_modules/@sparticuz/chromium/bin/**'],
+      '/api/reports/weekly/[studentId]': ['./node_modules/@sparticuz/chromium/bin/**'],
+    },
+  },
   images: {
     remotePatterns: [
       {
@@ -37,7 +46,11 @@ const nextConfig = {
       { source: `/${k}/:path*`, destination: `/:path*?${tag(src)}`, permanent: false },
     ])
     // The books are presented and previewed on the home page (BooksShowcase); old /books links land there.
-    const toBooks = { source: '/books', destination: '/#books', permanent: false }
+    // Not on the admin domain: /books there is the CRM's Books page (redirects run before middleware).
+    const toBooks = {
+      source: '/books', destination: '/#books', permanent: false,
+      missing: [{ type: 'host', value: 'admin\\..+' }, { type: 'query', key: '_admin' }],
+    }
     return [...toMofradati, ...toLevelTest, ...shortLinks, toBooks, { source: '/live', destination: '/courses', permanent: true }]
   },
   async headers() {

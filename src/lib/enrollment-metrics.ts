@@ -196,8 +196,8 @@ export interface AnalyticsFilters {
 }
 
 /** The analytics page's tabs. One range + filter state drives all of them. */
-export type AnalyticsView = 'overview' | 'enrollments' | 'revenue' | 'teachers'
-export const ANALYTICS_VIEWS: AnalyticsView[] = ['overview', 'enrollments', 'revenue', 'teachers']
+export type AnalyticsView = 'overview' | 'enrollments' | 'revenue' | 'teachers' | 'team'
+export const ANALYTICS_VIEWS: AnalyticsView[] = ['overview', 'enrollments', 'revenue', 'teachers', 'team']
 
 export interface AnalyticsQuery { range: DateRange; filters: AnalyticsFilters; view?: AnalyticsView }
 

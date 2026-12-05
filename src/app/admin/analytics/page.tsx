@@ -7,7 +7,7 @@ import {
   CalendarCheck, Download, Info, Loader2, RotateCcw, Users, Wallet, X,
 } from 'lucide-react'
 import { ChartCard, Funnel } from '@/app/sales/_components/Charts'
-import DuesBoard from '@/components/DuesBoard'
+import { fetchOwnerTeam, type TeamMember } from '@/lib/owner'
 import RangeControls from '@/components/analytics/RangeControls'
 import { DataTable, EnrollmentTrend, RevenueTrend } from '@/components/analytics/TrendCharts'
 import {
@@ -186,7 +186,7 @@ function Analytics() {
       <div className="flex gap-1 overflow-x-auto border-b border-zinc-200" role="tablist" aria-label="أقسام الإحصائيات">
         {([
           ['overview', 'نظرة عامة'], ['enrollments', 'التسجيلات'],
-          ['revenue', 'الإيرادات'], ['teachers', 'الأساتذة'],
+          ['revenue', 'الإيرادات'], ['teachers', 'الأساتذة'], ['team', 'الفريق'],
         ] as const).map(([id, label]) => (
           <button key={id} role="tab" aria-selected={view === id} onClick={() => setView(id)}
             className={`shrink-0 px-4 py-2.5 text-[13px] font-bold border-b-2 transition-colors ${view === id ? 'border-yellow-400 text-zinc-900' : 'border-transparent text-zinc-500 hover:text-zinc-800'}`}>
@@ -372,16 +372,13 @@ function Analytics() {
               <Breakdown rows={rev.by_staff ?? []} />
             </ChartCard>
           </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center"><Wallet size={14} /></span>
-              <h2 className="text-[14px] font-black text-zinc-800">المستحقات</h2>
-              <span className="text-[11px] text-zinc-400 font-semibold">الوضع الحالي — لا يتأثر بالفترة</span>
-            </div>
-            <DuesBoard onChanged={load} />
-          </div>
+          <Link href="/sales/workspace?tab=payments" className="inline-block text-[12.5px] font-bold text-blue-600">
+            المستحقات ومن عليه الدفع في صفحة المدفوعات ←
+          </Link>
             </>
           )}
+
+          {view === 'team' && <TeamResults />}
 
           {view === 'overview' && rev.funnel && (
             <ChartCard title="تحويل العملاء المحتملين في الفترة — عملاء الفترة حسب تاريخ إنشائهم">
@@ -396,6 +393,21 @@ function Analytics() {
         </div>
       ) : null}
     </div>
+  )
+}
+
+/** What each assistant did, all time (owner_team). Not date-ranged. */
+function TeamResults() {
+  const [team, setTeam] = useState<TeamMember[] | null>(null)
+  useEffect(() => { fetchOwnerTeam().then(setTeam) }, [])
+  if (!team) return <div className="py-16 flex justify-center text-zinc-300"><Loader2 size={24} className="animate-spin" /></div>
+  return (
+    <ChartCard title="نتائج الفريق — كل الأوقات (لا تتأثر بالفترة)">
+      {team.length === 0 ? <Empty /> : (
+        <DataTable head={['المسؤول', 'عملاء', 'مؤكَّد', 'مدفوع', 'طلاب أضافهم', 'متابعات متأخرة', 'الإيراد (د.م)']}
+          rows={team.map(m => [m.name, m.leads_handled, m.confirmed, m.paid_students, m.students_added, m.followups_overdue, MAD(m.revenue)])} />
+      )}
+    </ChartCard>
   )
 }
 

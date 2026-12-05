@@ -1,0 +1,120 @@
+{
+  "day": 1,
+  "title": "Hello! My name is …",
+  "talk": "At a café",
+  "lines": [
+    {
+      "who": "Samir",
+      "text": "Hi! Good morning.",
+      "audio": {
+        "src": "challenge/day1/line-0.mp3",
+        "seconds": 2.568
+      }
+    },
+    {
+      "who": "Hind",
+      "text": "Good morning! How are you?",
+      "audio": {
+        "src": "challenge/day1/line-1.mp3",
+        "seconds": 2.4
+      }
+    },
+    {
+      "who": "Samir",
+      "text": "I'm fine, thanks. And you?",
+      "audio": {
+        "src": "challenge/day1/line-2.mp3",
+        "seconds": 2.856
+      }
+    },
+    {
+      "who": "Hind",
+      "text": "I'm great. I'm Hind. What's your name?",
+      "audio": {
+        "src": "challenge/day1/line-3.mp3",
+        "seconds": 3.408
+      }
+    },
+    {
+      "who": "Samir",
+      "text": "My name is Samir. Nice to meet you.",
+      "audio": {
+        "src": "challenge/day1/line-4.mp3",
+        "seconds": 3.648
+      }
+    },
+    {
+      "who": "Hind",
+      "text": "Nice to meet you too.",
+      "audio": {
+        "src": "challenge/day1/line-5.mp3",
+        "seconds": 2.448
+      }
+    },
+    {
+      "who": "Samir",
+      "text": "See you later, Hind!",
+      "audio": {
+        "src": "challenge/day1/line-6.mp3",
+        "seconds": 2.52
+      }
+    },
+    {
+      "who": "Hind",
+      "text": "Bye, Samir!",
+      "audio": {
+        "src": "challenge/day1/line-7.mp3",
+        "seconds": 1.8
+      }
+    }
+  ],
+  "questions": [
+    {
+      "q": "What is the woman’s name?",
+      "ar": "ما اسم المرأة؟",
+      "choices": [
+        "Salma",
+        "Hind",
+        "Sara"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How is Samir?",
+      "ar": "كيف حال سمير؟",
+      "choices": [
+        "He is fine.",
+        "He is tired.",
+        "He is sad."
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What does Samir say at the end?",
+      "ar": "ماذا يقول سمير في الأخير؟",
+      "choices": [
+        "Good night",
+        "Welcome",
+        "See you later"
+      ],
+      "answer": 2
+    }
+  ],
+  "prompts": [
+    {
+      "q": "Hi! How are you?",
+      "ar": "كيف حالك؟",
+      "model": "I’m fine, thanks. And you?"
+    },
+    {
+      "q": "What’s your name?",
+      "ar": "ما اسمك؟",
+      "model": "My name is …"
+    },
+    {
+      "q": "How do you spell your name?",
+      "ar": "كيف تتهجّى اسمك؟",
+      "model": "For example: W-A-L-I-D"
+    }
+  ]
+}

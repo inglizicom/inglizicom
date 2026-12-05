@@ -24,8 +24,10 @@ import Avatar from '@/app/sales/_components/Avatar'
 import { LeadOfferChip } from '@/components/crm/LeadOfferBadge'
 
 /**
- * The leads page as a follow-up queue. Staff open it and work top to bottom:
- * the list is already ordered (overdue → due today → new → no next step), each
+ * The leads page. It opens on the people nobody has answered yet, newest first
+ * and grouped by the day they came, narrowed by the date filter; answered ones
+ * wait in "follow-up" (overdue → due today → no next step → scheduled). Paid
+ * people and students are not listed. Each
  * card has the pre-written WhatsApp message and the call button, and after
  * contacting someone one tap records what happened — status, contact time,
  * next follow-up day and an optional note — and the card leaves the queue.
@@ -37,16 +39,13 @@ import { LeadOfferChip } from '@/components/crm/LeadOfferBadge'
 export type LeadsView = QueueView | 'all'
 
 const VIEWS: { id: LeadsView; label: string; Icon: LucideIcon }[] = [
-  { id: 'now',       label: 'للتواصل الآن',     Icon: Zap },
-  { id: 'scheduled', label: 'مجدولة',            Icon: CalendarClock },
-  { id: 'stale',     label: 'قديمة بلا تواصل',  Icon: Archive },
-  { id: 'closed',    label: 'مغلقة',             Icon: CheckCircle2 },
-  { id: 'all',       label: 'كل العملاء',        Icon: List },
+  { id: 'new',    label: 'لم يُرد عليهم', Icon: Zap },
+  { id: 'follow', label: 'للمتابعة',      Icon: CalendarClock },
+  { id: 'all',    label: 'كل العملاء',    Icon: List },
 ]
 
 const CHIPS: { id: OutcomeFilter; label: string; Icon: LucideIcon; cls: string }[] = [
   { id: 'all',         label: 'الكل',            Icon: Filter,      cls: 'border-zinc-200 text-zinc-700' },
-  { id: 'uncontacted', label: 'لم يُتصل بهم',     Icon: Sparkles,    cls: 'border-blue-200 text-blue-700' },
   { id: 'no_answer',   label: 'اتصلنا ولم يرد',   Icon: PhoneMissed, cls: 'border-zinc-300 text-zinc-700' },
   { id: 'interested',  label: 'مهتم',            Icon: ThumbsUp,    cls: 'border-violet-200 text-violet-700' },
   { id: 'will_pay',    label: 'وافق وسيدفع',      Icon: Check,       cls: 'border-emerald-200 text-emerald-700' },
@@ -83,9 +82,8 @@ const OUTCOME_TILES: { key: keyof FollowupReport['outcomes']; label: string; Ico
 /** What the follow-up work gave over a period: leads in, leads reached,
  *  attempts, and each reached lead's latest outcome (staff_followup_report, 065). */
 function FollowupStats({ period, onPeriod }: { period: Period; onPeriod: (p: Period) => void }) {
-  const [open, setOpen] = useState(true)
-  // On a phone the panel would push the queue below the fold: start folded.
-  useEffect(() => { if (window.innerWidth < 768) setOpen(false) }, [])
+  // Folded until asked for: the people waiting for an answer come first.
+  const [open, setOpen] = useState(false)
   const [r, setR] = useState<FollowupReport | null>(null)
   const [err, setErr] = useState<string | null>(null)
 
@@ -239,16 +237,23 @@ export default function LeadQueue({
   }, [leads, q, mine, staffId])
 
   const counts = useMemo(() => countViews(scoped, today), [scoped, today])
-  const viewList = useMemo(() => (view === 'all' ? [] : buildQueue(scoped, view, today)), [scoped, view, today])
+  /* The date filter narrows the unanswered list by arrival day; follow-ups
+     are never hidden by it, so nothing promised is forgotten. */
+  const viewList = useMemo(() => {
+    if (view === 'all') return []
+    const queue = buildQueue(scoped, view, today)
+    if (view !== 'new') return queue
+    return queue.filter(l => (!period.from || dayOf(l.created_at) >= period.from) && (!period.to || dayOf(l.created_at) <= period.to))
+  }, [scoped, view, today, period.from, period.to])
   const chipCounts = useMemo(() => countOutcomes(viewList, today), [viewList, today])
   const list = useMemo(() => viewList.filter(l => matchesOutcome(l, chip, today)), [viewList, chip, today])
 
-  /* Scheduled leads read best grouped by their follow-up day. */
+  /* Unanswered leads are grouped by the day they came, latest first. */
   const groups = useMemo(() => {
-    if (view !== 'scheduled') return null
+    if (view !== 'new') return null
     const m = new Map<string, SubscriptionLead[]>()
     for (const l of list) {
-      const d = dayOf(l.next_followup_at!)
+      const d = dayOf(l.created_at)
       m.set(d, [...(m.get(d) ?? []), l])
     }
     return [...m.entries()]
@@ -273,8 +278,8 @@ export default function LeadQueue({
               <CheckCircle2 size={16} className="text-emerald-600" /> تواصلت اليوم مع {counts.doneToday}
             </span>
             <span className="text-zinc-300">·</span>
-            <span className={`font-bold ${counts.now ? 'text-red-600' : 'text-emerald-700'}`}>
-              {counts.now ? `${counts.now} ينتظرون` : 'لا أحد ينتظر 🎉'}
+            <span className={`font-bold ${counts.new ? 'text-red-600' : 'text-emerald-700'}`}>
+              {counts.new ? `${counts.new} ينتظرون الرد` : 'لا أحد ينتظر 🎉'}
             </span>
           </div>
           <button type="button" onClick={() => setMine(v => !v)}
@@ -290,7 +295,7 @@ export default function LeadQueue({
               <button key={v.id} role="tab" aria-selected={on} onClick={() => { onView(v.id); setChip('all') }}
                 className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-2.5 text-[13px] font-bold border-b-2 whitespace-nowrap ${on ? 'border-yellow-400 text-zinc-900' : 'border-transparent text-zinc-400 hover:text-zinc-700'}`}>
                 <v.Icon size={15} /> {v.label}
-                {n !== null && <span className={`text-[11px] px-1.5 py-0.5 rounded-full ${on && v.id === 'now' && n ? 'bg-red-600 text-white' : 'bg-zinc-100 text-zinc-500'}`}>{n}</span>}
+                {n !== null && <span className={`text-[11px] px-1.5 py-0.5 rounded-full ${on && v.id === 'new' && n ? 'bg-red-600 text-white' : 'bg-zinc-100 text-zinc-500'}`}>{n}</span>}
               </button>
             )
           })}
@@ -306,8 +311,8 @@ export default function LeadQueue({
                 className="w-full pr-9 pl-3 py-2.5 text-[14px] bg-white border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400" />
             </div>
 
-            {/* Outcome chips — narrow the list to one kind of lead */}
-            <div className="flex gap-1.5 overflow-x-auto -mx-4 px-4 pb-0.5" role="group" aria-label="تصفية حسب النتيجة">
+            {/* Outcome chips — narrow the follow-ups to one kind of lead */}
+            {view === 'follow' && <div className="flex gap-1.5 overflow-x-auto -mx-4 px-4 pb-0.5" role="group" aria-label="تصفية حسب النتيجة">
               {CHIPS.map(c => {
                 const n = chipCounts[c.id]
                 const on = chip === c.id
@@ -320,18 +325,12 @@ export default function LeadQueue({
                   </button>
                 )
               })}
-            </div>
-
-            {view === 'stale' && list.length > 0 && (
-              <p className="text-[12.5px] text-zinc-500 bg-white border border-zinc-200 rounded-xl px-4 py-3 leading-relaxed">
-                طلبوا معلومات منذ أكثر من أسبوعين ولم يتواصل معهم أحد. أرسل لكل واحد رسالة أخيرة ثم سجّل النتيجة — أو «غير مهتم» لإغلاقه.
-              </p>
-            )}
+            </div>}
 
             {list.length === 0 && (
               <div className="text-center py-16 text-[14px] text-zinc-400">
                 {chip !== 'all' ? 'لا يوجد عملاء بهذه النتيجة هنا.'
-                  : view === 'now' ? '🎉 لا أحد ينتظر — كل العملاء لديهم خطوة تالية.' : 'لا يوجد عملاء هنا.'}
+                  : view === 'new' ? '🎉 لا أحد ينتظر الرد في هذه الفترة.' : 'لا متابعات حاليًا.'}
               </div>
             )}
 
@@ -340,7 +339,7 @@ export default function LeadQueue({
                   <section key={d} className="space-y-3">
                     <h3 className="flex items-center gap-2 pt-2 text-[13px] font-extrabold text-zinc-700">
                       <CalendarDays size={15} className="text-zinc-400" />
-                      {d === addDays(today, 1) ? 'غدًا' : formatDay(d)}
+                      {d === today ? 'اليوم' : d === addDays(today, -1) ? 'أمس' : formatDay(d)}
                       <span className="text-[11px] font-bold text-zinc-400">{ls.length}</span>
                     </h3>
                     {ls.map(card)}
