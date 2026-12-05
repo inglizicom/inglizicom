@@ -57,8 +57,8 @@ function OptionCard({ option, source }: { option: Option; source: string }) {
   const body = (
     <div className="relative flex flex-col h-full p-6 sm:p-7">
       {dark && (
-        <span className="absolute -top-0 left-6 inline-flex items-center gap-1 rounded-b-xl bg-gradient-to-b from-amber-200 to-amber-400 px-3 py-1.5 text-[12px] font-extrabold text-[#0B1B4D] shadow-[0_8px_18px_-6px_rgba(245,158,11,0.8)]">
-          <Star size={12} className="fill-[#0B1B4D]" /> ننصح به
+        <span className="absolute -top-0 left-6 inline-flex items-center gap-1 rounded-b-xl bg-gradient-to-b from-amber-200 to-amber-400 px-3 py-1.5 text-[12px] font-extrabold text-[#0E1240] shadow-[0_8px_18px_-6px_rgba(245,158,11,0.8)]">
+          <Star size={12} className="fill-[#0E1240]" /> ننصح به
         </span>
       )}
 
@@ -71,8 +71,8 @@ function OptionCard({ option, source }: { option: Option; source: string }) {
             <button key={p.id} type="button" role="radio" aria-checked={i === idx} onClick={() => setIdx(i)}
               className={`rounded-xl px-2 py-2.5 text-[13.5px] font-extrabold transition-all ${
                 i === idx
-                  ? dark ? 'bg-amber-300 text-[#0B1B4D] shadow-[0_8px_16px_-8px_rgba(245,158,11,0.9)]'
-                         : 'bg-gradient-to-b from-brand-600 to-brand-800 text-white shadow-[0_8px_16px_-8px_rgba(30,64,175,0.8)]'
+                  ? dark ? 'bg-amber-300 text-[#0E1240] shadow-[0_8px_16px_-8px_rgba(245,158,11,0.9)]'
+                         : 'bg-gradient-to-b from-brand-600 to-brand-800 text-white shadow-[0_8px_16px_-8px_rgba(14,18,64,0.8)]'
                   : dark ? 'text-blue-50 hover:bg-white/10' : 'text-slate-700 hover:bg-white'}`}>
               <span dir="ltr">{p.levelFrom} → {p.levelTo}</span>
             </button>
@@ -102,7 +102,7 @@ function OptionCard({ option, source }: { option: Option; source: string }) {
       <ul className="space-y-2.5">
         {points.map(p => (
           <li key={p} className={`flex items-start gap-2.5 text-[14.5px] font-semibold ${dark ? 'text-blue-50' : 'text-slate-800'}`}>
-            <span className={`mt-0.5 w-5 h-5 shrink-0 rounded-full flex items-center justify-center ${dark ? 'bg-amber-300 text-[#0B1B4D]' : 'bg-brand-100 text-brand-800'}`}>
+            <span className={`mt-0.5 w-5 h-5 shrink-0 rounded-full flex items-center justify-center ${dark ? 'bg-amber-300 text-[#0E1240]' : 'bg-brand-100 text-brand-800'}`}>
               <Check size={12} strokeWidth={3.2} />
             </span>
             {p}
@@ -124,7 +124,7 @@ function OptionCard({ option, source }: { option: Option; source: string }) {
   )
 
   return dark ? (
-    <article className="ig-reveal relative rounded-[28px] overflow-hidden ring-2 ring-amber-300/70 shadow-[0_34px_70px_-26px_rgba(11,27,77,0.85)] transition-transform duration-300 hover:-translate-y-1 lg:scale-[1.03]">
+    <article className="ig-reveal relative rounded-[28px] overflow-hidden ring-2 ring-amber-300/70 shadow-[0_34px_70px_-26px_rgba(14,18,64,0.85)] transition-transform duration-300 hover:-translate-y-1 lg:scale-[1.03]">
       <NavyGround className="h-full">{body}</NavyGround>
     </article>
   ) : (

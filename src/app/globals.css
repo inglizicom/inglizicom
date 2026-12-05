@@ -651,3 +651,12 @@ p {
 .hp-marquee { animation: hp-marquee 40s linear infinite; }
 .hp-marquee:hover, .hp-marquee:active { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .hp-marquee { animation: none; width: 100%; overflow-x: auto; } }
+
+/* Public site theme (colours: tailwind.config.js): the books' sharp corners and
+   Kufi headings on every marketing page. Circles stay round; pills do not. */
+.site-theme [class*="rounded"]:not([class*="rounded-full"]) { border-radius: 2px !important; }
+.site-theme [class*="rounded-full"][class*="px-"] { border-radius: 2px !important; }
+.site-theme :is(h1, h2, h3):not(.book-en) { font-family: 'Noto Kufi Arabic', 'Tajawal', sans-serif; letter-spacing: 0; }
+.site-theme :is(.bg-yellow-300, .bg-yellow-400, .bg-yellow-500, .bg-amber-300, .bg-amber-400, .bg-amber-500, .bg-orange-400, .bg-orange-500).text-white { color: #0E1240; }
+/* A heading on a navy band takes the band's white, not the page's ink. */
+:is(h1, h2, h3, h4, h5, h6):where(.site-theme *) { color: inherit; }

@@ -246,11 +246,11 @@ export function PageViewer({ level, start, order, onClose }: { level: BookLevel;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const arrow = 'absolute top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-[#0B1B4D] shadow-lg transition hover:bg-white disabled:opacity-0'
+  const arrow = 'absolute top-1/2 -translate-y-1/2 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-[#0E1240] shadow-lg transition hover:bg-white disabled:opacity-0'
   // On <body>, so no moving section around it can hold the overlay inside its own box.
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={`${level.name} — ${level.books[0].en}`} dir="rtl"
-      className="fixed inset-0 z-[100] flex flex-col bg-[#0B1B4D]/95 backdrop-blur-sm text-white">
+      className="fixed inset-0 z-[100] flex flex-col bg-[#0E1240]/95 backdrop-blur-sm text-white">
       <div className="flex items-center gap-3 px-4 py-3">
         <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: level.colour }} />
         <p className="min-w-0 flex-1 truncate text-[14px] sm:text-[15px] font-bold">

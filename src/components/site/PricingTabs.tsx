@@ -56,7 +56,7 @@ export default function PricingTabs() {
         {DOORS.map(x => (
           <button key={x.id} role="tab" aria-selected={door === x.id} onClick={() => setDoor(x.id)}
             className={`flex items-center justify-center gap-1.5 rounded-xl px-1.5 py-2.5 text-[13.5px] sm:text-[14.5px] font-extrabold whitespace-nowrap transition-colors ${
-              door === x.id ? 'bg-gradient-to-b from-brand-600 to-brand-800 text-white shadow-[0_8px_18px_-8px_rgba(30,64,175,0.8)]' : 'text-slate-600 hover:bg-slate-50'
+              door === x.id ? 'bg-gradient-to-b from-brand-600 to-brand-800 text-white shadow-[0_8px_18px_-8px_rgba(14,18,64,0.8)]' : 'text-slate-600 hover:bg-slate-50'
             }`}>
             <x.icon size={16} className="shrink-0 hidden sm:block" /> {x.label}
           </button>

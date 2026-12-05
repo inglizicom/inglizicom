@@ -21,8 +21,8 @@ const STYLE = {
   grad: 'from-brand-700 to-amber-400',
   accent: 'text-brand-700', pill: 'bg-brand-50 text-brand-800',
   border: 'border-brand-200',
-  cta: 'bg-gradient-to-b from-brand-600 to-brand-800 text-white shadow-[0_12px_26px_-10px_rgba(30,64,175,0.7)] hover:-translate-y-0.5',
-  dot: 'bg-gradient-to-br from-brand-500 to-brand-800 text-white shadow-[0_8px_18px_-6px_rgba(30,64,175,0.6)]', bar: 'bg-amber-400',
+  cta: 'bg-gradient-to-b from-brand-600 to-brand-800 text-white shadow-[0_12px_26px_-10px_rgba(14,18,64,0.7)] hover:-translate-y-0.5',
+  dot: 'bg-gradient-to-br from-brand-500 to-brand-800 text-white shadow-[0_8px_18px_-6px_rgba(14,18,64,0.6)]', bar: 'bg-amber-400',
 }
 
 /* The course data names its features with emoji; on the page they are navy
@@ -109,7 +109,7 @@ export default function CourseDetailPage({ params }: PageProps) {
                   </span>
                 )}
                 {course.spotsLeft <= 5 && (
-                  <span className="inline-flex items-center gap-1 text-xs font-black px-3 py-1.5 rounded-full bg-amber-300 text-[#0B1B4D]">
+                  <span className="inline-flex items-center gap-1 text-xs font-black px-3 py-1.5 rounded-full bg-amber-300 text-[#0E1240]">
                     <Flame className="w-3 h-3" /> {course.spotsLeft} مقاعد فقط
                   </span>
                 )}
@@ -169,14 +169,14 @@ export default function CourseDetailPage({ params }: PageProps) {
                   className="object-cover opacity-45"
                   priority
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1B4D]/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0E1240]/80 via-transparent to-transparent" />
                 <Link
                   href={`/courses/${course.slug}/watch`}
                   aria-label="شاهد الدروس المجانية"
                   className="absolute inset-0 flex items-center justify-center group"
                 >
                   <span className="w-16 h-16 bg-amber-300 rounded-full flex items-center justify-center shadow-[0_10px_30px_-6px_rgba(245,158,11,0.9)] group-hover:scale-110 transition-transform">
-                    <Play className="w-7 h-7 text-[#0B1B4D] fill-[#0B1B4D]" />
+                    <Play className="w-7 h-7 text-[#0E1240] fill-[#0E1240]" />
                   </span>
                 </Link>
               </div>

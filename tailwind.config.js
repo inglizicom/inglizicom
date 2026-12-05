@@ -11,6 +11,9 @@ const plugin = require('tailwindcss/plugin')
  * paid and done. Hover, opacity (`/80`), ring, divide and gradient variants all
  * follow. `.crm-raw` puts the original values back for a subtree (the lesson
  * presenter, the printed books).
+ *
+ * `.site-theme` does the same for the public site, and also repaints `brand`
+ * and `slate`, which only it themes.
  */
 const NEUTRALS = ['zinc', 'gray', 'stone', 'neutral', 'yellow']
 /** Families repainted for the CRM's chrome; the printed sheets keep Tailwind's own. */
@@ -49,10 +52,23 @@ crm.black = '#0F1240'
 const printed = {}
 for (const p of ACCENTS) for (const s of SHADES) printed[`${p}-${s}`] = twColors[p][s]
 
+const BRAND = scale('#eff6ff #dbeafe #bfdbfe #93c5fd #60a5fa #3b82f6 #2563eb #1d4ed8 #1e40af #1e3a8a #0f2157')
+/** Warm paper greys with navy ink, for the public site. */
+const SITE_NEUTRAL = scale('#FBF6EC #F5EFE3 #E6E1D7 #D9D2C3 #8F90A4 #6B7289 #5B6474 #454B6B #1A1E55 #0E1240 #0E1240')
+const site = { black: '#0E1240' }
+for (const s of SHADES) {
+  defaults[`brand-${s}`] = BRAND[s]
+  defaults[`slate-${s}`] = twColors.slate[s]
+  for (const p of THEMED) site[`${p}-${s}`] = (FAMILY[p] ?? SITE_NEUTRAL)[s]
+  site[`brand-${s}`] = NAVY[s]
+  site[`slate-${s}`] = SITE_NEUTRAL[s]
+}
+
 const themePlugin = plugin(({ addBase }) => {
   addBase({
     ':root, .crm-raw': vars(defaults),
     '.crm-theme': vars(crm),
+    '.site-theme': vars(site),
     '.crm-theme .print-sheet': vars(printed),
   })
 })
@@ -82,7 +98,7 @@ module.exports = {
         paper: ['Outfit', 'Tajawal', 'sans-serif'],
       },
       colors: {
-        ...Object.fromEntries(THEMED.map(p => [p, themedScale(p)])),
+        ...Object.fromEntries([...THEMED, 'slate'].map(p => [p, themedScale(p)])),
         black: varColor('black'),
         // Teacher space palette — warm paper. The space is a workbook, not a
         // control panel: an off-white ground, white sheets, ink-brown text,
@@ -116,19 +132,7 @@ module.exports = {
         ok:    '#22C55E',
         warn:  '#F59E0B',
         bad:   '#EF4444',
-        brand: {
-          50:  '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-          950: '#0f2157',
-        },
+        brand: themedScale('brand'),
       },
       animation: {
         'fade-up': 'fadeUp 0.6s ease-out forwards',

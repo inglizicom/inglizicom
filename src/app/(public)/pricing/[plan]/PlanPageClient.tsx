@@ -85,8 +85,8 @@ export default function PlanPageClient({ plan, page }: { plan: Plan; page: PlanP
                   <Sparkles className="w-3.5 h-3.5 text-amber-300" /> <bdi>{levelLabel}</bdi>
                 </span>
                 {plan.badge_ar && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-l from-amber-200 to-amber-400 px-3 py-1.5 text-[12.5px] font-extrabold text-[#0B1B4D]">
-                    <Star className="w-3 h-3 fill-[#0B1B4D]" /> {plan.badge_ar}
+                  <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-l from-amber-200 to-amber-400 px-3 py-1.5 text-[12.5px] font-extrabold text-[#0E1240]">
+                    <Star className="w-3 h-3 fill-[#0E1240]" /> {plan.badge_ar}
                   </span>
                 )}
               </div>
@@ -107,7 +107,7 @@ export default function PlanPageClient({ plan, page }: { plan: Plan; page: PlanP
               <div role="radiogroup" aria-label="طريقة الدفع" className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1">
                 {[{ key: false, label: 'دفعة واحدة' }, { key: true, label: 'على دفعتين' }].map(opt => (
                   <button key={String(opt.key)} type="button" role="radio" aria-checked={split === opt.key} onClick={() => setSplit(opt.key)}
-                    className={`rounded-lg py-2.5 text-[13.5px] font-extrabold transition-all ${split === opt.key ? 'bg-gradient-to-b from-brand-600 to-brand-800 text-white shadow-[0_8px_16px_-8px_rgba(30,64,175,0.8)]' : 'text-slate-600 hover:text-brand-800'}`}>
+                    className={`rounded-lg py-2.5 text-[13.5px] font-extrabold transition-all ${split === opt.key ? 'bg-gradient-to-b from-brand-600 to-brand-800 text-white shadow-[0_8px_16px_-8px_rgba(14,18,64,0.8)]' : 'text-slate-600 hover:text-brand-800'}`}>
                     {opt.label}
                   </button>
                 ))}
@@ -176,7 +176,7 @@ export default function PlanPageClient({ plan, page }: { plan: Plan; page: PlanP
             <div className="flex items-center justify-center">
               <span className={`w-12 h-12 rotate-90 md:rotate-0 ${ICON_TILE}`}><ArrowLeft size={20} /></span>
             </div>
-            <div className="ig-reveal rounded-3xl overflow-hidden shadow-[0_26px_50px_-22px_rgba(11,27,77,0.7)]">
+            <div className="ig-reveal rounded-3xl overflow-hidden shadow-[0_26px_50px_-22px_rgba(14,18,64,0.7)]">
               <NavyGround className="h-full p-6 sm:p-7">
                 <div className="text-[12.5px] font-extrabold text-amber-300">بعد {months(plan.duration_months)}</div>
                 <p className="mt-2 text-[16.5px] leading-relaxed font-semibold text-white">{page.after_ar}</p>
@@ -187,14 +187,14 @@ export default function PlanPageClient({ plan, page }: { plan: Plan; page: PlanP
       </section>
 
       {/* ════════ JOURNEY ════════ */}
-      <section className="bg-gradient-to-b from-brand-50 via-[#F3F7FF] to-white py-16 sm:py-24 px-5 sm:px-6">
+      <section className="bg-gradient-to-b from-brand-50 via-[#F5EFE3] to-white py-16 sm:py-24 px-5 sm:px-6">
         <div className="max-w-[760px] mx-auto">
           <SectionTitle kicker="الطريق" title="كيف تمرّ الرحلة، خطوة بخطوة" />
           <ol className="relative mt-10 space-y-4">
             <div aria-hidden className="absolute right-[23px] top-4 bottom-4 w-[3px] rounded-full bg-gradient-to-b from-brand-300 via-amber-300 to-brand-300" />
             {page.journey.map((step, i) => (
               <li key={i} className="ig-reveal relative flex gap-4">
-                <span className="relative z-10 w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-[#0B1B4D] font-black text-[19px] flex items-center justify-center shadow-[0_10px_22px_-8px_rgba(245,158,11,0.8)]">{i + 1}</span>
+                <span className="relative z-10 w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-[#0E1240] font-black text-[19px] flex items-center justify-center shadow-[0_10px_22px_-8px_rgba(245,158,11,0.8)]">{i + 1}</span>
                 <div className={`flex-1 p-5 ${CARD}`}>
                   <div className="text-[12.5px] font-extrabold text-brand-700">{step.when}</div>
                   <h3 className="mt-1 text-[18px] font-black text-slate-950">{step.title}</h3>
@@ -213,20 +213,20 @@ export default function PlanPageClient({ plan, page }: { plan: Plan; page: PlanP
           <ul className="mt-10 grid sm:grid-cols-2 gap-3">
             {plan.lifetimePerks.map(perk => (
               <li key={perk} className={`ig-reveal flex items-start gap-3 p-4 ${CARD}`}>
-                <span className="mt-0.5 w-7 h-7 shrink-0 rounded-full bg-gradient-to-br from-brand-500 to-brand-800 text-white flex items-center justify-center shadow-[0_6px_12px_-6px_rgba(30,64,175,0.8)]"><Check size={15} strokeWidth={3} /></span>
+                <span className="mt-0.5 w-7 h-7 shrink-0 rounded-full bg-gradient-to-br from-brand-500 to-brand-800 text-white flex items-center justify-center shadow-[0_6px_12px_-6px_rgba(14,18,64,0.8)]"><Check size={15} strokeWidth={3} /></span>
                 <span className="text-[15px] font-semibold leading-relaxed text-slate-800">{perk}</span>
               </li>
             ))}
           </ul>
 
           {plan.monthlyPerks.length > 0 && (
-            <div className="ig-reveal mt-5 rounded-3xl overflow-hidden shadow-[0_26px_50px_-22px_rgba(11,27,77,0.7)]">
+            <div className="ig-reveal mt-5 rounded-3xl overflow-hidden shadow-[0_26px_50px_-22px_rgba(14,18,64,0.7)]">
               <NavyGround className="p-6 sm:p-7">
                 <h3 className="flex items-center gap-2 text-[17px] font-black text-white"><Repeat className="w-5 h-5 text-amber-300" /> ومستمرّ معك طوال المدة</h3>
                 <ul className="mt-4 grid sm:grid-cols-2 gap-x-6 gap-y-3">
                   {plan.monthlyPerks.map(p => (
                     <li key={p} className="flex items-start gap-2.5 text-[15px] text-blue-50">
-                      <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-amber-300 text-[#0B1B4D] flex items-center justify-center"><Check size={12} strokeWidth={3} /></span>{p}
+                      <span className="mt-0.5 w-5 h-5 shrink-0 rounded-full bg-amber-300 text-[#0E1240] flex items-center justify-center"><Check size={12} strokeWidth={3} /></span>{p}
                     </li>
                   ))}
                 </ul>
@@ -254,11 +254,11 @@ export default function PlanPageClient({ plan, page }: { plan: Plan; page: PlanP
 
       {/* ════════ COMPARE ════════ */}
       {neighbours.length > 0 && (
-        <section className="bg-gradient-to-b from-brand-50 via-[#F3F7FF] to-white py-16 sm:py-24 px-5 sm:px-6">
+        <section className="bg-gradient-to-b from-brand-50 via-[#F5EFE3] to-white py-16 sm:py-24 px-5 sm:px-6">
           <div className="max-w-[1000px] mx-auto">
             <SectionTitle kicker="المقارنة" title="تتردّد بينها وبين غيرها؟" />
             <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
-              <div className="ig-reveal rounded-3xl overflow-hidden shadow-[0_26px_50px_-22px_rgba(11,27,77,0.7)] ring-2 ring-amber-300">
+              <div className="ig-reveal rounded-3xl overflow-hidden shadow-[0_26px_50px_-22px_rgba(14,18,64,0.7)] ring-2 ring-amber-300">
                 <NavyGround className="h-full p-6">
                   <div className="text-[12px] font-extrabold text-amber-300">أنت هنا</div>
                   <h3 className="mt-2 text-[19px] font-black text-white">{plan.title_ar}</h3>
@@ -300,7 +300,7 @@ export default function PlanPageClient({ plan, page }: { plan: Plan; page: PlanP
 
       {/* ════════ FINAL ACTION ════════ */}
       <section className="px-5 sm:px-6 pb-24 sm:pb-28">
-        <div className="ig-reveal max-w-[900px] mx-auto rounded-[32px] overflow-hidden shadow-[0_30px_60px_-24px_rgba(11,27,77,0.65)]">
+        <div className="ig-reveal max-w-[900px] mx-auto rounded-[32px] overflow-hidden shadow-[0_30px_60px_-24px_rgba(14,18,64,0.65)]">
           <NavyGround className="text-center px-6 py-12 sm:py-16">
             <h2 className="text-[28px] sm:text-[40px] font-black leading-tight text-white">{plan.title_ar}</h2>
             <p className="mt-3 text-[16px] sm:text-[18px] leading-relaxed text-blue-100/90 max-w-[34rem] mx-auto">{page.promise_ar}</p>

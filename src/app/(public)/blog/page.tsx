@@ -1,3 +1,4 @@
+import { PageHero } from '@/components/site/kit'
 import type { Metadata } from 'next'
 import { BookOpen } from 'lucide-react'
 import { categories } from '@/data/articles'
@@ -33,38 +34,8 @@ export default async function BlogPage({ searchParams }: PageProps) {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="bg-hero pt-32 pb-24 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10"
-          style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '36px 36px' }}
-        />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
-          <FadeIn>
-            <span className="inline-block bg-white/10 border border-white/20 text-blue-100 font-bold text-sm px-4 py-1.5 rounded-full mb-5">
-              المدونة
-            </span>
-            <h1 className="text-5xl font-black text-white mb-5">
-              مقالات تساعدك تتعلم أسرع
-            </h1>
-            <p className="text-blue-100/80 text-xl leading-relaxed max-w-2xl mx-auto mb-8">
-              نصائح عملية، أسرار التعلم، وكيف تتجاوز أي عائق في رحلتك مع الإنجليزية.
-            </p>
-
-            {/* Stats row */}
-            <div className="flex flex-wrap justify-center gap-6">
-              {[
-                { value: '15+', label: 'مقال متاح' },
-                { value: '4',   label: 'تصنيفات' },
-                { value: '100%', label: 'محتوى مجاني' },
-              ].map(s => (
-                <div key={s.label} className="text-center">
-                  <p className="text-3xl font-black text-white">{s.value}</p>
-                  <p className="text-blue-200/70 text-sm">{s.label}</p>
-                </div>
-              ))}
-            </div>
-          </FadeIn>
-        </div>
-      </section>
+      <PageHero kicker="المدونة" title="مقالات تساعدك تتعلم أسرع" art="/home/art/cafe.jpg"
+        sub="نصائح عملية، أسرار التعلم، وكيف تتجاوز أي عائق في رحلتك مع الإنجليزية." />
 
       <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">

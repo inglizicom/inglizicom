@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { PageHero } from '@/components/site/kit'
 import Link from 'next/link'
 import { CheckCircle, Users, Globe, Star, Trophy, Heart, Target, Zap, ArrowLeft } from 'lucide-react'
 
@@ -67,67 +67,18 @@ export default function AboutPage() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="bg-hero pt-32 pb-24 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-20 w-72 h-72 bg-brand-300 rounded-full blur-3xl" />
-          <div className="absolute bottom-10 right-10 w-96 h-96 bg-blue-300 rounded-full blur-3xl" />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            {/* Text */}
-            <div className="text-white order-1">
-              <span className="inline-block bg-white/10 border border-white/20 text-blue-100 text-sm font-bold px-4 py-1.5 rounded-full mb-6">
-                عن المعلم
-              </span>
-              <h1 className="text-5xl font-black mb-5 leading-tight">
-                حمزة القصراوي
-                <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-l from-blue-200 to-orange-300">
-                  مدرب التواصل
-                </span>
-              </h1>
-              <p className="text-blue-100/80 text-xl leading-relaxed mb-8">
-                بدأ حمزة رحلته مثلك تماماً — كشخص عادي خائف من التحدث بالإنجليزية.
-                اليوم يساعد آلاف الطلاب على تجاوز هذا الخوف وتحقيق أحلامهم.
-              </p>
-
-              {/* Quick Stats */}
-              <div className="grid grid-cols-2 gap-4">
-                {achievements.map(({ icon: Icon, value, label }) => (
-                  <div key={label} className="bg-white/10 border border-white/20 rounded-2xl p-4 backdrop-blur-sm">
-                    <Icon size={22} className="text-blue-300 mb-2" />
-                    <p className="text-3xl font-black">{value}</p>
-                    <p className="text-blue-200/70 text-sm">{label}</p>
-                  </div>
-                ))}
-              </div>
+      <PageHero kicker="عن المعلم" title="حمزة القصراوي" accent="مدرب التواصل" art="/home/teacher.jpg" artPosition="50% 20%"
+        sub="بدأ حمزة رحلته مثلك تماماً — كشخص عادي خائف من التحدث بالإنجليزية. اليوم يساعد آلاف الطلاب على تجاوز هذا الخوف وتحقيق أحلامهم.">
+        <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/20 border border-white/20">
+          {achievements.map(({ icon: Icon, value, label }) => (
+            <div key={label} className="bg-[#0E1240] p-4">
+              <Icon size={20} className="text-[#F2B300] mb-2 mx-auto" />
+              <p className="book-en text-3xl font-extrabold">{value}</p>
+              <p className="text-white/65 text-sm">{label}</p>
             </div>
-
-            {/* Image */}
-            <div className="order-2 relative flex justify-center">
-              <div className="relative w-full max-w-sm">
-                <div className="rounded-3xl overflow-hidden shadow-2xl shadow-brand-900/50 border-4 border-white/20">
-                  <Image
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80"
-                    alt="حمزة القصراوي"
-                    width={500}
-                    height={600}
-                    className="w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-900/30 to-transparent" />
-                </div>
-
-                {/* Name card */}
-                <div className="absolute -bottom-5 -right-4 bg-white rounded-2xl shadow-2xl px-5 py-4 border border-blue-50">
-                  <p className="font-black text-gray-900">حمزة القصراوي</p>
-                  <p className="text-brand-600 text-sm font-semibold">مدرب التواصل بالإنجليزية</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
-      </section>
+      </PageHero>
 
       {/* ── Story Section ── */}
       <section className="py-20 bg-white">

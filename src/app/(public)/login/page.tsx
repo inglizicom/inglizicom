@@ -33,27 +33,26 @@ function LoginInner() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 pt-[110px] pb-16"
-      style={{ background:'linear-gradient(160deg,#060d1a 0%,#0a1120 50%,#070e1c 100%)' }}>
+    <div className="min-h-screen flex items-center justify-center px-4 pt-[110px] pb-16 bg-[#0E1240] border-b-[6px] border-[#A3262A]">
 
       <div className="w-full max-w-md">
         <div className="text-center mb-6">
-          <div className="text-4xl mb-3">🇲🇦</div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/home/teacher-face.jpg" alt="" className="w-20 h-20 mx-auto mb-3 rounded-full object-cover border-4 border-[#F2B300]" />
           <h1 className="text-white font-black text-2xl mb-1" dir="rtl">
             {mode === 'signin' ? 'تسجيل الدخول' : 'إنشاء حساب'}
           </h1>
-          <p className="text-white/40 text-sm" dir="rtl">
+          <p className="text-white/65 text-sm" dir="rtl">
             {mode === 'signin' ? 'أكمل رحلتك في تعلم الإنجليزية' : 'ابدأ رحلتك مجاناً'}
           </p>
         </div>
 
-        <div className="rounded-2xl p-5 sm:p-6"
-          style={{ background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.08)' }}>
+        <div className="bg-[#FBF6EC] border-t-4 border-[#F2B300] p-5 sm:p-6">
 
           <button
             onClick={signInWithGoogle}
             className="w-full flex items-center justify-center gap-3 py-3 rounded-xl font-bold text-sm transition-all active:scale-[0.98]"
-            style={{ background:'#fff', color:'#1a1a1a' }}
+            style={{ background:'#fff', color:'#0E1240', border:'2px solid #0E1240' }}
           >
             <svg width="18" height="18" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -65,9 +64,9 @@ function LoginInner() {
           </button>
 
           <div className="flex items-center gap-3 my-5">
-            <div className="flex-1 h-px" style={{ background:'rgba(255,255,255,0.08)' }} />
-            <span className="text-white/30 text-xs" dir="rtl">أو</span>
-            <div className="flex-1 h-px" style={{ background:'rgba(255,255,255,0.08)' }} />
+            <div className="flex-1 h-px" style={{ background:'#D9D2C3' }} />
+            <span className="text-[#5B6474] text-xs" dir="rtl">أو</span>
+            <div className="flex-1 h-px" style={{ background:'#D9D2C3' }} />
           </div>
 
           <form onSubmit={onSubmit} className="flex flex-col gap-3" dir="rtl">
@@ -77,8 +76,8 @@ function LoginInner() {
                 value={fullName}
                 onChange={e => setFullName(e.target.value)}
                 placeholder="الاسم الكامل"
-                className="w-full px-4 py-3 rounded-xl text-white text-sm outline-none"
-                style={{ background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)' }}
+                className="w-full px-4 py-3 rounded-xl text-[#0E1240] text-sm outline-none focus:!border-[#0E1240]"
+                style={{ background:'#fff', border:'1px solid #D9D2C3' }}
               />
             )}
             <input
@@ -88,8 +87,8 @@ function LoginInner() {
               placeholder="البريد الإلكتروني"
               required
               dir="ltr"
-              className="w-full px-4 py-3 rounded-xl text-white text-sm outline-none text-left"
-              style={{ background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)' }}
+              className="w-full px-4 py-3 rounded-xl text-[#0E1240] text-sm outline-none focus:!border-[#0E1240] text-left"
+              style={{ background:'#fff', border:'1px solid #D9D2C3' }}
             />
             <input
               type="password"
@@ -99,19 +98,19 @@ function LoginInner() {
               required
               minLength={6}
               dir="ltr"
-              className="w-full px-4 py-3 rounded-xl text-white text-sm outline-none text-left"
-              style={{ background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.1)' }}
+              className="w-full px-4 py-3 rounded-xl text-[#0E1240] text-sm outline-none focus:!border-[#0E1240] text-left"
+              style={{ background:'#fff', border:'1px solid #D9D2C3' }}
             />
 
             {err && (
-              <p className="text-red-400 text-xs text-center py-1" dir="rtl">{err}</p>
+              <p className="text-[#A3262A] text-xs font-bold text-center py-1" dir="rtl">{err}</p>
             )}
 
             <button
               type="submit"
               disabled={busy}
               className="w-full py-3 rounded-xl font-black text-sm transition-all active:scale-[0.98] disabled:opacity-50"
-              style={{ background:'linear-gradient(90deg,#3b82f6,#2563eb)', color:'#fff' }}
+              style={{ background:'#F2B300', color:'#0E1240', boxShadow:'0 4px 0 0 #8A6400' }}
             >
               {busy ? '...' : mode === 'signin' ? 'تسجيل الدخول' : 'إنشاء الحساب'}
             </button>
@@ -120,7 +119,7 @@ function LoginInner() {
           <div className="text-center mt-5">
             <button
               onClick={() => { setMode(m => m === 'signin' ? 'signup' : 'signin'); setErr(null) }}
-              className="text-white/50 text-xs hover:text-white/80 transition-colors"
+              className="text-[#454B6B] text-xs font-bold hover:text-[#0E1240] transition-colors"
               dir="rtl"
             >
               {mode === 'signin' ? 'ليس لديك حساب؟ سجّل الآن' : 'لديك حساب؟ تسجيل الدخول'}

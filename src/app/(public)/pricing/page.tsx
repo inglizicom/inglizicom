@@ -25,7 +25,7 @@ const FAQ = [
 export default function PricingPage() {
   return (
     <div dir="rtl" className="bg-white text-slate-900">
-      <PageHero kicker="الأسعار" title="أوقف الترجمة في رأسك." accent="ابدأ تتكلّم."
+      <PageHero art="/home/art/happy.jpg" artPosition="50% 40%" kicker="الأسعار" title="أوقف الترجمة في رأسك." accent="ابدأ تتكلّم."
         sub="ثلاث طرق للتعلّم، وكل الأسعار في مكان واحد — مع متابعة شخصية وضمان الأسبوع الأول في كل واحدة.">
         <div className="mt-7">
           <Link href="/level-test" className={`${CTA_GOLD} text-[16px] px-6 py-3.5`}>
@@ -34,7 +34,7 @@ export default function PricingPage() {
         </div>
       </PageHero>
 
-      <section className="bg-gradient-to-b from-brand-50 via-[#F3F7FF] to-white py-14 sm:py-20 px-5 sm:px-6">
+      <section className="bg-gradient-to-b from-brand-50 via-[#F5EFE3] to-white py-14 sm:py-20 px-5 sm:px-6">
         <div className="max-w-[1200px] mx-auto">
           <PaidBanner />
           <PricingTabs />

@@ -28,7 +28,7 @@ export default function ClassesPage() {
   const trial = getPlan('class-1')
   return (
     <div dir="rtl" className="bg-white text-slate-900">
-      <PageHero kicker="حصص خاصة 1:1 · 1h30 للحصة" title="حصص خاصة" accent="وجهًا لوجه مع الأستاذ"
+      <PageHero art="/home/art/talk.jpg" artPosition="50% 70%" kicker="حصص خاصة 1:1 · 1h30 للحصة" title="حصص خاصة" accent="وجهًا لوجه مع الأستاذ"
         sub="أسرع طريق لكسر حاجز الكلام: حصة مباشرة مصمّمة حول هدفك — سفر، عمل، مقابلة، أو ثقة في المحادثة — مع تصحيح فوري.">
         <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
           <a href="#options" className={`${CTA_GOLD} w-full sm:w-auto text-[17px] px-7 py-4`}>
@@ -54,7 +54,7 @@ export default function ClassesPage() {
         </ol>
       </section>
 
-      <section id="options" className="scroll-mt-20 bg-gradient-to-b from-brand-50 via-[#F3F7FF] to-white py-16 sm:py-24 px-5 sm:px-6">
+      <section id="options" className="scroll-mt-20 bg-gradient-to-b from-brand-50 via-[#F5EFE3] to-white py-16 sm:py-24 px-5 sm:px-6">
         <div className="max-w-[1200px] mx-auto">
           <SectionTitle kicker="الأسعار" title="اختر عدد الحصص" sub="كلما زاد عدد الحصص انخفض سعر الحصة." />
           <div className="mt-10">

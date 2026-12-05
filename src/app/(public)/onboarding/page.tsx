@@ -62,7 +62,7 @@ export default function OnboardingPage() {
 
       <div
         className="min-h-screen flex flex-col"
-        style={{ background: 'linear-gradient(160deg,#050c1a 0%,#08111f 50%,#050c1a 100%)' }}
+        style={{ background: 'linear-gradient(160deg,#0E1240 0%,#08111f 50%,#0E1240 100%)' }}
       >
 
         {/* ── Step 0: Hero ─────────────────────────────────────────────────── */}

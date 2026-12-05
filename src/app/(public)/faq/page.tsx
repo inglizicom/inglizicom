@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { PageHero } from '@/components/site/kit'
 import Link from 'next/link'
 import { MessageCircle } from 'lucide-react'
 import { PAYMENT_WHATSAPP } from '@/data/plans'
@@ -114,26 +115,16 @@ export default function FaqPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-blue-50/50 via-white to-white pt-[92px] pb-20" dir="rtl">
+    <main className="min-h-screen bg-white pb-20" dir="rtl">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="max-w-3xl mx-auto px-5 sm:px-6">
-        {/* ── HERO ───────────────────────────────────── */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-700 text-xs font-black px-3 py-1.5 rounded-full mb-4">
-            ❓ إجابات صريحة — قبل أن تسأل
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-black text-gray-900 leading-tight mb-4">
-            الأسئلة الشائعة
-          </h1>
-          <p className="text-gray-500 text-base font-semibold max-w-xl mx-auto">
-            كل ما يسألنا عنه الطلاب — عن المنهج، المتابعة، الباقات، والدفع.
-            وإن لم تجد سؤالك، واتساب مفتوح دائماً.
-          </p>
-        </div>
+      <PageHero kicker="إجابات صريحة — قبل أن تسأل" title="الأسئلة الشائعة" art="/home/art/doctor.jpg"
+        sub="كل ما يسألنا عنه الطلاب — عن المنهج، المتابعة، الباقات، والدفع. وإن لم تجد سؤالك، واتساب مفتوح دائماً." />
+
+      <div className="max-w-3xl mx-auto px-5 sm:px-6 pt-12">
 
         {/* ── GROUPS ─────────────────────────────────── */}
         <div className="space-y-10">

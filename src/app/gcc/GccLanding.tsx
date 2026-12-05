@@ -23,7 +23,8 @@ const scrollToForm = () => document.getElementById('signup')?.scrollIntoView({ b
 
 export default function GccLanding() {
   return (
-    <div dir="rtl" style={AR} className="min-h-screen bg-white text-zinc-900 overflow-x-hidden">
+    <div dir="rtl" style={AR} className="site-theme min-h-screen bg-white text-zinc-900 overflow-x-hidden">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" />
       <Header />
       <Hero />
       <TrustBar />
@@ -41,14 +42,14 @@ export default function GccLanding() {
 /* ── header ── */
 function Header() {
   return (
-    <header className="sticky top-0 z-40 bg-[#2a1d12]/95 backdrop-blur border-b border-white/10">
+    <header className="sticky top-0 z-40 bg-[#0E1240]/95 backdrop-blur border-b border-white/10">
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-yellow-400 text-[#2a1d12] flex items-center justify-center font-black text-lg">إن</div>
+          <div className="w-9 h-9 rounded-xl bg-yellow-400 text-[#0E1240] flex items-center justify-center font-black text-lg">إن</div>
           <span className="text-white font-black text-lg">إنجليزي<span className="text-yellow-400">.كوم</span></span>
         </div>
         <a href={waHref(WA_MSG)} target="_blank" rel="noopener"
-          className="flex items-center gap-2 rounded-full bg-yellow-400 text-[#2a1d12] font-black text-[13px] px-4 py-2 hover:bg-yellow-300 transition">
+          className="flex items-center gap-2 rounded-full bg-yellow-400 text-[#0E1240] font-black text-[13px] px-4 py-2 hover:bg-yellow-300 transition">
           <MessageCircle size={16} /> تواصل معنا
         </a>
       </div>
@@ -59,14 +60,12 @@ function Header() {
 /* ── hero ── */
 function Hero() {
   return (
-    <section className="relative bg-[#2a1d12] text-white overflow-hidden">
-      <div className="pointer-events-none absolute -top-40 -left-40 w-[36rem] h-[36rem] rounded-full bg-yellow-500/15 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 w-[32rem] h-[32rem] rounded-full bg-amber-500/10 blur-3xl" />
+    <section className="relative bg-[#0E1240] border-b-[6px] border-[#A3262A] text-white overflow-hidden">
       <div className="relative max-w-6xl mx-auto px-4 py-16 sm:py-24 text-center">
         <span className="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/15 px-4 py-1.5 text-[13px] font-bold text-yellow-300 mb-6">
           <Sparkles size={14} /> خاصّ بدول الخليج · شرح بالعربية الفصحى
         </span>
-        <h1 className="text-3xl sm:text-5xl font-black leading-[1.25] max-w-3xl mx-auto">
+        <h1 className="text-3xl sm:text-5xl font-extrabold leading-[1.5] max-w-3xl mx-auto text-white">
           اكتب الإنجليزية بثقة —
           <span className="text-yellow-400"> من أول جملة إلى إيميلٍ يوظّفك</span>
         </h1>
@@ -76,7 +75,7 @@ function Hero() {
         </p>
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
           <button onClick={scrollToForm}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-yellow-400 text-[#2a1d12] font-black text-[16px] px-8 py-4 hover:bg-yellow-300 transition shadow-[0_18px_40px_-12px_rgba(250,204,21,0.5)]">
+            className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-2xl bg-yellow-400 text-[#0E1240] font-black text-[16px] px-8 py-4 hover:bg-yellow-300 transition shadow-[0_18px_40px_-12px_rgba(242,179,0,0.5)]">
             سجّل الآن <ArrowLeft size={18} />
           </button>
           <a href={waHref(WA_MSG)} target="_blank" rel="noopener"
@@ -104,10 +103,10 @@ function TrustBar() {
     [GraduationCap, 'إشراف الأستاذ حمزة القصراوي'],
   ]
   return (
-    <div className="bg-[#faf6ef] border-y border-yellow-100">
+    <div className="bg-[#F5EFE3] border-y border-yellow-100">
       <div className="max-w-6xl mx-auto px-4 py-5 grid grid-cols-2 sm:grid-cols-4 gap-4">
         {items.map(([Icon, label], i) => (
-          <div key={i} className="flex items-center justify-center gap-2 text-[13px] font-black text-[#5b3a16]">
+          <div key={i} className="flex items-center justify-center gap-2 text-[13px] font-black text-[#0E1240]">
             <Icon size={18} className="text-yellow-600 shrink-0" /> <span>{label}</span>
           </div>
         ))}
@@ -133,7 +132,7 @@ function Outcomes() {
       </h2>
       <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {rows.map(([t, d], i) => (
-          <div key={i} className="rounded-2xl bg-white ring-1 ring-zinc-100 shadow-[0_20px_50px_-30px_rgba(42,29,18,0.4)] p-6">
+          <div key={i} className="rounded-2xl bg-white ring-1 ring-zinc-100 shadow-[0_20px_50px_-30px_rgba(14,18,64,0.4)] p-6">
             <div className="w-11 h-11 rounded-xl bg-yellow-50 flex items-center justify-center mb-4">
               <Check size={22} className="text-yellow-600" strokeWidth={3} />
             </div>
@@ -156,7 +155,7 @@ function Units() {
     ['٥', 'الكتابة الاحترافية', 'B1', 'الإيميلات الودّية والرسمية، الطلبات، والتقديم للوظائف.'],
   ]
   return (
-    <section className="bg-[#faf6ef] py-16 sm:py-20">
+    <section className="bg-[#F5EFE3] py-16 sm:py-20">
       <div className="max-w-6xl mx-auto px-4">
         <h2 className="text-2xl sm:text-4xl font-black text-center">خمس وحدات، رحلةٌ واضحة</h2>
         <p className="text-center text-zinc-500 mt-3 max-w-xl mx-auto">من الصفر إلى الكتابة الاحترافية، خطوةً بخطوة — لا قفزات ولا ثغرات.</p>
@@ -164,7 +163,7 @@ function Units() {
           {units.map(([n, title, cefr, desc], i) => (
             <div key={i} className="rounded-2xl bg-white ring-1 ring-zinc-100 p-5 flex flex-col">
               <div className="flex items-center justify-between mb-3">
-                <span className="w-9 h-9 rounded-xl bg-[#2a1d12] text-yellow-400 flex items-center justify-center font-black">{n}</span>
+                <span className="w-9 h-9 rounded-xl bg-[#0E1240] text-yellow-400 flex items-center justify-center font-black">{n}</span>
                 <span className="text-[11px] font-black text-cyan-700 bg-cyan-50 rounded-full px-2 py-0.5">{cefr}</span>
               </div>
               <h3 className="font-black text-[15px] text-zinc-900">{title}</h3>
@@ -204,7 +203,7 @@ function Offer() {
           ))}
         </div>
         {/* price card */}
-        <div className="rounded-3xl bg-[#2a1d12] text-white p-7 sm:sticky sm:top-24 shadow-[0_30px_70px_-24px_rgba(42,29,18,0.7)] ring-2 ring-yellow-400/30">
+        <div className="rounded-3xl bg-[#0E1240] text-white p-7 sm:sticky sm:top-24 shadow-[0_30px_70px_-24px_rgba(14,18,64,0.7)] ring-2 ring-yellow-400/30">
           <div className="text-center">
             <div className="text-yellow-400 font-black text-[13px] tracking-wide">باقة الخليج · دفعة واحدة</div>
             <div className="mt-3 flex items-center justify-center gap-3">
@@ -214,7 +213,7 @@ function Offer() {
             <div className="mt-1 text-white/50 text-[13px]">≈ 1,100 ريال / 1,090 درهم · وصول مدى الحياة</div>
           </div>
           <button onClick={scrollToForm}
-            className="mt-6 w-full rounded-2xl bg-yellow-400 text-[#2a1d12] font-black text-[16px] py-4 hover:bg-yellow-300 transition">
+            className="mt-6 w-full rounded-2xl bg-yellow-400 text-[#0E1240] font-black text-[16px] py-4 hover:bg-yellow-300 transition">
             سجّل الآن
           </button>
           <a href={waHref(WA_MSG)} target="_blank" rel="noopener"
@@ -233,9 +232,9 @@ function Offer() {
 /* ── coaching upsell teaser (the funnel ceiling) ── */
 function Coaching() {
   return (
-    <section className="bg-[#faf6ef] py-16">
+    <section className="bg-[#F5EFE3] py-16">
       <div className="max-w-4xl mx-auto px-4">
-        <div className="rounded-3xl bg-white ring-1 ring-yellow-200 p-8 text-center shadow-[0_24px_60px_-34px_rgba(42,29,18,0.4)]">
+        <div className="rounded-3xl bg-white ring-1 ring-yellow-200 p-8 text-center shadow-[0_24px_60px_-34px_rgba(14,18,64,0.4)]">
           <span className="inline-block rounded-full bg-yellow-100 text-yellow-800 font-black text-[12px] px-3 py-1">المرحلة القادمة</span>
           <h3 className="mt-4 text-2xl font-black">تدريبٌ فرديّ 1‑على‑1 مع الأستاذ حمزة</h3>
           <p className="mt-2 text-zinc-500 max-w-xl mx-auto leading-relaxed">
@@ -310,21 +309,21 @@ function SignupSection() {
   const waAfter = waHref(`السلام عليكم، اسمي ${name || ''}. سجّلت اهتمامي بدورة الكتابة (باقة الخليج) وأودّ إتمام التسجيل.`)
 
   return (
-    <section id="signup" className="bg-[#2a1d12] text-white py-16 sm:py-24">
+    <section id="signup" className="bg-[#0E1240] text-white py-16 sm:py-24">
       <div className="max-w-md mx-auto px-4">
         {done ? (
           <div className="text-center">
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-yellow-400 text-[#2a1d12] flex items-center justify-center mb-5"><Check size={30} strokeWidth={3} /></div>
-            <h2 className="text-2xl font-black">تمّ تسجيل طلبك! 🎉</h2>
+            <div className="w-16 h-16 mx-auto rounded-2xl bg-yellow-400 text-[#0E1240] flex items-center justify-center mb-5"><Check size={30} strokeWidth={3} /></div>
+            <h2 className="text-2xl font-black text-white">تمّ تسجيل طلبك! 🎉</h2>
             <p className="mt-2 text-white/60 leading-relaxed">سنتواصل معك قريبًا. للإسراع، أكمل التسجيل مباشرةً عبر واتساب:</p>
             <a href={waAfter} target="_blank" rel="noopener"
-              className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-yellow-400 text-[#2a1d12] font-black px-8 py-4 hover:bg-yellow-300 transition">
+              className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-yellow-400 text-[#0E1240] font-black px-8 py-4 hover:bg-yellow-300 transition">
               <MessageCircle size={18} /> إكمال التسجيل عبر واتساب
             </a>
           </div>
         ) : (
           <>
-            <h2 className="text-2xl sm:text-3xl font-black text-center">احجز مقعدك في باقة الخليج</h2>
+            <h2 className="text-2xl sm:text-3xl font-black text-center text-white">احجز مقعدك في باقة الخليج</h2>
             <p className="text-center text-white/60 mt-2">اترك اسمك ورقم واتساب، وسنتكفّل بالباقي.</p>
             <form onSubmit={submit} className="mt-8 space-y-3">
               <input value={name} onChange={e => setName(e.target.value)} placeholder="الاسم الكامل"
@@ -334,7 +333,7 @@ function SignupSection() {
                 className="w-full rounded-xl bg-white/10 ring-1 ring-white/15 px-4 py-3.5 text-white placeholder:text-white/40 text-right focus:outline-none focus:ring-2 focus:ring-yellow-400" />
               {err && <div className="text-[13px] font-bold text-red-300 bg-red-500/10 rounded-lg px-3 py-2">{err}</div>}
               <button disabled={busy} type="submit"
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-yellow-400 text-[#2a1d12] font-black text-[16px] py-4 hover:bg-yellow-300 transition disabled:opacity-50">
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-yellow-400 text-[#0E1240] font-black text-[16px] py-4 hover:bg-yellow-300 transition disabled:opacity-50">
                 {busy ? <Loader2 size={18} className="animate-spin" /> : <Star size={18} />} سجّل اهتمامي
               </button>
               <p className="text-center text-[12px] text-white/40 pt-1">أو راسلنا مباشرةً على واتساب —
@@ -351,10 +350,10 @@ function SignupSection() {
 /* ── footer ── */
 function Footer() {
   return (
-    <footer className="bg-[#1a110a] text-white/60">
+    <footer className="bg-[#080A24] text-white/60">
       <div className="max-w-6xl mx-auto px-4 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px]">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-yellow-400 text-[#2a1d12] flex items-center justify-center font-black">إن</div>
+          <div className="w-8 h-8 rounded-lg bg-yellow-400 text-[#0E1240] flex items-center justify-center font-black">إن</div>
           <span className="text-white font-black">إنجليزي.كوم</span>
         </div>
         <div className="flex items-center gap-5">

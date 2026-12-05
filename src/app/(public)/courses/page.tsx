@@ -66,7 +66,7 @@ export default function CoursesPage() {
     <div dir="rtl" className="bg-white text-slate-900">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <PageHero kicker="الدورة + المتابعة · 4 مستويات" title="دروس قصيرة ومتابعة حقيقية" accent="من الصفر إلى الطلاقة"
+      <PageHero art="/home/art/scan.jpg" artPosition="50% 40%" kicker="الدورة + المتابعة · 4 مستويات" title="دروس قصيرة ومتابعة حقيقية" accent="من الصفر إلى الطلاقة"
         sub="تتعلّم بوتيرتك بدروس مسجّلة تبقى معك، وبعد كل درس ترسل صوتك ويصحّحه الأستاذ شخصيًا.">
         <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
           <Link href="/level-test" className={`${CTA_GOLD} w-full sm:w-auto text-[17px] px-7 py-4`}>
@@ -93,7 +93,7 @@ export default function CoursesPage() {
       </section>
 
       {/* The choice */}
-      <section id="options" className="scroll-mt-20 bg-gradient-to-b from-brand-50 via-[#F3F7FF] to-white py-16 sm:py-24 px-5 sm:px-6">
+      <section id="options" className="scroll-mt-20 bg-gradient-to-b from-brand-50 via-[#F5EFE3] to-white py-16 sm:py-24 px-5 sm:px-6">
         <div className="max-w-[1200px] mx-auto">
           <SectionTitle kicker="الأسعار" title="اختر خطتك" sub="مستوى واحد تبدأ به، أو مستويات متصلة بسعر أوفر وبلا انقطاع." />
           <div className="mt-10">

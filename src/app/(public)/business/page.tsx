@@ -27,7 +27,7 @@ const FAQ = [
 export default function BusinessPage() {
   return (
     <div dir="rtl" className="bg-white text-slate-900">
-      <PageHero kicker="الإنجليزية المهنية · Business English" title="الإنجليزية المهنية" accent="تكلّم، أقنع، وانجح في عملك"
+      <PageHero art="/home/art/desk.jpg" artPosition="50% 60%" kicker="الإنجليزية المهنية · Business English" title="الإنجليزية المهنية" accent="تكلّم، أقنع، وانجح في عملك"
         sub="برنامج لبيئة العمل: اجتماعات، عروض، مكالمات، وتواصل مع العملاء. لا قواعد ولا حشو — تدريب على المواقف التي تواجهها فعلًا.">
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           {AUDIENCE.map(a => (
@@ -56,7 +56,7 @@ export default function BusinessPage() {
         </div>
       </section>
 
-      <section id="options" className="scroll-mt-20 bg-gradient-to-b from-brand-50 via-[#F3F7FF] to-white py-16 sm:py-24 px-5 sm:px-6">
+      <section id="options" className="scroll-mt-20 bg-gradient-to-b from-brand-50 via-[#F5EFE3] to-white py-16 sm:py-24 px-5 sm:px-6">
         <div className="max-w-[1200px] mx-auto">
           <SectionTitle kicker="السعر" title="البرنامج المهني" sub="وحده، أو مع المستويات الأربعة في باك واحد." />
           <div className="mt-10">

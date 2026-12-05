@@ -28,9 +28,9 @@ import {
 import { createSubscriptionLead, getAttribution } from '@/lib/leads-db'
 
 const WA = '212764189311'
-const BG = '#07070c'
-const MINT = '#34d399'
-const CYAN = '#22d3ee'
+const BG = '#0E1240'
+const MINT = '#F2B300'
+const CYAN = '#FFC21A'
 
 /* Each chunk carries BOTH forms: the careful one and the linked one natives
    actually say. The voice is given the linked text for the fast gears, so what
@@ -82,7 +82,7 @@ function ChunkCard({ c, locked }: { c: Chunk; locked?: boolean }) {
     a.play().catch(() => setOn(null))
   }
   return (
-    <div className="rounded-2xl p-4" style={{ background: 'rgba(255,255,255,0.04)', boxShadow: `inset 0 0 0 1.5px ${locked ? 'rgba(255,255,255,0.07)' : 'rgba(52,211,153,0.25)'}` }}>
+    <div className="rounded-2xl p-4" style={{ background: 'rgba(255,255,255,0.04)', boxShadow: `inset 0 0 0 1.5px ${locked ? 'rgba(255,255,255,0.07)' : 'rgba(242,179,0,0.25)'}` }}>
       <div dir="ltr" className="text-center font-black text-white" style={{ fontSize: 22 }}>{c.en}</div>
       <div dir="ltr" className="text-center font-black mt-1" style={{ color: CYAN, fontSize: 17 }}>{c.linked}</div>
       <div dir="ltr" className="text-center font-bold mt-1" style={{ color: 'rgba(244,244,245,0.45)', fontSize: 14 }}>{c.say}</div>
@@ -148,17 +148,15 @@ export default function FreePack() {
 
   return (
     <main dir="rtl" style={{ background: BG, color: '#f4f4f5', minHeight: '100vh', fontFamily: "'Tajawal', sans-serif" }}>
-      <div className="pointer-events-none fixed -top-40 -right-32 w-[80vw] h-[80vw] max-w-[520px] max-h-[520px] rounded-full blur-3xl" style={{ background: 'rgba(52,211,153,0.18)' }} />
-      <div className="pointer-events-none fixed -bottom-52 -left-32 w-[80vw] h-[80vw] max-w-[520px] max-h-[520px] rounded-full blur-3xl" style={{ background: 'rgba(34,211,238,0.14)' }} />
 
       <div className="relative max-w-lg mx-auto px-5 py-10">
         {/* hero */}
         <div className="text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-black"
-            style={{ background: 'rgba(52,211,153,0.14)', color: MINT, fontSize: 12 }}>
+            style={{ background: 'rgba(242,179,0,0.14)', color: MINT, fontSize: 12 }}>
             <Sparkles size={13} /> مجانًا — بلا بريد إلكتروني، بلا تسجيل
           </span>
-          <h1 className="mt-4 font-black leading-tight" style={{ fontSize: 30 }}>
+          <h1 className="book-face mt-4 font-extrabold leading-[1.5] text-white" style={{ fontSize: 30 }}>
             ١٠٠ جملة أمريكية<br />تُنطق ككلمة واحدة
           </h1>
           <p className="mt-3 font-bold leading-relaxed" style={{ color: 'rgba(244,244,245,0.6)', fontSize: 15 }}>
@@ -190,7 +188,7 @@ export default function FreePack() {
               <div className="w-14 h-14 mx-auto rounded-2xl grid place-items-center mb-3" style={{ background: MINT, color: BG }}>
                 <Check size={28} strokeWidth={3} />
               </div>
-              <h2 className="font-black" style={{ fontSize: 20 }}>تمّ فتح الباقة كاملة 🎉</h2>
+              <h2 className="text-white font-black" style={{ fontSize: 20 }}>تمّ فتح الباقة كاملة 🎉</h2>
               <p className="mt-2 font-bold" style={{ color: 'rgba(244,244,245,0.6)', fontSize: 14 }}>
                 الجمل تحتك مباشرة. للحصول على الدورة كاملة وتصحيح نطقك صوتيًا:
               </p>
@@ -202,7 +200,7 @@ export default function FreePack() {
             </div>
           ) : (
             <form onSubmit={submit}>
-              <h2 className="font-black text-center" style={{ fontSize: 19 }}>افتح الـ٩٧ جملة الباقية</h2>
+              <h2 className="text-white font-black text-center" style={{ fontSize: 19 }}>افتح الـ٩٧ جملة الباقية</h2>
               <p className="mt-1.5 text-center font-bold" style={{ color: 'rgba(244,244,245,0.55)', fontSize: 13.5 }}>
                 اكتب اسمك ورقمك وتُفتح لك فورًا في هذه الصفحة.
               </p>

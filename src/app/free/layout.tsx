@@ -9,5 +9,11 @@ export const metadata: Metadata = {
 }
 
 export default function FreeLayout({ children }: { children: ReactNode }) {
-  return children
+  // The site's colours, corners and faces; /free has no header or footer.
+  return (
+    <div className="site-theme">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700;800&display=swap" />
+      {children}
+    </div>
+  )
 }
