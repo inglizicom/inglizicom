@@ -38,7 +38,7 @@ export default function Loop({ name, label, className = '' }: { name: string; la
         <source src={`/home/${name}.mp4`} type="video/mp4" />
       </video>
       <button type="button" onClick={toggle} aria-label={playing ? 'إيقاف الحركة' : 'تشغيل الحركة'}
-        className={`absolute left-2 ${name === 'hero' ? 'bottom-[18%]' : 'bottom-2'} flex h-8 w-8 items-center justify-center bg-[#0E1240]/80 text-white hover:bg-[#0E1240]`}>
+        className="absolute left-2 bottom-2 flex h-8 w-8 items-center justify-center bg-[#0E1240]/80 text-white hover:bg-[#0E1240]">
         {playing ? <Pause size={14} /> : <Play size={14} />}
       </button>
     </div>

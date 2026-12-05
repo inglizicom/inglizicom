@@ -23,6 +23,8 @@ await Promise.all(jobs.map(async ([name, prompt, refs, size = '1024x1536', quali
   form.set('prompt', prompt);
   form.set('size', size);
   form.set('quality', quality);
+  // CHARACTER_BACKGROUND=transparent cuts him out, for the animated poses.
+  if (process.env.CHARACTER_BACKGROUND) form.set('background', process.env.CHARACTER_BACKGROUND);
   for (const ref of refs) {
     const type = ref.endsWith('.png') ? 'image/png' : 'image/jpeg';
     form.append('image[]', new Blob([readFileSync(ref)], { type }), path.basename(ref));

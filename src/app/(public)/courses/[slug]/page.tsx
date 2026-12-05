@@ -12,6 +12,7 @@ import SubscribeButton from '@/components/SubscribeButton'
 import { CARD, CTA_GOLD, ICON_TILE, NavyGround } from '@/components/site/kit'
 import ApproxPrice from '@/components/ApproxPrice'
 import CourseCardDark from '@/components/course/CourseCardDark'
+import FreeLessons from '@/components/course/FreeLessons'
 import { COURSES } from '@/data/courses'
 import { getPlanByCourseSlug, PAYMENT_WHATSAPP } from '@/data/plans'
 
@@ -77,6 +78,10 @@ export default function CourseDetailPage({ params }: PageProps) {
     `مرحباً، لدي سؤال عن كورس ${course.title}`
   )}`
 
+  // The recorded videos are the A0 → A1 course's; the other levels point to them.
+  const preview = course.slug === 'a0-a1'
+  const watch = preview ? '#free-lessons' : '/courses/a0-a1#free-lessons'
+  const watchLabel = preview ? 'شاهد 4 دروس مجانًا' : 'جرّب دروس المستوى الأول'
   const spotsTotal = 10
   const spotsFilled = spotsTotal - course.spotsLeft
 
@@ -149,11 +154,11 @@ export default function CourseDetailPage({ params }: PageProps) {
                   سجّل الآن <ArrowLeft className="w-5 h-5" />
                 </SubscribeButton>
                 <Link
-                  href={`/courses/${course.slug}/watch`}
+                  href={watch}
                   className="flex-1 inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 ring-1 ring-white/25 text-white font-bold px-8 py-4 rounded-2xl transition-colors no-underline"
                 >
                   <Play className="w-5 h-5" />
-                  شاهد الدروس المجانية
+                  {watchLabel}
                 </Link>
               </div>
             </div>
@@ -171,8 +176,8 @@ export default function CourseDetailPage({ params }: PageProps) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0E1240]/80 via-transparent to-transparent" />
                 <Link
-                  href={`/courses/${course.slug}/watch`}
-                  aria-label="شاهد الدروس المجانية"
+                  href={watch}
+                  aria-label={watchLabel}
                   className="absolute inset-0 flex items-center justify-center group"
                 >
                   <span className="w-16 h-16 bg-amber-300 rounded-full flex items-center justify-center shadow-[0_10px_30px_-6px_rgba(245,158,11,0.9)] group-hover:scale-110 transition-transform">
@@ -245,6 +250,8 @@ export default function CourseDetailPage({ params }: PageProps) {
           </div>
         </div>
       </NavyGround>
+
+      {preview && <FreeLessons price={course.price} />}
 
       {/* ═══════ WHAT YOU WILL LEARN ═══════ */}
       <section className="py-20 px-4 border-t border-slate-100">

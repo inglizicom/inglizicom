@@ -224,7 +224,7 @@ test.describe('student space (demo)', () => {
 })
 
 test.describe('public pages', () => {
-  for (const path of ['/', '/pricing', '/courses', '/classes', '/business', '/level-test', '/faq',
+  for (const path of ['/', '/challenge', '/pricing', '/courses', '/classes', '/business', '/level-test', '/faq',
                       '/pricing/pack-intensif', '/pricing/class-8', '/courses/a0-a1', '/courses/a2-b1', '/teacher-showcase/demo',
                       '/audio', '/audio/L13', '/audio/L13-8', '/audio/B-06', '/audio/book/13', '/audio/workbook/13', '/audio/vocab/13', '/audio/level2/book/13', '/audio/level2/vocab/13']) {
     test(path, async ({ page }) => {
@@ -238,6 +238,23 @@ test.describe('public pages', () => {
       await fits(page)
     })
   }
+
+  test('course preview: lesson, its exercise, and the sign-up from the fifth lesson', async ({ page }) => {
+    const errors = collectErrors(page)
+    await mockSupabase(page, { role: null })
+    await page.goto('/courses/a0-a1/watch')
+    await expect(page).toHaveURL(/\/courses\/a0-a1#free-lessons/)
+    const preview = page.locator('#free-lessons')
+    await preview.getByRole('button', { name: /^إلى التمرين/ }).click()
+    await preview.getByRole('button', { name: 'Good night.' }).click()
+    await expect(preview.getByRole('status')).toContainText('Good morning.')
+    await preview.getByRole('button', { name: /السؤال التالي/ }).click()
+    await expect(preview.getByText('2 / 6')).toBeVisible()
+    await preview.getByRole('button', { name: 'تكوين الأسئلة - WH-Questions' }).click()
+    await expect(preview.getByRole('button', { name: 'سجّل في الدورة' })).toBeVisible()
+    await fits(page)
+    expect(errors).toEqual([])
+  })
 
   test('home: the books section shows each level, its three books and the inside pages', async ({ page }) => {
     await mockSupabase(page, { role: null })
@@ -678,8 +695,9 @@ test.describe('English Shortcut challenge', () => {
     const errors = collectErrors(page)
     await mockSupabase(page)
     await page.goto('/challenge')
-    await expect(page.getByRole('link', { name: 'Start day 1' })).toBeVisible()
-    await page.getByRole('link', { name: 'Start day 1' }).click()
+    await expect(page.getByRole('heading', { name: 'شهر واحد تتكلم فيه كل يوم' })).toBeVisible()
+    await expect(page.getByRole('table').getByRole('button', { name: 'اشترك في التحدي' }).locator('visible=true')).toBeVisible()
+    await page.getByRole('link', { name: 'ابدأ يومك الأول مجانًا' }).first().click()
     await expect(page.getByRole('button', { name: 'Start day 1' })).toBeVisible()
     await page.goto('/challenge/5')
     await expect(page).toHaveURL(/\/challenge\?locked=5/)

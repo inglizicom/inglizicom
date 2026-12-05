@@ -190,10 +190,3 @@ export const SpeakStep: React.FC = () => {
     </Card>
   );
 };
-
-/** One step on its own, for the home page's three loops. */
-export const StepAlone: React.FC<{ step: "listen" | "repeat" | "speak" }> = ({ step }) => (
-  <div style={{ width: CARD_SIZE, height: CARD_SIZE }}>
-    {step === "listen" ? <ListenStep /> : step === "repeat" ? <RepeatStep /> : <SpeakStep />}
-  </div>
-);

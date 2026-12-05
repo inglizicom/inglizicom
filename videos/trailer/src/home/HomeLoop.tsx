@@ -1,11 +1,13 @@
 // HomeLoop — the silent loop in the hero of inglizi.com. It shows one day of
-// the challenge happening (listen and answer, repeat, record), each with a line
-// of explanation beside the teacher's face, then "30 days" and the three books.
+// the challenge happening (listen and answer, repeat, record): the teacher does
+// each step beside the app's screen, with a line of explanation under them; then
+// "30 days", the three books and the teacher celebrating.
 //
 //   node scripts/render-home.mjs
 import React from "react";
 import { AbsoluteFill, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { brico, CARD_SIZE, kufi, ListenStep, ramp, RepeatStep, SpeakStep, STEP_FRAMES, T } from "./steps";
+import { poseAt, Step, Teacher } from "./Teacher";
 
 export const HOME_FPS = 30;
 const PAYOFF_FRAMES = 135;
@@ -24,7 +26,7 @@ const Ground: React.FC<{ color: string; line: string }> = ({ color, line }) => {
   );
 };
 
-const Scene: React.FC<{ n: number; ar: string; caption: string; children: React.ReactNode }> = ({ n, ar, caption, children }) => {
+const Scene: React.FC<{ n: number; step: Step; ar: string; caption: string; children: React.ReactNode }> = ({ n, step, ar, caption, children }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const title = spring({ frame: f - 3, fps, config: T.pop });
@@ -41,12 +43,12 @@ const Scene: React.FC<{ n: number; ar: string; caption: string; children: React.
       <div style={{ position: "absolute", top: 72, left: 56, display: "flex", gap: 12 }}>
         {[1, 2, 3].map((k) => <div key={k} style={{ width: 62, height: 14, background: k <= n ? T.red : "rgba(14,18,64,0.15)" }} />)}
       </div>
-      <div style={{ position: "absolute", top: 174, left: (1080 - CARD_SIZE) / 2, width: CARD_SIZE, height: CARD_SIZE, boxShadow: `18px 18px 0 ${T.red}`, opacity: Math.min(1, card * 1.5), transform: `translateY(${(1 - card) * 120}px) scale(${1 + ramp(f, 20, 150, T.move) * 0.025})` }}>
+      <Teacher {...poseAt(step, f)} size={600} style={{ left: -40, bottom: 168 }} />
+      <div style={{ position: "absolute", top: 262, right: 30, width: CARD_SIZE, height: CARD_SIZE, boxShadow: `18px 18px 0 ${T.red}`, opacity: Math.min(1, card * 1.5), transformOrigin: "100% 0", transform: `translateY(${(1 - card) * 120}px) scale(${0.79 + ramp(f, 20, 150, T.move) * 0.015})` }}>
         {children}
       </div>
       <div style={{ position: "absolute", left: 40, right: 40, bottom: 24, height: 146, display: "flex", alignItems: "center", gap: 26, background: T.navy, padding: "0 22px", direction: "rtl", transform: `translateY(${(1 - ramp(f, 10, 18)) * 190}px)` }}>
-        <Img src={staticFile("home/teacher-face.jpg")} style={{ width: 112, height: 112, objectFit: "cover", border: `5px solid ${T.saff}` }} />
-        <div style={{ flex: 1, display: "flex", flexWrap: "wrap", gap: "0 13px", fontFamily: kufi, fontWeight: 700, fontSize: 39, lineHeight: 1.6, color: T.white }}>
+        <div style={{ flex: 1, display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "0 13px", fontFamily: kufi, fontWeight: 700, fontSize: 39, lineHeight: 1.6, color: T.white }}>
           {words.map((w, i) => <span key={i} style={{ opacity: 0.15 + 0.85 * ramp(f, 18 + i * 5, 8) }}>{w}</span>)}
         </div>
       </div>
@@ -81,12 +83,13 @@ const Payoff: React.FC = () => {
         const s = spring({ frame: f - c.delay, fps, config: T.pop });
         return (
           <Img key={c.src} src={staticFile(`home/${c.src}.jpg`)} style={{
-            position: "absolute", left: 540 - 172 + c.x * s, top: 450 + Math.abs(c.r) * 4, width: 344, boxShadow: "0 30px 60px rgba(0,0,0,0.55)",
+            position: "absolute", left: 718 - 135 + c.x * 0.7 * s, top: 520 + Math.abs(c.r) * 4, width: 270, boxShadow: "0 30px 60px rgba(0,0,0,0.55)",
             opacity: Math.min(1, s * 1.5), transform: `translateY(${(1 - s) * 420 + Math.sin((f + c.delay * 3) / 20) * 5}px) rotate(${c.r * s}deg)`,
           }} />
         );
       })}
-      <div style={{ position: "absolute", bottom: 26, width: "100%", textAlign: "center", fontFamily: brico, fontWeight: 800, fontSize: 52, color: T.white, letterSpacing: 2, opacity: ramp(f, 48, 14), transform: `translateY(${(1 - ramp(f, 48, 18)) * 30}px)` }}>
+      <Teacher pose="cheer" since={8} size={520} style={{ left: -24, bottom: 0 }} />
+      <div style={{ position: "absolute", bottom: 26, left: 430, right: 0, textAlign: "center", fontFamily: brico, fontWeight: 800, fontSize: 52, color: T.white, letterSpacing: 2, opacity: ramp(f, 48, 14), transform: `translateY(${(1 - ramp(f, 48, 18)) * 30}px)` }}>
         Inglizi<span style={{ color: T.saff }}>.com</span>
       </div>
     </AbsoluteFill>
@@ -112,9 +115,9 @@ export const HomeLoop: React.FC = () => {
   const step = (i: number) => ({ from: CUTS[i], durationInFrames: STEP_FRAMES });
   return (
     <AbsoluteFill style={{ background: T.paper }}>
-      <Sequence {...step(0)}><Scene n={1} ar="اسمع" caption="تسمع المحادثة دون نص، ثم تجيب بأذنك."><ListenStep /></Scene></Sequence>
-      <Sequence {...step(1)}><Scene n={2} ar="ردّد" caption="تردّد كل جملة خلف الصوت حتى تخرج بسهولة."><RepeatStep /></Scene></Sequence>
-      <Sequence {...step(2)}><Scene n={3} ar="تكلّم" caption="تصوّر تحدي اليوم، بوجهك أو بدونه."><SpeakStep /></Scene></Sequence>
+      <Sequence {...step(0)}><Scene n={1} step="listen" ar="اسمع" caption="تسمع المحادثة دون نص، ثم تجيب بأذنك."><ListenStep /></Scene></Sequence>
+      <Sequence {...step(1)}><Scene n={2} step="repeat" ar="ردّد" caption="تردّد كل جملة خلف الصوت حتى تخرج بسهولة."><RepeatStep /></Scene></Sequence>
+      <Sequence {...step(2)}><Scene n={3} step="speak" ar="تكلّم" caption="تصوّر تحدي اليوم، بوجهك أو بدونه."><SpeakStep /></Scene></Sequence>
       <Sequence from={CUTS[3]} durationInFrames={PAYOFF_FRAMES}><Payoff /></Sequence>
       <Wipe />
     </AbsoluteFill>

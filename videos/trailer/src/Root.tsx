@@ -17,7 +17,8 @@ import { Challenge } from "./challenge/Challenge";
 import { FPS as CH_FPS, duration as challengeFrames } from "./challenge/timeline";
 import { DURATION_S as ILLUS_S } from "./illus/timing";
 import { HOME_FPS, HOME_FRAMES, HomeLoop } from "./home/HomeLoop";
-import { CARD_SIZE, STEP_FRAMES, StepAlone } from "./home/steps";
+import { CARD_SIZE, STEP_FRAMES } from "./home/steps";
+import { StepScene } from "./home/Teacher";
 
 export const Root: React.FC = () => (
   <>
@@ -33,7 +34,7 @@ export const Root: React.FC = () => (
     <Composition id="Challenge" component={Challenge} durationInFrames={challengeFrames()} fps={CH_FPS} width={1920} height={1080} defaultProps={{ look: "navy" as const }} />
     <Composition id="HomeLoop" component={HomeLoop} durationInFrames={HOME_FRAMES} fps={HOME_FPS} width={1080} height={1080} />
     {(["listen", "repeat", "speak"] as const).map((step) => (
-      <Composition key={step} id={`Step-${step}`} component={StepAlone} defaultProps={{ step }} durationInFrames={STEP_FRAMES} fps={HOME_FPS} width={CARD_SIZE} height={CARD_SIZE} />
+      <Composition key={step} id={`Step-${step}`} component={StepScene} defaultProps={{ step }} durationInFrames={STEP_FRAMES} fps={HOME_FPS} width={CARD_SIZE} height={CARD_SIZE} />
     ))}
     <Composition id="BooksIllustrated" component={Illustrated} durationInFrames={Math.round(ILLUS_S * FPS)} fps={FPS} width={1080} height={1920} />
   </>
