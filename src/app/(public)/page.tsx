@@ -20,7 +20,7 @@ import Loop from '@/components/site/Loop'
  * (one recommended), the printed books (BooksShowcase), what students say, four
  * honest answers, and the same single action again.
  *
- * Pictures live in public/home: our illustrations, the teacher's portrait,
+ * Pictures live in public/home: the character's scenes (home/art), the teacher's portrait,
  * and the explaining loops rendered with Remotion (videos/trailer,
  * src/home). Day 1's task is read from src/data/challenge/days.ts
  * and prices from src/data/plans.ts.
@@ -200,7 +200,7 @@ function RealLife() {
             {PLACES.map(p => (
               <li key={p.art} className="w-[230px] sm:w-[290px] shrink-0 bg-[#FBF6EC] text-[#0E1240]">
                 <div className="relative aspect-[4/5] overflow-hidden">
-                  <Image src={`/home/${p.art}.jpg`} alt="" fill sizes="290px" className="object-cover" />
+                  <Image src={`/home/art/${p.art}.jpg`} alt="" fill sizes="290px" className="object-cover object-bottom" />
                 </div>
                 <div className="border-t-[6px] border-[#F2B300] px-4 py-3">
                   <p className="book-en text-[17px] font-extrabold">{p.en}</p>
@@ -226,21 +226,21 @@ interface Door {
 function Offers() {
   const DOORS: Door[] = [
     {
-      art: 'desk', focus: '50% 38%', href: '/courses', title: 'الدورة + المتابعة', recommended: true,
+      art: 'desk', focus: '50% 66%', href: '/courses', title: 'الدورة + المتابعة', recommended: true,
       lead: 'تتعلّم بوتيرتك بدروس مسجّلة، ومعك متابعة أسبوعية من الأستاذ.',
       points: ['من الصفر (A0) إلى الطلاقة (B2)', 'تصحيح صوتي لتسجيلاتك', 'مجموعة واتساب ولايفات للمشتركين'],
       price: `${fmt(minPrice(INDIVIDUAL_PLANS.filter(p => p.courseSlug)))} د.م`, priceNote: 'ابتداءً من · المستوى الواحد',
       cta: 'اكتشف الدورة',
     },
     {
-      art: 'talk', focus: '50% 58%', href: '/classes', title: 'حصص خاصة 1:1',
+      art: 'talk', focus: '50% 84%', href: '/classes', title: 'حصص خاصة 1:1',
       lead: 'حصة مباشرة مدتها ساعة ونصف، وجهًا لوجه مع الأستاذ.',
       points: ['برنامج مخصص لهدفك', 'تصحيح فوري في كل حصة', 'متابعة بين الحصص على واتساب'],
       price: `${fmt(minPrice(CLASS_PLANS))} د.م`, priceNote: 'للحصة · أقل مع الباقات',
       cta: 'اكتشف الحصص',
     },
     {
-      art: 'airport', focus: '50% 14%', href: '/business', title: 'الإنجليزية المهنية',
+      art: 'airport', focus: '50% 61%', href: '/business', title: 'الإنجليزية المهنية',
       lead: 'للاجتماعات والعروض والمكالمات في بيئة العمل.',
       points: ['مفردات العمل والتفاوض', 'محاكاة اجتماعات حقيقية', 'تصحيح شخصي من الأستاذ'],
       price: `${fmt(minPrice(BUSINESS_PLANS))} د.م`, priceNote: 'البرنامج كاملًا',
@@ -269,7 +269,7 @@ function DoorCard({ d }: { d: Door }) {
   return (
     <article className={`ig-reveal group flex flex-col transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-22px_rgba(14,18,64,0.55)] ${dark ? 'bg-[#0E1240] text-white' : 'bg-white'}`}>
       <div className={`relative aspect-[4/3] overflow-hidden border-b-[8px] ${dark ? 'border-[#F2B300]' : 'border-[#0E1240]'}`}>
-        <Image src={`/home/${d.art}.jpg`} alt="" fill sizes="(max-width: 1024px) 100vw, 400px" className="object-cover transition duration-700 group-hover:scale-105" style={{ objectPosition: d.focus }} />
+        <Image src={`/home/art/${d.art}.jpg`} alt="" fill sizes="(max-width: 1024px) 100vw, 400px" className="object-cover transition duration-700 group-hover:scale-105" style={{ objectPosition: d.focus }} />
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
       {dark && <p className="mb-3 w-fit bg-[#F2B300] px-2.5 py-1 text-[12px] font-extrabold text-[#0E1240]">الأكثر اختيارًا</p>}
@@ -378,7 +378,7 @@ function Closing() {
   return (
     <section className="bg-[#0E1240] border-t-[8px] border-[#F2B300] px-5 sm:px-6 py-16 sm:py-20 text-center text-white">
       <div className="ig-float relative mx-auto mb-8 h-[190px] w-[150px] overflow-hidden border-4 border-[#F2B300]">
-        <Image src="/home/happy.jpg" alt="" fill sizes="150px" className="object-cover" />
+        <Image src="/home/art/happy.jpg" alt="" fill sizes="150px" className="object-cover object-[50%_85%]" />
       </div>
       <h2 className="ig-reveal text-[28px] sm:text-[42px] font-extrabold leading-[1.4] text-white">جاهز تبدأ تتكلّم؟</h2>
       <p className="mx-auto mt-3 max-w-[34rem] text-[15.5px] sm:text-[17px] leading-loose text-white/80">
