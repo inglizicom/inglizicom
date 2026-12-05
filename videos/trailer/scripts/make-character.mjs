@@ -19,11 +19,10 @@ mkdirSync(outDir, { recursive: true });
 
 await Promise.all(jobs.map(async ([name, prompt, refs, size = '1024x1536', quality = 'medium']) => {
   const form = new FormData();
-  form.set('model', 'gpt-image-1');
+  form.set('model', process.env.OPENAI_IMAGE_MODEL || 'gpt-image-2.6-sunburst');
   form.set('prompt', prompt);
   form.set('size', size);
   form.set('quality', quality);
-  form.set('input_fidelity', 'high');
   for (const ref of refs) {
     const type = ref.endsWith('.png') ? 'image/png' : 'image/jpeg';
     form.append('image[]', new Blob([readFileSync(ref)], { type }), path.basename(ref));
