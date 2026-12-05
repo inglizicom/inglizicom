@@ -645,3 +645,9 @@ p {
 /* The books' faces on the public site: Kufi for Arabic, Bricolage for English. */
 .book-face { font-family: 'Noto Kufi Arabic', 'Tajawal', sans-serif; }
 .book-en   { font-family: 'Bricolage Grotesque', 'Noto Kufi Arabic', system-ui, sans-serif; }
+
+/* Home page strip of places: two copies, so half the width is one full turn. */
+@keyframes hp-marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.hp-marquee { animation: hp-marquee 40s linear infinite; }
+.hp-marquee:hover, .hp-marquee:active { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .hp-marquee { animation: none; width: 100%; overflow-x: auto; } }

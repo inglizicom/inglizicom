@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowLeft, Check, MessageCircle, Plus, ShieldCheck, Star } from 'lucide-react'
 import { TESTIMONIALS, STATS } from '@/data/testimonials'
 import { BUSINESS_PLANS, CLASS_PLANS, INDIVIDUAL_PLANS } from '@/data/plans'
-import { challengeOf, dayPlan, stepsOf, TOTAL_DAYS } from '@/data/challenge/days'
+import { challengeOf, TOTAL_DAYS } from '@/data/challenge/days'
 import SubscribeButton from '@/components/SubscribeButton'
 import BooksShowcase from '@/components/site/BooksShowcase'
+import HeroLoop from '@/components/site/HeroLoop'
 
 /**
  * The home page — one story, one action, in the look of the books and apps:
@@ -14,13 +16,14 @@ import BooksShowcase from '@/components/site/BooksShowcase'
  * Most visitors arrive from Instagram / TikTok / Facebook on a phone and decide
  * on the first screen. So: the promise and the free level test above the fold,
  * with free Day 1 of the 30-day challenge as the second way in; then what a day
- * of that challenge is, the three ways to learn (one recommended), the printed
- * books (BooksShowcase), what students say, four honest answers, and the same
- * single action again.
+ * of that challenge is, where the English gets used, the three ways to learn
+ * (one recommended), the printed books (BooksShowcase), what students say, four
+ * honest answers, and the same single action again.
  *
- * The visual in the hero is the real Day 1 (its steps and its video task, read
- * from src/data/challenge/days.ts), not a mock-up. Prices come from
- * src/data/plans.ts.
+ * Pictures live in public/home: our illustrations, real screens of the
+ * challenge app, and the hero loop rendered with Remotion (videos/trailer,
+ * composition HomeLoop). Day 1's task is read from src/data/challenge/days.ts
+ * and prices from src/data/plans.ts.
  */
 
 export const metadata: Metadata = { alternates: { canonical: 'https://www.inglizi.com' } }
@@ -38,6 +41,7 @@ export default function HomePage() {
     <div dir="rtl" className="book-face bg-[#FBF6EC] text-[#0E1240]">
       <Hero />
       <Challenge />
+      <RealLife />
       <Offers />
       <BooksShowcase />
       <Voices />
@@ -99,40 +103,9 @@ function Hero() {
           </div>
         </div>
 
-        <DayOne />
+        <HeroLoop />
       </div>
     </section>
-  )
-}
-
-/** The real first day of the challenge, as a printed card. */
-function DayOne() {
-  const steps = stepsOf(dayPlan(1)!)
-  const task = challengeOf(1)
-  return (
-    <Link href="/challenge/1" className="ig-pop group block bg-[#FBF6EC] text-[#0E1240] no-underline shadow-[10px_10px_0_0_#A3262A] [animation-delay:200ms]">
-      <div className="flex items-baseline justify-between gap-3 border-b-4 border-[#0E1240] px-5 py-4" dir="ltr">
-        <span className="book-en text-[13px] font-extrabold tracking-[0.16em]">ENGLISH SHORTCUT</span>
-        <span className="book-en bg-[#0E1240] px-2.5 py-1 text-[13px] font-extrabold text-white">DAY 1 / {TOTAL_DAYS}</span>
-      </div>
-      <ol className="px-5">
-        {steps.map((s, i) => (
-          <li key={s.key} className="flex items-center gap-3 border-b border-[#E6E1D7] py-3">
-            <span className="book-en flex h-8 w-8 shrink-0 items-center justify-center border-2 border-[#0E1240] text-[14px] font-extrabold">{i + 1}</span>
-            <span className="flex-1 text-[14.5px] font-extrabold">{s.ar}</span>
-            <span className="book-en text-[12px] font-bold text-[#5B6474]" dir="ltr">{s.min} min</span>
-          </li>
-        ))}
-      </ol>
-      <div className="m-5 border-r-[6px] border-[#F2B300] bg-white px-4 py-3">
-        <p className="text-[12px] font-extrabold text-[#A3262A]">تحدي اليوم بالفيديو</p>
-        <p className="book-en mt-1 text-[16px] font-extrabold leading-snug" dir="ltr">{task.en}</p>
-        <p className="mt-1 text-[13px] font-semibold leading-relaxed text-[#454B6B]">{task.ar}</p>
-      </div>
-      <p className="flex items-center justify-center gap-2 bg-[#F2B300] py-3 text-[15px] font-extrabold">
-        ابدأ اليوم الأول مجانًا <ArrowLeft size={18} className="transition group-hover:-translate-x-1" />
-      </p>
-    </Link>
   )
 }
 
@@ -140,46 +113,107 @@ function DayOne() {
 
 function Challenge() {
   const DAY = [
-    { title: 'تسمع قبل أن تقرأ', text: 'محادثة قصيرة من الحياة اليومية، وأسئلة تجيب عنها بأذنك فقط.' },
-    { title: 'تردّد حتى يطاوعك لسانك', text: 'جملة بجملة خلف الصوت، ثم تأخذ دور أحد المتحدثين.' },
-    { title: 'تنهي اليوم أمام الكاميرا', text: 'تحدٍّ قصير تصوّره بالفيديو، بوجهك أو بدونه. دون قراءة.' },
+    { screen: 'app-listen', title: 'تسمع قبل أن تقرأ', text: 'محادثة قصيرة من الحياة اليومية، وأسئلة تجيب عنها بأذنك فقط.' },
+    { screen: 'app-shadow', title: 'تردّد حتى يطاوعك لسانك', text: 'جملة بجملة خلف الصوت، ثم تأخذ دور أحد المتحدثين.' },
+    { screen: 'app-video', title: 'تنهي اليوم أمام الكاميرا', text: 'تحدٍّ قصير تصوّره بالفيديو، بوجهك أو بدونه. دون قراءة.' },
   ]
+  const task = challengeOf(1)
   return (
-    <section id="challenge" className="scroll-mt-20 px-5 sm:px-6 py-16 sm:py-24">
-      <div className="max-w-[1200px] mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16">
-        <div>
+    <section id="challenge" className="scroll-mt-20 py-16 sm:py-24">
+      <div className="max-w-[1200px] mx-auto">
+        <div className="px-5 sm:px-6">
           <Title kicker="تحدي 30 يومًا" title="كل يوم جلسة قصيرة، وكل يوم تتكلّم" sub="خمسة أيام دروس ثم يوم مراجعة بالكلام، خمس مرات. مبني على كتاب LA KAART." />
-          <ol className="mt-8 border-t-4 border-[#0E1240]">
-            {DAY.map((d, i) => (
-              <li key={d.title} className="ig-reveal flex gap-4 border-b border-[#D9D2C3] py-5">
+        </div>
+
+        {/* Three real screens of a day. Phone: swipe; desktop: side by side. */}
+        <ol className="mt-10 flex md:grid md:grid-cols-3 gap-5 lg:gap-10 overflow-x-auto snap-x snap-mandatory px-5 sm:px-6 pb-6 [scrollbar-width:none]">
+          {DAY.map((d, i) => (
+            <li key={d.screen} className={`ig-reveal snap-center shrink-0 w-[76%] sm:w-[46%] md:w-auto ${i === 1 ? 'md:mt-10' : ''}`}>
+              <div className="relative mx-auto max-w-[290px] bg-[#0E1240] p-2.5 pb-0 shadow-[10px_10px_0_0_#F2B300] transition duration-300 hover:-translate-y-2">
+                <div className="relative aspect-[390/600] overflow-hidden">
+                  <Image src={`/home/${d.screen}.jpg`} alt={d.title} fill sizes="(max-width: 768px) 76vw, 290px" className="object-cover object-top" />
+                </div>
+              </div>
+              <div className="mt-6 flex gap-4">
                 <span className="book-en text-[34px] font-extrabold leading-none text-[#A3262A]">{i + 1}</span>
                 <div>
                   <h3 className="text-[17px] font-extrabold text-[#0E1240]">{d.title}</h3>
                   <p className="mt-1 text-[14.5px] leading-loose text-[#454B6B]">{d.text}</p>
                 </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div className="mt-10 grid lg:grid-cols-2 gap-8 lg:gap-14 items-center px-5 sm:px-6">
+          <div>
+            <div className="grid grid-cols-6 gap-1.5 sm:gap-2" dir="ltr" aria-label="خطة الثلاثين يومًا">
+              {Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1).map(day => (
+                <span key={day} className={`ig-reveal book-en flex aspect-square items-center justify-center text-[15px] sm:text-[19px] font-extrabold ${
+                  day === 1 ? 'bg-[#F2B300] text-[#0E1240]' : day % 6 === 0 ? 'bg-[#A3262A] text-white' : 'border-2 border-[#0E1240]/20 bg-white text-[#0E1240]'
+                }`} style={{ animationRange: `entry ${(day % 6) * 12}% cover ${18 + (day % 6) * 2}%`, transitionDelay: `${day * 20}ms` }}>{day}</span>
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-bold text-[#454B6B]">
+              <span className="flex items-center gap-2"><span className="h-3.5 w-3.5 bg-[#F2B300]" /> مجاني</span>
+              <span className="flex items-center gap-2"><span className="h-3.5 w-3.5 border-2 border-[#0E1240]/20 bg-white" /> درس جديد</span>
+              <span className="flex items-center gap-2"><span className="h-3.5 w-3.5 bg-[#A3262A]" /> مراجعة بالكلام</span>
+            </div>
+          </div>
+          <div className="ig-reveal">
+            <div className="border-r-[6px] border-[#F2B300] bg-white px-5 py-4">
+              <p className="text-[13px] font-extrabold text-[#A3262A]">تحدي اليوم الأول بالفيديو</p>
+              <p className="book-en mt-2 text-[19px] font-extrabold leading-snug text-right" dir="ltr">{task.en}</p>
+              <p className="mt-2 text-[14px] font-semibold leading-relaxed text-[#454B6B]">{task.ar}</p>
+            </div>
+            <Link href="/challenge" className={`${NAVY_BTN} mt-5 w-full py-4 text-[16px]`}>
+              ادخل التحدي <ArrowLeft size={18} />
+            </Link>
+            <p className="mt-3 text-center text-[13px] font-semibold text-[#5B6474]">اليوم الأول مجاني، وباقي الأيام تُفتح مع كتاب LA KAART.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ── Where it gets used ──────────────────────────────────── */
+
+const PLACES = [
+  { art: 'souk', ar: 'في السوق', en: 'How much is this?' },
+  { art: 'cafe', ar: 'في المقهى', en: 'A mint tea, please.' },
+  { art: 'doctor', ar: 'عند الطبيب', en: 'My head hurts.' },
+  { art: 'airport', ar: 'في المطار', en: 'Where is gate five?' },
+  { art: 'bakery', ar: 'عند الخبّاز', en: 'Two loaves, please.' },
+]
+
+/** A strip that never stops: the places, and one sentence you can say in each.
+ *  Two copies side by side make the loop seamless; hover or touch pauses it. */
+function RealLife() {
+  return (
+    <section className="overflow-hidden bg-[#0E1240] py-16 sm:py-20">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-6">
+        <Title kicker="من حياتك" title="جمل تقولها غدًا، لا قواعد تحفظها" onDark />
+      </div>
+      {/* ltr around the strip, or the right-to-left page pins it to the wrong edge. */}
+      <div className="mt-10" dir="ltr">
+      <div className="hp-marquee flex w-max">
+        {[0, 1].map(copy => (
+          <ul key={copy} aria-hidden={copy === 1} className="flex gap-5 pr-5">
+            {PLACES.map(p => (
+              <li key={p.art} className="w-[230px] sm:w-[290px] shrink-0 bg-[#FBF6EC] text-[#0E1240]">
+                <div className="relative aspect-[4/5] overflow-hidden">
+                  <Image src={`/home/${p.art}.jpg`} alt="" fill sizes="290px" className="object-cover" />
+                </div>
+                <div className="border-t-[6px] border-[#F2B300] px-4 py-3">
+                  <p className="book-en text-[17px] font-extrabold">{p.en}</p>
+                  <p className="text-[13px] font-bold text-[#A3262A]" dir="rtl">{p.ar}</p>
+                </div>
               </li>
             ))}
-          </ol>
-        </div>
-
-        <div className="ig-reveal self-center">
-          <div className="grid grid-cols-6 gap-1.5 sm:gap-2" dir="ltr" aria-label="خطة الثلاثين يومًا">
-            {Array.from({ length: TOTAL_DAYS }, (_, i) => i + 1).map(day => (
-              <span key={day} className={`book-en flex aspect-square items-center justify-center text-[15px] sm:text-[19px] font-extrabold ${
-                day === 1 ? 'bg-[#F2B300] text-[#0E1240]' : day % 6 === 0 ? 'bg-[#A3262A] text-white' : 'border-2 border-[#0E1240]/20 bg-white text-[#0E1240]'
-              }`}>{day}</span>
-            ))}
-          </div>
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[13px] font-bold text-[#454B6B]">
-            <span className="flex items-center gap-2"><span className="h-3.5 w-3.5 bg-[#F2B300]" /> مجاني</span>
-            <span className="flex items-center gap-2"><span className="h-3.5 w-3.5 border-2 border-[#0E1240]/20 bg-white" /> درس جديد</span>
-            <span className="flex items-center gap-2"><span className="h-3.5 w-3.5 bg-[#A3262A]" /> مراجعة بالكلام</span>
-          </div>
-          <Link href="/challenge" className={`${NAVY_BTN} mt-6 w-full py-4 text-[16px]`}>
-            ادخل التحدي <ArrowLeft size={18} />
-          </Link>
-          <p className="mt-3 text-center text-[13px] font-semibold text-[#5B6474]">اليوم الأول مجاني، وباقي الأيام تُفتح مع كتاب LA KAART.</p>
-        </div>
+          </ul>
+        ))}
+      </div>
       </div>
     </section>
   )
@@ -188,28 +222,28 @@ function Challenge() {
 /* ── 3. The three ways to learn ──────────────────────────── */
 
 interface Door {
-  href: string; title: string; lead: string; points: string[]
+  art: string; focus: string; href: string; title: string; lead: string; points: string[]
   price: string; priceNote: string; cta: string; recommended?: boolean
 }
 
 function Offers() {
   const DOORS: Door[] = [
     {
-      href: '/courses', title: 'الدورة + المتابعة', recommended: true,
+      art: 'desk', focus: '50% 38%', href: '/courses', title: 'الدورة + المتابعة', recommended: true,
       lead: 'تتعلّم بوتيرتك بدروس مسجّلة، ومعك متابعة أسبوعية من الأستاذ.',
       points: ['من الصفر (A0) إلى الطلاقة (B2)', 'تصحيح صوتي لتسجيلاتك', 'مجموعة واتساب ولايفات للمشتركين'],
       price: `${fmt(minPrice(INDIVIDUAL_PLANS.filter(p => p.courseSlug)))} د.م`, priceNote: 'ابتداءً من · المستوى الواحد',
       cta: 'اكتشف الدورة',
     },
     {
-      href: '/classes', title: 'حصص خاصة 1:1',
+      art: 'talk', focus: '50% 58%', href: '/classes', title: 'حصص خاصة 1:1',
       lead: 'حصة مباشرة مدتها ساعة ونصف، وجهًا لوجه مع الأستاذ.',
       points: ['برنامج مخصص لهدفك', 'تصحيح فوري في كل حصة', 'متابعة بين الحصص على واتساب'],
       price: `${fmt(minPrice(CLASS_PLANS))} د.م`, priceNote: 'للحصة · أقل مع الباقات',
       cta: 'اكتشف الحصص',
     },
     {
-      href: '/business', title: 'الإنجليزية المهنية',
+      art: 'airport', focus: '50% 14%', href: '/business', title: 'الإنجليزية المهنية',
       lead: 'للاجتماعات والعروض والمكالمات في بيئة العمل.',
       points: ['مفردات العمل والتفاوض', 'محاكاة اجتماعات حقيقية', 'تصحيح شخصي من الأستاذ'],
       price: `${fmt(minPrice(BUSINESS_PLANS))} د.م`, priceNote: 'البرنامج كاملًا',
@@ -236,7 +270,11 @@ function Offers() {
 function DoorCard({ d }: { d: Door }) {
   const dark = !!d.recommended
   return (
-    <article className={`ig-reveal flex flex-col p-6 sm:p-7 ${dark ? 'bg-[#0E1240] text-white border-t-[10px] border-[#F2B300]' : 'bg-white border-t-[10px] border-[#0E1240]'}`}>
+    <article className={`ig-reveal group flex flex-col transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_44px_-22px_rgba(14,18,64,0.55)] ${dark ? 'bg-[#0E1240] text-white' : 'bg-white'}`}>
+      <div className={`relative aspect-[4/3] overflow-hidden border-b-[8px] ${dark ? 'border-[#F2B300]' : 'border-[#0E1240]'}`}>
+        <Image src={`/home/${d.art}.jpg`} alt="" fill sizes="(max-width: 1024px) 100vw, 400px" className="object-cover transition duration-700 group-hover:scale-105" style={{ objectPosition: d.focus }} />
+      </div>
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
       {dark && <p className="mb-3 w-fit bg-[#F2B300] px-2.5 py-1 text-[12px] font-extrabold text-[#0E1240]">الأكثر اختيارًا</p>}
       <h3 className={`text-[22px] font-extrabold ${dark ? 'text-white' : 'text-[#0E1240]'}`}>{d.title}</h3>
       <p className={`mt-3 text-[14.5px] leading-loose ${dark ? 'text-white/80' : 'text-[#454B6B]'}`}>{d.lead}</p>
@@ -253,6 +291,7 @@ function DoorCard({ d }: { d: Door }) {
         <Link href={d.href} className={`${dark ? SAFF_BTN : NAVY_BTN} mt-5 w-full py-4 text-[15.5px]`}>
           {d.cta} <ArrowLeft size={18} />
         </Link>
+      </div>
       </div>
     </article>
   )
@@ -321,6 +360,9 @@ function Answers() {
 function Closing() {
   return (
     <section className="bg-[#0E1240] border-t-[8px] border-[#F2B300] px-5 sm:px-6 py-16 sm:py-20 text-center text-white">
+      <div className="ig-float relative mx-auto mb-8 h-[190px] w-[150px] overflow-hidden border-4 border-[#F2B300]">
+        <Image src="/home/happy.jpg" alt="" fill sizes="150px" className="object-cover" />
+      </div>
       <h2 className="ig-reveal text-[28px] sm:text-[42px] font-extrabold leading-[1.4] text-white">جاهز تبدأ تتكلّم؟</h2>
       <p className="mx-auto mt-3 max-w-[34rem] text-[15.5px] sm:text-[17px] leading-loose text-white/80">
         ابدأ باختبار مستواك المجاني: يتوقف عند مستواك الحقيقي، ويقترح عليك من أين تبدأ وما الطريقة الأنسب لك.

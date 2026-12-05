@@ -54,6 +54,9 @@ The one-off AI content generators in `scripts/gen-*.mjs` write straight to the p
   - `TeacherGuard` protects `/teacher`, except `/teacher/login`. It admits teachers, and founders as a read-only "preview". It creates the `teacher_profiles` row the first time a teacher visits.
 - The student portal has its own login flow with codes, device IDs and WhatsApp OTP (`/api/auth/send-otp`, `/api/auth/verify-otp`).
 
+### Home page (`src/app/(public)/page.tsx`)
+- In the books' look (navy, saffron, red on paper, sharp corners; `.book-face` / `.book-en` in globals.css). Its pictures are in `public/home`; the hero loop is rendered from `videos/trailer` (composition `HomeLoop`, render command at the top of `src/home/HomeLoop.tsx`, source pictures in `videos/trailer/public/home`). The other marketing pages still use `components/site/kit.tsx`.
+
 ### Student space (`src/app/student-space`)
 - Two versions while the redesign rolls out (migration 071): `page.tsx` asks `student_new_space(token)` and opens `NewSpace.tsx` (with `tabs/`) or `classic/ClassicSpace.tsx` (frozen; delete it once everyone is switched). Staff switch one student on their CRM profile; a founder switches everyone in `/admin/settings`. The demo shows the classic one unless the URL has `new=1`.
 
