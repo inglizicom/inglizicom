@@ -39,6 +39,7 @@ const FOUNDER_PAGES = [
   '/admin/analytics',
   '/admin/settings',
   '/admin/activity',
+  '/admin/books',
   '/admin/games',
   '/admin/vocab-book',
   '/admin/level1-book',

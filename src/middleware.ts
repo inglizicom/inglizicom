@@ -26,7 +26,6 @@ const ADMIN_ROUTES: Record<string, string> = {
   '/gamification': '/sales/gamification',
   '/submissions': '/sales/submissions',
   '/bac-results': '/sales/bac-results',
-  '/templates':   '/sales/templates',
   '/leads':       '/sales/leads',
   '/today':       '/sales/today',
   '/students':    '/sales/students',
@@ -38,6 +37,7 @@ const ADMIN_ROUTES: Record<string, string> = {
   '/teachers':    '/sales/teachers',   // founders and assistants (058)
   '/notifications': '/sales/notifications',   // 062
   '/channels':      '/sales/channels',        // 063
+  '/books':       '/admin/books',
   '/games':       '/admin/games',
   '/vocab-book':  '/admin/vocab-book',
   '/level1-book': '/admin/level1-book',

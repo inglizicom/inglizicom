@@ -1,9 +1,10 @@
 'use client'
 
 import { Suspense, useEffect, useMemo, useState } from 'react'
+import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import {
-  Bell, Check, CheckCheck, GraduationCap, Inbox, Loader2, MessageSquareText, Send, Users,
+  Bell, Check, CheckCheck, GraduationCap, Inbox, Loader2, MessageSquareText, Megaphone, Send, Users,
 } from 'lucide-react'
 import { useStaff } from '@/lib/staff-context'
 import { useCrmBasePath } from '@/lib/use-crm-path'
@@ -45,6 +46,9 @@ function Page() {
             <Icon size={14} /> {label}
           </button>
         ))}
+        <Link href={`${base}/announcements`} className="shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-[13px] font-bold bg-white border border-zinc-200 text-zinc-600 hover:border-zinc-400">
+          <Megaphone size={14} /> الإعلانات
+        </Link>
       </div>
       {tab === 'send' && <Compose onSent={() => go('log')} />}
       {tab === 'log' && <Log />}

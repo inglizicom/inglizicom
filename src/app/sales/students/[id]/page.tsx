@@ -1,12 +1,15 @@
 'use client'
 
+/* CRM student profile. One header (who, how to reach them, access code, note,
+   money at a glance) and three tabs: Learning, Payments and Access; a Bac tab
+   appears for students with Bac pack results. */
+
 import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import {
-  ArrowRight, Phone, MessageCircle, Loader2, GraduationCap, Wallet, Receipt, Plus, Edit3, Save,
-  CalendarDays, BadgeCheck, Clock, BookOpen, ShieldCheck, Trash2, Archive,
+  ArrowRight, Phone, MessageCircle, Loader2, Plus, Edit3, Save, CalendarDays, Trash2, Archive,
 } from 'lucide-react'
 
 import { useStaff } from '@/lib/staff-context'
@@ -20,27 +23,18 @@ import {
   type CrmReceipt,
 } from '@/lib/crm-receipts'
 import { whatsappLink } from '@/lib/leads-db'
-import {
-  fetchAssignments, addAssignment, deleteAssignment, fetchStudentFiles, uploadStudentFile,
-  deleteStudentFile, fetchExams, addExam, deleteExam, fetchStudentActivity, fetchTemplates,
-  applyTemplateToStudent, fetchBacActivity, type StudentAssignment, type StudentFile, type StudentExam,
-  type PathTemplate,
-} from '@/lib/student-portal'
+import { fetchStudentActivity, fetchBacActivity } from '@/lib/student-portal'
 import { createSplitPayment, dueWhatsAppLink, markReminded, type DueRow } from '@/lib/dues'
 import { countryFlag } from '@/lib/geo-currency'
-import { fetchCourses, type LmsCourse } from '@/lib/lms'
-import {
-  MAD, fmtDate, TABS, InfoLine, SINP, SField, StatCard, DevicesSection, BookAccessSection, AvatarUpload,
-  CertificatesSection, CoinsSection, BAC_TAB, type Tab,
-} from './_parts'
+import Avatar from '@/app/sales/_components/Avatar'
 import { StudentSpaceSwitch } from '@/components/crm/SpaceRollout'
-import OverviewTab from './tabs/OverviewTab'
+import {
+  MAD, fmtDate, TABS, BAC_TAB, SINP, SField, Figure, AccessCode, MonthlyCard,
+  DevicesSection, BooksAccess, CertificatesSection, CoinsSection, type Tab,
+} from './_parts'
+import EnrollmentsPanel from './EnrollmentsPanel'
 import PaymentsTab from './tabs/PaymentsTab'
-import NotesTab from './tabs/NotesTab'
-import ExamsTab from './tabs/ExamsTab'
-import ExtraTasksTab from './tabs/ExtraTasksTab'
-import ActivityTab from './tabs/ActivityTab'
-import FilesTab from './tabs/FilesTab'
+import LearningTab from './tabs/LearningTab'
 
 // Bac pack results: the pack's data loads only when the tab opens.
 const BacResults = dynamic(() => import('@/components/bac/BacResults'), { ssr: false })
@@ -55,11 +49,8 @@ export default function StudentProfilePage() {
   const [payments, setPayments] = useState<CrmPayment[]>([])
   const [receipts, setReceipts] = useState<CrmReceipt[]>([])
   const [loading,  setLoading]  = useState(true)
-  const [tab,      setTab]      = useState<Tab>('overview')
+  const [tab,      setTab]      = useState<Tab>('learning')
   const [payBusy,  setPayBusy]  = useState<string | null>(null)
-  const [copied,   setCopied]   = useState(false)
-  const [linkCopied, setLinkCopied] = useState(false)
-
   // editable student core info
   const [editStudent, setEditStudent] = useState(false)
   const [savingStudent, setSavingStudent] = useState(false)
@@ -73,44 +64,10 @@ export default function StudentProfilePage() {
   const [sEnd, setSEnd]     = useState('')
   const [sActive, setSActive] = useState(true)
 
-  // student portal: assignments + files
-  const [assignments, setAssignments] = useState<StudentAssignment[]>([])
-  const [files,       setFiles]       = useState<StudentFile[]>([])
-  const [exams,       setExams]       = useState<StudentExam[]>([])
-  const [activity,    setActivity]    = useState<{ event_type: string; entity_title: string | null; created_at: string }[]>([])
-  const [bacRows,     setBacRows]     = useState<Awaited<ReturnType<typeof fetchBacActivity>>>([])
-  const [aTitle, setATitle] = useState('')
-  const [aDesc,  setADesc]  = useState('')
-  const [aLink,  setALink]  = useState('')
-  const [aCat,   setACat]   = useState('exercise')
-  const [aDue,   setADue]   = useState('')
-  const [aBusy,  setABusy]  = useState(false)
-  const [uploading, setUploading] = useState(false)
-  // path templates
-  const [templates, setTemplates] = useState<PathTemplate[]>([])
-  const [applyId, setApplyId] = useState('')
-  const [applying, setApplying] = useState(false)
-  // LMS courses (for linking a staff task to a lesson)
-  const [allCourses, setAllCourses]   = useState<LmsCourse[]>([])
-  const [aLesson, setALesson]         = useState<string | null>(null)
-
-  // exam form
-  const [exTitle, setExTitle] = useState('')
-  const [exLevel, setExLevel] = useState('')
-  const [exScore, setExScore] = useState('')
-  const [exMax,   setExMax]   = useState('100')
-  const [exNote,  setExNote]  = useState('')
-  const [exBusy,  setExBusy]  = useState(false)
-
-  // portal control (admin message / today lesson / next task / levels / stage)
-  const [pcMsg,   setPcMsg]   = useState('')
-  const [pcTask,  setPcTask]  = useState('')
-  const [pcLesT,  setPcLesT]  = useState('')
-  const [pcLesU,  setPcLesU]  = useState('')
-  const [pcStage, setPcStage] = useState('')
-  const [pcLevel, setPcLevel] = useState('')
-  const [pcNext,  setPcNext]  = useState('')
-  const [pcBusy,  setPcBusy]  = useState(false)
+  const [activity, setActivity] = useState<{ event_type: string; entity_title: string | null; created_at: string }[]>([])
+  const [bacRows,  setBacRows]  = useState<Awaited<ReturnType<typeof fetchBacActivity>>>([])
+  const [message,  setMessage]  = useState('')
+  const [msgBusy,  setMsgBusy]  = useState(false)
 
   // notes
   const [editNote, setEditNote] = useState(false)
@@ -134,58 +91,30 @@ export default function StudentProfilePage() {
     setLoading(true)
     const s = await fetchStudentById(id)
     if (!s) { setLoading(false); return }
-    const [p, r, asg, fls] = await Promise.all([
+    const [p, r, act, bac] = await Promise.all([
       fetchCrmPayments({ studentId: id }),
       fetchReceiptsForStudent(id),
-      fetchAssignments(id),
-      fetchStudentFiles(id),
-    ])
-    const [exm, act, tpl, crs, bac] = await Promise.all([
-      fetchExams(id), fetchStudentActivity(id), fetchTemplates(), fetchCourses(), fetchBacActivity(id),
+      fetchStudentActivity(id),
+      fetchBacActivity(id),
     ])
     setStudent(s); setPayments(p); setReceipts(r); setNoteText(s.notes ?? '')
-    setAssignments(asg); setFiles(fls); setExams(exm); setActivity(act); setTemplates(tpl); setBacRows(bac)
-    setAllCourses(crs)
+    setActivity(act); setBacRows(bac); setMessage(s.admin_message ?? '')
     // init editable fields
     setSName(s.full_name); setSPhone(s.phone_number ?? ''); setSCourse(s.course ?? '')
     setSType(s.student_type); setSFee(s.monthly_fee_mad ? String(s.monthly_fee_mad) : '')
     setSTotal(s.total_paid_mad ? String(s.total_paid_mad) : '')
     setSEnroll(s.enrollment_date?.slice(0, 10) ?? ''); setSEnd(s.course_end_date?.slice(0, 10) ?? '')
     setSActive(s.is_active)
-    // portal control
-    setPcMsg(s.admin_message ?? ''); setPcTask(s.next_task ?? '')
-    setPcLesT(s.today_lesson_title ?? ''); setPcLesU(s.today_lesson_url ?? '')
-    setPcStage(s.learning_stage ?? ''); setPcLevel(s.current_level ?? ''); setPcNext(s.next_level ?? '')
     setLoading(false)
   }
 
-  async function savePortalControl() {
+  async function saveMessage() {
     if (!student) return
-    setPcBusy(true)
-    await patchStudent(student.id, {
-      admin_message: pcMsg || null, next_task: pcTask || null,
-      today_lesson_title: pcLesT || null, today_lesson_url: pcLesU || null,
-      learning_stage: pcStage || null, current_level: pcLevel || null, next_level: pcNext || null,
-    } as any)
+    setMsgBusy(true)
+    await patchStudent(student.id, { admin_message: message.trim() || null } as any)
     const s = await fetchStudentById(id); if (s) setStudent(s)
-    setPcBusy(false)
+    setMsgBusy(false)
   }
-
-  async function submitExam() {
-    if (!exTitle.trim()) return
-    setExBusy(true)
-    const score = exScore ? Number(exScore) : undefined
-    const max = exMax ? Number(exMax) : 100
-    await addExam({
-      studentId: id, title: exTitle.trim(), level: exLevel || undefined,
-      examDate: new Date().toISOString().slice(0, 10), score, maxScore: max,
-      passed: score != null ? (score / max) >= 0.5 : undefined,
-      teacherNote: exNote || undefined, createdBy: staff.id,
-    })
-    setExTitle(''); setExLevel(''); setExScore(''); setExNote('')
-    setExams(await fetchExams(id)); setExBusy(false)
-  }
-  async function removeExam(eid: string) { await deleteExam(eid); setExams(await fetchExams(id)) }
 
   const [monthBusy, setMonthBusy] = useState(false)
   async function recordMonth() {
@@ -230,38 +159,6 @@ export default function StudentProfilePage() {
     const s = await fetchStudentById(id)
     if (s) setStudent(s)
     setSavingStudent(false); setEditStudent(false)
-  }
-
-  async function submitAssignment() {
-    if (!aTitle.trim()) return
-    setABusy(true)
-    await addAssignment({ studentId: id, title: aTitle.trim(), description: aDesc.trim() || undefined, linkUrl: aLink.trim() || undefined, category: aCat, dueDate: aDue || undefined, course: student?.course ?? undefined, assignedBy: staff.id, lessonId: aLesson })
-    setATitle(''); setADesc(''); setALink(''); setADue(''); setALesson(null)
-    setAssignments(await fetchAssignments(id))
-    setABusy(false)
-  }
-  async function applyPath() {
-    if (!applyId) return
-    const n = await applyTemplateToStudent(id, applyId, staff.id)
-    setApplyId('')
-    setAssignments(await fetchAssignments(id))
-    alert(n > 0 ? `تم تطبيق المسار وإضافة ${n} خطوة` : 'لم تُضف خطوات')
-  }
-  async function removeAssignment(aid: string) {
-    await deleteAssignment(aid); setAssignments(await fetchAssignments(id))
-  }
-  async function onUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]
-    if (!file) return
-    setUploading(true)
-    await uploadStudentFile(id, file, staff.id)
-    setFiles(await fetchStudentFiles(id))
-    setUploading(false)
-    e.target.value = ''
-  }
-  async function removeFile(f: StudentFile) {
-    if (!confirm('حذف هذا الملف؟')) return
-    await deleteStudentFile(f.id, f.file_path); setFiles(await fetchStudentFiles(id))
   }
 
   async function reloadPay() {
@@ -377,176 +274,46 @@ export default function StudentProfilePage() {
     : 'bg-amber-50 text-amber-700 border-amber-200'
   const statusText = student.payment_status === 'paid' ? 'مدفوع بالكامل' : student.payment_status === 'overdue' ? 'متأخر' : 'معلق'
 
+  const tabs = bacRows.length ? [...TABS, BAC_TAB] : TABS
+  const monthly = student.billing_type === 'monthly' || student.student_type === 'private_student'
+  const wa = phone ? whatsappLink(phone, `مرحبًا ${student.full_name}،`) : null
+  const act = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[12.5px] font-bold border'
+
   return (
-    <div className="p-3 sm:p-4 lg:p-6 space-y-4 overflow-x-clip">
-      {/* Back */}
+    <div className="p-3 sm:p-4 lg:p-6 space-y-4 max-w-5xl mx-auto overflow-x-clip">
       <Link href="/sales/workspace?tab=students" className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-zinc-500 hover:text-zinc-800">
         <ArrowRight size={15} /> العودة إلى قائمة الطلاب
       </Link>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-4">
-
-        {/* ── Left column (drops BELOW the main content on mobile) ── */}
-        <div className="space-y-4 order-2 lg:order-none min-w-0">
-          {/* Quick info card */}
-          <div className="bg-white rounded-2xl border border-zinc-200/80 p-5">
-            <div className="flex items-center gap-2 mb-4">
-              <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border ${student.is_active ? 'bg-green-50 text-green-700 border-green-200' : 'bg-zinc-100 text-zinc-500 border-zinc-200'}`}>
-                ● {student.is_active ? 'نشط' : 'غير نشط'}
+      {/* Who */}
+      <section className="bg-white border border-zinc-200 rounded-2xl">
+        <div className="p-4 sm:p-5 flex flex-wrap items-start gap-4">
+          <Avatar name={student.full_name} size={56} square src={student.avatar_url} />
+          <div className="flex-1 min-w-[12rem]">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 className="text-[20px] font-black text-zinc-900">{student.full_name}</h2>
+              {student.country && <span title={student.country} className="text-lg leading-none">{countryFlag(student.country)}</span>}
+              <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${student.is_active ? 'bg-green-50 text-green-700 border-green-200' : 'bg-zinc-100 text-zinc-500 border-zinc-200'}`}>
+                {student.is_active ? 'نشط' : 'غير نشط'}
               </span>
             </div>
-            <dl className="space-y-3">
-              <InfoLine icon={CalendarDays} label="تاريخ التسجيل" value={fmtDate(student.enrollment_date)} />
-              <InfoLine icon={BookOpen}     label="المستوى / الدورة" value={student.course?.toUpperCase() ?? '—'} />
-              <InfoLine icon={GraduationCap} label="نوع الطالب" value={student.student_type === 'course_student' ? 'دورة جماعية' : 'دروس خاصة'} />
-              {student.monthly_fee_mad && <InfoLine icon={Wallet} label="الرسوم الشهرية" value={`${MAD(student.monthly_fee_mad)} د.م`} />}
-              {student.next_payment_date && <InfoLine icon={Clock} label="الدفع القادم" value={fmtDate(student.next_payment_date)} />}
-            </dl>
+            <p className="text-[13px] text-zinc-500 mt-1">
+              {student.student_type === 'private_student' ? 'دروس خاصة' : `دورة ${student.course?.toUpperCase() ?? ''}`} · سُجّل في {fmtDate(student.enrollment_date)}
+            </p>
+            {phone && <p className="inline-flex items-center gap-1 mt-1 text-[13px] text-zinc-700 font-semibold" dir="ltr"><Phone size={13} /> {phone}</p>}
           </div>
-
-          {/* Quick actions */}
-          <div className="bg-white rounded-2xl border border-zinc-200/80 p-4 space-y-2">
-            <div className="text-[11px] font-bold text-zinc-400 uppercase tracking-widest mb-1 px-1">إجراءات سريعة</div>
-            {phone && (
-              <>
-                <a href={`tel:${phone}`} className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[13px] font-semibold text-zinc-700">
-                  <Phone size={15} className="text-zinc-400" /> اتصال
-                </a>
-                <a href={whatsappLink(phone, `مرحبًا ${student.full_name}،`) ?? '#'} target="_blank" rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-green-50 hover:bg-green-100 text-[13px] font-semibold text-green-700">
-                  <MessageCircle size={15} /> واتساب
-                </a>
-              </>
-            )}
-            <button onClick={() => { setTab('payments'); setShowPayForm(true) }}
-              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[13px] font-semibold text-zinc-700">
-              <Receipt size={15} className="text-zinc-400" /> فاتورة جديدة
-            </button>
-          </div>
-
-          {/* Verification token */}
-          {student.verification_token && (
-            <div className="bg-zinc-900 rounded-2xl p-4 text-white">
-              <div className="flex items-center gap-1.5 text-[11px] text-zinc-400 font-bold uppercase tracking-widest mb-2">
-                <ShieldCheck size={13} /> رمز التحقق
-              </div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[18px] font-black tracking-[3px] text-yellow-400" dir="ltr">{student.verification_token}</span>
-                <button
-                  onClick={() => { navigator.clipboard?.writeText(student.verification_token!); setCopied(true); setTimeout(() => setCopied(false), 1500) }}
-                  className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20">
-                  {copied ? '✓ نُسخ' : 'نسخ'}
-                </button>
-              </div>
-              {/* QR + one-tap login */}
-              <div className="mt-3 pt-3 border-t border-white/10 flex items-center gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={`https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=0&data=${encodeURIComponent(`https://student.inglizi.com/?token=${student.verification_token}`)}`}
-                  alt="QR" width={72} height={72} className="w-[72px] h-[72px] rounded-lg bg-white p-1 flex-shrink-0"
-                />
-                <div className="flex-1 min-w-0">
-                  <div className="text-[11px] text-zinc-400 mb-1.5">دخول الطالب بضغطة واحدة</div>
-                  <button
-                    onClick={() => { navigator.clipboard?.writeText(`https://student.inglizi.com/?token=${student.verification_token}`); setLinkCopied(true); setTimeout(() => setLinkCopied(false), 1500) }}
-                    className="w-full text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-yellow-400 text-black hover:bg-yellow-300">
-                    {linkCopied ? '✓ نُسخ الرابط' : 'نسخ رابط الدخول'}
-                  </button>
-                  <a href={whatsappLink(phone, `🔑 رابط دخولك إلى فضاء الطالب على Inglizi.com:\nhttps://student.inglizi.com/?token=${student.verification_token}`) ?? '#'}
-                    target="_blank" rel="noopener noreferrer"
-                    className="mt-1.5 w-full block text-center text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20">إرسال عبر واتساب</a>
-                </div>
-              </div>
-              <p className="text-[10px] text-zinc-500 mt-2 leading-relaxed">يستخدم الطالب الرمز أو يمسح الـ QR للدخول إلى فضائه (الدروس، التمارين، الملفات، النتائج).</p>
-            </div>
-          )}
-
-          {/* Device security */}
-          <DevicesSection studentId={student.id} limit={(student as any).device_limit ?? 1} />
-
-          {/* Which student space this student opens (071) */}
-          <StudentSpaceSwitch studentId={student.id} />
-
-          {/* The interactive books: VIIZA (the travel guide), PIIRMI (everyday English), LA KAART (Level 1) and MOSSAFIR (conversation) */}
-          <BookAccessSection book="viiza" studentId={student.id} until={(student as any).viiza_access_until ?? null} token={student.verification_token ?? null} phone={student.phone_number ?? null} />
-          <BookAccessSection book="piirmi" studentId={student.id} until={(student as any).piirmi_access_until ?? null} token={student.verification_token ?? null} phone={student.phone_number ?? null} />
-          <BookAccessSection book="lakart" studentId={student.id} until={(student as any).lakart_access_until ?? null} token={student.verification_token ?? null} phone={student.phone_number ?? null} />
-          <BookAccessSection book="mossafir" studentId={student.id} until={(student as any).mossafir_access_until ?? null} token={student.verification_token ?? null} phone={student.phone_number ?? null} />
-
-          {/* Coins & rewards */}
-          <CoinsSection studentId={student.id} by={staff.id} />
-
-          {/* Certificates */}
-          <CertificatesSection studentId={student.id} staffId={staff.id} isFounder={staff.role === 'founder' || staff.isAdmin} />
-
-          {/* Monthly subscription */}
-          {(student.billing_type === 'monthly' || student.student_type === 'private_student') && (
-            <div className="bg-white rounded-2xl border border-purple-200 p-4">
-              <div className="flex items-center gap-1.5 text-[12px] font-bold text-purple-700 mb-3"><CalendarDays size={14} /> الاشتراك الشهري</div>
-              <div className="space-y-1.5">
-                <InfoLine icon={Wallet} label="الرسوم الشهرية" value={student.monthly_fee_mad ? `${MAD(student.monthly_fee_mad)} د.م` : '—'} />
-                <InfoLine icon={CalendarDays} label="بداية الاشتراك" value={fmtDate(student.subscription_start ?? student.enrollment_date)} />
-                <InfoLine icon={Clock} label="الدفعة القادمة" value={fmtDate(student.next_payment_date)} />
-              </div>
-              {(() => {
-                const overdue = student.next_payment_date && new Date(student.next_payment_date) < new Date()
-                return (
-                  <div className={`mt-2 text-[11px] font-bold px-2 py-1 rounded-lg text-center ${overdue ? 'bg-red-50 text-red-600' : 'bg-emerald-50 text-emerald-700'}`}>
-                    {overdue ? '⚠ مستحق — بانتظار دفعة هذا الشهر' : '✓ الاشتراك ساري'}
-                  </div>
-                )
-              })()}
-              <button onClick={recordMonth} disabled={monthBusy}
-                className="w-full mt-3 py-2.5 rounded-xl bg-purple-600 text-white font-bold text-[13px] flex items-center justify-center gap-2 hover:bg-purple-700 disabled:opacity-50">
-                {monthBusy ? <Loader2 size={14} className="animate-spin" /> : <><Plus size={14} /> تسجيل دفعة الشهر</>}
-              </button>
-            </div>
-          )}
-
-          {/* Archive / Remove */}
-          <div className="bg-white rounded-2xl border border-zinc-200/80 p-4 space-y-2">
-            <button onClick={doArchive}
-              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-[13px] font-semibold text-amber-700">
-              <Archive size={15} /> {student.is_active ? 'أرشفة الطالب' : 'تفعيل الطالب'}
-            </button>
-            <button onClick={doRemove}
-              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-[13px] font-semibold text-red-600">
-              <Trash2 size={15} /> نقل إلى سلة المحذوفين
-            </button>
+          <div className="flex flex-wrap gap-2">
+            {phone && <a href={`tel:${phone}`} className={`${act} border-zinc-200 text-zinc-700 hover:bg-zinc-50`}><Phone size={14} /> اتصال</a>}
+            {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className={`${act} border-green-200 bg-green-50 text-green-700`}><MessageCircle size={14} /> واتساب</a>}
+            <button onClick={() => { setTab('payments'); setShowPayForm(true) }} className={`${act} border-yellow-400 bg-yellow-400 text-black`}><Plus size={14} /> دفعة جديدة</button>
+            <button onClick={() => setEditStudent(v => !v)} className={`${act} border-zinc-200 text-zinc-700 hover:bg-zinc-50`}><Edit3 size={14} /> {editStudent ? 'إلغاء' : 'تعديل'}</button>
+            <button onClick={doArchive} title={student.is_active ? 'أرشفة الطالب' : 'تفعيل الطالب'} aria-label={student.is_active ? 'أرشفة الطالب' : 'تفعيل الطالب'} className={`${act} border-zinc-200 text-zinc-500 hover:bg-zinc-50`}><Archive size={14} /></button>
+            <button onClick={doRemove} title="نقل إلى سلة المحذوفين" aria-label="نقل إلى سلة المحذوفين" className={`${act} border-zinc-200 text-red-600 hover:bg-red-50`}><Trash2 size={14} /></button>
           </div>
         </div>
 
-        {/* ── Main column (first on mobile) ────────────── */}
-        <div className="space-y-4 min-w-0 order-1 lg:order-none">
-
-          {/* Header card */}
-          <div className="bg-white rounded-2xl border border-zinc-200/80 p-5">
-            <div className="flex items-start gap-4">
-              <AvatarUpload student={student} onChange={url => setStudent({ ...student, avatar_url: url })} />
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="text-[20px] font-black text-zinc-900">{student.full_name}</h2>
-                  {student.country && <span title={student.country} className="text-lg leading-none">{countryFlag(student.country)}</span>}
-                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${student.is_active ? 'bg-green-50 text-green-700 border-green-200' : 'bg-zinc-100 text-zinc-500 border-zinc-200'}`}>
-                    {student.is_active ? 'نشط' : 'غير نشط'}
-                  </span>
-                </div>
-                <p className="text-[13px] text-zinc-500 mt-0.5">
-                  طالب في {student.student_type === 'private_student' ? 'دروس خاصة' : `دورة ${student.course?.toUpperCase() ?? ''}`}
-                </p>
-                <div className="flex items-center gap-4 mt-2 text-[13px] text-zinc-500 flex-wrap">
-                  {phone && <span className="inline-flex items-center gap-1" dir="ltr"><Phone size={13} /> {phone}</span>}
-                </div>
-              </div>
-              <button onClick={() => setEditStudent(v => !v)}
-                className="flex items-center gap-1.5 text-[12px] font-semibold px-3 py-1.5 rounded-lg border border-zinc-200 text-zinc-600 hover:bg-zinc-50 flex-shrink-0">
-                <Edit3 size={13} /> {editStudent ? 'إلغاء' : 'تعديل البيانات'}
-              </button>
-            </div>
-
-            {/* Edit panel */}
-            {editStudent && (
-              <div className="mt-4 pt-4 border-t border-zinc-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {editStudent && (
+              <div className="p-4 sm:p-5 border-t border-zinc-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <SField label="الاسم الكامل"><input value={sName} onChange={e => setSName(e.target.value)} className={SINP} /></SField>
                 <SField label="الهاتف"><input value={sPhone} onChange={e => setSPhone(e.target.value)} dir="ltr" className={`${SINP} text-right`} /></SField>
                 <SField label="الدورة">
@@ -573,59 +340,82 @@ export default function StudentProfilePage() {
                   {savingStudent ? <Loader2 size={14} className="animate-spin" /> : <><Save size={14} /> حفظ بيانات الطالب</>}
                 </button>
               </div>
-            )}
-          </div>
+        )}
 
-          {/* Stat cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 lg:gap-3">
-            <StatCard label="إجمالي المدفوع" value={`${MAD(totalPaid)}`} unit="د.م" tone="text-emerald-700" />
-            <StatCard label="المتبقي" value={outstanding > 0 ? MAD(outstanding) : '0'} unit="د.م" tone="text-zinc-900" />
-            <StatCard label="إجمالي الفواتير" value={receipts.length} tone="text-zinc-900" />
-            <StatCard label="آخر دفعة" value={lastPaid ? MAD(Number(lastPaid.amount_mad)) : '—'} unit={lastPaid ? 'د.م' : ''} sub={lastPaid ? fmtDate(lastPaid.payment_date) : ''} tone="text-zinc-900" />
-            <div className={`rounded-2xl border p-4 flex flex-col justify-center ${statusBadge}`}>
-              <div className="text-[11px] opacity-70 mb-1">حالة الدفع</div>
-              <div className="text-[14px] font-black flex items-center gap-1"><BadgeCheck size={15} /> {statusText}</div>
-            </div>
-          </div>
+        {student.verification_token && <AccessCode token={student.verification_token} phone={phone} />}
 
-          {/* Tabs */}
-          <div className="bg-white rounded-2xl border border-zinc-200/80">
-            <div className="flex overflow-x-auto border-b border-zinc-100">
-              {(bacRows.length ? TABS.flatMap(t => (t.id === 'exams' ? [t, BAC_TAB] : [t])) : TABS).map(t => (
-                <button key={t.id} onClick={() => setTab(t.id)}
-                  className={[
-                    'px-4 py-3.5 text-[13px] font-semibold whitespace-nowrap border-b-2 transition-colors flex-shrink-0',
-                    tab === t.id ? 'border-yellow-400 text-zinc-900' : 'border-transparent text-zinc-400 hover:text-zinc-600',
-                  ].join(' ')}>
-                  {t.label}
+        {/* Staff note */}
+        <div className="px-4 sm:px-5 py-3 border-t border-zinc-100">
+          {editNote ? (
+            <div className="space-y-2">
+              <textarea value={noteText} onChange={e => setNoteText(e.target.value)} rows={4} placeholder="أضف ملاحظتك..." aria-label="ملاحظة الفريق" className={SINP} />
+              <div className="flex gap-2">
+                <button onClick={saveNote} disabled={savingNote} className={`${act} border-black bg-black text-white disabled:opacity-50`}>
+                  {savingNote ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />} حفظ
                 </button>
-              ))}
+                <button onClick={() => { setEditNote(false); setNoteText(student.notes ?? '') }} className={`${act} border-zinc-200 text-zinc-500`}>إلغاء</button>
+              </div>
             </div>
-
-            <div className="p-5">
-              {/* OVERVIEW */}
-              {tab === 'overview' && <OverviewTab {...{ id, paid, pcBusy, pcLesT, pcLesU, pcLevel, pcMsg, pcNext, pcStage, pcTask, pending, savePortalControl, setAssignments, setPcLesT, setPcLesU, setPcLevel, setPcMsg, setPcNext, setPcStage, setPcTask, student }} />}
-
-              {/* PAYMENTS */}
-              {tab === 'payments' && <PaymentsTab studentId={id} {...{ addPayment, approve, decline, downloadReceipt, payAmt, payBusy, payments, payNotes, payType, phone, receipts, remindPayment, savingPay, sendReceipt, setPayAmt, setPayNotes, setPayType, setShowPayForm, setSplitDate, setSplitFirst, setSplitOn, showPayForm, splitDate, splitFirst, splitOn }} />}
-
-              {/* NOTES */}
-              {tab === 'notes' && <NotesTab {...{ editNote, noteText, saveNote, savingNote, setEditNote, setNoteText }} />}
-
-              {/* EXAMS */}
-              {tab === 'exams' && <ExamsTab {...{ exams, exBusy, exLevel, exMax, exNote, exScore, exTitle, removeExam, setExLevel, setExMax, setExNote, setExScore, setExTitle, submitExam }} />}
-
-              {tab === 'bac' && <BacResults rows={bacRows} />}
-
-              {tab === 'progress' && <ExtraTasksTab {...{ aBusy, aCat, aDesc, aDue, aLesson, aLink, allCourses, applyId, applyPath, assignments, aTitle, removeAssignment, setACat, setADesc, setADue, setALesson, setALink, setApplyId, setATitle, submitAssignment, templates }} />}
-
-              {tab === 'activity' && <ActivityTab {...{ activity }} />}
-
-              {tab === 'files' && <FilesTab {...{ files, onUpload, removeFile, student, uploading }} />}
-            </div>
-          </div>
+          ) : (
+            <button onClick={() => setEditNote(true)} className="w-full flex items-start gap-2 text-right text-[13px]">
+              <span className="font-bold text-zinc-500 shrink-0">ملاحظة الفريق:</span>
+              <span className={`flex-1 whitespace-pre-wrap ${student.notes ? 'text-zinc-700' : 'text-zinc-400'}`}>{student.notes || 'أضف ملاحظة'}</span>
+              <Edit3 size={13} className="text-zinc-400 shrink-0 mt-1" />
+            </button>
+          )}
         </div>
+      </section>
+
+      {/* Money at a glance */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <Figure label="إجمالي المدفوع" value={`${MAD(totalPaid)} د.م`} />
+        <Figure label="المتبقي" value={`${MAD(outstanding)} د.م`} tone={outstanding > 0 ? 'text-red-600' : 'text-zinc-900'} />
+        <Figure label={student.next_payment_date ? 'الدفع القادم' : 'آخر دفعة'} value={student.next_payment_date ? fmtDate(student.next_payment_date) : lastPaid ? fmtDate(lastPaid.payment_date) : '—'} />
+        <Figure label="حالة الدفع" value={statusText} tone={student.payment_status === 'paid' ? 'text-emerald-700' : student.payment_status === 'overdue' ? 'text-red-600' : 'text-amber-700'} />
       </div>
+
+      <section className="bg-white border border-zinc-200 rounded-2xl">
+        <div className="flex overflow-x-auto border-b border-zinc-200">
+          {tabs.map(t => (
+            <button key={t.id} onClick={() => setTab(t.id)}
+              className={`px-4 py-3.5 text-[13.5px] font-bold whitespace-nowrap border-b-[3px] flex-shrink-0 ${tab === t.id ? 'border-yellow-400 text-zinc-900' : 'border-transparent text-zinc-400 hover:text-zinc-600'}`}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="p-4 sm:p-5">
+          {tab === 'learning' && (
+            <div className="space-y-5">
+              {/* Course enrollment · online-class seats · teacher assignment — kept separate */}
+              <EnrollmentsPanel studentId={student.id} studentName={student.full_name} />
+              <LearningTab activity={activity} message={message} setMessage={setMessage} saveMessage={saveMessage} msgBusy={msgBusy} />
+            </div>
+          )}
+
+          {tab === 'payments' && (
+            <div className="space-y-4">
+              {monthly && <MonthlyCard student={student} busy={monthBusy} onRecord={recordMonth} />}
+              <PaymentsTab studentId={id} {...{ addPayment, approve, decline, downloadReceipt, payAmt, payBusy, payments, payNotes, payType, phone, receipts, remindPayment, savingPay, sendReceipt, setPayAmt, setPayNotes, setPayType, setShowPayForm, setSplitDate, setSplitFirst, setSplitOn, showPayForm, splitDate, splitFirst, splitOn }} />
+            </div>
+          )}
+
+          {tab === 'access' && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+              <div className="md:col-span-2"><BooksAccess student={student} /></div>
+              <DevicesSection studentId={student.id} limit={(student as any).device_limit ?? 1} />
+              <div className="space-y-4">
+                {/* Which student space this student opens (071) */}
+                <StudentSpaceSwitch studentId={student.id} />
+                <CertificatesSection studentId={student.id} isFounder={staff.role === 'founder' || staff.isAdmin} />
+                <CoinsSection studentId={student.id} />
+              </div>
+            </div>
+          )}
+
+          {tab === 'bac' && <BacResults rows={bacRows} />}
+        </div>
+      </section>
     </div>
   )
 }

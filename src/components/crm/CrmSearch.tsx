@@ -68,7 +68,7 @@ export default function CrmSearch({ base, autoFocus, onDone }: {
 
   return (
     <div ref={boxRef} className="relative w-full">
-      <Search size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8] pointer-events-none" />
+      <Search size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8E8FA6] pointer-events-none" />
       <input
         ref={inputRef}
         type="search"
@@ -77,27 +77,27 @@ export default function CrmSearch({ base, autoFocus, onDone }: {
         onFocus={() => query && setOpen(true)}
         onKeyDown={onKeyDown}
         placeholder="ابحث عن عميل أو طالب بالاسم أو الهاتف…"
-        className="w-full h-10 pr-10 pl-16 rounded-xl bg-[#F1F5FB] ring-1 ring-[#E2E8F0] text-[13px] font-medium text-[#1E3A8A]
-                   placeholder:text-[#94A3B8] focus:outline-none focus:bg-white focus:ring-2 focus:ring-blue-500 transition"
+        className="w-full h-10 pr-10 pl-16 rounded-xl bg-[#F5EEE3] ring-1 ring-[#E2DACB] text-[13px] font-medium text-[#0F1240]
+                   placeholder:text-[#8E8FA6] focus:outline-none focus:bg-white focus:ring-2 focus:ring-blue-500 transition"
       />
       {query ? (
         <button onClick={() => { setQuery(''); inputRef.current?.focus() }} aria-label="مسح"
-                className="absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-[#94A3B8] hover:bg-slate-200 hover:text-[#334155]">
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center text-[#8E8FA6] hover:bg-slate-200 hover:text-[#334155]">
           <X size={13} />
         </button>
       ) : (
-        <kbd className="hidden md:flex absolute left-2.5 top-1/2 -translate-y-1/2 items-center px-1.5 h-6 rounded-md bg-white ring-1 ring-[#E2E8F0] text-[10.5px] font-bold text-[#94A3B8]" dir="ltr">
+        <kbd className="hidden md:flex absolute left-2.5 top-1/2 -translate-y-1/2 items-center px-1.5 h-6 rounded-md bg-white ring-1 ring-[#E2DACB] text-[10.5px] font-bold text-[#8E8FA6]" dir="ltr">
           Ctrl K
         </kbd>
       )}
 
       {open && (
-        <div className="absolute inset-x-0 top-full mt-2 z-50 rounded-2xl bg-white ring-1 ring-[#E2E8F0] shadow-[0_18px_44px_-16px_rgba(30,58,138,.35)] overflow-hidden">
+        <div className="absolute inset-x-0 top-full mt-2 z-50 rounded-2xl bg-white ring-1 ring-[#E2DACB] shadow-[0_18px_44px_-16px_rgba(15,18,64,.35)] overflow-hidden">
           {loading && (
-            <div className="py-6 flex justify-center text-[#94A3B8]"><Loader2 size={18} className="animate-spin" /></div>
+            <div className="py-6 flex justify-center text-[#8E8FA6]"><Loader2 size={18} className="animate-spin" /></div>
           )}
           {!loading && results.length === 0 && (
-            <div className="py-6 text-center text-[13px] text-[#94A3B8]">لا نتائج لـ «{query}»</div>
+            <div className="py-6 text-center text-[13px] text-[#8E8FA6]">لا نتائج لـ «{query}»</div>
           )}
           {!loading && results.length > 0 && (
             <ul className="max-h-80 overflow-y-auto py-1.5">
@@ -113,13 +113,13 @@ export default function CrmSearch({ base, autoFocus, onDone }: {
                         {lead ? <Users size={16} /> : <GraduationCap size={16} />}
                       </span>
                       <span className="flex-1 min-w-0">
-                        <span className="block text-[13.5px] font-bold text-[#1E3A8A] truncate">{r.title}</span>
-                        <span className="block text-[11.5px] text-[#64748B] truncate" dir="auto">{r.sub || '—'}</span>
+                        <span className="block text-[13.5px] font-bold text-[#0F1240] truncate">{r.title}</span>
+                        <span className="block text-[11.5px] text-[#65688A] truncate" dir="auto">{r.sub || '—'}</span>
                       </span>
                       {lead
                         ? meta && <span className={`text-[10.5px] font-bold px-2 py-0.5 rounded-full border ${meta.color}`}>{st ? LEAD_STATUS_AR[st] : ''}</span>
                         : <span className="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">طالب</span>}
-                      {i === cursor && <CornerDownLeft size={13} className="text-[#94A3B8] shrink-0 hidden md:block" />}
+                      {i === cursor && <CornerDownLeft size={13} className="text-[#8E8FA6] shrink-0 hidden md:block" />}
                     </button>
                   </li>
                 )

@@ -98,12 +98,12 @@ export default function OwnerCommandCenter({ embedded = false }: { embedded?: bo
   const rise = () => ({ className: 'cc-rise', style: { animationDelay: `${(delay += 60)}ms` } })
 
   return (
-    <div dir="rtl" className={embedded ? '' : 'min-h-screen bg-[#F1F5FB]'}>
+    <div dir="rtl" className={embedded ? '' : 'min-h-screen bg-[#F5EEE3]'}>
       <div className={embedded ? 'w-full' : 'w-full max-w-[1700px] mx-auto px-4 lg:px-8 py-6'}>
 
         {/* ── HERO ── */}
         <div className="relative overflow-hidden rounded-3xl text-white p-5 lg:p-7 mb-5 shadow-lg"
-          style={{ background: 'linear-gradient(120deg, #1E3A8A 0%, #1E40AF 55%, #2563EB 100%)' }}>
+          style={{ background: 'linear-gradient(120deg, #0F1240 0%, #1A1E55 55%, #262B6B 100%)' }}>
           <div className="absolute inset-0 cc-sheen pointer-events-none" />
           <div className="absolute -left-10 -top-10 w-48 h-48 rounded-full bg-white/10 blur-3xl cc-float" />
           <div className="absolute -right-8 -bottom-12 w-56 h-56 rounded-full bg-amber-400/15 blur-3xl" />
@@ -294,7 +294,7 @@ export default function OwnerCommandCenter({ embedded = false }: { embedded?: bo
                         <div className="text-[11px] font-black text-zinc-700 opacity-0 group-hover:opacity-100 transition">{fmt(p.mad)}</div>
                         <div className="w-full flex items-end justify-center" style={{ height: 150 }}>
                           <div className="cc-bar w-full max-w-[46px] rounded-t-xl transition-all group-hover:brightness-105"
-                            style={{ height: h, background: top ? 'linear-gradient(to top,#D97706,#FBBF24)' : 'linear-gradient(to top,#1E40AF,#60A5FA)', animationDelay: `${i * 80}ms` }} />
+                            style={{ height: h, background: top ? 'linear-gradient(to top,#D97706,#FBBF24)' : 'linear-gradient(to top,#1A1E55,#60A5FA)', animationDelay: `${i * 80}ms` }} />
                         </div>
                         <span className={`text-[11px] font-bold ${top ? 'text-amber-600' : 'text-zinc-400'}`}>{monthLabel(p.month)}</span>
                       </div>
@@ -342,7 +342,7 @@ export default function OwnerCommandCenter({ embedded = false }: { embedded?: bo
                         <span>{t.emoji}</span> {t.label}
                       </div>
                       <div className="flex-1 h-7 rounded-lg bg-zinc-100 overflow-hidden relative">
-                        <div className="cc-bar h-full rounded-lg" style={{ width: `${Math.max(pct, c > 0 ? 6 : 0)}%`, transformOrigin: 'right', background: t.id === 'paid' ? 'linear-gradient(to left,#D97706,#FBBF24)' : 'linear-gradient(to left,#1E40AF,#60A5FA)' }} />
+                        <div className="cc-bar h-full rounded-lg" style={{ width: `${Math.max(pct, c > 0 ? 6 : 0)}%`, transformOrigin: 'right', background: t.id === 'paid' ? 'linear-gradient(to left,#D97706,#FBBF24)' : 'linear-gradient(to left,#1A1E55,#60A5FA)' }} />
                       </div>
                       <div className="w-16 text-left text-[13px] font-black text-zinc-900 flex-shrink-0">{c} <span className="text-[11px] text-zinc-400">({pct}%)</span></div>
                     </div>
@@ -510,7 +510,7 @@ function BigKpi({ label, value, money, hero, compact, tone, plainIcon: Icon, hre
     : tone === 'warn' ? 'bg-amber-50 border-amber-200'
     : tone === 'good' ? 'bg-emerald-50 border-emerald-200'
     : 'bg-white border-zinc-200'
-  const heroBg = hero ? { background: 'linear-gradient(135deg,#1E3A8A,#2563EB)' } : undefined
+  const heroBg = hero ? { background: 'linear-gradient(135deg,#0F1240,#262B6B)' } : undefined
   const inner = (
     <>
       <div className={`flex items-center gap-1.5 text-[12px] font-bold ${hero ? 'text-white/85' : 'text-zinc-400'}`}>
@@ -560,12 +560,12 @@ function Donut({ value }: { value: number }) {
   return (
     <div className="relative w-[140px] h-[140px]">
       <svg className="w-full h-full -rotate-90" viewBox="0 0 130 130">
-        <circle cx="65" cy="65" r={r} fill="none" stroke="#EEF2F7" strokeWidth="13" />
+        <circle cx="65" cy="65" r={r} fill="none" stroke="#EFE8DA" strokeWidth="13" />
         <circle cx="65" cy="65" r={r} fill="none" stroke="url(#cc-grad)" strokeWidth="13" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={off} />
         <defs>
           <linearGradient id="cc-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#f59e0b" /><stop offset="100%" stopColor="#fde047" />
+            <stop offset="0%" stopColor="#F2B705" /><stop offset="100%" stopColor="#fde047" />
           </linearGradient>
         </defs>
       </svg>
@@ -580,11 +580,11 @@ function Donut({ value }: { value: number }) {
 /* small engagement ring */
 function Ring({ value }: { value: number }) {
   const r = 18, c = 2 * Math.PI * r, off = c - (Math.min(100, value) / 100) * c
-  const col = value >= 50 ? '#10b981' : value >= 25 ? '#f59e0b' : '#ef4444'
+  const col = value >= 50 ? '#10b981' : value >= 25 ? '#F2B705' : '#ef4444'
   return (
     <div className="relative w-12 h-12 flex-shrink-0">
       <svg className="w-full h-full -rotate-90" viewBox="0 0 44 44">
-        <circle cx="22" cy="22" r={r} fill="none" stroke="#EEF2F7" strokeWidth="5" />
+        <circle cx="22" cy="22" r={r} fill="none" stroke="#EFE8DA" strokeWidth="5" />
         <circle cx="22" cy="22" r={r} fill="none" stroke={col} strokeWidth="5" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={off} />
       </svg>
       <span className="absolute inset-0 flex items-center justify-center text-[11px] font-black text-zinc-700">{value}%</span>

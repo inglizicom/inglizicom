@@ -2,16 +2,20 @@ const twColors = require('tailwindcss/colors')
 const plugin = require('tailwindcss/plugin')
 
 /*
- * Themable neutrals. The CRM (/sales, /admin) was written against zinc / gray /
- * stone / neutral, black and yellow — forty-odd screens of them. Instead of
- * rewriting every class, those palettes read from CSS variables: on :root they
- * hold Tailwind's own values, so the public site and the other spaces render
- * exactly as before; inside `.crm-theme` they are restated as the brand — slate
- * greys, navy where the CRM used black, amber gold where it used lemon yellow.
- * Hover, opacity (`/80`), ring, divide and gradient variants all follow.
- * `.crm-raw` puts the original values back for a subtree (the lesson presenter).
+ * Themable palettes. The CRM (/sales, /admin) was written against many of
+ * Tailwind's colour families — forty-odd screens of them. Instead of rewriting
+ * every class, those families read from CSS variables: on :root they hold
+ * Tailwind's own values, so the public site and the other spaces render exactly
+ * as before; inside `.crm-theme` they are restated as the brand the books and
+ * the student space use: navy, saffron and red on paper, with green kept for
+ * paid and done. Hover, opacity (`/80`), ring, divide and gradient variants all
+ * follow. `.crm-raw` puts the original values back for a subtree (the lesson
+ * presenter, the printed books).
  */
-const THEMED = ['zinc', 'gray', 'stone', 'neutral', 'yellow']
+const NEUTRALS = ['zinc', 'gray', 'stone', 'neutral', 'yellow']
+/** Families repainted for the CRM's chrome; the printed sheets keep Tailwind's own. */
+const ACCENTS = ['blue', 'indigo', 'violet', 'purple', 'sky', 'cyan', 'fuchsia', 'amber', 'orange', 'red', 'rose', 'pink', 'green', 'emerald', 'teal']
+const THEMED = [...NEUTRALS, ...ACCENTS]
 const SHADES = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950']
 const rgb = hex => {
   const h = hex.replace('#', '')
@@ -21,15 +25,18 @@ const rgb = hex => {
 const varColor = name => `rgb(var(--c-${name}) / <alpha-value>)`
 const themedScale = p => Object.fromEntries(SHADES.map(s => [s, varColor(`${p}-${s}`)]))
 
-/** The CRM's neutral scale: slate greys that turn navy at the dark end. */
-const CRM_NEUTRAL = {
-  50: '#F8FAFC', 100: '#F1F5F9', 200: '#E2E8F0', 300: '#CBD5E1', 400: '#94A3B8',
-  500: '#64748B', 600: '#475569', 700: '#334155', 800: '#1E40AF', 900: '#1E3A8A', 950: '#172554',
-}
-/** Lemon yellow → the site's amber gold. */
-const CRM_YELLOW = {
-  50: '#FFFBEB', 100: '#FEF3C7', 200: '#FDE68A', 300: '#FCD34D', 400: '#FBBF24',
-  500: '#F59E0B', 600: '#D97706', 700: '#B45309', 800: '#92400E', 900: '#78350F', 950: '#451A03',
+const scale = hexes => Object.fromEntries(SHADES.map((s, i) => [s, hexes.split(' ')[i]]))
+/** Warm paper greys that turn navy at the dark end. */
+const CRM_NEUTRAL = scale('#FAF7F1 #F5EEE3 #E2DACB #CFC5B2 #8E8FA6 #65688A #4F5373 #343862 #1A1E55 #0F1240 #080A24')
+const NAVY = scale('#EEF0F8 #DFE2F0 #C3C8E2 #9AA1CB #6B73AD #3D4585 #1A1E55 #141848 #0F1240 #0F1240 #080A24')
+const SAFFRON = scale('#FEF8E6 #FDF1CC #FBE499 #F8D35C #F2B705 #E0A800 #B78900 #8A6400 #6E5000 #523B00 #332500')
+const RED = scale('#FBEEEC #F6DAD8 #EDB7B4 #DF8B88 #C6585B #B23A3E #A3262A #7F1D21 #66181B #4D1214 #2E0A0C')
+const GREEN = scale('#EAF6F1 #D3ECE2 #A9D9C7 #74BFA4 #3C9C7B #1E8564 #0E6B4E #0B573F #094531 #073625 #041F15')
+const FAMILY = {
+  yellow: SAFFRON, amber: SAFFRON, orange: SAFFRON,
+  blue: NAVY, indigo: NAVY, violet: NAVY, purple: NAVY, sky: NAVY, cyan: NAVY, fuchsia: NAVY,
+  red: RED, rose: RED, pink: RED,
+  green: GREEN, emerald: GREEN, teal: GREEN,
 }
 
 const vars = map => Object.fromEntries(Object.entries(map).map(([k, v]) => [`--c-${k}`, rgb(v)]))
@@ -37,13 +44,16 @@ const defaults = {}
 for (const p of THEMED) for (const s of SHADES) defaults[`${p}-${s}`] = twColors[p][s]
 defaults.black = '#000000'
 const crm = {}
-for (const p of THEMED) for (const s of SHADES) crm[`${p}-${s}`] = (p === 'yellow' ? CRM_YELLOW : CRM_NEUTRAL)[s]
-crm.black = '#1E3A8A'
+for (const p of THEMED) for (const s of SHADES) crm[`${p}-${s}`] = (FAMILY[p] ?? CRM_NEUTRAL)[s]
+crm.black = '#0F1240'
+const printed = {}
+for (const p of ACCENTS) for (const s of SHADES) printed[`${p}-${s}`] = twColors[p][s]
 
 const themePlugin = plugin(({ addBase }) => {
   addBase({
     ':root, .crm-raw': vars(defaults),
     '.crm-theme': vars(crm),
+    '.crm-theme .print-sheet': vars(printed),
   })
 })
 

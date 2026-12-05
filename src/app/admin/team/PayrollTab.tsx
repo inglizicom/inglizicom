@@ -192,7 +192,7 @@ function PayCard({ row, month, onSaved }: { row: PayrollRow; month: string; onSa
         {!locked && (
           <>
             <button onClick={() => setPaying(true)} disabled={busy || total < 0}
-                    className="flex-1 min-w-[140px] flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-l from-amber-400 to-yellow-500 text-[#1E3A8A] text-[13px] font-bold ring-1 ring-amber-300 shadow-sm disabled:opacity-50">
+                    className="flex-1 min-w-[140px] flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-l from-amber-400 to-yellow-500 text-[#0F1240] text-[13px] font-bold ring-1 ring-amber-300 shadow-sm disabled:opacity-50">
               <CheckCircle2 size={15} /> تسجيل الدفع
             </button>
             <button onClick={() => save('pending')} disabled={busy || total < 0}

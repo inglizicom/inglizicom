@@ -66,7 +66,6 @@ function useRouteTitle(): { title: string; crumb: string[] } {
     ['/verify', 'التحقق من طالب'],
     ['/courses/audit', 'تدقيق التمارين', 'الدورات'],
     ['/courses', 'الدورات'],
-    ['/templates', 'مسارات التعلّم'],
     ['/support', 'الدعم'],
     ['/submissions', 'تصحيح المحادثات'],
     ['/bac-results', 'نتائج حقيبة الباك'],

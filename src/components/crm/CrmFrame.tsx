@@ -54,8 +54,8 @@ export default function CrmFrame({ title, breadcrumb, badges, raw, children }: {
   const roleLabel = staff.role === 'founder' ? 'المؤسس' : 'مسؤول العملاء'
 
   return (
-    <div dir="rtl" className="crm-theme min-h-screen overflow-x-clip bg-[#F1F5FB] text-[#1E3A8A] antialiased lg:flex">
-      <Suspense fallback={<div className="hidden lg:block w-[264px] shrink-0 bg-white border-l border-[#E2E8F0]" />}>
+    <div dir="rtl" className="crm-theme min-h-screen overflow-x-clip bg-[#F5EEE3] text-[#0F1240] antialiased lg:flex">
+      <Suspense fallback={<div className="hidden lg:block w-[264px] shrink-0 bg-white border-l border-[#E2DACB]" />}>
         <CrmSidebar
           userEmail={staff.email}
           userRole={staff.role}

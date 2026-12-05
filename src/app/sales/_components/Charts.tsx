@@ -9,12 +9,12 @@ import {
 export const CHART_COLORS = [
   '#f43f5e', // rose (instagram)
   '#10b981', // emerald (whatsapp)
-  '#3b82f6', // blue (website)
-  '#1E3A8A', // navy (tiktok)
+  '#3D4585', // blue (website)
+  '#0F1240', // navy (tiktok)
   '#a855f7', // purple (facebook)
-  '#f59e0b', // amber
+  '#F2B705', // amber
   '#06b6d4', // cyan
-  '#64748B', // slate
+  '#65688A', // slate
 ]
 
 /* ── Card wrapper ──────────────────────────────────────────── */
@@ -39,7 +39,7 @@ export function ChartCard({
 
 /* ── Area trend (revenue over time) ────────────────────────── */
 export function AreaTrend({
-  data, color = '#f59e0b', height = 240, valueLabel = '',
+  data, color = '#F2B705', height = 240, valueLabel = '',
 }: {
   data: { label: string; value: number }[]
   color?: string
@@ -55,20 +55,20 @@ export function AreaTrend({
             <stop offset="100%" stopColor={color} stopOpacity={0} />
           </linearGradient>
         </defs>
-        <CartesianGrid strokeDasharray="3 3" stroke="#EEF2F7" vertical={false} />
+        <CartesianGrid strokeDasharray="3 3" stroke="#EFE8DA" vertical={false} />
         <XAxis
-          dataKey="label" tick={{ fontSize: 11, fill: '#94A3B8' }}
+          dataKey="label" tick={{ fontSize: 11, fill: '#8E8FA6' }}
           axisLine={false} tickLine={false} reversed
         />
         <YAxis
-          tick={{ fontSize: 11, fill: '#94A3B8' }} axisLine={false} tickLine={false}
+          tick={{ fontSize: 11, fill: '#8E8FA6' }} axisLine={false} tickLine={false}
           width={40} orientation="right"
           tickFormatter={(v: number) => v >= 1000 ? `${(v / 1000).toFixed(0)}k` : `${v}`}
         />
         <Tooltip
-          contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', boxShadow: '0 12px 28px -12px rgba(30,58,138,.3)', fontSize: 12, direction: 'rtl' }}
+          contentStyle={{ borderRadius: 12, border: '1px solid #E2DACB', boxShadow: '0 12px 28px -12px rgba(15,18,64,.3)', fontSize: 12, direction: 'rtl' }}
           formatter={(v: number) => [`${v.toLocaleString('en-US')} ${valueLabel}`, '']}
-          labelStyle={{ color: '#64748B' }}
+          labelStyle={{ color: '#65688A' }}
         />
         <Area
           type="monotone" dataKey="value" stroke={color} strokeWidth={2.5}
@@ -102,7 +102,7 @@ export function DonutBreakdown({
               {data.map((_, i) => <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />)}
             </Pie>
             <Tooltip
-              contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', boxShadow: '0 12px 28px -12px rgba(30,58,138,.3)', fontSize: 12, direction: 'rtl' }}
+              contentStyle={{ borderRadius: 12, border: '1px solid #E2DACB', boxShadow: '0 12px 28px -12px rgba(15,18,64,.3)', fontSize: 12, direction: 'rtl' }}
               formatter={(v: number) => [`${v.toLocaleString('en-US')} ${unit}`, '']}
             />
           </PieChart>
@@ -141,12 +141,12 @@ export function BarStatus({
   return (
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={data} margin={{ top: 16, right: 8, left: 8, bottom: 0 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#EEF2F7" vertical={false} />
-        <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#94A3B8' }} axisLine={false} tickLine={false} reversed />
-        <YAxis tick={{ fontSize: 11, fill: '#94A3B8' }} axisLine={false} tickLine={false} width={28} orientation="right" />
+        <CartesianGrid strokeDasharray="3 3" stroke="#EFE8DA" vertical={false} />
+        <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#8E8FA6' }} axisLine={false} tickLine={false} reversed />
+        <YAxis tick={{ fontSize: 11, fill: '#8E8FA6' }} axisLine={false} tickLine={false} width={28} orientation="right" />
         <Tooltip
-          cursor={{ fill: '#F1F5FB' }}
-          contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', boxShadow: '0 12px 28px -12px rgba(30,58,138,.3)', fontSize: 12, direction: 'rtl' }}
+          cursor={{ fill: '#F5EEE3' }}
+          contentStyle={{ borderRadius: 12, border: '1px solid #E2DACB', boxShadow: '0 12px 28px -12px rgba(15,18,64,.3)', fontSize: 12, direction: 'rtl' }}
         />
         <Bar dataKey="value" radius={[6, 6, 0, 0]} maxBarSize={42}>
           {data.map((d, i) => <Cell key={i} fill={d.color ?? CHART_COLORS[i % CHART_COLORS.length]} />)}
@@ -162,7 +162,7 @@ export function Funnel({
 }: {
   steps: { label: string; count: number; pct: number }[]
 }) {
-  const colors = ['#8b5cf6', '#3b82f6', '#10b981', '#f59e0b', '#f43f5e']
+  const colors = ['#8b5cf6', '#3D4585', '#10b981', '#F2B705', '#f43f5e']
   const max = Math.max(...steps.map(s => s.count), 1)
   return (
     <div className="space-y-2.5">

@@ -24,7 +24,7 @@ export const isOnline = (iso: string | null | undefined) =>
   !!iso && Date.now() - new Date(iso).getTime() < 10 * 60000
 
 export function Initial({ name, size = 44, tone = 'blue' }: { name: string; size?: number; tone?: 'blue' | 'gold' | 'slate' }) {
-  const bg = tone === 'gold' ? 'from-amber-400 to-yellow-500 text-[#1E3A8A]'
+  const bg = tone === 'gold' ? 'from-amber-400 to-yellow-500 text-[#0F1240]'
     : tone === 'slate' ? 'from-slate-400 to-slate-500 text-white'
     : 'from-blue-600 to-blue-800 text-white'
   return (

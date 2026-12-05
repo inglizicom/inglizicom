@@ -21,7 +21,7 @@ export default function AdminCommandCenterPage() {
     <div className="px-4 lg:px-8 py-6 max-w-[1400px] mx-auto">
       {/* Header */}
       <header className="relative overflow-hidden rounded-[24px] text-white p-5 lg:p-7 mb-7 shadow-md flex flex-wrap items-center justify-between gap-4"
-              style={{ background: 'linear-gradient(120deg, #1E3A8A 0%, #1E40AF 55%, #2563EB 100%)' }}>
+              style={{ background: 'linear-gradient(120deg, #0F1240 0%, #1A1E55 55%, #262B6B 100%)' }}>
         <div className="absolute -left-10 -top-12 w-52 h-52 rounded-full bg-white/10 blur-3xl pointer-events-none" />
         <div className="relative">
           <div className="text-[12px] font-bold text-white/75 mb-1 flex items-center gap-1.5">
@@ -36,7 +36,7 @@ export default function AdminCommandCenterPage() {
         </div>
         <Link
           href="/sales"
-          className="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-l from-amber-400 to-yellow-500 text-[#1E3A8A] text-[13px] font-bold ring-1 ring-amber-300 shadow-lg shadow-amber-500/30"
+          className="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-l from-amber-400 to-yellow-500 text-[#0F1240] text-[13px] font-bold ring-1 ring-amber-300 shadow-lg shadow-amber-500/30"
         >
           <KanbanSquare size={15} /> فضاء المبيعات
         </Link>

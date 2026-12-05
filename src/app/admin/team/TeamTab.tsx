@@ -45,7 +45,7 @@ export default function TeamTab({ people, loading, limited, onChanged, onShowAct
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-[12.5px] text-zinc-500">أضف مساعدًا أو أستاذًا ببريد وكلمة مرور تعطيها له — لا يحتاج إلى التسجيل بنفسه.</p>
         <button onClick={() => setAdding(true)}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-l from-amber-400 to-yellow-500 text-[#1E3A8A] text-[13px] font-bold ring-1 ring-amber-300 shadow-sm">
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-l from-amber-400 to-yellow-500 text-[#0F1240] text-[13px] font-bold ring-1 ring-amber-300 shadow-sm">
           <UserPlus size={16} /> إضافة عضو
         </button>
       </div>

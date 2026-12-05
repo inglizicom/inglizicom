@@ -8,12 +8,12 @@ export type Tone = 'green' | 'yellow' | 'blue' | 'purple' | 'red' | 'orange' | '
 
 const TONE: Record<Tone, { iconBg: string; iconFg: string; spark: string }> = {
   green:  { iconBg: 'bg-emerald-100', iconFg: 'text-emerald-700', spark: '#10b981' },
-  yellow: { iconBg: 'bg-amber-100',   iconFg: 'text-amber-700',   spark: '#f59e0b' },
-  blue:   { iconBg: 'bg-blue-100',    iconFg: 'text-blue-700',    spark: '#2563eb' },
+  yellow: { iconBg: 'bg-amber-100',   iconFg: 'text-amber-700',   spark: '#F2B705' },
+  blue:   { iconBg: 'bg-blue-100',    iconFg: 'text-blue-700',    spark: '#262B6B' },
   purple: { iconBg: 'bg-indigo-100',  iconFg: 'text-indigo-700',  spark: '#6366f1' },
   red:    { iconBg: 'bg-rose-100',    iconFg: 'text-rose-700',    spark: '#f43f5e' },
   orange: { iconBg: 'bg-orange-100',  iconFg: 'text-orange-700',  spark: '#f97316' },
-  zinc:   { iconBg: 'bg-slate-100',   iconFg: 'text-slate-600',   spark: '#64748b' },
+  zinc:   { iconBg: 'bg-slate-100',   iconFg: 'text-slate-600',   spark: '#65688A' },
 }
 
 interface Props {

@@ -97,7 +97,7 @@ function Team() {
     <div className="px-4 lg:px-8 py-5 lg:py-6 max-w-[1400px] mx-auto space-y-5">
       {/* header */}
       <header className="relative overflow-hidden rounded-[24px] text-white p-5 lg:p-6 shadow-md"
-              style={{ background: 'linear-gradient(120deg, #1E3A8A 0%, #1E40AF 55%, #2563EB 100%)' }}>
+              style={{ background: 'linear-gradient(120deg, #0F1240 0%, #1A1E55 55%, #262B6B 100%)' }}>
         <div className="absolute -left-12 -top-14 w-56 h-56 rounded-full bg-white/10 blur-3xl pointer-events-none" />
         <div className="relative">
           <h1 className="text-[22px] lg:text-[26px] font-extrabold tracking-tight text-inherit">الفريق والرواتب</h1>

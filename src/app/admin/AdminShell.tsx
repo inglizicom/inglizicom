@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation'
 import CrmFrame from '@/components/crm/CrmFrame'
 
 const TITLES: [string, string][] = [
+  ['/admin/books', 'الكتب والمطبوعات'],
   ['/games',     'دفتر التمارين'],
   ['/vocab-book', 'PIIRMI · المفردات'],
   ['/level1-book', 'LA KAART · كتاب الطالب'],
