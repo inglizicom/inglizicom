@@ -44,7 +44,15 @@ export function partsOf(l: Lesson): (Lesson & { extra?: boolean })[] {
   const parts: { blocks: Block[]; extra?: boolean }[] = [{ blocks: [] }]
   for (const b of l.blocks) {
     if (b.t === 'pageBreak') parts.push({ blocks: [], extra: b.extra })
-    else parts[parts.length - 1].blocks.push(b)
+    else {
+      // A conversation has its own page (its scene across the top, the chat under it): it never shares one with other teaching.
+      const cur = parts[parts.length - 1]
+      const others = cur.blocks.filter(x => x.t !== 'banner' && x.t !== 'bar' && x.t !== 'sub')
+      // (Two short conversations may share a page.)
+      const together = others.length === 1 && others[0].t === 'talk' && others[0].lines.length <= 10 && b.t === 'talk' && b.lines.length <= 10
+      if (b.t === 'talk' && others.length && !together) parts.push({ blocks: [], extra: true })
+      parts[parts.length - 1].blocks.push(b)
+    }
   }
   return parts.filter(p => p.blocks.length).map(p => ({ ...l, blocks: p.blocks, extra: p.extra }))
 }
@@ -116,7 +124,7 @@ export function buildLevel1Pages(edition: 1 | 2, prefix: string, audioUrl: (less
   const starterDividers = dividers
   // Tests and speaking pages sit among the lessons but are not counted in their numbering.
   let talkPages = 0, testPages = 0
-  let extraCount = 0
+  let extraCount = 0, run = 0   // run: added pages in a row (b, c, d)
   const nextMain = () => out.length - startMain - talkPages - testPages - extraCount - (dividers - starterDividers) + 1
   // The new edition runs on past the recorded nineteen with Lessons 20–24 and Reviews 5–6.
   const book = edition === 2 ? [...LEVEL1_V2_LESSONS, ...LEVEL1_MORE_LESSONS] : LEVEL1_LESSONS
@@ -124,10 +132,11 @@ export function buildLevel1Pages(edition: 1 | 2, prefix: string, audioUrl: (less
   const addMain = (l: Lesson, qr: string | undefined, file: string, unit: number) => parts(l).forEach((p, k) => {
     if (p.extra) {
       // An added page keeps the page it follows as its number, with a letter, so the recorded lessons' numbers stay.
-      extraCount += 1
-      out.push({ key: `${file}-${k}`, lesson: p, pageNo: nextMain(), label: `${two(nextMain())}b`, filename: `${prefix}-${file}-${k + 1}`, qr, first: false, sign: sign(l), unit })
+      extraCount += 1; run += 1
+      out.push({ key: `${file}-${k}`, lesson: p, pageNo: nextMain(), label: `${two(nextMain())}${String.fromCharCode(97 + run)}`, filename: `${prefix}-${file}-${k + 1}`, qr, first: false, sign: sign(l), unit })
       return
     }
+    run = 0
     const n = nextMain()
     out.push({ key: `${file}-${k}`, lesson: p, pageNo: n, label: two(n), filename: `${prefix}-${file}${k ? `-${k + 1}` : ''}`, qr, first: k === 0, sign: sign(l), unit })
   })

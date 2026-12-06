@@ -559,4 +559,10 @@ next-week|a calendar with a large arrow from this week to the next row
 the-1st-first|a calendar with the first day circled in saffron at the top left and a small number one badge
 the-15th-fifteenth|a calendar with a day in the middle of the month circled in saffron and a badge showing fifteen dots
 the-20th-twentieth|a calendar with a day near the end of the month circled in saffron and a badge showing twenty dots
+doctor-f|a woman doctor in a white coat with a stethoscope, arms crossed, warm confident smile
+feeling-better|a man standing smiling with arms open, healthy and relaxed, a small thermometer in his shirt pocket, bright light behind him
+watching-video|a man on a sofa watching a video on a phone held in both hands, the screen glowing, relaxed
+whatsapp-number|two hands exchanging phone numbers: one phone showing a green chat bubble icon with a handset, the other phone being typed on
+stay-home-tea|a rainy window with a man in a cosy jumper on a sofa holding a steaming glass of mint tea
+receptionist|a smiling woman receptionist at a hotel desk with a key and a small bell
 '''

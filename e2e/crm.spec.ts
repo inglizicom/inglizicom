@@ -221,8 +221,8 @@ test.describe('flows', () => {
     const sheets = page.locator('.print-sheet')
     // 170 printed sides (cover, thank-you, contents then on one side, the pages, back cover) plus 22 from binding: a second contents side and 21 blanks
     // the Starter (i–xx) · 78 numbered pages (Lessons 1–19, 6 reviews of two pages, Lessons 20–25 on five pages each, five of answer key) · 15 speaking pages (C1–C15) · 19 tests (T1–T19) · 33 unit title pages (8 Starter, 25 lessons) · back cover
-    // 168 sheets: exercises, tests, reviews and the answer key are built separately, so the printed book holds lessons, speaking pages and unit titles only
-    await expect(sheets).toHaveCount(168)
+    // 180 sheets: exercises, tests, reviews and the answer key are built separately, so the printed book holds lessons, speaking pages and unit titles only
+    await expect(sheets).toHaveCount(180)
     expect((await sheets.count()) % 4).toBe(0)
     // the page heads show a code only where there is something to scan; the one empty slot is the thank-you page's
     await expect(page.getByText('QR / CODE')).toHaveCount(1)

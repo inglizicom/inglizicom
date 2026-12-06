@@ -109,6 +109,7 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       [{ t: 'bullets', items: ["What's your phone number?", "It's 0661 47 22 90.", 'Is your number 0700 36 88 14?', 'Yes, it is.'] }],
       [{ t: 'bullets', box: true, heading: 'Tips', size: 11, items: ['0 = "zero" or "oh"', '22 = "two two" / "double two"', '0661 - 47 - 22 - 90'] }],
     ] },
+    { t: 'pageBreak', extra: true },
     { t: 'talk', title: 'At the gym', art: '☎️', lines: lines(`
       Coach: Welcome to the gym! What's your name?
       Imane: Imane Berrada.
@@ -414,7 +415,7 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
     { t: 'pageBreak', extra: true },
     { t: 'bar', title: 'to be · to have · to go · to do' },
     { t: 'shots', cols: 4, items: [
-      ['student', 'I am a student.', 'أنا طالب.'], ['friends', 'You are my friend.', 'أنت صديقي.'], ['doctor', 'She is a doctor.', 'هي طبيبة.'], ['flag', 'We are Moroccan.', 'نحن مغاربة.'],
+      ['student', 'I am a student.', 'أنا طالب.'], ['friends', 'You are my friend.', 'أنت صديقي.'], ['doctor-f', 'She is a doctor.', 'هي طبيبة.'], ['flag', 'We are Moroccan.', 'نحن مغاربة.'],
       ['car', 'I have a car.', 'عندي سيارة.'], ['houses', 'You have a nice house.', 'عندك منزل جميل.'], ['two-brothers', 'He has two brothers.', 'عنده أخوان.'], ['dog', 'They have a dog.', 'عندهم كلب.'],
       ['bus', 'I go to work by bus.', 'أذهب إلى العمل بالحافلة.'], ['school', 'You go to school.', 'تذهب إلى المدرسة.'], ['gym', 'She goes to the gym.', 'هي تذهب إلى النادي.'], ['go-to-the-beach', 'We go to the beach.', 'نذهب إلى الشاطئ.'],
       ['do-homework', 'I do my homework.', 'أنجز واجبي.'], ['running', 'You do sport.', 'تمارس الرياضة.'], ['shop', 'He does the shopping.', 'هو يتسوّق.'], ['yoga', 'They do yoga.', 'هم يمارسون اليوغا.'],
@@ -577,10 +578,13 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       ['tv', 'I rarely watch TV.', 'نادرًا ما أشاهد التلفاز.'], ['coffee', 'I never drink coffee at night.', 'لا أشرب القهوة ليلًا أبدًا.'],
     ] },
     { t: 'pageBreak' },
-    { t: 'sub', text: 'ترتيب الجملة - الظرف يأتي قبل الفعل… ولكن بعد to be' },
-    { t: 'formula', cols: [['I', 'She'], ['always', 'never'], ['drink tea.', 'works on Sunday.']], over: ['الفاعل', 'الظرف', 'الفعل'], note: 'subject + adverb + verb' },
-    { t: 'formula', cols: [['He', 'She is'], ['often', 'always'], ['late.', 'happy.']], over: ['الفاعل', 'الظرف', 'الصفة'], note: 'to be + adverb: after to be (is / are / am)' },
-    { t: 'bullets', box: true, heading: 'How often…? - كم مرة؟', cols: 2, size: 12.5, items: ['once a week - مرة في الأسبوع', 'twice a week - مرتين في الأسبوع', 'every day - كل يوم', 'on Mondays - أيام الإثنين', 'أيام الأسبوع تبدأ دائمًا بحرف كبير: Monday'] },
+    { t: 'order', rows: [
+      { title: 'Before the verb', titleAr: 'الظرف يأتي قبل الفعل', parts: [[['I', 's'], ['always', 'a'], ['drink tea.', 'v']], [['She', 's'], ['never', 'a'], ['works on Sunday.', 'v']]] },
+      { title: 'After to be (am / is / are)', titleAr: 'ولكن بعد to be', parts: [[['He is', 's'], ['often', 'a'], ['late.', 'v']], [['They are', 's'], ['always', 'a'], ['happy.', 'v']]] },
+    ] },
+    { t: 'sub', text: 'How often…? - كم مرة؟' },
+    { t: 'chips', items: [['once a week', 'مرة في الأسبوع'], ['twice a week', 'مرتين في الأسبوع'], ['every day', 'كل يوم'], ['on Mondays', 'أيام الإثنين']] },
+    { t: 'callout', text: 'أيام الأسبوع تبدأ دائمًا بحرف كبير: Monday' },
     { t: 'shots', cols: 4, items: [
       ['gym', 'I go to the gym twice a week.', 'أذهب إلى القاعة مرتين في الأسبوع.'], ['english-class', 'I study English every day.', 'أدرس الإنجليزية كل يوم.'],
       ['cinema', 'I go to the cinema once a month.', 'أذهب إلى السينما مرة في الشهر.'], ['calendar', 'I work on Mondays.', 'أعمل أيام الإثنين.'],

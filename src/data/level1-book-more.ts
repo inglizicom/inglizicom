@@ -69,6 +69,16 @@ const EXPR_PICS: Record<number, string[]> = {
   25: ['birthday', 'eid', 'ramadan', 'congratulate', 'invite', 'party', 'sorry-cant', 'invitation'],
 }
 
+/** The drawing for each of a lesson's five common answers (the scene the answer describes). */
+const ANS_PICS: Record<number, string[]> = {
+  20: ['headache', 'back-pain', 'tired', 'three-times-a-day', 'feeling-better'],
+  21: ['jacket', 'medium-m', 'shirt', 'trainers', 'pay-card'],
+  22: ['watching-video', 'reading', 'charge', 'whatsapp-number', 'video-call'],
+  23: ['it-s-snowy', 'degrees', 'umbrella', 'stay-home-tea', 'go-to-the-beach'],
+  24: ['receptionist', 'hotel', 'start-work', 'job', 'manager'],
+  25: ['party', 'wedding', 'at-eight', 'eid', 'sorry-cant'],
+}
+
 /** The same key the book's pages use for a word's drawing. */
 const keyOf = (en: string) => en.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/^(a|an) (?!lot)/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
@@ -105,7 +115,8 @@ function guideLesson(g: Guide): Lesson {
     { t: 'pageBreak' },
     // Page 3 — Common Answers, Full Conversation
     { t: 'bar', title: 'Common Answers - أجوبة شائعة', icon: '3', tone: 'answers' },
-    { t: 'phrases', rows: g.answers },
+    ANS_PICS[g.n] ? { t: 'qacards', cols: 1, items: g.answers.map(([q, a, qAr, aAr], i) => [ANS_PICS[g.n][i], q, a, qAr, aAr] as [string, string, string, string, string]) }
+      : { t: 'phrases', rows: g.answers },
     // The conversation has its own page: the scene across the top, the lines in two columns below.
     { t: 'pageBreak' },
     { t: 'bar', title: 'Full Conversation - محادثة كاملة', icon: '4', tone: 'conversation' },
