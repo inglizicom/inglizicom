@@ -15,6 +15,7 @@ const TITLES: [string, string][] = [
   ['/level2-workbook', 'VIIZA · التمارين'],
   ['/level1-cards', 'LA KAART · بطاقات اللعب'],
   ['/level1-vocab', 'LA KAART · المفردات'],
+  ['/level1-wordbook', 'LA KAART · المفردات المصوّرة'],
   ['/level2-vocab', 'VIIZA · الكلمات والمحادثات'],
   ['/covers', 'الأغلفة'],
   ['/shortcut-book', 'English Shortcut · الكتيبات'],

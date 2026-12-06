@@ -10,7 +10,7 @@ import { useIsAdminDomain } from '@/lib/use-crm-path'
 // The series books by level, under the series names (level2-* are VIIZA, the everyday books PIIRMI).
 const SERIES: { name: string; pages: [path: string, title: string][] }[] = [
   { name: 'English Shortcut', pages: [['/shortcut-book', 'كتيبات 30 يوما']] },
-  { name: 'LA KAART', pages: [['/level1-book', 'كتاب الطالب'], ['/level1-vocab', 'المفردات'], ['/level1-cards', 'بطاقات اللعب']] },
+  { name: 'LA KAART', pages: [['/level1-book', 'كتاب الطالب'], ['/level1-vocab', 'المفردات'], ['/level1-wordbook', 'المفردات المصوّرة'], ['/level1-cards', 'بطاقات اللعب']] },
   { name: 'PIIRMI', pages: [['/everyday-book', 'كتاب الطالب'], ['/vocab-book', 'المفردات']] },
   { name: 'MOSSAFIR', pages: [['/viiza-speaking', 'كتاب الطالب']] },
   { name: 'VIIZA', pages: [['/level2-book', 'كتاب الطالب'], ['/level2-workbook', 'التمارين'], ['/level2-vocab', 'الكلمات والمحادثات']] },

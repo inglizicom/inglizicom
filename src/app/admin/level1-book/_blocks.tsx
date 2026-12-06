@@ -707,7 +707,7 @@ const TALK_PICTURES: [RegExp, string][] = [
   [/^Mum: Hello, Adam! Can you see me/, 't29'], [/^Ali: Let's go to Chefchaouen/, 't30'], [/^Manager: Good morning\. Please sit down\.\nSara:/, 't31'], [/^Salma: Hi Nora/, 't32'],
   [/^Hamza: Hi, Ikram/, 't33'], [/^Manager: Good morning\. Please sit down\.\nYounes:/, 't34'],
 ]
-const talkPicture = (lines: string[]) => { const head = lines.slice(0, 2).join('\n'); return TALK_PICTURES.find(([re]) => re.test(head))?.[1] }
+export const talkPicture = (lines: string[]) => { const head = lines.slice(0, 2).join('\n'); return TALK_PICTURES.find(([re]) => re.test(head))?.[1] }
 /**
  * A conversation as a chat: one bubble per line, the speakers alternating left and right, each in
  * their own colour, in small type; a long one runs in two columns. Never zoomed up (`data-chat`).
@@ -744,14 +744,14 @@ function Chat({ lines, mono, labels }: { lines: string[]; mono?: boolean; labels
 }
 /** The wide scene above a conversation; the conversation then runs in two compact columns under it. */
 const TalkScene = ({ k }: { k: string }) => <img src={`/books/lakaart/talks/${k}.webp`} alt="" className="w-full block" style={{ aspectRatio: '3 / 1', objectFit: 'cover', border: `2px solid ${KAART.navy}` }} />
-const readingPicture = (body: string) => READING_PICTURES.find(([re]) => re.test(body))?.[1]
+export const readingPicture = (body: string) => READING_PICTURES.find(([re]) => re.test(body))?.[1]
 
 /**
  * The drawing for an example sentence, found from the words in it: the longest of the
  * book's drawn words (a function word never stands for the sentence). '' when none fits.
  */
 const NOT_A_PICTURE = new Set(['this', 'that', 'not', 'can', 'always', 'usually', 'never', 'much', 'each-other', 'because', 'everyone', 'own', 'kinds', 'top', 'choose', 'stop', 'pop', 'rid', 'bad', 'mat', 'log', 'net', 'lid', 'pin', 'bat', 'tape', 'rest', 'plan', 'shows', 'starts', 'learns', 'checks', 'prepare', 'visit', 'goal', 'message', 'news', 'back', 'men', 'mild', 'nice-to-meet-you', 'a-lot-of'])
-function autoPic(sentence: string): string {
+export function autoPic(sentence: string): string {
   const w = sentence.toLowerCase().replace(/[^a-z -]/g, '').split(/[\s-]+/).filter(Boolean)
   let best = ''
   for (let n = 3; n >= 1; n--) for (let i = 0; i + n <= w.length; i++) {

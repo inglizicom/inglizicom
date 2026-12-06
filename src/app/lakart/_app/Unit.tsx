@@ -6,7 +6,8 @@ import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronLeft, Eye, EyeOff, Gauge
 import type { Exercise, LakartUnit, PracticeSet, Talk, UnitContent } from '@/data/lakart-app'
 import { walk, type Page } from '@/data/level1-book-pages'
 import type { Block } from '@/data/level1-book'
-import { DEFAULT_INFO, DividerPage, KAART_LOOK, KAART_PALETTE, kaartTone, LessonPage } from '@/app/admin/level1-book/_blocks'
+import { autoPic, DEFAULT_INFO, DividerPage, KAART_LOOK, KAART_PALETTE, kaartTone, LessonPage, readingPicture, talkPicture } from '@/app/admin/level1-book/_blocks'
+import { BOOK_PICTURES } from '@/data/book-pictures'
 import { Ar, AudioProvider, Btn, Card, EN, Head, Ico, Pill, Say, same, useAudio, useFonts, useFullscreen, useProgress, useStageZoom, V } from '../../viiza/_app/kit'
 import { Flashcards, MicCheck, type FlashCard } from '../../viiza/_app/Stop'
 import { PagedBook, sentenceMap, type BookPage } from '../../viiza/_app/Book'
@@ -223,9 +224,15 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
 
 /* ── 1. Vocabulary ──────────────────────────────────────────────────── */
 
+/** The book's own drawing for a word (public/books/lakaart/pictures), or '' when it has none (the emoji stays). */
+const wordPic = (en: string) => {
+  const k = en.toLowerCase().replace(/^(a|an) /, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  return BOOK_PICTURES.has(k) ? `/books/lakaart/pictures/${k}.webp` : ''
+}
+
 function Words({ c }: { c: UnitContent }) {
   const [mode, setMode] = useState<'list' | 'cards'>('list')
-  const deck: FlashCard[] = c.words.map(w => ({ en: w.en, ar: w.ar, kind: 'Word' }))
+  const deck: FlashCard[] = c.words.map(w => ({ en: w.en, ar: w.ar, kind: 'Word', img: wordPic(w.en) || undefined }))
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2" dir="ltr">
@@ -239,7 +246,8 @@ function Words({ c }: { c: UnitContent }) {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" dir="ltr">
             {c.words.map(w => (
               <div key={w.en} className="flex flex-col items-center rounded-2xl p-3 text-center" style={{ border: `1px solid ${V.line}` }}>
-                {w.icon && <span className="mb-1 text-[34px] leading-none">{w.icon}</span>}
+                {wordPic(w.en) ? <img src={wordPic(w.en)} alt="" loading="lazy" className="mb-1.5 aspect-square w-full max-w-[120px] object-cover" style={{ border: `2px solid ${V.navy}` }} />
+                  : w.icon && <span className="mb-1 text-[34px] leading-none">{w.icon}</span>}
                 <Say text={w.en} className="text-[15px] font-extrabold" style={{ color: L.blue }} />
                 <Ar className="text-[13px] font-bold" style={{ color: V.grey }}>{w.ar}</Ar>
               </div>
@@ -298,9 +306,12 @@ function Expressions({ c }: { c: UnitContent }) {
           <Head icon="MessageCircle" en="Sentences" ar="جمل الدرس" color={V.saffD} />
           <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2" dir="ltr">
             {c.sentences.map(s => (
-              <div key={s.en} className="border-b pb-2" style={{ borderColor: V.line }}>
-                <Say text={s.en} className="text-[14.5px] font-bold" />
-                {s.ar && <Ar className="text-left text-[13px] font-semibold" style={{ color: V.grey }}>{s.ar}</Ar>}
+              <div key={s.en} className="flex items-center gap-3 border-b pb-2" style={{ borderColor: V.line }}>
+                {autoPic(s.en) && <img src={`/books/lakaart/pictures/${autoPic(s.en)}.webp`} alt="" loading="lazy" className="h-[58px] w-[58px] shrink-0 object-cover" style={{ border: `2px solid ${V.navy}` }} />}
+                <div className="min-w-0">
+                  <Say text={s.en} className="text-[14.5px] font-bold" />
+                  {s.ar && <Ar className="text-left text-[13px] font-semibold" style={{ color: V.grey }}>{s.ar}</Ar>}
+                </div>
               </div>
             ))}
           </div>
@@ -315,6 +326,7 @@ function Expressions({ c }: { c: UnitContent }) {
 function TalkCard({ talk, no }: { talk: Talk; no: number }) {
   const { play, stop, playing } = useAudio()
   const cast = useMemo(() => [...new Set(talk.lines.map(l => l.who).filter(Boolean))], [talk])
+  const scene = useMemo(() => talkPicture(talk.lines.map(l => (l.who ? `${l.who}: ${l.text}` : l.text))), [talk])
   const [me, setMe] = useState<string | null>(null)
   const [revealed, setRevealed] = useState<number[]>([])
   const [running, setRunning] = useState(false)
@@ -339,6 +351,7 @@ function TalkCard({ talk, no }: { talk: Talk; no: number }) {
   return (
     <Card>
       <Head icon="MessagesSquare" en={`${no} · ${talk.title}`} ar="المحادثة" color={L.blue} />
+      {scene && <img src={`/books/lakaart/talks/${scene}.webp`} alt="" className="mb-4 block w-full" style={{ aspectRatio: '3 / 1', objectFit: 'cover', border: `2px solid ${V.navy}` }} />}
       <div className="mb-4 flex flex-wrap items-center gap-2" dir="ltr">
         <Btn tone={running ? 'red' : 'navy'} onClick={run}>{running ? <><Pause size={16} /> Stop</> : <><Play size={16} /> {me ? `Act it out as ${me}` : 'Play'}</>}</Btn>
         {cast.length > 1 && <span className="ml-1 flex items-center gap-1 text-[12px] font-bold" style={{ color: V.grey }}><Mic size={13} /> My role:</span>}
@@ -384,6 +397,8 @@ function Passage({ body }: { body: string[] }) {
   )
 }
 
+const readingPic = (r: { body: string[] }) => readingPicture(r.body.join(String.fromCharCode(10)))
+
 function Reading({ c }: { c: UnitContent }) {
   return (
     <div className="space-y-4">
@@ -391,6 +406,7 @@ function Reading({ c }: { c: UnitContent }) {
       {c.readings.map((r, i) => (
         <Card key={i}>
           <Head icon="BookOpenText" en={r.title} ar="القراءة" color={L.blue} />
+          {readingPic(r) && <img src={`/books/lakaart/readings/${readingPic(r)}.webp`} alt="" loading="lazy" className="mb-4 block aspect-[3/1] w-full object-cover" style={{ border: `2px solid ${V.navy}` }} />}
           <Passage body={r.body} />
         </Card>
       ))}
