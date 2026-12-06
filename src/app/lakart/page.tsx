@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers'
 import { LAKART_PARTS, LAKART_UNITS } from '@/data/lakart-app'
 import { COOKIE, FREE, currentAccess } from '@/lib/viiza-access'
+import { unitCovers } from '@/data/kaart-packs'
 import { LakartHome } from './_app/Home'
 
 /**
@@ -15,7 +16,7 @@ export default async function LakartHomePage({ searchParams }: { searchParams: {
   const access = await currentAccess(cookies().get(COOKIE)?.value, 'lakart')
   return (
     <LakartHome
-      units={LAKART_UNITS}
+      units={LAKART_UNITS.map(u => ({ ...u, pic: unitCovers()[u.n] }))}
       parts={LAKART_PARTS}
       access={access ? { name: access.name, until: access.until } : null}
       free={FREE.lakart}

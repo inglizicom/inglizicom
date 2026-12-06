@@ -50,6 +50,7 @@ const ADMIN_ROUTES: Record<string, string> = {
   '/level1-cards': '/admin/level1-cards',
   '/level1-vocab': '/admin/level1-vocab',
   '/level1-wordbook': '/admin/level1-wordbook',
+  '/level1-workbook': '/admin/level1-workbook',
   '/level2-vocab': '/admin/level2-vocab',
   '/covers': '/admin/covers',
   '/shortcut-book': '/admin/shortcut-book',

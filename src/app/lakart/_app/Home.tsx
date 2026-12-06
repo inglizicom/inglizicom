@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Award, BookOpen, Check, KeyRound, Lock, LogOut, Maximize, Minimize, Play, Sparkles } from 'lucide-react'
-import type { LakartUnit } from '@/data/lakart-app'
+import type { LakartUnit as BaseUnit } from '@/data/lakart-app'
 import { Ar, EN, V, useFonts, useFullscreen, useProgress, useStageZoom } from '../../viiza/_app/kit'
 import { SignIn } from '../../viiza/_app/Home'
 import { L } from './theme'
@@ -17,6 +17,8 @@ import { L } from './theme'
  */
 
 const WHATSAPP = 'https://wa.me/212707902091?text=' + encodeURIComponent('السلام عليكم، أريد الوصول إلى LA KAART ENGLISH التفاعلي (الإنجليزية من الصفر).')
+
+type LakartUnit = BaseUnit & { pic?: string }
 
 export function LakartHome({ units, parts, access, free, locked }: { units: LakartUnit[]; parts: [number, number][]; access: { name: string; until: string } | null; free: number[]; locked?: number }) {
   useFonts()
@@ -39,15 +41,15 @@ export function LakartHome({ units, parts, access, free, locked }: { units: Laka
   const card = (u: LakartUnit) => {
     const can = open(u.n), isDone = done.includes(u.n)
     const inner = (
-      <div className={`relative flex h-full flex-col rounded-2xl p-4 transition ${can ? 'hover:-translate-y-0.5 hover:shadow-lg' : 'opacity-60'}`}
-        style={{ background: '#fff', boxShadow: '0 2px 14px rgba(14,18,64,0.07)', border: `2px solid ${isDone ? L.blue : 'transparent'}` }}>
+      <div className={`relative flex h-full flex-col p-3 transition ${can ? 'hover:-translate-y-0.5 hover:shadow-lg' : 'opacity-60'}`}
+        style={{ background: '#fff', boxShadow: '0 2px 14px rgba(14,18,64,0.07)', border: `2px solid ${isDone ? V.saff : L.blue}`, borderRadius: 2 }}>
+        {u.pic ? <img src={u.pic} alt="" loading="lazy" className="mb-2 aspect-[3/2] w-full object-cover" style={{ background: '#F5EFE3', filter: can ? undefined : 'grayscale(1)' }} /> : <span className="mb-2 text-[34px] leading-none">{u.icon}</span>}
         <div className="flex items-start justify-between gap-1">
-          <span className="text-[34px] leading-none">{u.icon}</span>
           <span className="rounded-md px-1.5 py-[2px] text-[10px] font-extrabold" style={isDone ? { background: L.blue, color: '#fff' } : can ? { background: L.blueS, color: L.blue } : { background: '#EEE', color: '#888' }}>
             {isDone ? <span className="flex items-center gap-0.5"><Check size={10} strokeWidth={3} /> DONE</span> : can ? (free.includes(u.n) && !access ? 'FREE' : u.label.toUpperCase()) : <span className="flex items-center gap-0.5"><Lock size={10} /> LOCKED</span>}
           </span>
         </div>
-        <div className="mt-3 text-[11px] font-extrabold tracking-[0.08em]" style={{ color: L.blue }}>{u.label.toUpperCase()}</div>
+        <div className="mt-2 text-[11px] font-extrabold tracking-[0.08em]" style={{ color: V.red }}>{u.label.toUpperCase()}</div>
         <div className="text-[15px] font-extrabold leading-tight">{u.titleEn}</div>
         <Ar className="mt-0.5 text-left text-[12.5px] font-semibold" style={{ color: V.grey }}>{u.titleAr}</Ar>
       </div>
@@ -89,6 +91,9 @@ export function LakartHome({ units, parts, access, free, locked }: { units: Laka
                 <Play size={18} /> {done.length ? 'Continue' : 'Start'} · {next.label}
               </Link>
               {open(next.n) && <Link href={`/lakart/${next.slug}#book`} className="inline-flex items-center gap-2 rounded-2xl border-2 border-white/30 px-4 py-2.5 text-[14px] font-extrabold text-white transition hover:bg-white/10"><BookOpen size={17} /> Read it as a book</Link>}
+            </div>
+            <div className="mt-6 grid max-w-md grid-cols-6 gap-1.5" aria-hidden>
+              {units.filter(u => u.pic).filter((_, i) => i % 4 === 1).slice(0, 6).map(u => <img key={u.n} src={u.pic} alt="" className="aspect-square w-full object-cover" style={{ border: `2px solid ${V.saff}`, background: '#F5EFE3' }} />)}
             </div>
           </div>
           <div className="self-center rounded-3xl p-5 text-[#0E1240] shadow-2xl" style={{ background: '#fff' }} dir="ltr">
@@ -173,7 +178,8 @@ export function LakartHome({ units, parts, access, free, locked }: { units: Laka
                   <div key={u.n} className="flex aspect-square items-center justify-center">
                     <div className="flex h-full w-full flex-col items-center justify-center rounded-2xl text-center transition"
                       style={on ? { background: L.blueS, border: `2px solid ${L.blue}`, transform: `rotate(${(i % 5) * 4 - 8}deg)` } : { border: `2px dashed ${V.line}` }}>
-                      <span className="text-[26px] leading-none" style={on ? undefined : { filter: 'grayscale(1)', opacity: 0.35 }}>{u.icon}</span>
+                      {u.pic ? <img src={u.pic} alt="" loading="lazy" className="h-[62%] w-[78%] object-cover" style={on ? undefined : { filter: 'grayscale(1)', opacity: 0.35 }} />
+                        : <span className="text-[26px] leading-none" style={on ? undefined : { filter: 'grayscale(1)', opacity: 0.35 }}>{u.icon}</span>}
                       <span className="mt-0.5 text-[10px] font-extrabold" style={{ color: on ? L.blue : '#C9C2B5' }}>{u.slug.toUpperCase()}</span>
                     </div>
                   </div>

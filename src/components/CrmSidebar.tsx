@@ -60,7 +60,7 @@ const GROUPS: { title: string; founder?: boolean; items: NavDef[] }[] = [
   ]},
 ]
 
-const BOOK_PAGES = ['/games', '/vocab-book', '/level1-book', '/level1-vocab', '/level1-wordbook', '/level1-cards', '/everyday-book', '/viiza-speaking', '/level2-book', '/level2-workbook', '/level2-vocab', '/covers', '/bac-pack']
+const BOOK_PAGES = ['/games', '/vocab-book', '/level1-book', '/level1-vocab', '/level1-wordbook', '/level1-workbook', '/level1-cards', '/everyday-book', '/viiza-speaking', '/level2-book', '/level2-workbook', '/level2-vocab', '/covers', '/bac-pack']
 
 export type CrmBadges = { leads?: number; followups?: number; submissions?: number }
 
