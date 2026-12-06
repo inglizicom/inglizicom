@@ -134,6 +134,10 @@ export type Block =
   | { t: 'family'; vocab?: Pair[]; people?: FamilyPeople }
   | { t: 'preps'; items: [kind: 'behind' | 'on' | 'between' | 'under' | 'front' | 'next', en: string, ar: string][] }
   | { t: 'clocks'; times: string[] }
+  /** Drawn teaching diagrams (admin/level1-book/_guides.tsx). */
+  | { t: 'clockGuide' } | { t: 'ampm' } | { t: 'week' } | { t: 'frequency' }
+  | { t: 'demo'; thing?: string; sing?: string; plural?: string }
+  | { t: 'conj'; rows: [pron: string, ar: string, pos: string, neg: string, q: string][] }
   | { t: 'pointing'; items: { far: boolean; many: boolean; caption: string; en: string; ar: string }[] }
 
 export interface ExerciseItem { q: string; a: string; options?: string[] }

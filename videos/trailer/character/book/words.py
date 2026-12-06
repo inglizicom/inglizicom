@@ -427,4 +427,87 @@ two-pencil-cases|two pencil cases side by side
 two-dictionaries|two thick dictionaries stacked
 many-students|a group of six students sitting together in a classroom
 english-book|a thick navy blue English textbook with a red ribbon bookmark, no text on the cover
+live-with-family|a family of four (parents, two kids) smiling together in front of a small house in a Moroccan city
+cat-and-dog|a cat and a dog sitting side by side, friendly
+tea-no-sugar|a glass of mint tea on a tray beside an empty sugar bowl with a small red cross-free crossed-out sugar cube sign (just a sugar cube with a diagonal red line)
+tea-or-coffee|a teapot with a glass of tea on the left and a coffee cup on the right, a hand held between them as if choosing
+happy-but-tired|a smiling man with heavy tired eyes and a yawn, holding a coffee, bed-head hair
+give-to|one hand passing a book across to another hand, clear giving gesture
+nine-to-five|a man working at an office desk with a big plain wall clock behind him, tidy desk
+offer-drink|a waiter in a white shirt offering a tray with a glass of water and a glass of juice to a seated customer, friendly
+bank-next-to-cafe|a street scene with a bank building on the left immediately next to a small cafe with tables on the right
+pharmacy-opposite-mosque|a street between two buildings: a pharmacy with a green cross on one side facing a mosque with a minaret on the other side
+bakery-between|three buildings in a row: a school, a bakery with bread in the window in the middle, and a park with trees
+two-parks|a town view with two separate green parks, each with trees and a bench
+no-cinema|a small village street with houses and an empty lot where a cinema would be, a faint dashed outline of a cinema building on the empty lot
+empty-street|a quiet street with houses and no shops, just closed plain doors and a lamp post
+night-no-bus|an empty bus stop at night under a street lamp with a crescent moon, nobody there
+free-time-talk|two friends, a man and a woman, chatting happily at a table with a bicycle, a camera and a fishing rod leaning near them
+throat|a person touching their sore throat with a hand, a red glow on the neck, face turned slightly
+pharmacist|a friendly pharmacist in a white coat behind a counter holding out a small medicine bag
+tablets|a blister pack of white tablets and a few loose pills on a cream cloth
+syrup|a brown bottle of cough syrup with a small measuring cup beside it
+cream|a small tube of ointment cream with a dab of cream beside it
+drops|a small dropper bottle with a drop falling from the tip
+back-pain|a man holding his lower back with a hand, bent slightly, red glow on the back
+stay-home-sick|a sick person under a blanket on the sofa at home with a thermometer and a mug, a coat hanging unused by the door
+get-well-soon|a get-well bunch of flowers with a small card and a cup of tea on a bedside table
+after-meals|a plate with an empty fork and a knife beside a pill and a glass of water, ready to take after eating
+tshirt|a plain saffron yellow t-shirt laid flat
+fitting-room|a clothes shop fitting room with a curtain half open and a jacket hanging inside, a mirror
+receipt|a long paper receipt with plain grey lines (no readable text) next to a small shopping bag
+try-on|a woman trying on a jacket in front of a mirror, smiling
+buy|a customer handing money to a shop assistant over a counter, a shirt on the counter
+pay-card|a hand tapping a bank card on a card machine, a small green tick glow
+pay-cash|a hand holding a few banknotes and coins above a shop counter
+return-item|a customer returning a bag with a shirt to a shop assistant, arrow-free, the assistant taking it
+exchange-item|a customer holding a small size shirt while the assistant holds out a larger one, swapping
+striped|a striped navy and cream scarf folded neatly
+too-big|a small man swimming in a huge oversized jacket with the sleeves covering his hands
+smaller-size|two jackets hanging side by side, a larger and a clearly smaller one, a hand reaching to the smaller one
+cheap|a shirt with a small price tag showing a low level, a happy customer (no numbers: a tag with one small coin icon)
+expensive|a shirt with a price tag showing a tall stack of coins, a worried customer looking at it
+send|a hand with a phone and a small paper plane flying away from the screen
+call|a person holding a phone to the ear, smiling, sound waves
+charge|a phone plugged into a wall charger with a lightning bolt and a battery icon filling
+download|a phone with an arrow going down into it from a cloud
+delete|a phone screen with a red bin icon and a photo being thrown into it
+search|a phone with a big magnifying glass over the screen
+share|a phone sending a photo to three small friends icons with arrows
+turn-off|a hand pressing the power button of a phone, the screen dark
+a-stranger|a faceless shadowy person in a hood on a phone screen, warning red outline
+a-scam|a fishing hook dangling a bank card in front of a phone screen, warning
+block|a phone screen with a contact avatar and a red stop sign over it
+the-coast|a sunny Moroccan coast with a white town on a cliff and calm blue sea
+the-mountains|snowy high mountains with pine trees, Atlas style
+the-desert|golden sand dunes with a camel under a bright sun
+snow|a snowman and falling snowflakes in a cold winter field
+sand|a pile of sand with a small bucket and spade beside it
+dry|a cracked dry earth field with a wilted plant and a bright sun
+wet|a puddle and a person with raised umbrella in heavy rain, everything drenched
+go-to-the-beach|a family walking toward the sea with a beach bag and umbrella
+go-skiing|a skier going down a snowy slope with poles
+go-hiking|a hiker with a backpack on a mountain trail
+stay-at-home|a person relaxing on the sofa at home with a blanket while rain falls outside the window
+drink-hot-tea|a hand holding a steaming glass of tea by a window in winter
+have-a-picnic|a picnic blanket on grass with a basket, bread, fruit and tea
+pick-olives|a person picking olives from an olive tree into a basket
+fly-a-kite|a child and an adult flying a colourful kite in a windy field
+start|a person pressing a green start button on a desk computer in the morning, coffee beside
+finish|a person closing a laptop and putting a pen away at the end of the day, a tick on a plain note
+work-hard|a person at a desk with papers stacked, focused, sweat drop, many tasks
+earn|a hand receiving an envelope of banknotes from another hand at the end of the month
+apply-for|a person handing a cv paper to a manager across a desk
+meet|two colleagues shaking hands and smiling in an office meeting room
+answer-emails|a person at a laptop with an email envelope icon and a tick, headset off
+help-customers|a shop assistant helping a customer pick something, both smiling
+have-a-break|two colleagues sitting with tea and a plate of biscuits in an office kitchen, relaxed
+guest|a smiling guest at a door holding a small gift bag and flowers being welcomed
+host|a host welcoming a guest at the door of a home with open arms, table ready with tea behind
+celebrate|friends raising glasses of juice with confetti and balloons
+invite|a person handing a printed invitation card (no text) to a friend with a smile
+congratulate|a person clapping and giving a thumbs-up to a smiling friend holding a diploma
+get-married|a bride and groom in Moroccan wedding clothes (kaftan and djellaba) standing together smiling
+wish|a person with eyes closed blowing out a birthday cake candle making a wish
+sorry-cant|a person holding both palms up apologetically while a friend holds out an invitation, polite regretful face
 '''

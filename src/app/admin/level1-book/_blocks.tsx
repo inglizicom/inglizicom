@@ -10,6 +10,7 @@ import { BareSheet, THEMES } from '../games/_shared'
 import type { Block, FamilyPeople, FlagId, Lesson } from '@/data/level1-book'
 import { QrLink } from '@/components/QrLink'
 import { BOOK_PICTURES } from '@/data/book-pictures'
+import { AmPm, ClockGuide, ConjTable, DemoGuide, FrequencyGuide, WeekGuide } from './_guides'
 
 /**
  * The look of «الإنجليزية من الصفر (الدارجة)», a book meant to be sold.
@@ -360,6 +361,8 @@ function useFillPage(deps: unknown[], spread = false, fitWords = false, maxZoom 
       const shown = body.getBoundingClientRect().height / body.offsetHeight || 1
       const height = () => inner.getBoundingClientRect().height / shown
       inner.style.rowGap = ''
+      const talks = [...inner.querySelectorAll<HTMLElement>('[data-talk]')]
+      talks.forEach(t => { t.style.zoom = '' })
       const notes = inner.querySelector<HTMLElement>(':scope > [data-notes]')
       if (notes) notes.style.display = 'none'
       const grow = inner.querySelector<HTMLElement>('[data-grow]')
@@ -382,6 +385,14 @@ function useFillPage(deps: unknown[], spread = false, fitWords = false, maxZoom 
         while (z > MIN_ZOOM && spills()) { z = Math.max(MIN_ZOOM, z - 0.02); apply(z) }
         // Something that no zoom can fit (a drawing, not a word): keep the page full.
         if (spills()) { z = before; apply(z) }
+      }
+      // A conversation is the page's reading: with room left it grows (never past 1.35x) rather than leaving a gap.
+      if (talks.length && avail - height() > 30) {
+        let t = 1
+        while (t < 1.35) {
+          t += 0.04; talks.forEach(e => { e.style.zoom = String(t) })
+          if (height() > avail - 2) { t -= 0.04; talks.forEach(e => { e.style.zoom = String(t) }); break }
+        }
       }
       if (!spread) return
       // Writing lines take the room first, a whole line at a time; the gaps between sections take the rest.
@@ -701,9 +712,12 @@ function ShotsGrid({ items, cols }: { items: [pic: string, en: string, ar?: stri
     <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
       {items.map(([pic, en, ar], i) => {
         const key = pic || autoPic(en)
+        // A sentence that says "can't", "don't", "isn't": its card is marked red with a cross.
+        const no = /\b(can't|cannot|don't|doesn't|isn't|aren't|never)\b|\bno\b/i.test(en)
         return (
-          <div key={i} className="flex flex-col min-w-0 p-1.5" style={CARD}>
-            {key && isDrawn(key) && <Drawing word={key} whole className={`w-full ${cols <= 4 && items.length >= 8 ? 'aspect-[8/5]' : 'aspect-[3/2]'}`} />}
+          <div key={i} className="relative flex flex-col min-w-0 p-1.5" style={no ? { ...CARD, borderColor: KAART.red, borderWidth: 2, borderStyle: 'solid', background: '#FBF0EE' } : CARD}>
+            {no && <span className="absolute top-1 right-1 z-10 w-5 h-5 flex items-center justify-center rounded-full text-[12px] font-extrabold text-white" style={{ background: KAART.red }}>✕</span>}
+            {key && isDrawn(key) && <Drawing word={key} whole className={`w-full ${cols <= 3 && items.length >= 6 ? 'aspect-[2/1]' : cols === 4 && items.length >= 8 ? 'aspect-[8/5]' : 'aspect-[3/2]'}`} />}
             <div className="mt-1 text-center font-extrabold leading-tight" style={word(cols >= 5 ? 12.5 : 13.5)}><Mixed text={en} /></div>
             {ar && <div dir="rtl" className="text-center text-[12px] leading-snug" style={{ fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, color: GREY_TEXT }}>{ar}</div>}
           </div>
@@ -838,7 +852,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
       const title = b.full ?? `Conversation ${pad(n ?? 0)}${b.title ? ` · ${b.title}` : ''}`
       const tones = speakersOf(b.lines)
       const list = (
-        <div style={{ fontSize: b.size ?? 12.5 }} className="font-bold">
+        <div data-talk style={{ fontSize: b.size ?? 12.5 }} className="font-bold">
           <Columns items={b.lines} cols={b.cols ?? 1} render={s => {
             const m = s.match(/^([^:]{1,18}):\s(.*)$/)
             const tone = ctx.kaart && m ? tones.get(m[1]) : undefined
@@ -1245,13 +1259,13 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         // Read down the first column, then the second; a rule between them.
         const half = Math.ceil(b.lines.length / 2)
         return (
-          <div className="grid grid-cols-2 gap-x-4" style={{ fontSize: b.size ?? 13 }}>
+          <div data-talk className="grid grid-cols-2 gap-x-4" style={{ fontSize: b.size ?? 13 }}>
             <div className="flex flex-col pr-4 border-r-2 border-dashed border-[var(--s)]">{b.lines.slice(0, half).map((s, i) => line(s, i, true))}</div>
             <div className="flex flex-col">{b.lines.slice(half).map((s, i) => line(s, half + i, true))}</div>
           </div>
         )
       }
-      return <div className="flex flex-col" style={{ fontSize: b.size ?? 13 }}>{b.lines.map((s, i) => line(s, i, false))}</div>
+      return <div data-talk className="flex flex-col" style={{ fontSize: b.size ?? 13 }}>{b.lines.map((s, i) => line(s, i, false))}</div>
     }
     case 'wordList': return (
       <div className="grid gap-x-3 gap-y-2" style={{ gridTemplateColumns: `repeat(${b.cols ?? 2}, minmax(0, 1fr))` }}>
@@ -1337,6 +1351,12 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
     )
     case 'family': return <FamilyTree vocab={b.vocab} people={b.people} />
     case 'preps': return <Prepositions items={b.items} />
+    case 'clockGuide': return <ClockGuide />
+    case 'ampm': return <AmPm />
+    case 'week': return <WeekGuide />
+    case 'frequency': return <FrequencyGuide />
+    case 'demo': return <DemoGuide thing={b.thing} sing={b.sing} plural={b.plural} />
+    case 'conj': return <ConjTable rows={b.rows} />
     case 'clocks': return (
       <div className="grid grid-cols-8 gap-2">
         {b.times.map(t => (

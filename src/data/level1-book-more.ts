@@ -1,4 +1,5 @@
 import type { Block, ExerciseItem, Lesson } from './level1-book.ts'
+import { BOOK_PICTURES } from './book-pictures.ts'
 
 /**
  * «الإنجليزية من الصفر (الدارجة)» — Level 1, Lessons 20–25 and Reviews 5–6:
@@ -58,27 +59,56 @@ const markOf = (words: Word[]) => new RegExp(`\\b(${words
   .map(([, en]) => en.replace(/^(a|an|the)\s+/i, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'))
   .sort((a, b) => b.length - a.length).join('|')})\\w*`, 'gi')
 
+/** The drawing of each of a lesson's eight expressions (public/books/lakaart/pictures). */
+const EXPR_PICS: Record<number, string[]> = {
+  20: ['sick', 'headache', 'back-pain', 'doctor', 'medicine', 'water', 'stay-home-sick', 'get-well-soon'],
+  21: ['jeans', 'try-on', 'shirt', 'shoes', 'too-big', 'smaller-size', 'buy', 'pay-card'],
+  22: ['smartphone', 'send', 'battery', 'charge', 'wi-fi', 'video-call', 'photo', 'password'],
+  23: ['it-s-sunny', 'it-s-rainy', 'degrees', 'foggy', 'umbrella', 'it-s-snowy', 'the-weather-forecast', 'it-s-warm'],
+  24: ['bank', 'pilot', 'start-work', 'finish-work', 'plane', 'cv', 'day-off', 'job'],
+  25: ['birthday', 'eid', 'ramadan', 'congratulate', 'invite', 'party', 'sorry-cant', 'invitation'],
+}
+
+/** The same key the book's pages use for a word's drawing. */
+const keyOf = (en: string) => en.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/^(a|an) (?!lot)/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+/** A group of words: those with a drawing become picture cards, the rest (a phrase, an abstract word) stay a list. */
+function groupBlocks(x: Guide['groups'][number]): Block[] {
+  const drawn = x.items.filter(([en]) => BOOK_PICTURES.has(keyOf(en)))
+  const rest = x.items.filter(([en]) => !BOOK_PICTURES.has(keyOf(en)))
+  const head: Block = { t: 'sub', text: x.title }
+  if (drawn.length < 4) return [head, { t: 'pairs', cols: x.cols, items: x.items }]
+  return [head, { t: 'tiles', cols: drawn.length > 8 ? 5 : 4, items: drawn.map(([en, ar]) => ['', en, ar] as [string, string, string]) },
+    ...(rest.length ? [{ t: 'pairs', cols: Math.min(x.cols, 4), items: rest } as Block] : [])]
+}
+
 function guideLesson(g: Guide): Lesson {
+  const firstFits = !!g.groups[0] && g.groups[0].items.length <= 10 && g.groups[0].items.every(([en]) => BOOK_PICTURES.has(keyOf(en)))
+  const later = g.groups.slice(firstFits ? 1 : 0)
   const blocks: Block[] = [
     // Page 1 — Vocabulary
     { t: 'banner', title: `${g.titleEn} - ${g.titleAr.split(' + ')[0]}`, icons: g.icons },
     { t: 'steps', items: STEPS },
     { t: 'bar', title: 'Vocabulary - المفردات', icon: '1', tone: 'vocab' },
     { t: 'tiles', cols: 4, items: g.words },
-    ...g.groups.flatMap((x): Block[] => [{ t: 'sub', text: x.title }, { t: 'pairs', cols: x.cols, items: x.items }]),
+    // The first group stays on page 1 only when it is all drawn and short; the others take a page of their own.
+    ...(firstFits ? groupBlocks(g.groups[0]) : []),
+    ...(later.length ? [{ t: 'pageBreak' } as Block, ...later.flatMap(groupBlocks)] : []),
     { t: 'pageBreak' },
-    // Page 2 — Common Expressions, Common Answers
+    // Page 2 — Common Expressions
     { t: 'bar', title: 'Common Expressions - عبارات شائعة', icon: '2', tone: 'expressions' },
-    { t: 'bullets', box: true, cols: 2, size: 14, items: g.expressions },
+    // Each expression with its drawing: the picture says what the sentence means before it is read.
+    EXPR_PICS[g.n] ? { t: 'shots', cols: 4, items: g.expressions.map((e, i) => { const [en, ...ar] = e.split(' - '); return [EXPR_PICS[g.n][i], en, ar.join(' - ')] as [string, string, string] }) }
+      : { t: 'bullets', box: true, cols: 2, size: 14, items: g.expressions },
     { t: 'sub', text: 'The rule - القاعدة' },
     { t: 'pairs', cols: 1, side: true, size: 14, items: g.rule },
+    { t: 'pageBreak' },
+    // Page 3 — Common Answers, Full Conversation
     { t: 'bar', title: 'Common Answers - أجوبة شائعة', icon: '3', tone: 'answers' },
     { t: 'phrases', rows: g.answers },
-    { t: 'pageBreak' },
-    // Page 3 — Full Conversation
     { t: 'bar', title: 'Full Conversation - محادثة كاملة', icon: '4', tone: 'conversation' },
     { t: 'sub', text: g.talk.title },
-    { t: 'script', badges: true, size: 15, lines: lines(g.talk.lines), labels: g.talk.steps },
+    { t: 'script', badges: true, size: 14, lines: lines(g.talk.lines), labels: g.talk.steps },
     { t: 'callout', text: 'اقرأ المحادثة مع زميل، ثم مثّلها بدون كتاب، وغيّر الأسماء والتفاصيل لتتكلم عن نفسك.' },
     { t: 'pageBreak' },
     // Page 4 — Reading
