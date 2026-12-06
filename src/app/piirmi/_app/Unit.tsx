@@ -165,7 +165,7 @@ function Player({ unit: u, opener, extras: x, review, prev, next, sample, pagesJ
 
         <div style={{ background: `linear-gradient(90deg, ${P.greenD}, ${P.green})` }}>
           <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-4 sm:px-6" dir="ltr">
-            <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl" style={{ background: V.saff }}><Ico name={icon} size={22} color={V.navy} stroke={2.3} /></span>
+            <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[2px]" style={{ background: V.saff }}><Ico name={icon} size={22} color={V.navy} stroke={2.3} /></span>
             <div className="min-w-0 flex-1 leading-tight">
               <div className="text-[10.5px] font-extrabold tracking-[0.2em]" style={{ color: V.saff }}>{sec === 'games' ? 'BONUS · PLAY THE UNIT' : `SECTION ${at + 1} OF 6`}</div>
               <div className="text-[17px] font-extrabold uppercase leading-tight tracking-[0.02em] text-white sm:text-[26px]">{en}</div>
@@ -175,7 +175,7 @@ function Player({ unit: u, opener, extras: x, review, prev, next, sample, pagesJ
         </div>
 
         <main className="mx-auto max-w-5xl px-3 pb-28 pt-5 sm:px-6">
-          {sample && !fs.on && <Ar className="mb-4 rounded-xl px-4 py-2.5 text-[13.5px] font-bold" style={{ background: V.saffS, color: V.saffD }}>هذه الوحدة عيّنة مجانية. ادخل رمزك في الصفحة الرئيسية لتفتح الوحدات الـ19 كلها.</Ar>}
+          {sample && !fs.on && <Ar className="mb-4 rounded-[2px] px-4 py-2.5 text-[13.5px] font-bold" style={{ background: V.saffS, color: V.saffD }}>هذه الوحدة عيّنة مجانية. ادخل رمزك في الصفحة الرئيسية لتفتح الوحدات الـ19 كلها.</Ar>}
           {sec === 'opener' && <Opener u={u} opener={opener} />}
           {sec === 'words' && <Words u={u} x={x} />}
           {sec === 'expressions' && <Expressions u={u} x={x} />}
@@ -192,12 +192,12 @@ function Player({ unit: u, opener, extras: x, review, prev, next, sample, pagesJ
         <nav className="fixed inset-x-0 bottom-0 z-30 border-t bg-white/95 backdrop-blur" style={{ borderColor: V.line, zoom }}>
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6" dir="ltr">
             {at > 0
-              ? <button onClick={() => go(SECTIONS[at - 1][0])} className="flex min-w-0 items-center gap-1.5 rounded-xl px-3 py-2 text-[13px] font-extrabold" style={{ color: P.green }}><ArrowLeft size={16} /> <span className="truncate">{SECTIONS[at - 1][2]}</span></button>
-              : prev ? <Link href={`/piirmi/${prev.n}`} className="flex min-w-0 items-center gap-1.5 rounded-xl px-3 py-2 text-[13px] font-extrabold" style={{ color: V.grey }}><ArrowLeft size={16} /> <span className="truncate">Unit {pad2(prev.n)}</span></Link> : <span />}
+              ? <button onClick={() => go(SECTIONS[at - 1][0])} className="flex min-w-0 items-center gap-1.5 rounded-[2px] px-3 py-2 text-[13px] font-extrabold" style={{ color: P.green }}><ArrowLeft size={16} /> <span className="truncate">{SECTIONS[at - 1][2]}</span></button>
+              : prev ? <Link href={`/piirmi/${prev.n}`} className="flex min-w-0 items-center gap-1.5 rounded-[2px] px-3 py-2 text-[13px] font-extrabold" style={{ color: V.grey }}><ArrowLeft size={16} /> <span className="truncate">Unit {pad2(prev.n)}</span></Link> : <span />}
             <span className="hidden items-center gap-1 sm:flex">{SECTIONS.map(([k], i) => <span key={k} className="h-[7px] rounded-full transition-all" style={{ width: i === at ? 22 : 7, background: i === at ? P.green : seen.includes(k) ? V.navy : V.line }} />)}</span>
             {at < SECTIONS.length - 1
-              ? <button onClick={() => go(SECTIONS[at + 1][0])} className="flex min-w-0 items-center gap-1.5 rounded-xl px-4 py-2 text-[13px] font-extrabold text-white" style={{ background: P.green }}><span className="truncate">{SECTIONS[at + 1][2]}</span> <ArrowRight size={16} /></button>
-              : next ? <Link href={`/piirmi/${next.n}`} className="flex min-w-0 items-center gap-1.5 rounded-xl px-4 py-2 text-[13px] font-extrabold" style={{ background: V.saff, color: V.navy }}><span className="truncate">Next unit · {pad2(next.n)}</span> <ArrowRight size={16} /></Link> : <Link href="/piirmi" className="rounded-xl px-4 py-2 text-[13px] font-extrabold text-white" style={{ background: P.green }}>Units</Link>}
+              ? <button onClick={() => go(SECTIONS[at + 1][0])} className="flex min-w-0 items-center gap-1.5 rounded-[2px] px-4 py-2 text-[13px] font-extrabold text-white" style={{ background: P.green }}><span className="truncate">{SECTIONS[at + 1][2]}</span> <ArrowRight size={16} /></button>
+              : next ? <Link href={`/piirmi/${next.n}`} className="flex min-w-0 items-center gap-1.5 rounded-[2px] px-4 py-2 text-[13px] font-extrabold" style={{ background: V.saff, color: V.navy }}><span className="truncate">Next unit · {pad2(next.n)}</span> <ArrowRight size={16} /></Link> : <Link href="/piirmi" className="rounded-[2px] px-4 py-2 text-[13px] font-extrabold text-white" style={{ background: P.green }}>Units</Link>}
           </div>
         </nav>
       </div>
@@ -222,7 +222,7 @@ function Opener({ u, opener }: { u: EverydayUnit; opener: UnitOpener }) {
   const [ticked, setTicked] = useState<number[]>([])
   return (
     <div className="space-y-4">
-      <div className="relative overflow-hidden rounded-3xl p-5 text-white sm:p-7" style={{ background: `linear-gradient(135deg, ${P.green}, ${P.greenD})` }} dir="ltr">
+      <div className="relative overflow-hidden rounded-[2px] p-5 text-white sm:p-7" style={{ background: `linear-gradient(135deg, ${P.green}, ${P.greenD})` }} dir="ltr">
         <div className="pointer-events-none absolute -right-4 -top-6 text-[150px] leading-none opacity-20">{u.icons[1]}</div>
         <div className="text-[11px] font-extrabold tracking-[0.2em]" style={{ color: V.saff }}>UNIT {pad2(u.n)} · EVERYDAY ENGLISH</div>
         <div className="mt-2 flex items-center gap-4">
@@ -252,7 +252,7 @@ function Opener({ u, opener }: { u: EverydayUnit; opener: UnitOpener }) {
           })}
         </div>
       </Card>
-      <div className="flex items-start gap-3 rounded-2xl p-4 sm:p-5" style={{ background: V.saffS, border: `1.5px solid ${V.saff}` }} dir="ltr">
+      <div className="flex items-start gap-3 rounded-[2px] p-4 sm:p-5" style={{ background: V.saffS, border: `1.5px solid ${V.saff}` }} dir="ltr">
         <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full" style={{ background: V.saff }}><Ico name="Lightbulb" size={18} color={V.navy} /></span>
         <div className="min-w-0">
           <div className="text-[11px] font-extrabold tracking-[0.12em]" style={{ color: V.saffD }}>LANGUAGE TIP · نصيحة</div>
@@ -269,8 +269,8 @@ function Opener({ u, opener }: { u: EverydayUnit; opener: UnitOpener }) {
 function Photo({ src, emoji, alt }: { src: string; emoji: string; alt: string }) {
   const [bad, setBad] = useState(false)
   return bad
-    ? <div className="flex aspect-[4/3] w-full items-center justify-center rounded-xl text-[52px]" style={{ background: P.greenS }}>{emoji}</div>
-    : <img src={src} alt={alt} loading="lazy" onError={() => setBad(true)} className="aspect-[4/3] w-full rounded-xl object-cover" style={{ background: P.greenS }} />
+    ? <div className="flex aspect-[4/3] w-full items-center justify-center rounded-[2px] text-[52px]" style={{ background: P.greenS }}>{emoji}</div>
+    : <img src={src} alt={alt} loading="lazy" onError={() => setBad(true)} className="aspect-[4/3] w-full rounded-[2px] object-cover" style={{ background: P.greenS }} />
 }
 
 function Words({ u, x }: { u: EverydayUnit; x: UnitExtras }) {
@@ -292,7 +292,7 @@ function Words({ u, x }: { u: EverydayUnit; x: UnitExtras }) {
             <Head icon="BookA" en="Vocabulary" ar="المفردات" color={P.blue} />
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" dir="ltr">
               {u.vocab.map(([emoji, en, ar]) => (
-                <div key={en} className="rounded-2xl p-2" style={{ border: `1px solid ${V.line}` }}>
+                <div key={en} className="rounded-[2px] p-2" style={{ border: `1px solid ${V.line}` }}>
                   <Photo src={photoOf(u.n, en)} emoji={emoji} alt={en} />
                   <div className="px-1 pt-2">
                     <Say text={en} className="text-[15px] font-extrabold" style={{ color: P.blue }} />
@@ -344,7 +344,7 @@ function Expressions({ u, x }: { u: EverydayUnit; x: UnitExtras }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl p-3" dir="ltr" style={{ background: practice ? P.greenS : '#fff', border: `1.5px solid ${practice ? P.green : V.line}` }}>
+      <div className="flex flex-wrap items-center gap-2 rounded-[2px] p-3" dir="ltr" style={{ background: practice ? P.greenS : '#fff', border: `1.5px solid ${practice ? P.green : V.line}` }}>
         <button onClick={() => { setPractice(p => !p); setShown([]) }} className="flex items-center gap-2 rounded-full px-4 py-2 text-[13.5px] font-extrabold text-white" style={{ background: practice ? P.green : V.navy }}>
           {practice ? <EyeOff size={16} /> : <Eye size={16} />} Practice mode: {practice ? 'ON' : 'OFF'}
         </button>
@@ -356,16 +356,16 @@ function Expressions({ u, x }: { u: EverydayUnit; x: UnitExtras }) {
           const hide = practice && !shown.includes(i)
           return (
             <div key={i} className="grid gap-2 md:grid-cols-[1fr_28px_1fr] md:items-stretch" dir="ltr">
-              <div className="rounded-2xl rounded-tl-md p-3" style={{ background: V.navyS, borderLeft: `4px solid ${V.navy}` }}>
+              <div className="rounded-[2px] rounded-tl-md p-3" style={{ background: V.navyS, borderLeft: `4px solid ${V.navy}` }}>
                 <div className="mb-1 text-[10px] font-extrabold tracking-[0.14em]" style={{ color: V.navy }}>THEY ASK</div>
                 <Say text={q} className="text-[15px] font-bold" />
                 <Ar className="mt-0.5 text-left text-[13px] font-semibold" style={{ color: V.grey }}>{qAr}</Ar>
               </div>
               <span className="hidden items-center justify-center md:flex"><ArrowRight size={18} color={V.grey} /></span>
-              <div className="rounded-2xl rounded-tr-md p-3" style={{ background: P.greenS, borderRight: `4px solid ${P.green}` }}>
+              <div className="rounded-[2px] rounded-tr-md p-3" style={{ background: P.greenS, borderRight: `4px solid ${P.green}` }}>
                 <div className="mb-1 text-[10px] font-extrabold tracking-[0.14em]" style={{ color: P.green }}>YOU ANSWER</div>
                 {hide ? (
-                  <button onClick={() => setShown(s => [...s, i])} className="flex w-full items-center gap-2 rounded-xl border-2 border-dashed px-3 py-2 text-[13px] font-bold" style={{ borderColor: P.green, color: P.green }}>
+                  <button onClick={() => setShown(s => [...s, i])} className="flex w-full items-center gap-2 rounded-[2px] border-2 border-dashed px-3 py-2 text-[13px] font-bold" style={{ borderColor: P.green, color: P.green }}>
                     <Eye size={15} /> Your turn: say it, then tap to check
                   </button>
                 ) : <Say text={a} className="text-[15px] font-bold" />}
@@ -434,11 +434,11 @@ function Talk({ u }: { u: EverydayUnit }) {
           return (
             <div key={i} className={`flex items-end gap-2 ${right ? 'flex-row-reverse' : ''}`}>
               <span className="text-[26px] leading-none">{AVATARS[l.who] ?? '🙂'}</span>
-              <div className={`max-w-[82%] rounded-2xl p-3 transition sm:max-w-[70%] ${right ? 'rounded-br-md' : 'rounded-bl-md'}`}
+              <div className={`max-w-[82%] rounded-[2px] p-3 transition sm:max-w-[70%] ${right ? 'rounded-br-md' : 'rounded-bl-md'}`}
                 style={{ background: right ? P.greenS : '#fff', boxShadow: live ? `0 0 0 3px ${V.saff}` : '0 2px 10px rgba(14,18,64,0.06)' }}>
                 <div className="mb-1 text-[10.5px] font-extrabold tracking-[0.1em]" style={{ color: right ? P.green : V.navy }}>{l.who}</div>
                 {hide
-                  ? <button onClick={() => setRevealed(r => [...r, i])} className="flex items-center gap-2 rounded-xl border-2 border-dashed px-3 py-2 text-[13px] font-bold" style={{ borderColor: P.green, color: P.green }}><Mic size={15} /> {cue === i ? 'Your turn — say it now!' : 'Your line · tap to reveal'}</button>
+                  ? <button onClick={() => setRevealed(r => [...r, i])} className="flex items-center gap-2 rounded-[2px] border-2 border-dashed px-3 py-2 text-[13px] font-bold" style={{ borderColor: P.green, color: P.green }}><Mic size={15} /> {cue === i ? 'Your turn — say it now!' : 'Your line · tap to reveal'}</button>
                   : <Say text={l.text} className="text-[15px] font-semibold" />}
               </div>
             </div>
@@ -494,7 +494,7 @@ function Reading({ u, x, onScore }: { u: EverydayUnit; x: UnitExtras; onScore: (
         <Head icon="CircleHelp" en="Questions" ar="أسئلة" color={P.green} />
         <div className="space-y-3">
           {x.questions.map((q, i) => (
-            <div key={q} className="rounded-xl p-3" style={{ background: checked ? (ok(i) ? P.greenS : V.redS) : V.cream }} dir="ltr">
+            <div key={q} className="rounded-[2px] p-3" style={{ background: checked ? (ok(i) ? P.greenS : V.redS) : V.cream }} dir="ltr">
               <div className="flex gap-2"><span className="text-[14px] font-extrabold" style={{ color: P.green }}>{i + 1}</span><Say text={q} className="text-[15px] font-bold" /></div>
               <input value={vals[i]} onChange={e => !checked && setVals(v => v.map((y, k) => (k === i ? e.target.value : y)))} placeholder="Your answer…"
                 className="mt-2 w-full rounded-lg border-2 bg-white px-3 py-2 text-[15px] font-semibold outline-none" style={{ borderColor: V.line, fontFamily: EN }} />
@@ -524,8 +524,8 @@ function Answer({ id, placeholder }: { id: string; placeholder: string }) {
   return (
     <div className="mt-2 flex items-start gap-2" dir="ltr">
       <textarea value={v} onChange={e => save(e.target.value)} placeholder={placeholder} rows={2}
-        className="min-w-0 flex-1 rounded-xl border-2 bg-white px-3 py-2 text-[15px] font-semibold outline-none focus:border-[#0E1240]" style={{ borderColor: V.line, fontFamily: EN }} />
-      {ok && <button onClick={async () => { const t = await listen(); if (t) save(v ? `${v} ${t}` : t) }} title="Say it" className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl text-white" style={{ background: busy ? V.red : P.green }}><Mic size={18} /></button>}
+        className="min-w-0 flex-1 rounded-[2px] border-2 bg-white px-3 py-2 text-[15px] font-semibold outline-none focus:border-[#0E1240]" style={{ borderColor: V.line, fontFamily: EN }} />
+      {ok && <button onClick={async () => { const t = await listen(); if (t) save(v ? `${v} ${t}` : t) }} title="Say it" className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[2px] text-white" style={{ background: busy ? V.red : P.green }}><Mic size={18} /></button>}
     </div>
   )
 }
@@ -539,7 +539,7 @@ function Practice({ u, x, review, done, onFinish }: { u: EverydayUnit; x: UnitEx
         <Ar className="mb-2 text-[13px] font-semibold" style={{ color: V.grey }}>أجب عن حياتك أنت: اكتب جوابك، أو اضغط الميكروفون وقله.</Ar>
         <div className="space-y-3">
           {x.yourTurn.map((q, i) => (
-            <div key={q} className="rounded-xl p-3" style={{ background: V.cream }}>
+            <div key={q} className="rounded-[2px] p-3" style={{ background: V.cream }}>
               <div className="flex gap-2" dir="ltr"><span className="text-[14px] font-extrabold" style={{ color: P.orange }}>{i + 1}</span><Say text={q} className="text-[15px] font-bold" /></div>
               <Answer id={`${u.n}.turn.${i}`} placeholder="My answer…" />
             </div>
@@ -552,7 +552,7 @@ function Practice({ u, x, review, done, onFinish }: { u: EverydayUnit; x: UnitEx
           {u.yours.map((t, i) => {
             const [en, ar] = halves(t)
             return (
-              <div key={t} className="rounded-xl p-3" style={{ background: P.greenS }}>
+              <div key={t} className="rounded-[2px] p-3" style={{ background: P.greenS }}>
                 <div dir="ltr">{en && <span className="text-[15px] font-bold">{i + 1}. {en}</span>}</div>
                 {ar && <Ar className="text-left text-[13px] font-semibold" style={{ color: V.grey }}>{ar}</Ar>}
                 <Answer id={`${u.n}.yours.${i}`} placeholder="Write it here…" />
@@ -561,20 +561,20 @@ function Practice({ u, x, review, done, onFinish }: { u: EverydayUnit; x: UnitEx
           })}
         </div>
       </Card>
-      <div className="rounded-3xl p-5 text-center sm:p-7" style={{ background: P.green, color: '#fff' }}>
+      <div className="rounded-[2px] p-5 text-center sm:p-7" style={{ background: P.green, color: '#fff' }}>
         {done || stuck ? (
           <div className="flex flex-col items-center">
-            <div className="flex h-[110px] w-[110px] -rotate-6 flex-col items-center justify-center rounded-3xl text-[54px]" style={{ background: '#fff', boxShadow: '0 10px 30px rgba(0,0,0,0.25)', animation: 'vz-stamp .5s ease-out' }}>{u.icons[0]}</div>
+            <div className="flex h-[110px] w-[110px] -rotate-6 flex-col items-center justify-center rounded-[2px] text-[54px]" style={{ background: '#fff', boxShadow: '0 10px 30px rgba(0,0,0,0.25)', animation: 'vz-stamp .5s ease-out' }}>{u.icons[0]}</div>
             <div className="mt-3 text-[20px] font-extrabold" dir="ltr">Sticker added! Unit {u.n} is in your album.</div>
             <Ar className="mt-1 text-[14px] font-bold text-white/80">{`أحسنت! جرّب ألعاب الوحدة${review ? `، وفي آخر الوحدات اختبر نفسك في المراجعة ${review}` : ''}.`}</Ar>
-            {review > 0 && <Link href={`/piirmi/check/${review}`} className="mt-3 rounded-xl px-4 py-2 text-[13.5px] font-extrabold" style={{ background: V.saff, color: V.navy }}>Review {review} check</Link>}
+            {review > 0 && <Link href={`/piirmi/check/${review}`} className="mt-3 rounded-[2px] px-4 py-2 text-[13.5px] font-extrabold" style={{ background: V.saff, color: V.navy }}>Review {review} check</Link>}
           </div>
         ) : (
           <div className="flex flex-col items-center">
             <Sparkles size={34} color={V.saff} />
             <div className="mt-2 text-[20px] font-extrabold" dir="ltr">Finished this unit?</div>
             <Ar className="mt-1 text-[14px] font-bold text-white/80">أنهيت؟ ألصق ملصق الوحدة في ألبومك.</Ar>
-            <button dir="ltr" onClick={() => { setStuck(true); onFinish() }} className="mt-4 rounded-2xl px-6 py-3 text-[16px] font-extrabold transition active:scale-95" style={{ background: V.saff, color: V.navy }}>Add my sticker</button>
+            <button dir="ltr" onClick={() => { setStuck(true); onFinish() }} className="mt-4 rounded-[2px] px-6 py-3 text-[16px] font-extrabold transition active:scale-95" style={{ background: V.saff, color: V.navy }}>Add my sticker</button>
           </div>
         )}
       </div>

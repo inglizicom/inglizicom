@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync } from 'node:fs'
-import { AVATARS, AWAITING_PHOTOS, EVERYDAY_UNITS, KEY_LINES, keyLines, markRegex, EXTRAS, OPENERS, REVIEWS, buildEverydayBook, photoOf, split, sortKey, wordList, LINES_PER_PAGE, ONE_COLUMN_LINES, VOCAB_PER_PAGE } from '../../src/data/everyday-book/index.ts'
+import { AVATARS, AWAITING_PHOTOS, EVERYDAY_UNITS, KEY_LINES, keyLines, markRegex, EXTRAS, OPENERS, REVIEWS, buildEverydayBook, photoOf, photoSlug, split, sortKey, wordList, LINES_PER_PAGE, ONE_COLUMN_LINES, VOCAB_PER_PAGE } from '../../src/data/everyday-book/index.ts'
 
 const AR = /[؀-ۿ]/
 
@@ -115,15 +115,15 @@ test('every unit has its notice, six extra words, a tip, and four reading questi
   }
 })
 
-test('every word has its photograph (or is awaiting one), and every photograph is a word', () => {
+test('every word has a picture (a drawing, or its photograph, or is awaiting one), and every kept photograph is a word', () => {
   const root = new URL('../../public', import.meta.url)
   const want = new Set()
   const has = path => ['webp', 'png', 'jpg'].some(ext => existsSync(new URL(`.${path.replace(/\.webp$/, `.${ext}`)}`, root + '/')))
   for (const u of EVERYDAY_UNITS) {
     for (const [, en] of u.vocab) {
-      const path = photoOf(u.n, en)
-      want.add(path.replace(/\.webp$/, ''))
-      assert.ok(has(path) || AWAITING_PHOTOS.includes(`${u.n}:${en}`), `unit ${u.n}: no photo for "${en}" (${path})`)
+      const path = photoOf(u.n, en), photo = `/everyday-book/vocab/u${String(u.n).padStart(2, '0')}/${photoSlug(en)}.webp`
+      want.add(photo.replace(/\.webp$/, ''))   // a photograph a drawing replaced stays on file, not an orphan
+      assert.ok(has(path) || has(photo) || AWAITING_PHOTOS.includes(`${u.n}:${en}`), `unit ${u.n}: no picture for "${en}" (${path})`)
     }
   }
   for (const key of AWAITING_PHOTOS) {

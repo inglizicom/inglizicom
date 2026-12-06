@@ -4,6 +4,8 @@
  * without the book's index, and with it every unit.
  */
 
+import { BOOK_PICTURES } from '../book-pictures.ts'
+
 export type EverydayKind = 'welcome' | 'howto' | 'contents' | 'planner' | 'progress' | 'opener' | 'vocab' | 'expressions' | 'talk' | 'reading' | 'review' | 'key' | 'wordlist'
 
 /**
@@ -34,10 +36,14 @@ export const sortKey = (en: string) => en.toLowerCase().replace(/^(a|an|the|to)\
 const pad = (n: number) => String(n).padStart(2, '0')
 /** A word's file name: "Wi-Fi password" → wi-fi-password, "for here / to go" → for-here-to-go. */
 export const photoSlug = (en: string) => en.toLowerCase().replace(/&/g, 'and').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
-/** The word's photograph, from the author's course pictures (public/everyday-book/vocab). */
-export const photoOf = (unit: number, en: string) => `/everyday-book/vocab/u${pad(unit)}/${photoSlug(en)}.webp`
-/** An extra word's photograph (public/everyday-book/extra); until it is added, the card shows the word's picture sign. */
-export const extraPhotoOf = (unit: number, en: string) => `/everyday-book/extra/u${pad(unit)}/${photoSlug(en)}.webp`
+/** The picture file a word is drawn in (the LA KAART key rule: lowercase, a/an dropped, signs to "-"). */
+const drawingKey = (en: string) => en.normalize('NFD').replace(/[̀-ͯ]/g, '').split('—').pop()!.trim().toLowerCase()
+  .replace(/^(a|an) (?!lot)/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const drawn = (en: string) => { const k = drawingKey(en); return BOOK_PICTURES.has(k) ? `/books/lakaart/pictures/${k}.webp` : null }
+/** The word's drawing (the academy's own, shared with LA KAART), else the author's course photograph (public/everyday-book/vocab). */
+export const photoOf = (unit: number, en: string) => drawn(en) ?? `/everyday-book/vocab/u${pad(unit)}/${photoSlug(en)}.webp`
+/** An extra word's drawing, else its photograph (public/everyday-book/extra); without either, the card shows the word's picture sign. */
+export const extraPhotoOf = (unit: number, en: string) => drawn(en) ?? `/everyday-book/extra/u${pad(unit)}/${photoSlug(en)}.webp`
 
 /** Each speaker's face in the conversations. */
 export const AVATARS: Record<string, string> = {

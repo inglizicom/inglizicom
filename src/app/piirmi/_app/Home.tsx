@@ -15,7 +15,7 @@ import { P } from './theme'
  * unit finished. Without access the free sample unit stays open.
  */
 
-export interface UnitCard { n: number; titleEn: string; titleAr: string; icon: string }
+export interface UnitCard { n: number; titleEn: string; titleAr: string; icon: string; pic?: string }
 
 const WHATSAPP = 'https://wa.me/212707902091?text=' + encodeURIComponent('السلام عليكم، أريد الوصول إلى PIIRMI ENGLISH التفاعلي (الإنجليزية للمواقف اليومية).')
 
@@ -65,13 +65,16 @@ export function PiirmiHome({ units, reviews, access, free, locked }: { units: Un
             <h1 className="mt-2 text-[34px] font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-[46px]" style={{ color: '#fff', fontFamily: EN }}>English for<br />your everyday life.</h1>
             <Ar className="mt-3 text-[16px] font-bold leading-[1.8] text-white/85 sm:text-[18px]">من صباحك إلى المقهى والسوق والطبيب: كل كلمة بصورتها وصوتها، وكل جواب تتدرّب عليه، وفي آخر كل وحدة لعبة وملصق.</Ar>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link href={open(next.n) ? `/piirmi/${next.n}` : '#signin'} className="inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-[15px] font-extrabold shadow-lg transition active:scale-[0.97]" style={{ background: V.saff, color: V.navy }}>
+              <Link href={open(next.n) ? `/piirmi/${next.n}` : '#signin'} className="inline-flex items-center gap-2 rounded-[2px] px-5 py-3 text-[15px] font-extrabold shadow-lg transition active:scale-[0.97]" style={{ background: V.saff, color: V.navy }}>
                 <Play size={18} /> {done.length ? 'Continue' : 'Start'} · Unit {pad2(next.n)}
               </Link>
-              {open(next.n) && <Link href={`/piirmi/${next.n}#book`} className="inline-flex items-center gap-2 rounded-2xl border-2 border-white/30 px-4 py-2.5 text-[14px] font-extrabold text-white transition hover:bg-white/10"><BookOpen size={17} /> Read it as a book</Link>}
+              {open(next.n) && <Link href={`/piirmi/${next.n}#book`} className="inline-flex items-center gap-2 rounded-[2px] border-2 border-white/30 px-4 py-2.5 text-[14px] font-extrabold text-white transition hover:bg-white/10"><BookOpen size={17} /> Read it as a book</Link>}
+            </div>
+            <div className="mt-6 grid max-w-md grid-cols-6 gap-1.5" aria-hidden>
+              {units.filter(u => u.pic).filter((_, i) => i % 3 === 1).slice(0, 6).map(u => <img key={u.n} src={u.pic} alt="" className="aspect-square w-full object-cover" style={{ border: `2px solid ${V.saff}`, background: P.paper }} />)}
             </div>
           </div>
-          <div className="self-center rounded-3xl p-5 text-[#0E1240] shadow-2xl" style={{ background: '#fff' }} dir="ltr">
+          <div className="self-center rounded-[2px] p-5 text-[#0E1240] shadow-2xl" style={{ background: '#fff' }} dir="ltr">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-extrabold tracking-[0.2em]" style={{ color: P.green }}>MY PROGRESS</span>
               <Sparkles size={18} color={V.saff} />
@@ -106,15 +109,16 @@ export function PiirmiHome({ units, reviews, access, free, locked }: { units: Un
                 {units.filter(u => u.n >= from && u.n <= to).map(u => {
                   const can = open(u.n), isDone = done.includes(u.n)
                   const card = (
-                    <div className={`relative flex h-full flex-col rounded-2xl p-4 transition ${can ? 'hover:-translate-y-0.5 hover:shadow-lg' : 'opacity-60'}`}
-                      style={{ background: '#fff', boxShadow: '0 2px 14px rgba(14,18,64,0.07)', border: `2px solid ${isDone ? P.green : 'transparent'}` }}>
-                      <div className="flex items-start justify-between">
-                        <span className="text-[34px] leading-none">{u.icon}</span>
+                    <div className={`relative flex h-full flex-col p-3 transition ${can ? 'hover:-translate-y-0.5 hover:shadow-lg' : 'opacity-60'}`}
+                      style={{ background: '#fff', boxShadow: '0 2px 14px rgba(14,18,64,0.07)', border: `2px solid ${isDone ? V.saff : P.green}`, borderRadius: 2 }}>
+                      {u.pic ? <img src={u.pic} alt="" loading="lazy" className="mb-2 aspect-[3/2] w-full object-cover" style={{ background: P.paper, filter: can ? undefined : 'grayscale(1)' }} /> : <span className="mb-2 text-[34px] leading-none">{u.icon}</span>}
+                      <div className="flex items-start justify-between gap-1">
                         <span className="rounded-md px-1.5 py-[2px] text-[10px] font-extrabold" style={isDone ? { background: P.green, color: '#fff' } : can ? { background: P.greenS, color: P.green } : { background: '#EEE', color: '#888' }}>
-                          {isDone ? <span className="flex items-center gap-0.5"><Check size={10} strokeWidth={3} /> DONE</span> : can ? (free.includes(u.n) && !access ? 'FREE' : `UNIT ${pad2(u.n)}`) : <span className="flex items-center gap-0.5"><Lock size={10} /> LOCKED</span>}
+                          {isDone ? <span className="flex items-center gap-0.5"><Check size={10} strokeWidth={3} /> DONE</span> : can ? (free.includes(u.n) && !access ? 'FREE' : 'OPEN') : <span className="flex items-center gap-0.5"><Lock size={10} /> LOCKED</span>}
                         </span>
                       </div>
-                      <div className="mt-3 text-[15px] font-extrabold leading-tight">{u.titleEn}</div>
+                      <div className="mt-2 text-[11px] font-extrabold tracking-[0.08em]" style={{ color: V.red }}>{`UNIT ${pad2(u.n)}`}</div>
+                      <div className="text-[15px] font-extrabold leading-tight">{u.titleEn}</div>
                       <Ar className="mt-0.5 text-left text-[12.5px] font-semibold" style={{ color: V.grey }}>{u.titleAr}</Ar>
                     </div>
                   )
@@ -122,7 +126,7 @@ export function PiirmiHome({ units, reviews, access, free, locked }: { units: Un
                 })}
                 {(() => {
                   const inner = (
-                    <div className="flex h-full flex-col justify-between rounded-2xl p-4" style={passed ? { background: V.saffS, border: `2px solid ${V.saff}` } : { background: P.green, color: '#fff' }}>
+                    <div className="flex h-full flex-col justify-between rounded-[2px] p-4" style={passed ? { background: V.saffS, border: `2px solid ${V.saff}` } : { background: P.green, color: '#fff' }}>
                       <Award size={30} color={passed ? V.saffD : V.saff} />
                       <div>
                         <div className="mt-2 text-[15px] font-extrabold">Review {r + 1} check</div>
@@ -143,13 +147,13 @@ export function PiirmiHome({ units, reviews, access, free, locked }: { units: Un
             <h2 className="flex items-center gap-2 text-[20px] font-extrabold" style={{ color: V.navy, fontFamily: EN }}><Sparkles size={20} color={P.green} /> My sticker album</h2>
             <Ar as="span" className="text-[16px] font-extrabold" style={{ color: P.green }}>ألبوم ملصقاتي</Ar>
           </div>
-          <div className="rounded-3xl p-4 sm:p-6" style={{ background: '#fff', border: `2px solid ${P.greenS}` }}>
+          <div className="rounded-[2px] p-4 sm:p-6" style={{ background: '#fff', border: `2px solid ${P.greenS}` }}>
             <Ar className="mb-4 text-[13.5px] font-semibold" style={{ color: V.grey }}>أنهِ وحدة (اضغط «ألصق الملصق» في آخر التمارين) لتحصل على ملصقها، ونجح في المراجعات لتحصل على الأختام الذهبية.</Ar>
             <div className="mb-5 grid grid-cols-4 gap-3" dir="ltr">
               {reviews.map((_, r) => {
                 const on = (progress.best[`part:${r + 1}`] ?? 0) >= 7
                 return (
-                  <div key={r} className="flex flex-col items-center gap-1 rounded-2xl p-2 text-center" style={on ? { background: V.saffS, border: `2px solid ${V.saff}` } : { border: `2px dashed ${V.line}` }}>
+                  <div key={r} className="flex flex-col items-center gap-1 rounded-[2px] p-2 text-center" style={on ? { background: V.saffS, border: `2px solid ${V.saff}` } : { border: `2px dashed ${V.line}` }}>
                     <Award size={24} color={on ? V.saffD : '#C9C2B5'} />
                     <span className="text-[10.5px] font-extrabold tracking-[0.06em]" style={{ color: on ? V.saffD : '#B8B0A2' }}>REVIEW {r + 1}</span>
                   </div>
@@ -161,9 +165,9 @@ export function PiirmiHome({ units, reviews, access, free, locked }: { units: Un
                 const on = done.includes(u.n)
                 return (
                   <div key={u.n} className="flex aspect-square items-center justify-center">
-                    <div className="flex h-full w-full flex-col items-center justify-center rounded-2xl text-center transition"
+                    <div className="flex h-full w-full flex-col items-center justify-center rounded-[2px] text-center transition"
                       style={on ? { background: P.greenS, border: `2px solid ${P.green}`, transform: `rotate(${(i % 5) * 4 - 8}deg)` } : { border: `2px dashed ${V.line}` }}>
-                      <span className="text-[26px] leading-none" style={on ? undefined : { filter: 'grayscale(1)', opacity: 0.35 }}>{u.icon}</span>
+                      {u.pic ? <img src={u.pic} alt="" loading="lazy" className="h-[62%] w-[82%] object-cover" style={on ? { background: P.paper } : { background: P.paper, filter: 'grayscale(1)', opacity: 0.35 }} /> : <span className="text-[26px] leading-none" style={on ? undefined : { filter: 'grayscale(1)', opacity: 0.35 }}>{u.icon}</span>}
                       <span className="mt-0.5 text-[10px] font-extrabold" style={{ color: on ? P.green : '#C9C2B5' }}>{pad2(u.n)}</span>
                     </div>
                   </div>
