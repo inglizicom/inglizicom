@@ -1,9 +1,9 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { buildLevel1Pages } from '@/data/level1-book-pages'
+import { bindBook, buildLevel1Pages, sideOf } from '@/data/level1-book-pages'
 import { Field, GamesHeader, INP, PrintAllButton } from '../games/_shared'
-import { ContentsPage, DEFAULT_INFO, DividerPage, LessonPage, PALETTE, partTone, ThanksPage, type BookInfo } from './_blocks'
+import { BlankPage, DEFAULT_INFO, DividerPage, KAART_LOOK, KAART_PALETTE, KaartContents, kaartTone, LessonPage, PageSide, ThanksPage, type BookInfo } from './_blocks'
 import { SeriesCover } from '../level2-book/_cover'
 import { PLAY } from '@/components/QrLink'
 
@@ -43,30 +43,37 @@ const slug = (s: string) => s.trim().toLowerCase().replace(/[^a-z0-9؀-ۿ]+/gi, 
 
 export default function Level1BookPage() {
   const [view, setView] = useState<View>('book')
-  const [info, setInfo] = useState<BookInfo>(DEFAULT_INFO)
+  const [saved, setInfo] = useState<BookInfo>(DEFAULT_INFO)
+  // The saved details never override the book's identity.
+  const info: BookInfo = { ...saved, ...KAART_LOOK }
   const [loaded, setLoaded] = useState(false)
   const [edition, setEdition] = useState<1 | 2>(2)
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(INFO_KEY)
-      if (saved) setInfo({ ...DEFAULT_INFO, ...JSON.parse(saved) })
+      const kept = localStorage.getItem(INFO_KEY)
+      if (kept) setInfo({ ...DEFAULT_INFO, ...JSON.parse(kept) })
     } catch { /* no storage: defaults */ }
     setLoaded(true)
   }, [])
   useEffect(() => {
     if (!loaded) return
-    try { localStorage.setItem(INFO_KEY, JSON.stringify(info)) } catch { /* no storage */ }
-  }, [info, loaded])
+    try { localStorage.setItem(INFO_KEY, JSON.stringify(saved)) } catch { /* no storage */ }
+  }, [saved, loaded])
 
   const prefix = `level1${info.buyer.trim() ? `-${slug(info.buyer)}` : ''}`
 
   // The whole book as printed pages, in order (the same pages /lakart shows).
   const { pages, contents, talkNo, exNo } = useMemo(() => buildLevel1Pages(edition, prefix, PLAY.book), [edition, prefix])
 
-  const showFront = view === 'book' || view === 'front'
-  const shown = pages.filter(p => view === 'book' || view === p.key)
-  const count = (showFront ? 3 : 0) + shown.length + (view === 'book' ? 1 : 0)
+  // The bound book, each side knowing whether it falls right or left.
+  const bound = useMemo(() => bindBook(pages).map((slot, i) => ({ slot, no: i + 1 })), [pages])
+  const shown = view === 'book' ? bound
+    // The inside alone, for a printer who prints the cover on card: the two cover leaves come off.
+    : view === 'inside' ? bound.slice(2, -2)
+    : view === 'front' ? bound.slice(0, 6)
+    : bound.filter(b => b.slot.kind === 'page' && b.slot.page.key === view)
+  const count = shown.length
 
   const set = <K extends keyof BookInfo>(k: K) => (v: BookInfo[K]) => setInfo(s => ({ ...s, [k]: v }))
   const text = (label: string, k: 'title' | 'level' | 'teacher' | 'teacherAr' | 'phone' | 'website' | 'buyer', ltr?: boolean, placeholder?: string) => (
@@ -81,9 +88,10 @@ export default function Level1BookPage() {
       <GamesHeader title="كتاب المستوى الأول — الإنجليزية من الصفر (الدارجة)" back="/admin" />
       <div className="grid lg:grid-cols-[300px_1fr] gap-6">
         <aside className="space-y-4 print:hidden lg:sticky lg:top-24 self-start">
-          <Field label="عرض" hint={`${pages.length} صفحة + الغلاف وصفحة الشكر والفهرس.`}>
+          <Field label="عرض" hint="الصفحات البيضاء مقصودة: كل وحدة تبدأ على وجه ورقة جديدة. اطبع على الوجهين (قلب على الحافة الطويلة) والتجليد من اليمين: يُفتح كالكتاب العربي.">
             <select value={view} onChange={e => setView(e.target.value)} className={INP}>
-              <option value="book">الكتاب كاملًا ({pages.length + 3} صفحة)</option>
+              <option value="book">الكتاب كاملًا مع الغلاف ({bound.length} صفحة)</option>
+              <option value="inside">الصفحات الداخلية فقط ({bound.length - 4} صفحة)</option>
               <option value="front">البداية (الغلاف، الشكر، الفهرس)</option>
               {['البداية (Starter)', 'الدروس', 'الاختبارات', 'المحادثات', 'المراجعات والأجوبة'].map(g => {
                 const inGroup = pages.filter(p => groupOf(p) === g)
@@ -177,18 +185,18 @@ export default function Level1BookPage() {
 
         {/* --ar-up: this book prints its Arabic glosses a size up (see Gloss in _blocks.tsx). */}
         <div className="space-y-8 min-w-0" style={{ ['--ar-up' as string]: '1px' }}>
-          {showFront && <>
-            <SeriesCover series="lakaart" book="book" side="front" filename={`${prefix}-00-cover`} />
-            <ThanksPage info={info} filename={`${prefix}-00-thanks`} />
-            <ContentsPage info={info} entries={contents} filename={`${prefix}-00-contents`} />
-          </>}
-          {shown.map(p => p.divider ? (
-            <DividerPage key={p.key} info={info} {...p.divider} colour={PALETTE[p.divider.colourAt % PALETTE.length]} titleAr={p.lesson.titleAr} filename={p.filename} />
-          ) : (
-            <LessonPage key={p.key} info={info} lesson={p.lesson} pageNo={p.pageNo} pageLabel={p.label} talkNo={talkNo} exNo={exNo}
-              filename={p.filename} qr={p.qr} toneOf={partTone} stackCards spread={edition === 2} workbook={edition === 2} />
+          {shown.map(({ slot, no }) => (
+            <PageSide.Provider key={no} value={sideOf(no)}>
+              {slot.kind === 'cover-front' ? <SeriesCover series="lakaart" book="book" side="front" filename={`${prefix}-00-cover`} />
+                : slot.kind === 'cover-back' ? <SeriesCover series="lakaart" book="book" side="back" filename={`${prefix}-99-back-cover`} />
+                : slot.kind === 'blank' ? <BlankPage filename={`${prefix}-blank-${no}`} />
+                : slot.kind === 'thanks' ? <ThanksPage info={info} filename={`${prefix}-00-thanks`} />
+                : slot.kind === 'contents' ? <KaartContents info={info} entries={contents} part={slot.part} filename={`${prefix}-00-contents`} />
+                : slot.page.divider ? <DividerPage info={info} {...slot.page.divider} colour={KAART_PALETTE[0]} titleAr={slot.page.lesson.titleAr} filename={slot.page.filename} />
+                : <LessonPage info={info} lesson={slot.page.lesson} pageNo={slot.page.pageNo} pageLabel={slot.page.label} talkNo={talkNo} exNo={exNo}
+                    filename={slot.page.filename} qr={slot.page.qr} toneOf={kaartTone} stackCards spread={edition === 2} workbook={edition === 2} />}
+            </PageSide.Provider>
           ))}
-          {view === 'book' && <SeriesCover series="lakaart" book="book" side="back" filename={`${prefix}-99-back-cover`} />}
         </div>
       </div>
     </div>

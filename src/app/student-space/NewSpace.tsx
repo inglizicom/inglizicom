@@ -535,6 +535,15 @@ export default function Portal({ onSession }: {
     { id: 'explorer', label: 'مستكشف', sub: `${stats.ex_done + stats.lessons_done} تمرين`, icon: Medal, on: (stats.ex_done + stats.lessons_done) >= 10, color: 'bg-rose-100 text-rose-600' },
   ]
 
+  // the lesson that follows in the same unit, once it is open
+  function nextAfter(l: PortalLesson) {
+    const i = flat.findIndex(x => x.lesson.id === l.id)
+    const after = i >= 0 ? flat[i + 1] : undefined
+    if (!after || after.m.id !== flat[i].m.id || !isUnlocked(after.lesson)) return undefined
+    const n = after.lesson
+    return { title: n.title, open: () => { setQuizLesson(null); onOpenLesson(n, n.video_url || n.exercise_url || n.file_url) } }
+  }
+
   // lesson actions
   async function onOpenLesson(l: PortalLesson, url?: string | null) {
     if (!demo) await openLesson(token, l.id)
@@ -802,10 +811,9 @@ export default function Portal({ onSession }: {
           url={videoLesson.video_url || ''}
           title={videoLesson.title}
           onWatchTime={secs => logWatchTime(token, videoLesson.id, secs)}
-          onClose={() => {
-            const vl = videoLesson; setVideoLesson(null); refresh()
-            if (vl.has_quiz) setQuizLesson(vl)   // must pass the quiz to complete the lesson
-          }}
+          onClose={() => { setVideoLesson(null); refresh() }}
+          // the exercise is the next step, not a window that appears on closing
+          onNext={videoLesson.has_quiz ? () => { setQuizLesson(videoLesson); setVideoLesson(null); refresh() } : undefined}
           // a lesson WITH a quiz is only completed by passing the quiz — watching isn't enough
           onWatched={async () => { if (!videoLesson.has_quiz) { await completeLesson(token, videoLesson.id); refresh(); award('complete_lesson', videoLesson.id) } }}
         />
@@ -814,6 +822,8 @@ export default function Portal({ onSession }: {
       {/* Lesson quiz */}
       {quizLesson && (
         <QuizRunner
+          key={quizLesson.id}
+          next={nextAfter(quizLesson)}
           token={token}
           lessonId={quizLesson.id}
           title={quizLesson.title}

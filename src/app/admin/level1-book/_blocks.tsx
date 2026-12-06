@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode, createContext, useContext } from 'react'
 import {
   Atom, BookOpen, Calculator, Compass, FlaskConical, Globe, GraduationCap, Lightbulb, Microscope, Music, NotebookPen,
   Palette, Paperclip, Pencil, Phone, QrCode, Ruler, Scissors, type LucideIcon,
@@ -23,7 +23,7 @@ import { QrLink } from '@/components/QrLink'
  * and PNG behave like the workbook's.
  */
 
-const FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Lalezar&family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap'
+const FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Mali:wght@500;600;700&family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Lalezar&family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&display=swap'
 /** English: Bricolage Grotesque, the type of the series' covers (LA KAART, PIIRMI, VIIZA ENGLISH). */
 export const EN = "'Bricolage Grotesque', 'Baloo Bhaijaan 2', sans-serif"
 /* A book can set its own faces with CSS variables on a parent element
@@ -97,7 +97,29 @@ export interface BookInfo {
   ink?: string; fontEn?: string
   /** Section colours in turn (the series palette when absent). */
   palette?: { m: string; s: string }[]
+  /** The LA KAART books' own identity: the cover's blue, saffron and cream, one face per script. */
+  series?: 'lakaart'
 }
+
+/* ── LA KAART identity ───────────────────────────────────────────────── */
+
+/** The colours of the La Kaart cover, which stays as it is; the inside follows it. */
+export const KAART = { blue: '#2B35C8', deep: '#14195E', saffron: '#F4B303', gold: '#8A6200', cream: '#FFF4E0', blueS: '#ECEEFC' }
+export const KAART_PALETTE = [{ m: KAART.blue, s: KAART.blueS }, { m: KAART.gold, s: KAART.cream }, { m: KAART.deep, s: '#E9EAF4' }]
+export const KAART_LOOK = { series: 'lakaart' as const, ink: KAART.deep, palette: KAART_PALETTE }
+const KAART_FACE = "'Bricolage Grotesque', 'Alexandria', sans-serif"
+/** One face for English and one for Arabic through the whole book. */
+const KAART_FONTS = {
+  '--book-head': KAART_FACE, '--book-ar': "'Alexandria'", '--book-display': "'Alexandria'", '--book-display-weight': 700,
+} as unknown as CSSProperties
+
+/** Which side of the open book a printed page falls on; its spine is on the other edge. */
+export const PageSide = createContext<'right' | 'left' | null>(null)
+/** The extra room the binding takes, on the spine side only. */
+const GUTTER = 28
+const gutterVars = (side: 'right' | 'left' | null) => ({ '--gl': side === 'right' ? `${GUTTER}px` : '0px', '--gr': side === 'left' ? `${GUTTER}px` : '0px' }) as unknown as CSSProperties
+/** Left and right insets of `px`, plus the binding's share. */
+const inset = (px: number): CSSProperties => ({ left: `calc(${px}px + var(--gl, 0px))`, right: `calc(${px}px + var(--gr, 0px))` })
 
 /**
  * The five parts of a guide lesson (Lessons 20 on, data/level1-book-more.ts)
@@ -108,6 +130,9 @@ const PART_COLOUR: Record<string, { m: string; s: string }> = {
   vocab: PALETTE[0], expressions: PALETTE[2], answers: PALETTE[3], conversation: PALETTE[1], reading: PALETTE[5],
 }
 export const partTone = (first: Block) => (first.t === 'bar' && first.tone ? PART_COLOUR[first.tone] : undefined)
+/** The same five parts, in the La Kaart colours. */
+const KAART_PART: Record<string, number> = { vocab: 0, expressions: 1, answers: 2, conversation: 0, reading: 2 }
+export const kaartTone = (first: Block) => (first.t === 'bar' && first.tone ? KAART_PALETTE[KAART_PART[first.tone]] : undefined)
 
 export const DEFAULT_INFO: BookInfo = {
   title: 'الإنجليزية من الصفر (الدارجة)', level: 'Level 1 - (A0 - A1)', teacher: 'Hamza El Qasraoui', teacherAr: 'حمزة القصراوي',
@@ -186,10 +211,13 @@ export function Frame({ info, label, filename, colour = { m: BRAND, s: '#EEF1FB'
   info: BookInfo; label: string; filename: string; colour?: { m: string; s: string }; children: ReactNode
 }) {
   useBookFonts()
+  const side = useContext(PageSide)
+  const kaart = info.series === 'lakaart'
+  const tone = kaart && colour.m === BRAND ? KAART_PALETTE[0] : colour
   return (
     <BareSheet theme={MONO} label={label} filename={filename}>
       {/* crm-raw: the CRM repaints black as navy (tailwind.config.js); the book sets its own colours. */}
-      <div className="crm-raw absolute inset-0 bg-white text-[var(--k)] overflow-hidden" style={{ fontFamily: info.fontEn ?? EN, ...vars(info.mono, colour, info.ink), ['--en' as string]: info.fontEn ?? EN }}>{children}</div>
+      <div className="crm-raw absolute inset-0 bg-white text-[var(--k)] overflow-hidden" style={{ fontFamily: info.fontEn ?? EN, ...vars(info.mono, tone, info.ink), ...(kaart ? KAART_FONTS : {}), ...gutterVars(side), ...(kaart && !info.mono ? { '--tip': KAART.cream } : {}), ['--en' as string]: info.fontEn ?? EN }}>{children}</div>
     </BareSheet>
   )
 }
@@ -209,7 +237,7 @@ export function CodeSlot({ info, size, url }: { info: BookInfo; size: number; ur
 
 export function LessonHeader({ info, n, tag, qr }: { info: BookInfo; n: number; tag?: string; qr?: string }) {
   return (
-    <div className="absolute inset-x-[22px] top-[10px] h-[62px] flex items-center gap-3" dir="ltr">
+    <div className="absolute top-[10px] h-[62px] flex items-center gap-3" style={inset(22)} dir="ltr">
       <div className="w-[146px] shrink-0 text-center">
         <div className="bg-[var(--m)] text-white rounded-lg font-extrabold leading-[34px] whitespace-nowrap" style={{ fontFamily: HEAD, fontSize: (tag ?? '').length > 10 ? 16 : 20 }}>{tag ?? `Lesson ${pad(n)}`}</div>
         <div className="text-[11.5px] font-bold tracking-[0.14em] mt-0.5 whitespace-nowrap">{info.teacher}</div>
@@ -229,8 +257,20 @@ export function LessonHeader({ info, n, tag, qr }: { info: BookInfo; n: number; 
 }
 
 export function Footer({ info, page }: { info: BookInfo; page: string }) {
+  const side = useContext(PageSide)
+  // La Kaart: the page number sits on the outer corner, where a thumb finds it.
+  if (info.series === 'lakaart') {
+    const number = <span className="h-full min-w-[84px] px-3 flex items-center justify-center text-[12px] font-extrabold" style={info.mono ? { background: '#000', color: '#fff' } : { background: KAART.saffron, color: KAART.deep }}>{page}</span>
+    return (
+      <div className={`lb-foot absolute bottom-[10px] h-[22px] bg-[var(--k)] text-white flex items-center justify-between gap-3 text-[11px] font-bold ${side === 'left' ? 'flex-row-reverse' : ''}`} style={inset(22)} dir="ltr">
+        <span className="px-3">{info.website} · {info.phone}</span>
+        {info.stamp && info.buyer.trim() ? <span className="opacity-90" style={{ fontFamily: AR }}>{info.buyer.trim()}</span> : <span />}
+        {number}
+      </div>
+    )
+  }
   return (
-    <div className="lb-foot absolute inset-x-[22px] bottom-[10px] h-[22px] bg-[var(--k)] text-white rounded-md flex items-center justify-between px-3 text-[11px] font-bold" dir="ltr">
+    <div className="lb-foot absolute bottom-[10px] h-[22px] bg-[var(--k)] text-white rounded-md flex items-center justify-between px-3 text-[11px] font-bold" style={inset(22)} dir="ltr">
       <span>{info.website}</span>
       <span>{page}{info.stamp && info.buyer.trim() ? <span className="opacity-90" style={{ fontFamily: AR }}> · {info.buyer.trim()}</span> : null}</span>
       <span>{info.phone}</span>
@@ -422,7 +462,7 @@ export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new
   return (
     <Frame info={info} colour={colour ?? pick(info.palette ?? PALETTE, base)} label={`${lesson.tag ?? `الدرس ${lesson.n}`} — ${lesson.titleAr} · صفحة ${pageLabel ?? pageNo}`} filename={filename}>
       <LessonHeader info={info} n={lesson.n} tag={lesson.tag} qr={qr} />
-      <div ref={bodyRef} className="lb-body absolute inset-x-[24px] overflow-hidden" style={{ top: 78, bottom: 44 }} dir="ltr">
+      <div ref={bodyRef} className="lb-body absolute overflow-hidden" style={{ top: 78, bottom: 44, ...inset(24) }} dir="ltr">
         <div ref={innerRef} className="flex flex-col gap-[15px]">
           {sections.map((sec, k) => (
             <section key={k} className="flex flex-col gap-[9px]" style={colourVars(info.mono, toneOf?.(sec[0]) ?? colour ?? pick(info.palette ?? PALETTE, base + k))}>
@@ -1347,6 +1387,36 @@ const DOODLES: LucideIcon[] = [BookOpen, Pencil, Ruler, FlaskConical, Globe, Lig
 export function DividerPage({ info, word, number, titleAr, parts, filename, colour }: {
   info: BookInfo; word: string; number: number; titleAr: string; parts: string[]; filename: string; colour: { m: string; s: string }
 }) {
+  // La Kaart: a unit opens like the cover, blue with its number in saffron.
+  if (info.series === 'lakaart') {
+    const on = info.mono ? { bg: '#fff', fg: '#000', hi: '#000' } : { bg: KAART.blue, fg: KAART.cream, hi: KAART.saffron }
+    return (
+      <Frame info={info} label={`${word} ${number} — ${titleAr}`} filename={filename}>
+        <div className="absolute inset-x-0 top-0 h-[600px]" style={{ background: on.bg, color: on.fg }} dir="ltr">
+          <div className="absolute top-[56px] flex items-baseline justify-between" style={inset(56)}>
+            <span className="text-[20px] font-extrabold tracking-tight">LA KAART <span style={{ color: on.hi }}>ENGLISH</span></span>
+            <span className="text-[13px] font-bold opacity-80">{info.level}</span>
+          </div>
+          <div className="absolute bottom-[40px]" style={inset(56)}>
+            <div className="text-[34px] font-extrabold uppercase tracking-[0.34em]">{word}</div>
+            <div className="text-[290px] font-extrabold leading-[0.86] tracking-tight" style={{ color: on.hi }}>{pad(number)}</div>
+          </div>
+        </div>
+        <div className="absolute top-[600px] h-[10px] inset-x-0" style={{ background: on.hi }} />
+        <div className="absolute top-[650px] bottom-[52px] flex flex-col" style={inset(56)}>
+          <div dir="rtl" className="text-[32px] font-extrabold leading-snug text-[var(--k)]" style={{ fontFamily: AR }}><RtlMixed text={titleAr} /></div>
+          <div className="mt-6" dir="ltr">
+            {parts.map((p, i) => (
+              <div key={i} className="flex items-baseline gap-4 border-t py-[9px] text-[16px] font-bold text-[var(--k)]" style={{ borderColor: '#D9D6C8' }}>
+                <span className="w-6 text-[13px] font-extrabold" style={{ color: info.mono ? '#000' : KAART.blue }}>{i + 1}</span><span className="flex-1 min-w-0"><Mixed text={p} /></span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <Footer info={info} page={`${word} ${pad(number)}`} />
+      </Frame>
+    )
+  }
   return (
     <Frame info={info} colour={colour} label={`${word} ${number} — ${titleAr}`} filename={filename}>
       <Doodles />
@@ -1396,6 +1466,56 @@ function HangingSign({ text }: { text: string }) {
   )
 }
 
+/** The heading of La Kaart's own pages (thank you, contents). */
+function KaartTitle({ info, en, ar }: { info: BookInfo; en: string; ar: string }) {
+  return (
+    <div className="absolute top-[40px]" style={inset(48)} dir="ltr">
+      <div className="flex items-end justify-between gap-4">
+        <span className="text-[44px] font-extrabold leading-none tracking-tight" style={{ color: info.mono ? '#000' : KAART.blue }}>{en}</span>
+        <span dir="rtl" className="text-[30px] font-bold leading-none text-[var(--k)]" style={{ fontFamily: AR }}>{ar}</span>
+      </div>
+      <div className="mt-3 h-[8px]" style={{ background: info.mono ? '#000' : KAART.saffron }} />
+    </div>
+  )
+}
+
+/** The open book's two contents pages. */
+const SIGN_AR = /^الدرس\s*(\d+)/
+export function KaartContents({ info, entries, part, filename }: { info: BookInfo; entries: ContentsEntry[]; part: 1 | 2; filename: string }) {
+  // The second page starts at Lesson 13.
+  const cut = entries.findIndex(e => /(?:Lesson\s*|الدرس\s*)0?13$/.test(e.sign))
+  const list = cut < 0 ? (part === 1 ? entries : []) : part === 1 ? entries.slice(0, cut) : entries.slice(cut)
+  return (
+    <Frame info={info} label={`الفهرس ${part}`} filename={`${filename}-${part}`}>
+      <KaartTitle info={info} en={part === 1 ? 'Contents' : 'Contents, 2'} ar="الفهرس" />
+      <div className="absolute top-[122px] bottom-[48px] flex flex-col" style={inset(48)} dir="ltr">
+        {list.map((e, i) => {
+          const starter = e.sign.match(/^Starter\s*0?(\d+)$/)
+          const lesson = e.sign.match(SIGN_AR) ?? e.sign.match(/^Lesson\s*0?(\d+)$/)
+          const no = starter ? starter[1] : lesson ? pad(Number(lesson[1])) : ''
+          // Reviews and speaking pages sit under the lessons they follow, smaller.
+          const extra = !no
+          return (
+            <div key={`${e.sign}-${i}`} className={`flex items-center gap-3 ${extra ? 'h-[30px] pl-[52px]' : 'h-[40px] border-t'}`} style={{ borderColor: '#E3E0D2' }}>
+              {!extra && <span className="w-[40px] shrink-0 text-[17px] font-extrabold" style={{ color: info.mono ? '#000' : starter ? KAART.gold : KAART.blue }}>{starter && <small className="mr-[3px] text-[11px]">S</small>}{no}</span>}
+              {extra && <span className="shrink-0 text-[11px] font-extrabold uppercase tracking-wider" style={{ color: info.mono ? '#000' : KAART.gold }}>{e.sign}</span>}
+              <span dir="rtl" className={`min-w-0 truncate text-[var(--k)] ${extra ? 'text-[11.5px] font-medium' : 'text-[14px] font-bold'}`} style={{ fontFamily: AR }}><RtlMixed text={e.title} /></span>
+              <span className="flex-1 self-end mb-[10px] border-b border-dotted" style={{ borderColor: '#B9B6A6' }} />
+              <span className={`w-[34px] shrink-0 text-right font-extrabold text-[var(--k)] ${extra ? 'text-[12px]' : 'text-[14px]'}`}>{e.page}</span>
+            </div>
+          )
+        })}
+      </div>
+      <Footer info={info} page={part === 1 ? 'Contents' : 'Contents 2'} />
+    </Frame>
+  )
+}
+
+/** A page left empty on purpose, so the one after it falls on the right side. */
+export function BlankPage({ filename }: { filename: string }) {
+  return <BareSheet theme={MONO} label="صفحة بيضاء (مقصودة)" filename={filename}><span /></BareSheet>
+}
+
 /** `note` (a book's copyright notice) takes the bottom of the page, in place of the buyer's line. */
 export function ThanksPage({ info, filename, note }: { info: BookInfo; filename: string; note?: ReactNode }) {
   const f = info.buyerFemale
@@ -1410,8 +1530,10 @@ export function ThanksPage({ info, filename, note }: { info: BookInfo; filename:
   ]
   return (
     <Frame info={info} label="صفحة الشكر" filename={filename}>
-      <Doodles />
-      <div className="absolute inset-x-0 top-0"><HangingSign text="شكرًا" /></div>
+      {info.series === 'lakaart' ? <KaartTitle info={info} en="Thank you" ar="شكرًا" /> : <>
+        <Doodles />
+        <div className="absolute inset-x-0 top-0"><HangingSign text="شكرًا" /></div>
+      </>}
       <div className="absolute inset-x-[70px] top-[170px] text-center text-[19px] font-bold leading-[1.9]" dir="rtl" style={{ fontFamily: AR }}>
         <p className="font-extrabold">شكرًا من القلب{name ? ` يا ${name}` : ''} ❤️</p>
         {lines.map(l => <p key={l}>{l}</p>)}

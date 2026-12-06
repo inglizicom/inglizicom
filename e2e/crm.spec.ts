@@ -219,10 +219,12 @@ test.describe('flows', () => {
     await mockSupabase(page, { role: 'founder' })
     await page.goto('/admin/level1-book')
     const sheets = page.locator('.print-sheet')
-    // cover, thank-you, contents · the Starter (i–xx) · 78 numbered pages (Lessons 1–19, 6 reviews of two pages, Lessons 20–25 on five pages each, five of answer key) · 15 speaking pages (C1–C15) · 19 tests (T1–T19) · 33 unit title pages (8 Starter, 25 lessons) · back cover
-    await expect(sheets).toHaveCount(3 + 20 + 79 + 15 + 19 + 33 + 1)
-    // a code slot on every page without a lesson's own audio QR: thank-you, contents, the Starter, the reviews, Lessons 20–25 (no audio yet), the key's pages
-    await expect(page.getByText('QR / CODE')).toHaveCount(2 + 20 + 12 + 30 + 5 + 15 + 19)
+    // 170 printed sides (cover, thank-you, contents then on one side, the pages, back cover) plus 22 from binding: a second contents side and 21 blanks
+    // the Starter (i–xx) · 78 numbered pages (Lessons 1–19, 6 reviews of two pages, Lessons 20–25 on five pages each, five of answer key) · 15 speaking pages (C1–C15) · 19 tests (T1–T19) · 33 unit title pages (8 Starter, 25 lessons) · back cover
+    await expect(sheets).toHaveCount(3 + 20 + 79 + 15 + 19 + 33 + 1 + 22)
+    expect((await sheets.count()) % 4).toBe(0)
+    // a code slot on every page without a lesson's own audio QR: thank-you, the Starter, the reviews, Lessons 20–25 (no audio yet), the key's pages
+    await expect(page.getByText('QR / CODE')).toHaveCount(1 + 20 + 12 + 30 + 5 + 15 + 19)
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(500)
     const tooLong = await page.evaluate(() => [...document.querySelectorAll('.lb-body')].flatMap((b, i) => {

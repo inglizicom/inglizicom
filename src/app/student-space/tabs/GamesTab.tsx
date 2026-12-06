@@ -6,8 +6,8 @@
    An open game or topic is the page's state (`play`), so the phone's Back
    button closes it like every other overlay. */
 
-import { Brain, Image as ImageIcon, Puzzle, Languages, Coins, ChevronLeft, RotateCcw, X, Layers, ListChecks, Shuffle, type LucideIcon } from 'lucide-react'
-import { WORD_PACKS, ALL_GAME_WORDS, type GameWord } from '@/data/game-words'
+import { Coins, ChevronLeft, RotateCcw, X, Layers, ListChecks, Shuffle, type LucideIcon } from 'lucide-react'
+import { WORD_PACKS, ALL_GAME_WORDS, wordPicture, type GameWord } from '@/data/game-words'
 import type { WordBox } from '@/lib/word-box'
 import type { CoinSummary } from '@/lib/gamification'
 import WordGame, { GAME_AR, type GameMode } from '../games/WordGame'
@@ -38,15 +38,18 @@ const MODES: { id: GameMode; icon: LucideIcon; hint: string }[] = [
   { id: 'pairs', icon: Shuffle, hint: 'اربط الكلمة بمعناها' },
 ]
 
+/** The drawing that stands for each topic. */
+const COVER: Record<string, string> = { food: 'breakfast', home: 'bedroom', city: 'street', daily: 'study', travel: 'luggage', work: 'meeting', health: 'appointment', feelings: 'happy' }
+
 export default function GamesTab({ box, onMark, play, setPlay, coins, onRewards, onVocab, onPicture, onSentence, onTranslation }: GamesTabProps) {
   const due = ALL_GAME_WORDS.filter(w => box.review.includes(w.en))
   const picked = play?.kind === 'pick' ? WORD_PACKS.find(p => p.id === play.pack) : undefined
 
-  const more: { icon: LucideIcon; title: string; sub: string; on: () => void }[] = [
-    { icon: Brain, title: 'مفردات دورتك', sub: 'استمع، اختر، رتّب الحروف', on: onVocab },
-    { icon: ImageIcon, title: 'الكلمات المصورة', sub: 'تعلّم الإنجليزية بالصور', on: onPicture },
-    { icon: Puzzle, title: 'بناء الجمل', sub: 'رتّب الكلمات لتكوّن جملة', on: onSentence },
-    { icon: Languages, title: 'ترجم الجمل', sub: 'من العربية إلى الإنجليزية', on: onTranslation },
+  const more: { picture: string; title: string; sub: string; on: () => void }[] = [
+    { picture: 'study', title: 'مفردات دورتك', sub: 'استمع، اختر، رتّب الحروف', on: onVocab },
+    { picture: 'apple', title: 'الكلمات المصورة', sub: 'تعلّم الإنجليزية بالصور', on: onPicture },
+    { picture: 'interview', title: 'بناء الجمل', sub: 'رتّب الكلمات لتكوّن جملة', on: onSentence },
+    { picture: 'call', title: 'ترجم الجمل', sub: 'من العربية إلى الإنجليزية', on: onTranslation },
   ]
 
   return (
@@ -75,6 +78,8 @@ export default function GamesTab({ box, onMark, play, setPlay, coins, onRewards,
             const n = p.words.filter(w => box.known.includes(w.en)).length
             return (
               <button key={p.id} onClick={() => setPlay({ kind: 'pick', pack: p.id })} className={`${BOX} p-3 text-right hover:border-[#0F1240] transition-colors`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={wordPicture(COVER[p.id])} alt="" width={360} height={320} loading="lazy" className="w-full aspect-[9/8] object-cover bg-[#F5EFE3] mb-2" />
                 <div className="flex items-center justify-between"><span dir="ltr" className="text-[11px] font-bold text-[#A3262A]">{p.level}</span><span dir="ltr" className="text-[11px] font-bold text-[#4F5373]">{n}/{p.words.length}</span></div>
                 <div className="mt-1 text-[15px] font-extrabold text-[#0F1240] leading-tight">{p.ar}</div>
                 <div dir="ltr" className="text-[12px] text-[#4F5373] text-right">{p.en}</div>
@@ -93,7 +98,8 @@ export default function GamesTab({ box, onMark, play, setPlay, coins, onRewards,
         <div className="grid sm:grid-cols-2 gap-2.5">
           {more.map(m => (
             <button key={m.title} onClick={m.on} className={`${BOX} flex items-center gap-3 p-3.5 text-right hover:border-[#0F1240] transition-colors`}>
-              <span className="w-11 h-11 shrink-0 flex items-center justify-center bg-[#0F1240] text-[#F2B705]"><m.icon size={21} /></span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={wordPicture(m.picture)} alt="" width={360} height={320} loading="lazy" className="w-[72px] h-16 shrink-0 object-cover bg-[#F5EFE3]" />
               <span className="min-w-0 flex-1"><span className="block text-[14.5px] font-extrabold text-[#0F1240]">{m.title}</span><span className="block text-[12px] text-[#4F5373]">{m.sub}</span></span>
               <ChevronLeft size={17} className="text-[#4F5373]" />
             </button>
@@ -103,7 +109,7 @@ export default function GamesTab({ box, onMark, play, setPlay, coins, onRewards,
 
       {/* choose how to play a topic */}
       {picked && (
-        <div className="fixed inset-0 z-[90] bg-black/50 flex items-end sm:items-center justify-center" onClick={() => setPlay(null)}>
+        <div className="fixed inset-0 !m-0 z-[90] bg-black/50 flex items-end sm:items-center justify-center" onClick={() => setPlay(null)}>
           <div role="dialog" aria-label={picked.ar} className="w-full sm:max-w-sm bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]" onClick={e => e.stopPropagation()}>
             <div className="flex items-center gap-3 mb-3">
               <div className="flex-1"><div className="text-[17px] font-extrabold text-[#0F1240]">{picked.ar}</div><div className="text-[12px] text-[#4F5373]">{picked.words.length} كلمة · اختر طريقة اللعب</div></div>

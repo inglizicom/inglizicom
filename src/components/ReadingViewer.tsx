@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { X, Loader2, Volume2, PlayCircle, BookOpen, CheckCircle2, XCircle, RotateCcw } from 'lucide-react'
 import { fetchUnitReading, type UnitReading } from '@/lib/lms'
+import { useChoiceOrder } from '@/lib/use-choice-order'
 import VideoPlayer from './VideoPlayer'
 
 interface Props { token: string; moduleId: string; title?: string; onClose: () => void; onDone?: (score: number, total: number) => void }
@@ -25,6 +26,7 @@ export default function ReadingViewer({ token, moduleId, title, onClose, onDone 
   }, [token, moduleId])
 
   const qs = data?.quiz?.questions ?? []
+  const orders = useChoiceOrder(qs.length ? qs : undefined)
   const allAnswered = answers.length > 0 && answers.every(a => a >= 0)
   function submit() {
     let s = 0; qs.forEach((q, i) => { if (answers[i] === q.answer) s++ })
@@ -74,9 +76,9 @@ export default function ReadingViewer({ token, moduleId, title, onClose, onDone 
                   <div key={i} className="rounded-xl border border-zinc-100 p-3">
                     <div className="font-bold text-[13.5px] text-zinc-800 mb-2 leading-relaxed" dir="rtl">{i + 1}. {q.q}</div>
                     <div className="space-y-1.5">
-                      {q.choices.map((c, j) => (
+                      {(orders[i] ?? []).map(j => (
                         <button key={j} onClick={() => setAnswers(a => a.map((v, k) => k === i ? j : v))}
-                          className={`w-full px-3 py-2 rounded-lg border text-[13px] ${answers[i] === j ? 'border-violet-400 bg-violet-50 text-violet-800 font-bold' : 'border-zinc-200 text-zinc-600 hover:bg-zinc-50'}`} dir="ltr" style={{ textAlign: 'left' }}>{c}</button>
+                          className={`w-full px-3 py-2 rounded-lg border text-[13px] ${answers[i] === j ? 'border-violet-400 bg-violet-50 text-violet-800 font-bold' : 'border-zinc-200 text-zinc-600 hover:bg-zinc-50'}`} dir="ltr" style={{ textAlign: 'left' }}>{q.choices[j]}</button>
                       ))}
                     </div>
                   </div>

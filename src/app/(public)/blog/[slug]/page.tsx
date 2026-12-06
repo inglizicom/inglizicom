@@ -310,7 +310,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
                     <p className="font-black text-gray-900">{article.author}</p>
                     <p className="text-brand-600 text-sm font-semibold mb-2">مدرب التواصل بالإنجليزية</p>
                     <p className="text-gray-500 text-sm leading-relaxed">
-                      ساعد أكثر من 2000 طالب من 15 دولة على التحدث بثقة. متخصص في المبتدئين والخجولين.
+                      ساعد أكثر من 3000 طالب على التحدث بثقة. متخصص في المبتدئين والخجولين.
                     </p>
                   </div>
                 </div>

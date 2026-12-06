@@ -137,3 +137,42 @@ export function buildLevel1Pages(edition: 1 | 2, prefix: string, audioUrl: (less
   const contents: ContentsEntry[] = all.filter(p => p.first).map(p => ({ sign: p.sign, title: p.lesson.titleAr, page: p.label }))
   return { pages: all, contents, talkNo, exNo }
 }
+
+/** One sheet side of the bound book. */
+export type Slot =
+  | { kind: 'cover-front' }
+  | { kind: 'cover-back' }
+  | { kind: 'blank' }
+  | { kind: 'thanks' }
+  | { kind: 'contents'; part: 1 | 2 }
+  | { kind: 'page'; page: Page }
+
+/** A page that must start a new leaf: a unit's title page, or the start of the answer key. */
+const opensLeaf = (p: Page) => !!p.divider || p.key === 'answer-key-0'
+
+/**
+ * Where a sheet side (counted from 1) lies in the open book. It is bound on the
+ * right and opens like an Arabic book, so a leaf's front is the left-hand page.
+ */
+export const sideOf = (no: number): 'right' | 'left' => (no % 2 ? 'left' : 'right')
+
+/**
+ * The book as it is bound, printed on both sides: the insides of both covers
+ * stay blank, the contents face each other as one spread (the first on the
+ * right), every unit opens on the front of a new leaf, and the whole comes out
+ * in fours, as printers fold it.
+ */
+export function bindBook(pages: Page[]): Slot[] {
+  const out: Slot[] = [
+    { kind: 'cover-front' }, { kind: 'blank' },
+    { kind: 'thanks' }, { kind: 'contents', part: 1 }, { kind: 'contents', part: 2 }, { kind: 'blank' },
+  ]
+  for (const page of pages) {
+    // The next side is out.length + 1: even means the back of a leaf.
+    if (opensLeaf(page) && out.length % 2 === 1) out.push({ kind: 'blank' })
+    out.push({ kind: 'page', page })
+  }
+  while ((out.length + 2) % 4 !== 0) out.push({ kind: 'blank' })
+  out.push({ kind: 'blank' }, { kind: 'cover-back' })
+  return out
+}

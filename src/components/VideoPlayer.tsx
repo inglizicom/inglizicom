@@ -34,9 +34,11 @@ interface Props {
   url: string; title?: string; onClose: () => void; onWatched?: () => void
   /** Seconds actually played, reported once when the player closes (powers "hours watched"). */
   onWatchTime?: (seconds: number) => void
+  /** The step after the video (the lesson's exercise): it follows by itself when the video ends. */
+  onNext?: () => void
 }
 
-export default function VideoPlayer({ url, title, onClose, onWatched, onWatchTime }: Props) {
+export default function VideoPlayer({ url, title, onClose, onWatched, onWatchTime, onNext }: Props) {
   const id = ytId(url)
   const holderRef = useRef<HTMLDivElement>(null)
   const wrapRef   = useRef<HTMLDivElement>(null)
@@ -44,6 +46,8 @@ export default function VideoPlayer({ url, title, onClose, onWatched, onWatchTim
   const watched   = useRef(false)
   const played    = useRef(0)                      // seconds spent PLAYING (not paused, not buffering)
   const watchCb   = useRef(onWatchTime); watchCb.current = onWatchTime
+  const nextCb    = useRef(onNext); nextCb.current = onNext
+  const [seen, setSeen] = useState(false)          // enough watched to move on
   const hideTimer = useRef<any>(null)
   const [ready, setReady]     = useState(false)
   const [started, setStarted] = useState(false)   // has played at least once
@@ -57,7 +61,7 @@ export default function VideoPlayer({ url, title, onClose, onWatched, onWatchTim
   useEffect(() => {
     if (!id) return
     let interval: any, cancelled = false
-    function fireWatched() { if (!watched.current) { watched.current = true; onWatched?.() } }
+    function fireWatched() { if (!watched.current) { watched.current = true; setSeen(true); onWatched?.() } }
 
     loadYT().then(() => {
       if (cancelled || !holderRef.current) return
@@ -86,7 +90,7 @@ export default function VideoPlayer({ url, title, onClose, onWatched, onWatchTim
               try { playerRef.current?.setVolume(100); playerRef.current?.unMute() } catch {}
               setMuted(false)
             }
-            if (st === YT.PlayerState.ENDED) { setEnded(true); fireWatched() }
+            if (st === YT.PlayerState.ENDED) { setEnded(true); fireWatched(); nextCb.current?.() }
           },
         },
       })
@@ -149,7 +153,7 @@ export default function VideoPlayer({ url, title, onClose, onWatched, onWatchTim
   const cover = !ready || (!started && !playing) || ended
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-0 sm:p-4 vp-fade" dir="rtl" onClick={onClose}>
+    <div className="fixed inset-0 z-[100] bg-black/95 flex flex-col items-center justify-center p-0 sm:p-4 vp-fade" dir="rtl" onClick={onClose}>
       <div ref={wrapRef} className="relative w-full sm:max-w-3xl bg-black sm:rounded-2xl overflow-hidden vp-pop" onClick={e => e.stopPropagation()}>
 
         {/* Top bar — auto-hides with the controls */}
@@ -221,6 +225,13 @@ export default function VideoPlayer({ url, title, onClose, onWatched, onWatchTim
           </div>
         )}
       </div>
+      {onNext && (
+        <div className="w-full sm:max-w-3xl px-3 sm:px-0 mt-3" onClick={e => e.stopPropagation()}>
+          {seen
+            ? <button onClick={onNext} className="w-full py-3.5 bg-[#F2B705] text-[#0F1240] font-extrabold text-[15px]">إلى تمرين الدرس ←</button>
+            : <p className="text-center text-[12.5px] text-white/60">بعد الفيديو يأتي التمرين مباشرة.</p>}
+        </div>
+      )}
     </div>
   )
 }

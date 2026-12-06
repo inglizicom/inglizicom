@@ -2426,3 +2426,34 @@ describe('challenge videos (073)', () => {
   })
 })
 
+
+// ════════════════════════════════════════════════════════════
+describe('A0 quizzes rewritten (074)', () => {
+  const sql = readFileSync(join(MIGRATIONS_DIR, '074_a0_quizzes.sql'), 'utf8')
+  const lesson = 'aefc42bd-7512-45f0-ad20-333bc707b936'
+  const quiz = async db => (await one(db, `select quiz from lms_lessons where id = '${lesson}'`)).quiz
+  let ctx
+  before(async () => {
+    ctx = await setup()
+    const course = await makeCourse(ctx.db, 'A0', { units: [{}] })
+    await q(ctx.db, `insert into lms_lessons (id, module_id, title, quiz) values ('${lesson}', '${course.modules[0].id}', 'التحيات', '{"questions":[{"q":"old","choices":["a","b"],"answer":0}]}')`)
+    await ctx.db.exec(sql)
+  })
+
+  it('replaces the quiz and keeps the old one', async () => {
+    const now = await quiz(ctx.db)
+    assert.equal(now.questions.length, 6)
+    for (const x of now.questions) {
+      assert.equal(new Set(x.choices).size, 4, x.q)
+      assert.ok(x.answer >= 0 && x.answer < 4 && x.explain, x.q)
+    }
+    assert.equal((await one(ctx.db, `select quiz from lms_quiz_backup where lesson_id = '${lesson}'`)).quiz.questions[0].q, 'old')
+  })
+
+  it('never overwrites a later edit, and the backup is closed to the public', async () => {
+    await q(ctx.db, `update lms_lessons set quiz = '{"questions":[{"q":"edited","choices":["a","b"],"answer":1}]}' where id = '${lesson}'`)
+    await ctx.db.exec(sql)
+    assert.equal((await quiz(ctx.db)).questions[0].q, 'edited')
+    await rejects(as(ctx.db, 'anon', () => q(ctx.db, `select * from lms_quiz_backup`)), /permission denied/)
+  })
+})

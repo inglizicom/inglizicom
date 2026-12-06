@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { X, Loader2, XCircle, Trophy, RotateCcw, ArrowLeft } from 'lucide-react'
 import { fetchUnitExam, submitUnitExam, type LessonQuiz } from '@/lib/lms'
+import { useChoiceOrder } from '@/lib/use-choice-order'
 
 interface Props { token: string; moduleId: string; title?: string; onClose: () => void; onPassed?: () => void }
 
@@ -26,6 +27,7 @@ export default function UnitExamRunner({ token, moduleId, title, onClose, onPass
   }, [token, moduleId])
 
   const qs = quiz?.questions ?? []
+  const orders = useChoiceOrder(quiz?.questions)
   const allAnswered = answers.length > 0 && answers.every(a => a >= 0)
   const pct = qs.length ? Math.round((score / qs.length) * 100) : 0
   const passed = qs.length > 0 && pct >= 60
@@ -95,9 +97,9 @@ export default function UnitExamRunner({ token, moduleId, title, onClose, onPass
                 <div key={i} className="rounded-xl border border-zinc-100 p-3">
                   <div className="font-bold text-[13.5px] text-zinc-800 mb-2 leading-relaxed" dir="rtl">{i + 1}. {q.q}</div>
                   <div className="space-y-1.5">
-                    {q.choices.map((c, j) => (
+                    {(orders[i] ?? []).map(j => (
                       <button key={j} onClick={() => setAnswers(a => a.map((v, k) => k === i ? j : v))}
-                        className={`w-full text-left px-3 py-2 rounded-lg border text-[13px] transition-colors ${answers[i] === j ? 'border-amber-400 bg-amber-50 text-amber-800 font-bold' : 'border-zinc-200 text-zinc-600 hover:bg-zinc-50'}`} dir="ltr">{c}</button>
+                        className={`w-full text-left px-3 py-2 rounded-lg border text-[13px] transition-colors ${answers[i] === j ? 'border-amber-400 bg-amber-50 text-amber-800 font-bold' : 'border-zinc-200 text-zinc-600 hover:bg-zinc-50'}`} dir="ltr">{q.choices[j]}</button>
                     ))}
                   </div>
                 </div>

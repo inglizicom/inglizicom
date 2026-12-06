@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronLeft, Eye, EyeOff, Gauge
 import type { Exercise, LakartUnit, PracticeSet, Talk, UnitContent } from '@/data/lakart-app'
 import { walk, type Page } from '@/data/level1-book-pages'
 import type { Block } from '@/data/level1-book'
-import { DEFAULT_INFO, DividerPage, LessonPage, PALETTE, partTone } from '@/app/admin/level1-book/_blocks'
+import { DEFAULT_INFO, DividerPage, KAART_LOOK, KAART_PALETTE, kaartTone, LessonPage } from '@/app/admin/level1-book/_blocks'
 import { Ar, AudioProvider, Btn, Card, EN, Head, Ico, Pill, Say, same, useAudio, useFonts, useFullscreen, useProgress, useStageZoom, V } from '../../viiza/_app/kit'
 import { Flashcards, MicCheck, type FlashCard } from '../../viiza/_app/Stop'
 import { PagedBook, sentenceMap, type BookPage } from '../../viiza/_app/Book'
@@ -67,6 +67,7 @@ export function UnitApp(props: Props) {
 }
 
 const PAGE_VARS = { '--ar-up': '1px' } as CSSProperties
+const BOOK_INFO = { ...DEFAULT_INFO, ...KAART_LOOK }
 
 function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, exNos }: Props) {
   const pairs = useMemo(() => pairsOf(c), [c])
@@ -126,8 +127,8 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
       node: (
         <div style={PAGE_VARS}>
           {p.divider
-            ? <DividerPage info={DEFAULT_INFO} {...p.divider} colour={PALETTE[p.divider.colourAt % PALETTE.length]} titleAr={p.lesson.titleAr} filename={p.filename} />
-            : <LessonPage info={DEFAULT_INFO} lesson={p.lesson} pageNo={p.pageNo} pageLabel={p.label} talkNo={talkNo} exNo={exNo} filename={p.filename} qr={p.qr} toneOf={partTone} stackCards spread workbook />}
+            ? <DividerPage info={BOOK_INFO} {...p.divider} colour={KAART_PALETTE[0]} titleAr={p.lesson.titleAr} filename={p.filename} />
+            : <LessonPage info={BOOK_INFO} lesson={p.lesson} pageNo={p.pageNo} pageLabel={p.label} talkNo={talkNo} exNo={exNo} filename={p.filename} qr={p.qr} toneOf={kaartTone} stackCards spread workbook />}
         </div>
       ),
     }))

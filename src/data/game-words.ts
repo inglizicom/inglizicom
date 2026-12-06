@@ -7,6 +7,9 @@
  */
 
 export interface GameWord { en: string; ar: string }
+
+/** The word's drawing (public/games), made from the sheets in videos/trailer/character/words. */
+export const wordPicture = (en: string) => `/games/${en.replace(/ /g, '-')}.webp`
 export interface WordPack { id: string; en: string; ar: string; level: 'A1' | 'A2'; words: GameWord[] }
 
 const pack = (id: string, en: string, ar: string, level: 'A1' | 'A2', list: string): WordPack => ({

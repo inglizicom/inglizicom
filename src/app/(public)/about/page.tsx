@@ -1,6 +1,6 @@
 import { PageHero } from '@/components/site/kit'
 import Link from 'next/link'
-import { CheckCircle, Users, Globe, Star, Trophy, Heart, Target, Zap, ArrowLeft } from 'lucide-react'
+import { CheckCircle, Users, Globe, Star, Heart, Target, Zap, ArrowLeft } from 'lucide-react'
 
 const milestones = [
   {
@@ -22,9 +22,9 @@ const milestones = [
     icon: '🚀',
   },
   {
-    year: '2024',
-    title: '+2000 طالب حول العالم',
-    desc: 'تجاوز عدد طلابه حاجز الـ2000 طالب من أكثر من 15 دولة، مع نسبة رضا تتجاوز 98%.',
+    year: 'اليوم',
+    title: '+3000 طالب',
+    desc: 'تجاوز عدد طلابه 3000 طالب: من المغرب، ومن المغاربة عبر العالم، ومعهم طلاب من دول عربية.',
     icon: '🌍',
   },
 ]
@@ -57,10 +57,9 @@ const values = [
 ]
 
 const achievements = [
-  { icon: Users,  value: '+2000', label: 'طالب ناجح' },
-  { icon: Globe,  value: '+15',   label: 'دولة عربية' },
+  { icon: Users,  value: '+3000', label: 'طالب' },
+  { icon: Globe,  value: 'المغرب', label: 'ومغاربة العالم' },
   { icon: Star,   value: '4.9',   label: 'متوسط التقييم' },
-  { icon: Trophy, value: '98%',   label: 'نسبة الرضا' },
 ]
 
 export default function AboutPage() {
@@ -69,7 +68,7 @@ export default function AboutPage() {
       {/* ── Hero ── */}
       <PageHero kicker="عن المعلم" title="حمزة القصراوي" accent="مدرب التواصل" art="/home/teacher.jpg" artPosition="50% 20%"
         sub="بدأ حمزة رحلته مثلك تماماً — كشخص عادي خائف من التحدث بالإنجليزية. اليوم يساعد آلاف الطلاب على تجاوز هذا الخوف وتحقيق أحلامهم.">
-        <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/20 border border-white/20">
+        <div className="mt-8 grid grid-cols-3 gap-px bg-white/20 border border-white/20">
           {achievements.map(({ icon: Icon, value, label }) => (
             <div key={label} className="bg-[#0E1240] p-4">
               <Icon size={20} className="text-[#F2B300] mb-2 mx-auto" />
@@ -198,7 +197,7 @@ export default function AboutPage() {
               'يفهم مشاكل العرب في تعلم الإنجليزية لأنه مر بنفس التجربة',
               'يركز على الكلام الحقيقي لا على القواعد المعقدة',
               'يبني الثقة بالنفس قبل أي شيء آخر',
-              'نتائج مثبتة مع أكثر من 2000 طالب من دول مختلفة',
+              'نتائج مثبتة مع أكثر من 3000 طالب من المغرب وخارجه',
               'أسلوب ممتع ومحفّز يجعلك تتمنى كل درس',
               'متاح للدعم والأسئلة خارج أوقات الدروس',
             ].map((point) => (

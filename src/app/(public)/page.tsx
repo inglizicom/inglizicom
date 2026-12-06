@@ -95,7 +95,7 @@ function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-[13.5px] font-bold text-white/85">
             <span className="flex items-center gap-2">
               <span className="flex">{[0, 1, 2, 3, 4].map(i => <Star key={i} size={14} className="fill-[#F2B300] text-[#F2B300]" />)}</span>
-              {STATS.rating} · أكثر من {fmt(STATS.students)} طالب من {STATS.countries} دولة
+              {STATS.rating} · أكثر من {fmt(STATS.students)} طالب {STATS.from}
             </span>
             <span className="flex items-center gap-2">
               <ShieldCheck size={18} className="shrink-0 text-[#F2B300]" />

@@ -17,8 +17,9 @@ export const TESTIMONIALS: Testimonial[] = [
 ]
 
 export const STATS = {
-  students:   1200,
-  countries:  22,
+  students:   3000,
+  /** Who they are; there is no counted number of countries, so none is claimed. */
+  from:       'من المغرب ومغاربة العالم، ومعهم طلاب عرب',
   rating:     4.9,
   reviews:    280,
 }

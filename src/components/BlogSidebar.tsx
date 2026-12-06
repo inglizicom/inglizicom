@@ -25,7 +25,7 @@ export default function BlogSidebar({ recentArticles, currentSlug }: BlogSidebar
             ابدأ تعلم الإنجليزية الآن
           </h3>
           <p className="text-blue-100/80 text-sm leading-relaxed mb-5">
-            انضم لأكثر من 2000 طالب وحسّن مستواك في أسابيع قليلة.
+            انضم لأكثر من 3000 طالب وحسّن مستواك في أسابيع قليلة.
           </p>
           <div className="space-y-3">
             <Link

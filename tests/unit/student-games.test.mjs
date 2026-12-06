@@ -19,3 +19,9 @@ test('student games: a word moves between "revise" and "known"', () => {
   assert.deepEqual(learnt, { known: ['bread'], review: [] })
   assert.deepEqual(markWord(learnt, 'bread', true), learnt)
 })
+
+test('every game word has its drawing', async () => {
+  const { existsSync } = await import('node:fs')
+  const { ALL_GAME_WORDS, wordPicture } = await import('../../src/data/game-words.ts')
+  for (const w of ALL_GAME_WORDS) assert.ok(existsSync(`public${wordPicture(w.en)}`), w.en)
+})

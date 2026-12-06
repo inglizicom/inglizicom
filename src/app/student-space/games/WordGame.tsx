@@ -8,7 +8,7 @@
 
 import { useMemo, useState } from 'react'
 import { X, Volume2, Check, RotateCcw } from 'lucide-react'
-import type { GameWord } from '@/data/game-words'
+import { wordPicture, type GameWord } from '@/data/game-words'
 import { BTN_LINE, BTN_NAVY, BTN_SAFFRON } from '../_style'
 
 export type GameMode = 'cards' | 'quiz' | 'pairs'
@@ -49,7 +49,7 @@ function Round({ mode, title, words, pool, onMark, onClose, onAgain }: Props & {
   }
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={GAME_AR[mode]} dir="rtl" className="fixed inset-0 z-[100] flex flex-col bg-[#F5EEE3]">
+    <div role="dialog" aria-modal="true" aria-label={GAME_AR[mode]} dir="rtl" className="fixed inset-0 !m-0 z-[100] flex flex-col bg-[#F5EEE3]">
       <div className="bg-[#0F1240] text-white">
         <div className="max-w-md mx-auto flex items-center gap-3 px-4 py-3">
           <div className="min-w-0 flex-1">
@@ -96,11 +96,18 @@ function Say({ text }: { text: string }) {
   )
 }
 
+/** A word's drawing. Course words without one simply show no picture. */
+function Picture({ word, className = '' }: { word: GameWord; className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={wordPicture(word.en)} alt="" width={360} height={320} onError={e => { e.currentTarget.style.display = 'none' }} className={`object-contain ${className}`} />
+}
+
 function Card({ word, onAnswer }: { word: GameWord; onAnswer: (right: boolean) => void }) {
   const [shown, setShown] = useState(false)
   return (
     <>
       <div className="bg-white border border-[#E2DACB] border-b-4 border-b-[#A3262A] min-h-[240px] flex flex-col items-center justify-center p-6 text-center">
+        <Picture word={word} className="w-full max-w-[260px] h-auto mb-3" />
         <div dir="ltr" className="text-[38px] font-extrabold text-[#0F1240] break-words">{word.en}</div>
         <Say text={word.en} />
         {shown && <div className="mt-5 text-[28px] font-extrabold text-[#A3262A]">{word.ar}</div>}
@@ -126,6 +133,8 @@ function Quiz({ word, pool, onAnswer }: { word: GameWord; pool: GameWord[]; onAn
         <div className="text-[12px] font-bold text-[#4F5373] mb-1">ما معنى هذه الكلمة؟</div>
         <div dir="ltr" className="text-[34px] font-extrabold text-[#0F1240] break-words">{word.en}</div>
         <Say text={word.en} />
+        {/* the drawing would give the meaning away, so it comes with the answer */}
+        {picked && <Picture word={word} className="mx-auto mt-3 w-full max-w-[200px] h-auto" />}
       </div>
       <div className="mt-4 space-y-2">
         {options.map(o => {
@@ -175,7 +184,7 @@ function Pairs({ deck, onMark, onDone }: { deck: GameWord[]; onMark: (w: string,
         className={`w-full min-h-[58px] border-2 px-2 text-[15px] font-bold break-words ${done ? 'bg-[#0E6B4E] border-[#0E6B4E] text-white opacity-60'
           : wrong.includes(`${side}:${w.en}`) ? 'bg-white border-[#A3262A] text-[#A3262A]'
           : on ? 'bg-[#0F1240] border-[#0F1240] text-white' : 'bg-white border-[#E2DACB] text-[#0F1240]'}`}>
-        {side === 'en' ? w.en : w.ar}
+        {side === 'en' ? w.en : <span className="flex items-center gap-2"><Picture word={w} className="w-14 h-[50px] shrink-0 bg-[#F5EFE3]" /><span className="flex-1">{w.ar}</span></span>}
       </button>
     )
   }

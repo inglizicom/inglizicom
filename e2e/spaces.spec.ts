@@ -127,6 +127,34 @@ test.describe('student space (demo)', () => {
     expect(errors).toEqual([])
   })
 
+  test('lesson exercise: one question at a time, and the missed one comes back', async ({ page }) => {
+    const errors = collectErrors(page)
+    const quiz = { questions: [
+      { q: 'أكمل الجملة: I ___ fine.', choices: ['am', 'is'], answer: 0, explain: 'مع I نستعمل am.' },
+      { q: 'أكمل الجملة: He ___ 20.', choices: ['are', 'is'], answer: 1, explain: 'مع he نستعمل is.' },
+    ] }
+    const calls = await mockSupabase(page, { role: null, rpc: { student_lesson_quiz: { quiz }, student_submit_quiz: true } })
+    await seenBooksNews(page)
+    await page.goto(STUDENT)
+    await page.getByRole('button', { name: /الاختبار القصير/ }).click({ timeout: 90_000 })
+    const ex = page.getByRole('dialog', { name: 'تمرين الدرس' })
+    await expect(ex.getByText('أكمل الجملة')).toBeVisible()
+    await ex.getByRole('button', { name: 'is', exact: true }).click()            // wrong
+    await expect(ex.getByRole('status')).toContainText('مع I نستعمل am.')
+    await ex.getByRole('button', { name: 'السؤال التالي' }).click()
+    await ex.getByRole('button', { name: 'is', exact: true }).click()            // right
+    await ex.getByRole('button', { name: 'النتيجة' }).click()
+    await expect(ex.getByText('1 / 2')).toBeVisible()
+    await fits(page)
+    await ex.getByRole('button', { name: 'أعد ما أخطأت فيه' }).click()
+    await ex.getByRole('button', { name: 'am', exact: true }).click()
+    await ex.getByRole('button', { name: 'النتيجة' }).click()
+    await expect(ex.getByText('أحسنت، أنهيت الدرس')).toBeVisible()
+    const scores = calls.filter(c => c.path.endsWith('student_submit_quiz')).map(c => (c.body as { p_score: number }).p_score)
+    expect(scores).toEqual([1, 2])
+    expect(errors).toEqual([])
+  })
+
   test('without the switch the demo is the current student space', async ({ page }) => {
     const errors = collectErrors(page)
     await mockSupabase(page, { role: null })
