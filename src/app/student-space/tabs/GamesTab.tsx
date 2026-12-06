@@ -6,8 +6,10 @@
    An open game or topic is the page's state (`play`), so the phone's Back
    button closes it like every other overlay. */
 
-import { Coins, ChevronLeft, RotateCcw, X, Layers, ListChecks, Shuffle, type LucideIcon } from 'lucide-react'
-import { WORD_PACKS, ALL_GAME_WORDS, wordPicture, type GameWord } from '@/data/game-words'
+import { useEffect, useState } from 'react'
+import { Coins, ChevronLeft, RotateCcw, X, Layers, ListChecks, Shuffle, SpellCheck, ArrowLeftRight, type LucideIcon } from 'lucide-react'
+import { WORD_PACKS, ALL_GAME_WORDS, wordPicture, type GameWord, type WordPack } from '@/data/game-words'
+import type { KaartPack } from '@/data/kaart-packs'
 import type { WordBox } from '@/lib/word-box'
 import type { CoinSummary } from '@/lib/gamification'
 import WordGame, { GAME_AR, type GameMode } from '../games/WordGame'
@@ -36,6 +38,8 @@ const MODES: { id: GameMode; icon: LucideIcon; hint: string }[] = [
   { id: 'cards', icon: Layers, hint: 'تعرّف على الكلمة واسمعها' },
   { id: 'quiz', icon: ListChecks, hint: 'اختبر فهمك للمعنى' },
   { id: 'pairs', icon: Shuffle, hint: 'اربط الكلمة بمعناها' },
+  { id: 'letters', icon: SpellCheck, hint: 'أكمل الحرف الناقص في الكلمة' },
+  { id: 'build', icon: ArrowLeftRight, hint: 'رتّب كلمات الجملة' },
 ]
 
 /** The drawing that stands for each topic. */
@@ -43,7 +47,10 @@ const COVER: Record<string, string> = { food: 'breakfast', home: 'bedroom', city
 
 export default function GamesTab({ box, onMark, play, setPlay, coins, onRewards, onVocab, onPicture, onSentence, onTranslation }: GamesTabProps) {
   const due = ALL_GAME_WORDS.filter(w => box.review.includes(w.en))
-  const picked = play?.kind === 'pick' ? WORD_PACKS.find(p => p.id === play.pack) : undefined
+  // The book's own words and sentences, by unit: built when the tab opens (it walks the whole book), so the page itself stays light.
+  const [kaart, setKaart] = useState<KaartPack[]>([])
+  useEffect(() => { let on = true; import('@/data/kaart-packs').then(m => { if (on) setKaart(m.kaartPacks()) }).catch(() => {}); return () => { on = false } }, [])
+  const picked: (WordPack & { sentences?: GameWord[] }) | undefined = play?.kind === 'pick' ? [...WORD_PACKS, ...kaart].find(p => p.id === play.pack) : undefined
 
   const more: { picture: string; title: string; sub: string; on: () => void }[] = [
     { picture: 'study', title: 'مفردات دورتك', sub: 'استمع، اختر، رتّب الحروف', on: onVocab },
@@ -90,6 +97,27 @@ export default function GamesTab({ box, onMark, play, setPlay, coins, onRewards,
         </div>
       </section>
 
+      {/* the book, unit by unit */}
+      {kaart.length > 0 && (
+        <section>
+          <Head ar="كلمات الكتاب" en="From the LA KAART book" />
+          <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-2">
+            {kaart.map(p => {
+              const n = p.words.filter(w => box.known.includes(w.en)).length
+              return (
+                <button key={p.id} onClick={() => setPlay({ kind: 'pick', pack: p.id })} className={`${BOX} p-2 text-right hover:border-[#0F1240] transition-colors`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.words[0]?.pic} alt="" width={360} height={320} loading="lazy" className="w-full aspect-[9/8] object-contain bg-[#F5EFE3] mb-1.5" />
+                  <div dir="ltr" className="text-[11px] font-bold text-[#A3262A] text-right">{p.en}</div>
+                  <div className="text-[12.5px] font-extrabold text-[#0F1240] leading-tight line-clamp-2">{p.ar}</div>
+                  {p.words.length > 0 && <div className="mt-1.5 h-1 bg-[#F5EEE3]"><div className="h-full bg-[#0E6B4E]" style={{ width: `${(n / p.words.length) * 100}%` }} /></div>}
+                </button>
+              )
+            })}
+          </div>
+        </section>
+      )}
+
       {/* course games */}
       <section>
         <Head ar="ألعاب الدورة" en="Play and earn" action={
@@ -112,12 +140,12 @@ export default function GamesTab({ box, onMark, play, setPlay, coins, onRewards,
         <div className="fixed inset-0 !m-0 z-[90] bg-black/50 flex items-end sm:items-center justify-center" onClick={() => setPlay(null)}>
           <div role="dialog" aria-label={picked.ar} className="w-full sm:max-w-sm bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]" onClick={e => e.stopPropagation()}>
             <div className="flex items-center gap-3 mb-3">
-              <div className="flex-1"><div className="text-[17px] font-extrabold text-[#0F1240]">{picked.ar}</div><div className="text-[12px] text-[#4F5373]">{picked.words.length} كلمة · اختر طريقة اللعب</div></div>
+              <div className="flex-1"><div className="text-[17px] font-extrabold text-[#0F1240]">{picked.ar}</div><div className="text-[12px] text-[#4F5373]">{picked.words.length || picked.sentences?.length} {picked.words.length ? 'كلمة' : 'جملة'} · اختر طريقة اللعب</div></div>
               <button onClick={() => setPlay(null)} aria-label="إغلاق" className="w-9 h-9 flex items-center justify-center text-[#4F5373]"><X size={19} /></button>
             </div>
             <div className="space-y-2">
-              {MODES.map(m => (
-                <button key={m.id} onClick={() => setPlay({ kind: 'game', mode: m.id, title: picked.ar, words: picked.words })} className="w-full flex items-center gap-3 border-2 border-[#E2DACB] hover:border-[#0F1240] p-3 text-right">
+              {MODES.filter(m => (m.id === 'build' ? (picked.sentences?.length ?? 0) >= 4 : picked.words.length >= 6)).map(m => (
+                <button key={m.id} onClick={() => setPlay({ kind: 'game', mode: m.id, title: picked.ar, words: m.id === 'build' ? picked.sentences! : picked.words })} className="w-full flex items-center gap-3 border-2 border-[#E2DACB] hover:border-[#0F1240] p-3 text-right">
                   <m.icon size={20} className="text-[#A3262A]" />
                   <span className="flex-1"><span className="block text-[14px] font-extrabold text-[#0F1240]">{GAME_AR[m.id]}</span><span className="block text-[12px] text-[#4F5373]">{m.hint}</span></span>
                 </button>

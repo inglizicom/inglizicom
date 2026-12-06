@@ -224,7 +224,7 @@ function IdCard() {
       <div className="absolute inset-x-0 bottom-0 h-[62px] px-6 flex flex-col justify-center text-[15.5px] leading-[1.22] tracking-[0.3em]"
         style={{ fontFamily: MONO, fontWeight: 600, color: '#2A3346', background: 'rgba(255,255,255,0.55)', borderTop: `1px solid ${LINE}` }}>
         <span>{mrz('ID<ENGLISH<<LA<KAART')}</span>
-        <span>{mrz('A0<A1<19<LESSONS<INGLIZI')}</span>
+        <span>{mrz('A0<A1<25<LESSONS<INGLIZI')}</span>
         <span>{mrz('HELLO<<MY<NAME<IS')}</span>
       </div>
     </div>
@@ -247,8 +247,8 @@ function IdCardBack() {
 /* ── The front cover ─────────────────────────────────────────────────── */
 
 const FRONT_FEATURES: [LucideIcon, string, string][] = [
-  [BookOpen, '19 lessons', '19 درسًا'],
-  [Headphones, 'Audio for every line', 'صوت لكل جملة'],
+  [BookOpen, '25 lessons', '25 درسًا'],
+  [Headphones, 'Audio: lessons 1–19', 'صوت للدروس 1–19'],
   [MapPin, 'Moroccan everyday life', 'من حياتنا اليومية'],
 ]
 
@@ -377,10 +377,10 @@ export function LaKaartBack({ book = "Student's Book", phone = '0707902091', aut
           </div>
           <p className="mt-5 text-[18px] leading-[1.7] text-white text-right" dir="rtl" style={AS}>
             أول وثيقة تحتاجها في الإنجليزية: تعرّف بنفسك، وتقول عمرك ورقم هاتفك، وتتحدث عن عائلتك وبيتك ويومك.
-            تسعة عشر درسًا من حياتنا اليومية في المغرب، بشرح عربي واضح، وصوت لكل جملة تسمعه بمسح الرمز.
+            خمسة وعشرون درسًا من حياتنا اليومية في المغرب، بشرح عربي واضح، والدروس من 1 إلى 19 تسمعها بمسح الرمز.
           </p>
           <p className="mt-2 text-[14.5px] leading-[1.6]" style={{ ...B, color: '#D9E1F2' }}>
-            Your first document in English. 19 lessons from everyday Moroccan life, explained in Arabic, with audio for every line: scan and listen.
+            Your first document in English. 25 lessons from everyday Moroccan life, explained in Arabic. Scan and listen to lessons 1–19.
           </p>
         </div>
       </div>

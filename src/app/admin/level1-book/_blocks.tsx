@@ -4,10 +4,12 @@ import { Fragment, useEffect, useId, useRef, useState, type CSSProperties, type 
 import {
   Atom, BookOpen, Calculator, Compass, FlaskConical, Globe, GraduationCap, Lightbulb, Microscope, Music, NotebookPen,
   Palette, Paperclip, Pencil, Phone, QrCode, Ruler, Scissors, type LucideIcon,
+  MessageCircle,
 } from 'lucide-react'
 import { BareSheet, THEMES } from '../games/_shared'
 import type { Block, FamilyPeople, FlagId, Lesson } from '@/data/level1-book'
 import { QrLink } from '@/components/QrLink'
+import { BOOK_PICTURES } from '@/data/book-pictures'
 
 /**
  * The look of «الإنجليزية من الصفر (الدارجة)», a book meant to be sold.
@@ -35,10 +37,12 @@ export const HEAD = "var(--book-head, 'Baloo Bhaijaan 2'), 'Mali', sans-serif"
 export const AR_DISPLAY = "var(--book-display, 'Lalezar'), 'Baloo Bhaijaan 2', sans-serif"
 /** Emoji pictures: full colour, or grey in the black-and-white print (--e). */
 const EMOJI: CSSProperties = { filter: 'var(--e)' }
-/** Cards: an edge in the section colour and a shadow, when the book sets --card-bw and --card-shadow (none otherwise). */
-const CARD: CSSProperties = { border: 'var(--card-bw, 0px) solid color-mix(in srgb, var(--m) 32%, white)', boxShadow: 'var(--card-shadow, none)' }
+/** Cards: a ground, an edge in the section colour and a shadow, when the book sets --card-bg, --card-bw and --card-shadow (the soft tint alone otherwise). */
+const CARD: CSSProperties = { background: 'var(--card-bg, var(--s))', border: 'var(--card-bw, 0px) solid var(--card-line, color-mix(in srgb, var(--m) 32%, white))', boxShadow: 'var(--card-shadow, none)' }
+/** The English word a card teaches: its colour and size are the book's (--word, --word-size). */
+const word = (size: number): CSSProperties => ({ color: 'var(--word, var(--m))', fontSize: `var(--word-size, ${size}px)` })
 /** Arabic glosses and notes: near-black (slate-800), so they read as text, not as a faded caption. */
-const GREY_TEXT = '#1F2937'
+const GREY_TEXT = 'var(--ar-ink, #1F2937)'
 
 /**
  * Colours come from CSS variables: --m a colour (headings, names, rules),
@@ -78,6 +82,11 @@ const pad = (n: number) => String(n).padStart(2, '0')
 
 export function useBookFonts() {
   useEffect(() => {
+    if (!document.getElementById('kaart-arabic')) {
+      const style = document.createElement('style')
+      style.id = 'kaart-arabic'; style.textContent = KAART_ARABIC + KAART_CSS
+      document.head.appendChild(style)
+    }
     if (document.getElementById('level1-fonts')) return
     const link = document.createElement('link')
     link.id = 'level1-fonts'; link.rel = 'stylesheet'; link.crossOrigin = 'anonymous'; link.href = FONTS_HREF
@@ -103,14 +112,27 @@ export interface BookInfo {
 
 /* ── LA KAART identity ───────────────────────────────────────────────── */
 
-/** The colours of the La Kaart cover, which stays as it is; the inside follows it. */
-export const KAART = { blue: '#2B35C8', deep: '#14195E', saffron: '#F4B303', gold: '#8A6200', cream: '#FFF4E0', blueS: '#ECEEFC' }
-export const KAART_PALETTE = [{ m: KAART.blue, s: KAART.blueS }, { m: KAART.gold, s: KAART.cream }, { m: KAART.deep, s: '#E9EAF4' }]
-export const KAART_LOOK = { series: 'lakaart' as const, ink: KAART.deep, palette: KAART_PALETTE }
-const KAART_FACE = "'Bricolage Grotesque', 'Alexandria', sans-serif"
-/** One face for English and one for Arabic through the whole book. */
+/** The student space's identity (student-space/_style.tsx), which the cover wears too: navy, brick red and saffron on paper. */
+export const KAART = { navy: '#0F1240', red: '#A3262A', saffron: '#F2B705', saffronSoft: '#FDF1CC', paper: '#F5EEE3', drawing: '#F5EFE3', line: '#E2DACB', grey: '#4F5373' }
+export const KAART_PALETTE = [{ m: KAART.navy, s: KAART.paper }, { m: KAART.red, s: '#F8EDEA' }, { m: KAART.navy, s: KAART.paper }]
+export const KAART_LOOK = { series: 'lakaart' as const, ink: KAART.navy, palette: KAART_PALETTE }
+/** The student space's shapes, on every page of the book: nearly square corners, a navy rule under each heading. */
+const KAART_CSS = `.kaart [class*="rounded"]:not([class*="rounded-full"]){border-radius:3px !important}
+.kaart .kh{border-bottom:2px solid ${KAART.navy};padding-bottom:5px}
+.kaart .kh-rule{visibility:hidden}
+.kaart .kh-title{color:${KAART.navy}}
+.kaart .kh-badge{border-radius:3px}`
+/**
+ * Alexandria prints far larger than Bricolage at one size, so the Arabic
+ * under a word outshouted the word. "Kaart Arabic" is the same face scaled
+ * down (Arabic letters only), which settles every page at once.
+ */
+const KAART_ARABIC = `@font-face{font-family:'Kaart Arabic';src:url(https://fonts.gstatic.com/s/alexandria/v6/UMBXrPdDqW66y0Y2usFeaijdA4M5.woff2) format('woff2');font-weight:400 800;font-display:swap;size-adjust:80%;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}`
+const KAART_FACE = "'Bricolage Grotesque', 'Kaart Arabic', sans-serif"
+/** One face for English and one for Arabic through the whole book, and the cards' look. */
 const KAART_FONTS = {
-  '--book-head': KAART_FACE, '--book-ar': "'Alexandria'", '--book-display': "'Alexandria'", '--book-display-weight': 700,
+  '--book-head': KAART_FACE, '--book-ar': "'Kaart Arabic', 'Alexandria'", '--book-display': "'Alexandria'", '--book-display-weight': 700,
+  '--ar-weight': 500, '--card-bg': '#fff', '--card-bw': '1px', '--card-line': KAART.line, '--card-shadow': 'none', '--word-size': '16px',
 } as unknown as CSSProperties
 
 /** Which side of the open book a printed page falls on; its spine is on the other edge. */
@@ -188,11 +210,14 @@ function EnAr({ s, size }: { s: string; size: number }) {
 }
 
 /** A question whose "___" become writing blanks. */
-function QuestionText({ text }: { text: string }) {
+function QuestionText({ text, clues }: { text: string; clues?: boolean }) {
   // An Arabic sentence to translate: one right-to-left run, so its ! and ؟ stay at its end.
   if (!text.includes('___') && /^[؀-ۿ]/.test(text)) return <bdi dir="rtl" style={{ fontFamily: AR }}>{text}</bdi>
   const parts = text.split('___')
-  return <>{parts.map((p, i) => <Fragment key={i}>{i > 0 && <span className="inline-block w-[74px] mx-1 border-b-[1.5px] border-[#64748B] translate-y-[2px]" />}<Mixed text={p} /></Fragment>)}</>
+  const said = (p: string) => (!clues ? <Mixed text={p} /> : p.split(CLUE).map((x, k) => (CLUES[x] && BOOK_PICTURES.has(CLUES[x])
+    ? <Drawing key={k} word={CLUES[x]} className="inline-block align-middle w-[40px] h-[35px] mx-0.5" />
+    : <Mixed key={k} text={x} />)))
+  return <>{parts.map((p, i) => <Fragment key={i}>{i > 0 && <span className="inline-block w-[92px] mx-1 border-b-[1.5px] border-[#64748B] translate-y-[2px]" />}{said(p)}</Fragment>)}</>
 }
 
 /** An Arabic gloss under an English word, aligned with it. */
@@ -202,7 +227,7 @@ function QuestionText({ text }: { text: string }) {
  * denser books leave it unset and keep their layout.
  */
 export const Gloss = ({ s, size = 12.5, className = '' }: { s: string; size?: number; className?: string }) => (
-  <div dir="rtl" className={`text-left font-bold leading-snug ${className}`} style={{ fontFamily: AR, fontSize: `calc(${size}px + var(--ar-up, 0px))`, color: GREY_TEXT }}><RtlMixed text={s} /></div>
+  <div dir="rtl" className={`text-left leading-snug ${className}`} style={{ fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, fontSize: `calc(${size}px + var(--ar-up, 0px))`, color: GREY_TEXT }}><RtlMixed text={s} /></div>
 )
 
 /* ── Page frame ──────────────────────────────────────────────────────── */
@@ -217,14 +242,14 @@ export function Frame({ info, label, filename, colour = { m: BRAND, s: '#EEF1FB'
   return (
     <BareSheet theme={MONO} label={label} filename={filename}>
       {/* crm-raw: the CRM repaints black as navy (tailwind.config.js); the book sets its own colours. */}
-      <div className="crm-raw absolute inset-0 bg-white text-[var(--k)] overflow-hidden" style={{ fontFamily: info.fontEn ?? EN, ...vars(info.mono, tone, info.ink), ...(kaart ? KAART_FONTS : {}), ...gutterVars(side), ...(kaart && !info.mono ? { '--tip': KAART.cream } : {}), ['--en' as string]: info.fontEn ?? EN }}>{children}</div>
+      <div className={`crm-raw absolute inset-0 bg-white text-[var(--k)] overflow-hidden ${kaart ? 'kaart' : ''}`} style={{ fontFamily: info.fontEn ?? EN, ...vars(info.mono, tone, info.ink), ...(kaart ? KAART_FONTS : {}), ...gutterVars(side), ...(kaart && !info.mono ? { '--tip': KAART.saffronSoft, '--ar-ink': KAART.grey, '--word': KAART.navy } : {}), ['--en' as string]: info.fontEn ?? EN }}>{children}</div>
     </BareSheet>
   )
 }
 
 /** The QR / barcode: the lesson's audio (`url`, a real QR code), the uploaded image, or a dashed slot keeping its place. */
 export function CodeSlot({ info, size, url }: { info: BookInfo; size: number; url?: string }) {
-  if (url) return <span className="shrink-0 rounded-md bg-white p-[2px]"><QrLink url={url} size={size - 12} color="#111111" /></span>
+  if (url) return <span className="shrink-0 rounded-md bg-white p-[2px]"><QrLink url={url} size={size - 12} color="#111111" label={url.includes('/lakart') ? 'Open' : 'Listen'} /></span>
   if (!info.showCode) return null
   if (info.code) return <img src={info.code} alt="code" className="shrink-0 bg-white rounded-md" style={{ width: size, height: size, objectFit: 'contain' }} />
   return (
@@ -235,7 +260,38 @@ export function CodeSlot({ info, size, url }: { info: BookInfo; size: number; ur
   )
 }
 
+/**
+ * La Kaart's page head: a saffron band, the one coloured thing at the top of
+ * a page, so it never reads as a section title. A navy block says which unit
+ * this is, then the book's name and level, and a code to scan: the lesson's
+ * audio where it is recorded, otherwise the unit in the interactive book.
+ */
+function KaartHeader({ info, n, tag, qr }: { info: BookInfo; n: number; tag?: string; qr?: string }) {
+  const label = tag ?? `Lesson ${pad(n)}`
+  const [, word, number] = label.match(/^(.*?)\s+(\d+)$/) ?? label.match(/^(\S+)\s+(.+)$/) ?? ['', label, '']
+  const big = /^\d+$/.test(number)
+  const on = info.mono ? { band: '#E5E7EB', ground: '#000', word: '#fff', ink: '#000', red: '#000' } : { band: KAART.saffron, ground: KAART.navy, word: KAART.saffron, ink: KAART.navy, red: KAART.red }
+  return (
+    <div className="absolute top-[8px] h-[66px] flex items-stretch gap-3 overflow-hidden" style={{ ...inset(24), background: on.band, color: on.ink, borderBottom: `3px solid ${on.red}` }} dir="ltr">
+      <div className="w-[88px] shrink-0 flex flex-col items-center justify-center text-white leading-none" style={{ background: on.ground, fontFamily: HEAD }}>
+        <span className={`${big || !number ? 'text-[10.5px] tracking-[0.18em]' : 'text-[12px] tracking-[0.1em]'} font-extrabold uppercase text-center`} style={{ color: on.word }}>{word}</span>
+        {number && <span className={`${big ? 'text-[26px]' : 'text-[13px] uppercase tracking-[0.06em]'} mt-[3px] font-extrabold`}>{number}</span>}
+      </div>
+      <div className="flex-1 min-w-0 flex flex-col justify-center">
+        <div className="text-[10.5px] font-extrabold uppercase tracking-[0.2em]" style={{ fontFamily: HEAD }}>LA KAART English</div>
+        <div className="text-[19px] font-extrabold leading-tight text-left" style={{ fontFamily: AR }}><bdi dir="rtl">{info.title}</bdi></div>
+      </div>
+      <div className="shrink-0 flex flex-col items-end justify-center">
+        <div className="text-[13px] font-extrabold whitespace-nowrap" style={{ fontFamily: HEAD }}>{info.level}</div>
+        <div className="text-[11px] font-bold whitespace-nowrap">{info.teacher}</div>
+      </div>
+      <div className="shrink-0 w-[66px] flex items-center justify-center bg-white"><CodeSlot info={info} size={62} url={qr} /></div>
+    </div>
+  )
+}
+
 export function LessonHeader({ info, n, tag, qr }: { info: BookInfo; n: number; tag?: string; qr?: string }) {
+  if (info.series === 'lakaart') return <KaartHeader info={info} n={n} tag={tag} qr={qr} />
   return (
     <div className="absolute top-[10px] h-[62px] flex items-center gap-3" style={inset(22)} dir="ltr">
       <div className="w-[146px] shrink-0 text-center">
@@ -260,7 +316,7 @@ export function Footer({ info, page }: { info: BookInfo; page: string }) {
   const side = useContext(PageSide)
   // La Kaart: the page number sits on the outer corner, where a thumb finds it.
   if (info.series === 'lakaart') {
-    const number = <span className="h-full min-w-[84px] px-3 flex items-center justify-center text-[12px] font-extrabold" style={info.mono ? { background: '#000', color: '#fff' } : { background: KAART.saffron, color: KAART.deep }}>{page}</span>
+    const number = <span className="h-full min-w-[84px] px-3 flex items-center justify-center text-[12px] font-extrabold" style={info.mono ? { background: '#000', color: '#fff' } : { background: KAART.saffron, color: KAART.navy }}>{page}</span>
     return (
       <div className={`lb-foot absolute bottom-[10px] h-[22px] bg-[var(--k)] text-white flex items-center justify-between gap-3 text-[11px] font-bold ${side === 'left' ? 'flex-row-reverse' : ''}`} style={inset(22)} dir="ltr">
         <span className="px-3">{info.website} · {info.phone}</span>
@@ -291,7 +347,7 @@ const MAX_ZOOM = 1.45, MIN_ZOOM = 0.75
  * page never ends crowded at the top and empty at the bottom.
  * Improved: better gap distribution, respects minimum section heights.
  */
-function useFillPage(deps: unknown[], spread = false, fitWords = false) {
+function useFillPage(deps: unknown[], spread = false, fitWords = false, maxZoom = MAX_ZOOM) {
   const bodyRef = useRef<HTMLDivElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -300,7 +356,9 @@ function useFillPage(deps: unknown[], spread = false, fitWords = false) {
       const body = bodyRef.current, inner = innerRef.current
       if (cancelled || !body || !inner) return
       const apply = (z: number) => { inner.style.zoom = String(z) }
-      const height = () => inner.getBoundingClientRect().height
+      // A viewer may show the whole page scaled (the /lakart book view): measure in the page's own pixels.
+      const shown = body.getBoundingClientRect().height / body.offsetHeight || 1
+      const height = () => inner.getBoundingClientRect().height / shown
       inner.style.rowGap = ''
       const notes = inner.querySelector<HTMLElement>(':scope > [data-notes]')
       if (notes) notes.style.display = 'none'
@@ -312,7 +370,7 @@ function useFillPage(deps: unknown[], spread = false, fitWords = false) {
       let z = 1
       if (natural < avail * 0.88 || natural > avail) {
         // Too short: grow. Too long: shrink (never below MIN_ZOOM).
-        z = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, (avail * 0.96) / natural))
+        z = Math.max(MIN_ZOOM, Math.min(maxZoom, (avail * 0.96) / natural))
         apply(z)
         while (z > MIN_ZOOM && height() > avail) { z = Math.max(MIN_ZOOM, z - 0.015); apply(z) }
       }
@@ -367,56 +425,85 @@ function textBoxes(root: HTMLElement): HTMLElement[] {
 
 type Exercise = Extract<Block, { t: 'exercise' }>
 
+/** A word-order or choose-the-odd-one question: its words, each in its own box. */
+const wordChips = (q: string) => {
+  if (/[\u0600-\u06FF_→:?]\s|___|→/.test(q)) return null
+  const parts = q.includes(' · ') ? q.split(' · ') : q.split(' / ').length > 2 ? q.split(' / ') : []
+  return parts.length > 2 ? parts : null
+}
+
 /**
- * An exercise in its own frame, so a student sees where it starts and ends:
- * a coloured head (number, title, level), the instruction, the new words as a
- * small two-column table, then one box per question.
+ * An exercise as a worksheet card, in the student space's manner: a paper
+ * head with the number and name, the instruction read from the right, the
+ * helping words with their drawings, then the questions, each on its own
+ * ruled row. Words to arrange or to choose among stand in their own boxes.
  */
-function ExerciseCard({ b, no, level }: { b: Exercise; no?: number; level?: number }) {
-  const size = b.size ?? 13
+function ExerciseCard({ b, no, level, kaart }: { b: Exercise; no?: number; level?: number; kaart?: boolean }) {
+  const [, title = b.title, titleAr] = b.title.match(EN_AR) ?? []
+  const note: CSSProperties = { fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, color: GREY_TEXT }
+  const line = '1px solid var(--card-line, #E2DACB)'
+  const instrAr = b.instr ? isAr(b.instr) : false
+  const helpWidth = b.help ? Math.max(...b.help.map(([en, ar]) => Math.max(bare(en).length, ar.length))) * 8 + 58 : 0
   return (
-    <div className="rounded-xl border-2 border-[var(--m)] bg-white overflow-hidden">
-      <div className="flex items-center gap-2 bg-[var(--s)] px-2.5 py-1.5">
-        <span className="shrink-0 rounded-md bg-[var(--m)] text-white px-2 py-[1px] text-[12px] font-extrabold" style={{ fontFamily: HEAD }}>Exercise {no ?? ''}</span>
-        <span className="flex-1 min-w-0 text-[14.5px] font-extrabold text-[var(--m)] leading-tight" style={{ fontFamily: HEAD }}><Mixed text={b.title} /></span>
-        {level && <span className="shrink-0 text-[10.5px] leading-none" style={EMOJI} title="level">{'⭐'.repeat(level)}</span>}
+    <div className="rounded-[3px] [&:not(:first-child)]:mt-1" style={{ border: line }}>
+      <div className="flex items-center gap-3 px-3 py-1.5" style={{ background: 'var(--s)', borderBottom: line }}>
+        <span className="shrink-0 w-[34px] h-[34px] rounded-[3px] bg-[var(--m)] text-white flex items-center justify-center text-[16px] font-extrabold" style={{ fontFamily: HEAD }}>{no ?? '•'}</span>
+        <span className="text-[16px] font-extrabold leading-tight text-[var(--k)]" style={{ fontFamily: HEAD }}><Mixed text={title} /></span>
+        {level && <span className="flex gap-[3px]" title="level">{[1, 2, 3].map(k => <i key={k} className="w-[8px] h-[8px]" style={{ background: k <= level ? '#F2B705' : '#fff', border: '1px solid #F2B705' }} />)}</span>}
+        {titleAr && <bdi dir="rtl" className="ml-auto text-[14.5px] leading-tight text-right" style={note}>{titleAr}</bdi>}
       </div>
-      <div className="flex flex-col gap-1.5 p-2">
-        {b.instr && <div className="rounded-md border-r-4 border-[var(--m)] bg-[#F8FAFC] px-2 py-[3px] text-[12px] font-bold" dir={isAr(b.instr) ? 'rtl' : 'ltr'}><Txt s={b.instr} /></div>}
+      <div className="flex flex-col px-3 pt-1.5 pb-1">
+        {b.instr && <div dir={instrAr ? 'rtl' : 'ltr'} className="font-semibold leading-snug" style={{ fontSize: instrAr ? 14.5 : 13 }}><Txt s={b.instr} /></div>}
         {b.help && (
-          <div className="rounded-lg border border-[#CBD5E1] overflow-hidden">
-            <div dir="rtl" className="bg-[#FEF9C3] px-2 py-[1px] text-[11px] font-extrabold" style={{ fontFamily: AR }}>📖 كلمات مساعدة</div>
-            {/* The 1px gaps over a grey ground draw the table's rules. */}
-            <div className="grid grid-cols-3 gap-px bg-[#E2E8F0]">
-              {b.help.map(([en, ar], k) => (
-                <div key={k} className="flex items-center justify-between gap-1.5 bg-white px-2 py-[2px] text-[11.5px] font-bold">
-                  <bdi dir="ltr">{en}</bdi><span dir="rtl" className="text-right" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</span>
-                </div>
-              ))}
-              {Array.from({ length: (3 - (b.help.length % 3)) % 3 }, (_, k) => <div key={`e${k}`} className="bg-white" />)}
-            </div>
+          <div className="grid gap-1.5 mt-1.5" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${helpWidth}px, 1fr))` }}>
+            {b.help.map(([en, ar], k) => (
+              <div key={k} className="flex items-center gap-1.5 p-[3px] whitespace-nowrap" style={{ border: line }}>
+                {kaart && isDrawn(bare(en)) ? <Drawing word={bare(en)} className="w-[34px] h-[31px] shrink-0" /> : hasEmoji(en) ? <span className="w-[34px] text-center text-[20px]" style={EMOJI}>{en.slice(bare(en).length).trim()}</span> : null}
+                <span className="min-w-0 leading-tight">
+                  <bdi dir="ltr" className="block text-[12.5px] font-extrabold">{bare(en)}</bdi>
+                  <bdi dir="rtl" className="block text-left text-[12px]" style={note}>{ar}</bdi>
+                </span>
+              </div>
+            ))}
           </div>
         )}
         {b.bank && (
-          <div dir="ltr" className="flex flex-wrap gap-1.5 rounded-lg bg-[var(--s)] px-2 py-1.5 font-bold leading-snug" style={{ fontSize: size - 0.5 }}>
-            {b.bank.map((w, k) => <span key={k} className="rounded-md bg-white px-2 py-[1px]">{b.lettered && <b className="text-[var(--m)]">{'abcdefghijkl'[k]}) </b>}<Mixed text={w} /></span>)}
+          <div dir="ltr" className="flex flex-wrap gap-1.5 mt-1.5">
+            {b.bank.map((w, k) => <span key={k} className="px-2 py-[1px] text-[13px] font-bold" style={{ border: '1px solid var(--m)' }}>{b.lettered && <b className="text-[var(--m)]">{'abcdefghijkl'[k]}) </b>}<Mixed text={w} /></span>)}
           </div>
         )}
-        <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${b.cols ?? 1}, minmax(0, 1fr))` }}>
-          {b.items.map((it, i) => (
-            <div key={i} className="flex gap-1.5 rounded-lg border border-[#CBD5E1] px-1.5 py-1 font-bold leading-snug" style={{ fontSize: size }}>
-              <span className="shrink-0 w-[18px] h-[18px] rounded-full bg-[var(--s)] text-[var(--m)] flex items-center justify-center text-[10.5px] font-extrabold">{i + 1}</span>
-              <div className="flex-1 min-w-0">
-                <QuestionText text={it.q} />
-                {it.options && (
-                  <div className="mt-1 flex flex-wrap gap-1.5 text-[length:calc(12px_+_var(--ar-up,0px))]">
-                    {it.options.map((o, k) => <span key={k} className="rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-2"><b className="text-[var(--m)]">{'abcd'[k]})</b> {o}</span>)}
-                  </div>
-                )}
-                {b.lines && <div className="h-[20px] border-b border-dashed border-[#94A3B8]" />}
+        <div className="grid gap-x-8 mt-0.5" style={{ gridTemplateColumns: `repeat(${b.cols ?? 1}, minmax(0, 1fr))` }}>
+          {b.items.map((it, i) => {
+            // A sentence to translate is read from the right, number first.
+            const arabic = !it.q.includes('___') && /^[\u0600-\u06FF]/.test(it.q)
+            const chips = wordChips(it.q)
+            return (
+              <div key={i} dir={arabic ? 'rtl' : 'ltr'} className="flex gap-2 pt-1 font-semibold leading-snug" style={{ fontSize: 14.5 }}>
+                <span className="shrink-0 w-[20px] h-[20px] rounded-[3px] flex items-center justify-center text-[11.5px] font-extrabold text-[var(--m)]" style={{ background: 'var(--s)' }}>{i + 1}</span>
+                <div className="flex-1 min-w-0" dir="ltr">
+                  {chips ? (
+                    <div className="flex flex-wrap gap-1.5">
+                      {chips.map((w, k) => <span key={k} className="px-2 text-[13.5px] font-bold leading-[20px]" style={{ border: '1px solid var(--m)' }}><Mixed text={w} /></span>)}
+                    </div>
+                  ) : arabic ? (
+                    <div className="text-right" style={{ fontSize: 16.5 }}><QuestionText text={it.q} /></div>
+                  ) : <QuestionText text={it.q} clues={kaart} />}
+                  {it.options && (
+                    <div className={`mt-0.5 mb-0.5 text-[length:calc(13px_+_var(--ar-up,0px))] ${it.options.every(o => o.length <= 22) ? 'grid grid-cols-3 gap-2' : 'flex flex-col gap-1'}`}>
+                      {it.options.map((o, k) => (
+                        <span key={k} className="flex items-center gap-2 px-2 py-[2px]" style={{ border: line }}>
+                          <i className="w-[13px] h-[13px] shrink-0 rounded-full border-[1.5px] border-[var(--m)]" />
+                          <b className="text-[var(--m)]">{'abcd'[k]}</b> <Mixed text={o} />
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {b.lines && <div className="h-[24px] border-b-[1.5px] border-dotted border-[#9AA3BC]" />}
+                  {!b.lines && !it.options && <div className="h-[4px]" />}
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </div>
@@ -450,7 +537,9 @@ export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new
   /** The Level 1 book's pages: exercises as framed cards. */
   workbook?: boolean
 }) {
-  const { bodyRef, innerRef } = useFillPage([lesson, info.title, info.level, info.showCode, info.fontEn], spread, stackCards)
+  // A page of exercises keeps the size its questions are set in (the room left is for the student's answers).
+  const exercisePage = !!workbook && lesson.blocks.filter(b => b.t === 'exercise').length >= 2
+  const { bodyRef, innerRef } = useFillPage([lesson, info.title, info.level, info.showCode, info.fontEn], spread, stackCards, exercisePage ? 1.04 : MAX_ZOOM)
   const sections = sectionsOf(lesson.blocks)
   // Exercises climb: the first on a page is one star, the third and later three.
   const levels = new Map<Block, number>()
@@ -464,11 +553,13 @@ export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new
       <LessonHeader info={info} n={lesson.n} tag={lesson.tag} qr={qr} />
       <div ref={bodyRef} className="lb-body absolute overflow-hidden" style={{ top: 78, bottom: 44, ...inset(24) }} dir="ltr">
         <div ref={innerRef} className="flex flex-col gap-[15px]">
+          <Kaart.Provider value={info.series === 'lakaart'}>
           {sections.map((sec, k) => (
             <section key={k} className="flex flex-col gap-[9px]" style={colourVars(info.mono, toneOf?.(sec[0]) ?? colour ?? pick(info.palette ?? PALETTE, base + k))}>
-              {sec.map((b, i) => <BlockView key={i} b={b} ctx={{ talkNo, barNo, exNo, toneOf, mono: info.mono, stackCards, levels, workbook }} />)}
+              {sec.map((b, i) => <BlockView key={i} b={b} ctx={{ talkNo, barNo, exNo, toneOf, mono: info.mono, stackCards, levels, workbook, kaart: info.series === 'lakaart' }} />)}
             </section>
           ))}
+          </Kaart.Provider>
           {spread && (
             <div data-notes className="hidden flex-col min-h-0 overflow-hidden rounded-xl border-[1.5px] border-dashed border-[#B8C2D3] px-3 py-1.5">
               <div className="text-[13px] font-extrabold text-[#64748B]" style={{ fontFamily: HEAD }}>✏️ <Mixed text="My notes - ملاحظاتي" /></div>
@@ -509,13 +600,132 @@ function PhotoCard({ src, icon, en, ar, small }: { src: string; icon: string; en
   )
 }
 
+/* ── La Kaart's drawings ─────────────────────────────────────────────── */
+
+/**
+ * The words that have a drawing, in the student space's style (made in
+ * videos/trailer/character/book). A block prints drawings only when every one
+ * of its words has one, so no page mixes drawings with emoji while the book is
+ * being illustrated unit by unit.
+ */
+const pictureKey = (en: string) => en.normalize('NFD').replace(/[\u0300-\u036f]/g, '').split('—').pop()!.trim().toLowerCase()
+  .replace(/^(a|an) (?!lot)/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+/** A word without the emoji written after it: "next month 📅" → "next month". */
+const bare = (s: string) => s.replace(/\s*(?:\p{Extended_Pictographic}|[0-9]\uFE0F?\u20E3|🔟).*$/u, '')
+const hasEmoji = (s: string) => /\p{Extended_Pictographic}|\u20E3|🔟/u.test(s)
+/** A table cell's word, syllables joined: "ta – ble 🍽️" → "table". */
+const cellWord = (c: string) => bare(c).replace(/ – /g, '')
+/** The picture clues exercises use, as drawings. */
+const CLUES: Record<string, string> = {
+  '🛍️': 'shop', '🍲': 'soup', '🕒': 'clock', '🦷': 'tooth', '🪥': 'brush-my-teeth', '🪑': 'chair', '✈️': 'plane', '🚴': 'ride-a-bike', '📝': 'notebook',
+  '📼': 'tape', '🌲': 'pine', '🦸': 'cape', '🥪': 'sandwich', '☂️': 'umbrella', '🛒': 'market', '🍅': 'tomato', '☀️': 'sun', '🌙': 'good-night',
+  '👋': 'goodbye-bye', '📞': 'telephone', '🍳': 'cooking', '💍': 'ring', '👨': 'face-man', '👧': 'face-girl', '📏': 'ruler', '😄': 'funny', '✏️': 'pencil',
+  '🛏️': 'bed', '🧊': 'fridge', '🍞': 'bread', '🐟': 'fish', '🙂': 'how-are-you', '🙁': 'sad', '🍵': 'mint-tea', '🥛': 'milk', '🚲': 'bicycle',
+  '💊': 'medicine', '⬅️': 'turn-left', '📚': 'reading', '🌳': 'tree', '🏊': 'swim', '🎨': 'draw', '🎣': 'fishing',
+}
+const CLUE = new RegExp(`(${Object.keys(CLUES).join('|')})`, 'u')
+/** The large picture beside a conversation. */
+const ART: Record<string, string> = {
+  '☎️': 'telephone', '🏫': 'school', '🔑': 'key', '🍕': 'pizza', '🍹': 'juice-bar', '🏺': 'vase', '🗺️': 'map-city', '🏘️': 'houses', '🎸': 'guitar',
+  '🎣': 'fishing-rod', '📅': 'calendar', '🧑‍🤝‍🧑': 'friends',
+}
+/** A family member's portrait, by who they are. */
+const FACE_OF: Record<string, string> = {
+  Grandfather: 'face-grandfather', Grandmother: 'face-grandmother', Father: 'face-man', Mother: 'face-woman', Brother: 'face-young-man',
+  Me: 'face-young-man', 'My wife': 'face-young-woman', Sister: 'face-young-woman', 'Sister-in-law': 'face-young-woman', 'Brother-in-law': 'face-man-2',
+  Son: 'face-boy', Nephew: 'face-boy', Daughter: 'face-girl', Niece: 'face-girl',
+}
+const faceOf = (role: string, emoji: string, name: string) => FACE_OF[role]
+  ?? (role === 'Cousin' ? (emoji.startsWith('👧') ? 'face-girl' : 'face-boy')
+    : role === 'Uncle' ? (name === 'Karim' ? 'face-man' : 'face-man-2')
+      : role === 'Aunt' ? (name === 'Souad' ? 'face-woman-2' : 'face-woman') : 'face-man')
+/** True on La Kaart's pages, for the pictures drawn deep inside a block. */
+const Kaart = createContext(false)
+const isDrawn = (w: string) => BOOK_PICTURES.has(pictureKey(w))
+const allDrawn = (words: string[]) => words.length > 0 && words.every(isDrawn)
+const Drawing = ({ word, className, whole }: { word: string; className: string; whole?: boolean }) => (
+  <img src={`/books/lakaart/pictures/${pictureKey(word)}.webp`} alt="" width={360} height={320} loading="eager" decoding="sync"
+    className={`${whole ? 'object-contain' : 'object-cover'} ${className}`} style={{ ...EMOJI, background: KAART.drawing }} />
+)
+
+/**
+ * A conversation's speakers, each in a colour of their own (La Kaart): the dot, the name and
+ * the line's tint, so a reader sees who is talking before reading the name.
+ */
+const SPEAKER = [
+  { c: KAART.navy, t: '#E9EAF4' }, { c: KAART.red, t: '#F8E6E4' }, { c: '#2E6B4F', t: '#E3F0E8' }, { c: '#9A6A00', t: KAART.saffronSoft },
+]
+const speakersOf = (lines: string[]) => {
+  const out = new Map<string, (typeof SPEAKER)[number]>()
+  for (const l of lines) {
+    const who = l.match(/^([^:]{1,20}):\s/)?.[1]
+    if (who && !out.has(who)) out.set(who, SPEAKER[out.size % SPEAKER.length])
+  }
+  return out
+}
+/** One spoken line: coloured dot with the speaker's initial, the name, the words. */
+function SpeakerLine({ who, tone, children, mono }: { who: string; tone: (typeof SPEAKER)[number]; children: ReactNode; mono?: boolean }) {
+  return (
+    <div dir="ltr" className="flex items-start gap-2 rounded-[3px] px-2 py-[1.5px] leading-snug" style={{ background: mono ? '#F1F1F1' : tone.t, borderLeft: `3px solid ${mono ? '#000' : tone.c}` }}>
+      <span className="shrink-0 w-[17px] h-[17px] mt-[1px] rounded-full flex items-center justify-center text-[10px] font-extrabold text-white leading-none" style={{ background: mono ? '#000' : tone.c, fontFamily: HEAD }}>{who.charAt(0)}</span>
+      <span className="min-w-0"><b className="font-extrabold" style={{ color: mono ? '#000' : tone.c }}>{who}:</b> {children}</span>
+    </div>
+  )
+}
+
+/** A reading's wide picture (public/books/lakaart/readings), found from who the text is about, so the text and the scene meet. */
+const READING_PICTURES: [RegExp, string][] = [
+  [/^Hi! My name is Nadia/, 'nadia'], [/^This is my brother, Hamid/, 'hamid'], [/^(My|His) name is Anas/, 'anas'], [/^Her name is Salma/, 'salma'],
+  [/^Amine is twelve/, 'doctor'], [/^Next week is Eid/, 'eid-shop'], [/^My grandfather Hassan/, 'grandpa'], [/^Morocco has many kinds/, 'morocco'],
+  [/^Youssef is twenty-four/, 'youssef'], [/^On the morning of Eid/, 'eid-home'],
+]
+const readingPicture = (body: string) => READING_PICTURES.find(([re]) => re.test(body))?.[1]
+
+/**
+ * The drawing for an example sentence, found from the words in it: the longest of the
+ * book's drawn words (a function word never stands for the sentence). '' when none fits.
+ */
+const NOT_A_PICTURE = new Set(['this', 'that', 'not', 'can', 'always', 'usually', 'never', 'much', 'each-other', 'because', 'everyone', 'own', 'kinds', 'top', 'choose', 'stop', 'pop', 'rid', 'bad', 'mat', 'log', 'net', 'lid', 'pin', 'bat', 'tape', 'rest', 'plan', 'shows', 'starts', 'learns', 'checks', 'prepare', 'visit', 'goal', 'message', 'news', 'back', 'men', 'mild', 'nice-to-meet-you', 'a-lot-of'])
+function autoPic(sentence: string): string {
+  const w = sentence.toLowerCase().replace(/[^a-z -]/g, '').split(/[\s-]+/).filter(Boolean)
+  let best = ''
+  for (let n = 3; n >= 1; n--) for (let i = 0; i + n <= w.length; i++) {
+    const k = w.slice(i, i + n).join('-')
+    if (BOOK_PICTURES.has(k) && !NOT_A_PICTURE.has(k) && k.length > best.length) best = k
+  }
+  return best
+}
+/** Example sentences as picture cards ('' picture: found from the sentence). */
+function ShotsGrid({ items, cols }: { items: [pic: string, en: string, ar?: string][]; cols: number }) {
+  return (
+    <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+      {items.map(([pic, en, ar], i) => {
+        const key = pic || autoPic(en)
+        return (
+          <div key={i} className="flex flex-col min-w-0 p-1.5" style={CARD}>
+            {key && isDrawn(key) && <Drawing word={key} whole className={`w-full ${cols <= 4 && items.length >= 8 ? 'aspect-[8/5]' : 'aspect-[3/2]'}`} />}
+            <div className="mt-1 text-center font-extrabold leading-tight" style={word(cols >= 5 ? 12.5 : 13.5)}><Mixed text={en} /></div>
+            {ar && <div dir="rtl" className="text-center text-[12px] leading-snug" style={{ fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, color: GREY_TEXT }}>{ar}</div>}
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+/** A page of many word cards gets lower drawing frames (the drawing whole, never cropped), so its text keeps its size. */
+const cardFrame = (n: number) => (n >= 16 ? 'aspect-[2/1]' : n >= 8 ? 'aspect-[3/2]' : 'aspect-[9/8]')
+const cardBox = (n: number) => (n >= 16 ? 'p-1.5' : 'p-2')
+
 /* ── Blocks ──────────────────────────────────────────────────────────── */
 
 type Ctx = { talkNo: Map<Block, number>; barNo: Map<Block, number>; exNo: Map<Block, number>
   /** For blocks that colour their items by part (`steps`): the page's toneOf, and black-and-white. */
   toneOf?: (first: Block) => { m: string; s: string } | undefined; mono?: boolean; stackCards?: boolean
   /** An exercise's difficulty on its page: one star for the first, up to three. */
-  levels?: Map<Block, number>; workbook?: boolean }
+  levels?: Map<Block, number>; workbook?: boolean
+  /** La Kaart's own look and drawings. */
+  kaart?: boolean }
 
 function Blocks({ blocks, ctx }: { blocks: Block[]; ctx: Ctx }) {
   return <div className="flex flex-col gap-[7px]">{blocks.map((b, i) => <BlockView key={i} b={b} ctx={ctx} />)}</div>
@@ -545,10 +755,10 @@ function Columns({ items, cols, render }: { items: string[]; cols: number; rende
 /** A section heading: a coloured badge (number or picture), the title in the heading face, a rule. */
 export function SectionHead({ title, badge }: { title: string; badge: ReactNode }) {
   return (
-    <div className="flex items-center gap-2.5">
-      <span className="shrink-0 h-[30px] min-w-[30px] px-1.5 rounded-full bg-[var(--m)] text-white flex items-center justify-center text-[15px] font-extrabold" style={{ fontFamily: HEAD }}>{badge}</span>
-      <span className="text-[21px] font-extrabold leading-tight text-[var(--m)]" style={{ fontFamily: HEAD }}><Mixed text={title} /></span>
-      <span className="flex-1 h-[3px] rounded-full bg-[var(--m)] opacity-25" />
+    <div className="kh flex items-center gap-2.5">
+      <span className="kh-badge shrink-0 h-[30px] min-w-[30px] px-1.5 rounded-full bg-[var(--m)] text-white flex items-center justify-center text-[15px] font-extrabold" style={{ fontFamily: HEAD }}>{badge}</span>
+      <span className="kh-title text-[21px] font-extrabold leading-tight text-[var(--m)]" style={{ fontFamily: HEAD }}><Mixed text={title} /></span>
+      <span className="kh-rule flex-1 h-[3px] rounded-full bg-[var(--m)] opacity-25" />
     </div>
   )
 }
@@ -578,13 +788,22 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
       </div>
     )
     case 'bar': return <SectionHead title={b.title} badge={b.icon ? <span style={EMOJI}>{b.icon}</span> : ctx.barNo.get(b) ?? '•'} />
-    case 'banner': return (
+    case 'banner': {
+      const [, en = b.title, ar] = b.title.match(EN_AR) ?? []
+      if (ctx.kaart) return (
+        <div className="flex items-center justify-between gap-4 px-4 py-2.5 bg-[var(--k)] text-white" style={{ borderBottom: `4px solid ${ctx.mono ? '#000' : KAART.red}` }}>
+          <span className="text-[23px] font-extrabold leading-tight" style={{ fontFamily: HEAD }}><Mixed text={en} /></span>
+          {ar && <bdi dir="rtl" className="text-[19px] font-bold leading-tight text-right" style={{ fontFamily: AR }}>{ar}</bdi>}
+        </div>
+      )
+      return (
       <div className="flex items-center justify-center gap-3 rounded-2xl bg-[var(--s)] py-1.5">
         {b.icons?.[0] ? <span className="text-[30px] leading-none" style={EMOJI}>{b.icons[0]}</span> : null}
         <span className={`${ctx.stackCards && b.title.length > 36 ? 'text-[22px]' : 'text-[27px]'} font-extrabold leading-tight text-[var(--m)]`} style={{ fontFamily: HEAD }}><Mixed text={b.title} /></span>
         {b.icons?.[1] ? <span className="text-[30px] leading-none" style={EMOJI}>{b.icons[1]}</span> : null}
       </div>
     )
+    }
     case 'callout': return (
       <div className="flex items-start gap-2 rounded-xl px-3 py-1.5 text-[12.5px] font-bold leading-snug bg-[var(--tip)]" dir={isAr(b.text) ? 'rtl' : 'ltr'}>
         <span className="shrink-0" style={EMOJI}>💡</span><span className="flex-1"><Txt s={b.text} /></span>
@@ -597,6 +816,13 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
       </div>
     )
     case 'bullets': {
+      // La Kaart: a box of example sentences with their Arabic is shown as picture cards.
+      const sentences = b.items.map(it => it.match(/^([^؀-ۿ]+?) - ([؀-ۿ].*)$/))
+      if (ctx.kaart && b.box && !b.heading && b.items.length >= 4 && sentences.every(Boolean)
+        // A box where most sentences have no drawing stays a list: bare cards look empty.
+        && sentences.filter(m => autoPic(m![1])).length >= sentences.length * 0.7) {
+        return <ShotsGrid items={sentences.map(m => ['', m![1].trim(), m![2]] as [string, string, string])} cols={b.items.length <= 6 ? 3 : 4} />
+      }
       const body = (
         <div style={{ fontSize: b.size ?? 13 }} className="font-bold">
           {b.heading !== undefined && b.heading.trim() !== '' && <div className="text-[16px] font-extrabold text-[var(--m)] mb-1" style={{ fontFamily: HEAD }}><Mixed text={b.heading} /></div>}
@@ -610,20 +836,25 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
     case 'talk': {
       const n = ctx.talkNo.get(b)
       const title = b.full ?? `Conversation ${pad(n ?? 0)}${b.title ? ` · ${b.title}` : ''}`
+      const tones = speakersOf(b.lines)
       const list = (
         <div style={{ fontSize: b.size ?? 12.5 }} className="font-bold">
           <Columns items={b.lines} cols={b.cols ?? 1} render={s => {
             const m = s.match(/^([^:]{1,18}):\s(.*)$/)
+            const tone = ctx.kaart && m ? tones.get(m[1]) : undefined
+            if (tone && m) return <SpeakerLine who={m[1]} tone={tone} mono={ctx.mono}><Mixed text={m[2]} /></SpeakerLine>
             return <Bullet>{m ? <><span className="text-[var(--m)] font-extrabold">{m[1]}:</span> <Mixed text={m[2]} /></> : <Mixed text={s} />}</Bullet>
           }} />
         </div>
       )
       const side = b.aside
         ? <div className="w-[230px]"><Blocks blocks={b.aside} ctx={ctx} /></div>
-        : b.art ? <span className="leading-none px-2" style={{ ...EMOJI, fontSize: b.cols === 2 ? 96 : 150 }}>{b.art}</span> : null
+        : b.art ? (ctx.kaart && BOOK_PICTURES.has(pictureKey(ART[b.art] ?? b.art))
+          ? <Drawing word={ART[b.art] ?? b.art} whole className={b.cols === 2 ? 'w-[128px] h-[114px]' : 'w-[190px] h-[169px]'} />
+          : <span className="leading-none px-2" style={{ ...EMOJI, fontSize: b.cols === 2 ? 96 : 150 }}>{b.art}</span>) : null
       return (
         <div className="flex flex-col gap-[6px]">
-          <SectionHead title={title} badge={<span style={EMOJI}>💬</span>} />
+          <SectionHead title={title} badge={ctx.kaart ? <MessageCircle size={16} /> : <span style={EMOJI}>💬</span>} />
           {side ? <div className="grid items-center gap-3" style={{ gridTemplateColumns: '1fr auto' }}>{list}{side}</div> : list}
         </div>
       )
@@ -668,25 +899,52 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         ))}
       </div>
     )
-    case 'cards': return (
+    case 'cards': return ctx.kaart && allDrawn(b.items.map(([, en]) => en)) ? (
+      // As the student space's word cards: the drawing across the top, the word and its meaning under it.
+      <div className="grid gap-2.5" style={{ gridTemplateColumns: `repeat(${b.cols ?? 4}, minmax(0, 1fr))` }}>
+        {b.items.map(([, en, ar], i) => (
+          <div key={i} className={`flex flex-col items-center min-w-0 text-center ${cardBox(b.items.length)}`} style={CARD}>
+            <Drawing word={en} whole className={`w-full ${(b.cols ?? 4) >= 5 ? 'aspect-[3/2]' : cardFrame(b.items.length)}`} />
+            <div className="mt-1 font-extrabold leading-tight" style={{ ...word(15), ...((b.cols ?? 4) >= 5 ? { fontSize: 13.5 } : {}) }}>{en}</div>
+            <div dir="rtl" className={`${(b.cols ?? 4) >= 5 ? 'text-[12px]' : 'text-[13px]'} leading-snug`} style={{ fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, color: GREY_TEXT }}>{ar}</div>
+          </div>
+        ))}
+      </div>
+    ) : (
       <div className="grid gap-x-3 gap-y-2" style={{ gridTemplateColumns: `repeat(${b.cols ?? 4}, minmax(0, 1fr))` }}>
         {b.items.map(([icon, en, ar], i) => b.stack || (ctx.stackCards && (b.cols ?? 4) >= 4) ? (
-          <div key={i} className="flex flex-col items-center gap-0.5 min-w-0 rounded-xl bg-[var(--s)] px-1.5 py-2 text-center" style={CARD}>
-            <span className="text-[30px] leading-none" style={EMOJI}>{icon}</span>
-            <div className="mt-0.5 text-[13.5px] font-extrabold leading-tight text-[var(--m)]">{en}</div>
-            <div dir="rtl" className="text-[length:calc(12.5px_+_var(--ar-up,0px))] font-bold leading-snug" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</div>
+          <div key={i} className="flex flex-col items-center gap-0.5 min-w-0 rounded-xl px-1.5 py-2.5 text-center" style={CARD}>
+            <span className="text-[34px] leading-none" style={EMOJI}>{icon}</span>
+            <div className="mt-1 font-extrabold leading-tight" style={(b.cols ?? 4) >= 5 ? { ...word(13.5), fontSize: 13.5 } : word(13.5)}>{en}</div>
+            <div dir="rtl" className="text-[length:calc(12.5px_+_var(--ar-up,0px))] leading-snug" style={{ fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, color: GREY_TEXT }}>{ar}</div>
           </div>
         ) : (
-          <div key={i} className="flex items-center gap-2 min-w-0 rounded-xl bg-[var(--s)] px-2 py-1.5" style={CARD}>
+          <div key={i} className="flex items-center gap-2 min-w-0 rounded-xl px-2 py-2" style={CARD}>
             <span className="text-[30px] leading-none shrink-0 w-[36px] text-center" style={EMOJI}>{icon}</span>
             <div className="flex-1 min-w-0">
-              <div className="text-[14px] font-extrabold leading-tight text-[var(--m)]">{en}</div>
+              <div className="font-extrabold leading-tight" style={word(14)}>{en}</div>
               <Gloss s={ar} size={12.5} />
             </div>
           </div>
         ))}
       </div>
     )
+    case 'shots': return <ShotsGrid items={b.items} cols={b.cols ?? Math.min(4, b.items.length)} />
+    case 'scene': {
+      const tones = speakersOf(b.lines)
+      return (
+        <div className="grid items-center gap-3 p-2" style={{ gridTemplateColumns: '190px 1fr', ...CARD }}>
+          <Drawing word={b.pic} whole className="w-full aspect-[4/3]" />
+          <div className="flex flex-col gap-1" style={{ fontSize: 14 }}>
+            {b.lines.map((s, i) => {
+              const m = s.match(/^([^:]{1,20}):\s(.*)$/)
+              const tone = m && tones.get(m[1])
+              return tone && m ? <SpeakerLine key={i} who={m[1]} tone={tone} mono={ctx.mono}><b className="font-bold"><EnAr s={m[2]} size={14} /></b></SpeakerLine> : <Bullet key={i}><Mixed text={s} /></Bullet>
+            })}
+          </div>
+        </div>
+      )
+    }
     case 'pairs': return (
       <div className="grid gap-x-5 gap-y-[3px]" style={{ gridTemplateColumns: `repeat(${b.cols}, minmax(0, 1fr))` }}>
         {b.items.map(([en, ar], i) => {
@@ -731,10 +989,28 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         ))}
       </div>
     )
-    case 'boxes': return (
+    case 'boxes': return ctx.kaart && b.items.every(x => x.lines.every(l => hasEmoji(l) && isDrawn(bare(l)))) ? (
+      <div className="grid gap-2.5" style={{ gridTemplateColumns: `repeat(${b.cols}, minmax(0, 1fr))` }}>
+        {b.items.map(x => (
+          <div key={x.title} className="p-2" style={CARD}>
+            <div className="mb-1 pb-0.5 border-b-2 border-[var(--k)] text-[16px] font-extrabold leading-tight text-[var(--m)]" style={{ fontFamily: HEAD }}>{x.title}</div>
+            {x.lines.map(l => {
+              const en = bare(l), ar = l.match(/[\u0600-\u06FF].*$/)?.[0]
+              return (
+                <div key={l} className="flex items-center gap-2 py-[2px]">
+                  <Drawing word={en} className="w-[36px] h-[32px] shrink-0" />
+                  <span className="text-[14px] font-extrabold">{en}</span>
+                  <bdi dir="rtl" className="ml-auto text-[15px] text-right" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</bdi>
+                </div>
+              )
+            })}
+          </div>
+        ))}
+      </div>
+    ) : (
       <div className="grid gap-x-3 gap-y-2.5" style={{ gridTemplateColumns: `repeat(${b.cols}, minmax(0, 1fr))` }}>
         {b.items.map(x => (
-          <div key={x.title} className="rounded-xl bg-[var(--s)] px-3 py-2 text-[12.5px] font-bold" style={CARD}>
+          <div key={x.title} className="rounded-xl px-3 py-2 text-[13px] font-bold" style={CARD}>
             <div className="text-[16px] font-extrabold text-[var(--m)] leading-tight mb-0.5" style={{ fontFamily: HEAD }}>{x.title}</div>
             {/* An Arabic line glosses the title: right to left, no bullet (its full stop would land on the wrong side). */}
             {x.lines.map(l => (isAr(l) ? <Gloss key={l} s={l} size={13} /> : <Bullet key={l}>{l}</Bullet>))}
@@ -745,6 +1021,10 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
     case 'text': return (
       <div>
         <div className="text-[14.5px] font-extrabold text-[var(--m)] mb-0.5" style={{ fontFamily: HEAD }}><Mixed text={b.label} /></div>
+        {ctx.kaart && readingPicture(b.body) && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={`/books/lakaart/readings/${readingPicture(b.body)}.webp`} alt="" width={1536} height={512} loading="eager" decoding="sync" className="w-full aspect-[3/1] object-cover mb-1.5" />
+        )}
         {b.body.includes('\n') && b.plain ? (
           // Paragraphs in the single-text look; weight and leading on each <p> (the site's global `p` rule sets 400 / 1.75).
           <div className="rounded-r-xl bg-[var(--s)] border-l-[4px] border-[var(--m)] px-3.5 py-2 space-y-1.5" style={{ fontSize: b.size ?? 13 }}>
@@ -765,7 +1045,11 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         )}
       </div>
     )
-    case 'grid': return (
+    case 'grid': {
+      const rows = b.rows.filter(r => !r.dark && r.cells.some(hasEmoji))
+      const drawn = !!ctx.kaart && allDrawn(rows.flatMap(r => r.cells.filter(hasEmoji).map(cellWord)))
+      const tall = rows.length === 1
+      return (
       <div className="rounded-xl overflow-hidden border-[1.5px] border-[var(--m)]">
         {b.title && <div className="bg-[var(--m)] text-white text-center text-[13px] font-extrabold py-[3px]" style={{ fontFamily: HEAD }}><Txt s={b.title} /></div>}
         {b.rows.map((r, i) => (
@@ -774,13 +1058,20 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
             {r.cells.map((c, j) => (
               <div key={j} className={`px-1.5 py-[3px] text-center font-extrabold leading-tight ${j > 0 ? (r.dark ? 'border-l border-white/25' : 'border-l border-[var(--s)]') : ''}`}
                 style={{ fontSize: r.size ?? 12.5, color: r.dark ? undefined : r.plain ? GREY_TEXT : undefined }}>
-                {EN_AR.test(c) && !r.dark ? <EnAr s={c} size={r.size ?? 12.5} /> : <Txt s={c} />}
+                {drawn && !r.dark && hasEmoji(c) ? (
+                  <span className={`flex items-center ${tall ? 'flex-col' : 'justify-center gap-2'}`}>
+                    <Drawing word={cellWord(c)} className={tall ? 'w-full aspect-[9/8] mt-0.5' : 'w-[40px] h-[35px] shrink-0'} />
+                    <span className={`${tall ? 'mt-1' : ''} text-[14px]`}>{bare(c)}</span>
+                    {/[\u0600-\u06FF]/.test(c) && <bdi dir="rtl" className="text-[14px]" style={{ fontFamily: AR, color: GREY_TEXT }}>{c.match(/[\u0600-\u06FF].*$/)![0]}</bdi>}
+                  </span>
+                ) : EN_AR.test(c) && !r.dark ? <EnAr s={c} size={r.size ?? 12.5} /> : <Txt s={c} />}
               </div>
             ))}
           </div>
         ))}
       </div>
     )
+    }
     case 'chips': return (
       <div className="flex justify-between gap-2">
         {b.items.map(([label, above]) => (
@@ -797,7 +1088,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         <span style={EMOJI}>📌</span> {b.text}
       </div>
     )
-    case 'exercise': return ctx.workbook ? <ExerciseCard b={b} no={ctx.exNo.get(b)} level={ctx.levels?.get(b)} /> : (
+    case 'exercise': return ctx.workbook ? <ExerciseCard b={b} no={ctx.exNo.get(b)} level={ctx.levels?.get(b)} kaart={ctx.kaart} /> : (
       <div className="flex flex-col gap-1">
         <div className="flex items-baseline gap-2 flex-wrap">
           <span className="rounded-md bg-[var(--m)] text-white px-2 py-[1px] text-[12.5px] font-extrabold" style={{ fontFamily: HEAD }}>Exercise {ctx.exNo.get(b) ?? ''}</span>
@@ -830,15 +1121,25 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         </div>
       </div>
     )
-    case 'tiles': return (
+    case 'tiles': return ctx.kaart && allDrawn(b.items.map(([, en]) => en)) ? (
+      <div className="grid gap-2.5" style={{ gridTemplateColumns: `repeat(${b.cols ?? 3}, minmax(0, 1fr))` }}>
+        {b.items.map(([, en, ar]) => (
+          <div key={en} className="flex flex-col items-center min-w-0 p-2 text-center" style={CARD}>
+            <Drawing word={en} whole className={`w-full ${cardFrame(b.items.length)}`} />
+            <div className="mt-1.5 text-[14.5px] font-extrabold leading-tight">{en}</div>
+            <div dir="rtl" className="text-[13.5px] leading-snug" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</div>
+          </div>
+        ))}
+      </div>
+    ) : (
       <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${b.cols ?? 3}, minmax(0, 1fr))` }}>
         {b.items.map(([icon, en, ar], i) => b.photos?.[i] ? (
           <PhotoCard key={`${i}:${b.photos[i]}`} src={b.photos[i]!} icon={icon} en={en} ar={ar} small={(b.cols ?? 3) >= 5} />
         ) : (b.cols ?? 3) >= 5 ? (
           // A small word card (the extra words), in the soft style of the Level 1 cards.
-          <div key={i} className="rounded-2xl bg-[var(--s)] px-1.5 py-2 flex flex-col items-center text-center">
+          <div key={i} className="rounded-2xl px-1.5 py-2 flex flex-col items-center text-center" style={CARD}>
             <span className="text-[30px] leading-none" style={EMOJI}>{icon}</span>
-            <div className="mt-1 text-[12.5px] font-extrabold leading-tight text-[var(--m)]">{en}</div>
+            <div className="mt-1 text-[13.5px] font-extrabold leading-tight" style={{ color: 'var(--word, var(--m))' }}>{en}</div>
             <div dir="rtl" className="mt-0.5 text-[length:calc(11.5px_+_var(--ar-up,0px))] font-bold leading-tight" style={{ fontFamily: AR, color: GREY_TEXT }}>{ar}</div>
           </div>
         ) : (
@@ -891,6 +1192,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
     case 'script': {
       // Two colours only: the first speaker (the student's part) in the section colour, everyone else in ink.
       const first = b.lines[0]?.match(/^([^:]{1,20}):/)?.[1]
+      const tones = speakersOf(b.lines)
       const keys = new Set(b.keys ?? [])
       const line = (s: string, i: number, narrow: boolean) => {
         const m = s.match(/^([^:]{1,20}):\s(.*)$/)
@@ -901,20 +1203,20 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
             {b.badges && who && (
               // A plain circle with the initial: enough to tell the speakers apart.
               <span className="w-[22px] h-[22px] rounded-full inline-flex items-center justify-center text-[11px] font-extrabold text-white leading-none shrink-0"
-                style={{ background: who === first ? 'var(--m)' : '#64748B', fontFamily: HEAD }}>{who.charAt(0)}</span>
+                style={{ background: ctx.kaart && !ctx.mono && tones.get(who) ? tones.get(who)!.c : who === first ? 'var(--m)' : '#64748B', fontFamily: HEAD }}>{who.charAt(0)}</span>
             )}
             {face && (
               // Large enough to tell the faces apart; the first speaker (the student's part) ringed in the section colour.
               <span className="w-[26px] h-[26px] rounded-full bg-white inline-flex items-center justify-center text-[18px] leading-none shrink-0"
                 style={{ ...EMOJI, border: `2px solid ${who === first ? 'var(--m)' : '#CBD5E1'}` }}>{face}</span>
             )}
-            <span className="font-extrabold uppercase tracking-wide text-[0.78em]" style={{ color: who === first ? 'var(--m)' : 'var(--k)' }}>{who}</span>
+            <span className="font-extrabold uppercase tracking-wide text-[0.78em]" style={{ color: ctx.kaart && !ctx.mono && tones.get(who) ? tones.get(who)!.c : who === first ? 'var(--m)' : 'var(--k)' }}>{who}</span>
           </span>
         )
         // A key sentence (one of the unit's expressions): starred, on the highlight tint, in bold.
         const key = keys.has(i)
         const words = <Marked text={m ? m[2] : s} re={b.mark} />
-        const ground = key ? 'var(--key-s, var(--s))' : i % 2 ? 'transparent' : 'var(--s)'
+        const ground = key ? 'var(--key-s, var(--s))' : ctx.kaart && !ctx.mono && tones.get(who) ? tones.get(who)!.t : i % 2 ? 'transparent' : 'var(--s)'
         const edge = key ? { boxShadow: 'inset 3px 0 0 var(--key, var(--m))' } : {}
         // A step of the conversation starts here: a small label across the column.
         const label = b.labels?.[i] && (
@@ -1004,7 +1306,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
     case 'answers': return (
       <div className="flex flex-col gap-2">
         {b.items.map((q, i) => (
-          <div key={i} className="text-[13.5px] font-bold">
+          <div key={i} className="font-bold" style={{ fontSize: ctx.workbook ? 16 : 13.5 }}>
             <Bullet><span className="text-[var(--k)]"><Mixed text={q} /></span></Bullet>
             <div className="ml-3 h-[26px] border-b-[1.5px] border-dashed border-[#94A3B8]" />
           </div>
@@ -1051,9 +1353,11 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
           <div key={p.en} className="rounded-xl bg-[var(--s)] px-2 py-1.5">
             <div className="text-center text-[10.5px] font-bold leading-tight" dir="rtl" style={{ fontFamily: AR, color: GREY_TEXT }}><RtlMixed text={p.caption} /></div>
             <div className="flex items-center h-[40px] px-1" style={EMOJI}>
-              <span className="text-[24px]">👉</span>
+              {ctx.kaart ? <Drawing word="point-hand" className="w-[36px] h-[32px] shrink-0" /> : <span className="text-[24px]">👉</span>}
               <span className="flex-1" style={{ maxWidth: p.far ? 80 : 6 }} />
-              <span className="text-[21px] whitespace-nowrap">{p.many ? '🚗🚗🚗' : '🚗'}</span>
+              {ctx.kaart
+                ? <span className="flex gap-0.5">{Array.from({ length: p.many ? 3 : 1 }, (_, k) => <Drawing key={k} word="car" className={p.many ? 'w-[27px] h-[24px]' : 'w-[40px] h-[36px]'} />)}</span>
+                : <span className="text-[21px] whitespace-nowrap">{p.many ? '🚗🚗🚗' : '🚗'}</span>}
             </div>
             <div className="text-center text-[12.5px] font-extrabold text-[var(--m)] leading-tight">{p.en}</div>
             <Gloss s={p.ar} size={11.5} className="!text-center" />
@@ -1126,7 +1430,10 @@ function Clock({ time }: { time: string }) {
 
 function Prepositions({ items }: { items: [kind: string, en: string, ar: string][] }) {
   const box = (style: CSSProperties) => <span className="absolute bg-[var(--m)] rounded-[4px]" style={{ width: 34, height: 32, ...style }} />
-  const mouse = (style: CSSProperties, z = 1) => <span className="absolute text-[26px] leading-none" style={{ ...EMOJI, zIndex: z, ...style }}>🐭</span>
+  const kaart = useContext(Kaart)
+  const mouse = (style: CSSProperties, z = 1) => kaart && BOOK_PICTURES.has('mouse')
+    ? <img src="/books/lakaart/pictures/mouse.webp" alt="" className="absolute w-[34px] h-[30px] object-cover mix-blend-multiply" style={{ ...EMOJI, zIndex: z, ...style }} />
+    : <span className="absolute text-[26px] leading-none" style={{ ...EMOJI, zIndex: z, ...style }}>🐭</span>
   const scene = (kind: string) => {
     switch (kind) {
       case 'behind':  return <>{mouse({ left: 30, top: 6 }, 0)}{box({ left: 16, top: 22, zIndex: 1 })}</>
@@ -1158,11 +1465,15 @@ function Prepositions({ items }: { items: [kind: string, en: string, ar: string]
 
 type P = [string, string, string]
 function Person({ p: [face, role, name] }: { p: P }) {
+  const kaart = useContext(Kaart)
+  const portrait = faceOf(role, face, name)
   return (
-    <div className="flex flex-col items-center w-[66px]">
-      <span className="w-[36px] h-[36px] rounded-full bg-white border-2 border-[var(--m)] flex items-center justify-center text-[21px] leading-none" style={EMOJI}>{face}</span>
-      <span className="mt-[2px] text-[11px] font-extrabold leading-tight">{name}</span>
-      <span className="text-[9.5px] font-extrabold leading-tight text-[var(--m)] whitespace-nowrap">{role}</span>
+    <div className="flex flex-col items-center w-[60px]">
+      {kaart && BOOK_PICTURES.has(portrait)
+        ? <Drawing word={portrait} className="w-[34px] h-[34px] rounded-full border-2 border-[var(--m)]" />
+        : <span className="w-[36px] h-[36px] rounded-full bg-white border-2 border-[var(--m)] flex items-center justify-center text-[21px] leading-none" style={EMOJI}>{face}</span>}
+      <span className="mt-[2px] text-[10.5px] font-extrabold leading-tight">{name}</span>
+      <span className="text-[9px] font-extrabold leading-tight text-[var(--m)] whitespace-nowrap">{role}</span>
     </div>
   )
 }
@@ -1208,7 +1519,7 @@ function FamilyTree({ vocab = FAMILY_VOCAB_V1, people: p = FAMILY_V1 }: { vocab?
   return (
     <div className="flex flex-col gap-2.5">
       <SectionHead title="The Family Tree - شجرة العائلة" badge={<span style={EMOJI}>🌳</span>} />
-      <div className="rounded-2xl bg-[var(--s)] px-3 pt-2 pb-2.5 flex flex-col items-center gap-[3px]" dir="ltr">
+      <div className="rounded-[3px] bg-white px-3 pt-2 pb-2 flex flex-col items-center gap-[2px]" dir="ltr" style={{ border: '1px solid var(--card-line, #E2DACB)', borderTop: '3px solid var(--m)' }}>
         <div className="w-full grid grid-cols-3 items-center">
           <TreeNote text={p.notes[0]} />
           <Couple a={p.grandpa} b={p.grandma} />
@@ -1384,12 +1695,12 @@ const DOODLES: LucideIcon[] = [BookOpen, Pencil, Ruler, FlaskConical, Globe, Lig
 
 /** The school doodles behind the thank-you and contents pages. */
 /** The page before a unit: its number large, its name, and what is inside, so no lesson runs into the next. */
-export function DividerPage({ info, word, number, titleAr, parts, filename, colour }: {
-  info: BookInfo; word: string; number: number; titleAr: string; parts: string[]; filename: string; colour: { m: string; s: string }
+export function DividerPage({ info, word, number, titleAr, parts, filename, colour, pics = [] }: {
+  info: BookInfo; word: string; number: number; titleAr: string; parts: string[]; filename: string; colour: { m: string; s: string }; pics?: string[]
 }) {
   // La Kaart: a unit opens like the cover, blue with its number in saffron.
   if (info.series === 'lakaart') {
-    const on = info.mono ? { bg: '#fff', fg: '#000', hi: '#000' } : { bg: KAART.blue, fg: KAART.cream, hi: KAART.saffron }
+    const on = info.mono ? { bg: '#fff', fg: '#000', hi: '#000' } : { bg: KAART.navy, fg: KAART.paper, hi: KAART.saffron }
     return (
       <Frame info={info} label={`${word} ${number} — ${titleAr}`} filename={filename}>
         <div className="absolute inset-x-0 top-0 h-[600px]" style={{ background: on.bg, color: on.fg }} dir="ltr">
@@ -1397,6 +1708,17 @@ export function DividerPage({ info, word, number, titleAr, parts, filename, colo
             <span className="text-[20px] font-extrabold tracking-tight">LA KAART <span style={{ color: on.hi }}>ENGLISH</span></span>
             <span className="text-[13px] font-bold opacity-80">{info.level}</span>
           </div>
+          {/* The unit's own drawings as paper tiles, tilted a little, and a ring of dots: the page says what is inside before it is read. */}
+          {!info.mono && pics.length > 0 && (
+            <div className="absolute right-[56px] top-[120px] grid grid-cols-3 gap-[14px] w-[330px]" aria-hidden>
+              {pics.map((k, i) => (
+                <div key={k} className="p-[5px] shadow-lg" style={{ background: KAART.paper, transform: `rotate(${[-4, 3, -2, 4, -3, 2][i % 6]}deg) translateY(${i % 3 === 1 ? 18 : 0}px)` }}>
+                  <Drawing word={k} whole className="w-full aspect-square" />
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="absolute rounded-full" style={{ left: -70, top: 150, width: 230, height: 230, border: `22px solid ${on.hi}`, opacity: 0.16 }} aria-hidden />
           <div className="absolute bottom-[40px]" style={inset(56)}>
             <div className="text-[34px] font-extrabold uppercase tracking-[0.34em]">{word}</div>
             <div className="text-[290px] font-extrabold leading-[0.86] tracking-tight" style={{ color: on.hi }}>{pad(number)}</div>
@@ -1408,7 +1730,7 @@ export function DividerPage({ info, word, number, titleAr, parts, filename, colo
           <div className="mt-6" dir="ltr">
             {parts.map((p, i) => (
               <div key={i} className="flex items-baseline gap-4 border-t py-[9px] text-[16px] font-bold text-[var(--k)]" style={{ borderColor: '#D9D6C8' }}>
-                <span className="w-6 text-[13px] font-extrabold" style={{ color: info.mono ? '#000' : KAART.blue }}>{i + 1}</span><span className="flex-1 min-w-0"><Mixed text={p} /></span>
+                <span className="w-6 text-[13px] font-extrabold" style={{ color: info.mono ? '#000' : KAART.navy }}>{i + 1}</span><span className="flex-1 min-w-0"><Mixed text={p} /></span>
               </div>
             ))}
           </div>
@@ -1469,10 +1791,10 @@ function HangingSign({ text }: { text: string }) {
 /** The heading of La Kaart's own pages (thank you, contents). */
 function KaartTitle({ info, en, ar }: { info: BookInfo; en: string; ar: string }) {
   return (
-    <div className="absolute top-[40px]" style={inset(48)} dir="ltr">
+    <div className="absolute top-[40px]" style={inset(48)} dir="rtl">
       <div className="flex items-end justify-between gap-4">
-        <span className="text-[44px] font-extrabold leading-none tracking-tight" style={{ color: info.mono ? '#000' : KAART.blue }}>{en}</span>
-        <span dir="rtl" className="text-[30px] font-bold leading-none text-[var(--k)]" style={{ fontFamily: AR }}>{ar}</span>
+        <span className="text-[44px] font-extrabold leading-none" style={{ fontFamily: AR_DISPLAY, color: info.mono ? '#000' : KAART.navy }}>{ar}</span>
+        <span dir="ltr" className="text-[22px] font-bold leading-none tracking-tight text-[var(--k)]">{en}</span>
       </div>
       <div className="mt-3 h-[8px]" style={{ background: info.mono ? '#000' : KAART.saffron }} />
     </div>
@@ -1488,7 +1810,7 @@ export function KaartContents({ info, entries, part, filename }: { info: BookInf
   return (
     <Frame info={info} label={`الفهرس ${part}`} filename={`${filename}-${part}`}>
       <KaartTitle info={info} en={part === 1 ? 'Contents' : 'Contents, 2'} ar="الفهرس" />
-      <div className="absolute top-[122px] bottom-[48px] flex flex-col" style={inset(48)} dir="ltr">
+      <div className="absolute top-[122px] bottom-[48px] flex flex-col" style={inset(48)} dir="rtl">
         {list.map((e, i) => {
           const starter = e.sign.match(/^Starter\s*0?(\d+)$/)
           const lesson = e.sign.match(SIGN_AR) ?? e.sign.match(/^Lesson\s*0?(\d+)$/)
@@ -1496,10 +1818,10 @@ export function KaartContents({ info, entries, part, filename }: { info: BookInf
           // Reviews and speaking pages sit under the lessons they follow, smaller.
           const extra = !no
           return (
-            <div key={`${e.sign}-${i}`} className={`flex items-center gap-3 ${extra ? 'h-[30px] pl-[52px]' : 'h-[40px] border-t'}`} style={{ borderColor: '#E3E0D2' }}>
-              {!extra && <span className="w-[40px] shrink-0 text-[17px] font-extrabold" style={{ color: info.mono ? '#000' : starter ? KAART.gold : KAART.blue }}>{starter && <small className="mr-[3px] text-[11px]">S</small>}{no}</span>}
-              {extra && <span className="shrink-0 text-[11px] font-extrabold uppercase tracking-wider" style={{ color: info.mono ? '#000' : KAART.gold }}>{e.sign}</span>}
-              <span dir="rtl" className={`min-w-0 truncate text-[var(--k)] ${extra ? 'text-[11.5px] font-medium' : 'text-[14px] font-bold'}`} style={{ fontFamily: AR }}><RtlMixed text={e.title} /></span>
+            <div key={`${e.sign}-${i}`} className={`flex items-center gap-3 ${extra ? 'h-[30px] pr-[52px]' : 'h-[40px] border-t'}`} style={{ borderColor: '#E3E0D2' }}>
+              {!extra && <span dir="ltr" className="w-[40px] shrink-0 text-right text-[17px] font-extrabold" style={{ color: info.mono ? '#000' : starter ? KAART.red : KAART.navy }}>{starter && <small className="mr-[3px] text-[11px]">S</small>}{no}</span>}
+              {extra && <span dir="ltr" className="shrink-0 text-[11px] font-extrabold uppercase tracking-wider" style={{ color: info.mono ? '#000' : KAART.red }}>{e.sign}</span>}
+              <span dir="rtl" className={`min-w-0 truncate text-[var(--k)] ${extra ? 'text-[14px] font-medium' : 'text-[17px] font-bold'}`} style={{ fontFamily: AR }}><RtlMixed text={e.title} /></span>
               <span className="flex-1 self-end mb-[10px] border-b border-dotted" style={{ borderColor: '#B9B6A6' }} />
               <span className={`w-[34px] shrink-0 text-right font-extrabold text-[var(--k)] ${extra ? 'text-[12px]' : 'text-[14px]'}`}>{e.page}</span>
             </div>

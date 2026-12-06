@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { bindBook, buildLevel1Pages, sideOf } from '@/data/level1-book-pages'
+import { bindBook, buildLevel1Pages, kaartUrl, sideOf } from '@/data/level1-book-pages'
 import { Field, GamesHeader, INP, PrintAllButton } from '../games/_shared'
 import { BlankPage, DEFAULT_INFO, DividerPage, KAART_LOOK, KAART_PALETTE, KaartContents, kaartTone, LessonPage, PageSide, ThanksPage, type BookInfo } from './_blocks'
 import { SeriesCover } from '../level2-book/_cover'
@@ -64,7 +64,7 @@ export default function Level1BookPage() {
   const prefix = `level1${info.buyer.trim() ? `-${slug(info.buyer)}` : ''}`
 
   // The whole book as printed pages, in order (the same pages /lakart shows).
-  const { pages, contents, talkNo, exNo } = useMemo(() => buildLevel1Pages(edition, prefix, PLAY.book), [edition, prefix])
+  const { pages, contents, talkNo, exNo } = useMemo(() => buildLevel1Pages(edition, prefix, PLAY.book, { exercises: false }), [edition, prefix])
 
   // The bound book, each side knowing whether it falls right or left.
   const bound = useMemo(() => bindBook(pages).map((slot, i) => ({ slot, no: i + 1 })), [pages])
@@ -194,7 +194,7 @@ export default function Level1BookPage() {
                 : slot.kind === 'contents' ? <KaartContents info={info} entries={contents} part={slot.part} filename={`${prefix}-00-contents`} />
                 : slot.page.divider ? <DividerPage info={info} {...slot.page.divider} colour={KAART_PALETTE[0]} titleAr={slot.page.lesson.titleAr} filename={slot.page.filename} />
                 : <LessonPage info={info} lesson={slot.page.lesson} pageNo={slot.page.pageNo} pageLabel={slot.page.label} talkNo={talkNo} exNo={exNo}
-                    filename={slot.page.filename} qr={slot.page.qr} toneOf={kaartTone} stackCards spread={edition === 2} workbook={edition === 2} />}
+                    filename={slot.page.filename} qr={slot.page.qr ?? (info.code ? undefined : kaartUrl(slot.page.unit))} toneOf={kaartTone} stackCards spread={edition === 2} workbook={edition === 2} />}
             </PageSide.Provider>
           ))}
         </div>

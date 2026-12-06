@@ -40,7 +40,7 @@ export const WHATSAPP = '212707902091'
 
 export const BOOK_LEVELS: BookLevel[] = [
   {
-    id: 'lakaart', name: 'LA KAART ENGLISH', ar: 'لاكارط إنگليش', cefr: 'A0 → A1', levelAr: 'المستوى الأول', colour: '#2B36C9',
+    id: 'lakaart', name: 'LA KAART ENGLISH', ar: 'لاكارط إنگليش', cefr: 'A0 → A1', levelAr: 'المستوى الأول', colour: '#0F1240',
     tag: 'خرّج لاكارط ديالك… بالإنجليزية!',
     forWho: 'لمن يبدأ من الصفر تمامًا، أو نسي كل ما درسه في المدرسة.',
     outcomes: [

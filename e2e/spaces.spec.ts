@@ -91,6 +91,41 @@ test.describe('student space (demo)', () => {
     expect(errors).toEqual([])
   })
 
+  test("games: the book's units have their own drawn words; missing letters and sentence building play through", async ({ page }) => {
+    const errors = collectErrors(page)
+    await mockSupabase(page, { role: null })
+    await seenBooksNews(page)
+    await page.goto(`${STUDENT}#games`)
+    await page.getByRole('button', { name: /Lesson 8/ }).click({ timeout: 90_000 })
+
+    // missing letters: tapping the bank's letters one by one always ends, because a wrong tap changes nothing
+    await page.getByRole('button', { name: /الحرف الناقص/ }).click()
+    const letters = page.getByRole('dialog', { name: 'الحرف الناقص' })
+    await expect(letters.locator('img[src^="/books/lakaart/pictures/"]')).toBeVisible()
+    for (let i = 0; i < 12; i++) {
+      const next = letters.getByRole('button', { name: 'التالي' })
+      // a blank may need a letter the first pass already went by: pass again
+      for (let pass = 0; pass < 3; pass++) for (const b of await letters.locator('div[dir="ltr"].grid button').all()) { if (await next.isVisible()) break; await b.click() }
+      await next.click()
+    }
+    await expect(letters.getByText(/ \/ 12/)).toBeVisible()
+    await letters.getByRole('button', { name: 'إنهاء' }).click()
+
+    // sentence building: the Arabic is the prompt and the words come in any order
+    await page.getByRole('button', { name: /Lesson 8/ }).click()
+    await page.getByRole('button', { name: /رتّب الجملة/ }).click()
+    const build = page.getByRole('dialog', { name: 'رتّب الجملة' })
+    await fits(page)
+    for (let i = 0; i < 8; i++) {
+      const bank = build.locator('div[dir="ltr"].justify-center').last().locator('button')
+      for (let k = 0, n = await bank.count(); k < n; k++) await bank.nth(k).click()
+      await build.getByRole('button', { name: 'تحقق' }).click()
+      await build.getByRole('button', { name: 'التالي' }).click()
+    }
+    await expect(build.getByText(/ \/ 8/)).toBeVisible()
+    expect(errors).toEqual([])
+  })
+
   test('games: a missed word is kept for revision, then learnt', async ({ page }) => {
     const errors = collectErrors(page)
     await mockSupabase(page, { role: null })

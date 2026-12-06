@@ -1,0 +1,430 @@
+# What to draw for each of the book's words: "key|description", the key being
+# the picture's file name (see pictureKey in level1-book/_blocks.tsx).
+# Words whose games drawing fits are listed in cut.py instead.
+BOOK = """
+lamp|a table lamp
+tent|a camping tent
+gift|a wrapped gift with a ribbon
+ring|a gold ring
+chip|a paper cone of french fries
+bath|a bathtub
+duck|a duck
+ship|a large ship on water
+chin|close view of a man's chin and beard, a finger touching the chin
+this|the man pointing at an apple he holds in his other hand, very near
+shop|a small shop front with an awning
+that|the man pointing far away at a distant house
+sock|one sock
+cake|a whole decorated cake
+bike|a bicycle
+home|a Moroccan family house with a door
+tube|a laboratory test tube
+game|a video game controller
+five|exactly five oranges
+nose|close view of a human nose in profile
+cute|a very cute kitten
+book|a closed hardback book
+plan|an architect's floor plan drawing on a table with a pencil
+rid|the man throwing rubbish into a bin
+not|a big brick red cross mark
+tap|a water tap with a drop
+cap|a baseball cap
+spring|a blossoming tree with flowers in a green field
+summer|a sunny beach with a parasol
+autumn|a tree with falling orange leaves
+winter|a snowy landscape with a bare tree
+it-s-sunny|a bright sun in a clear blue sky over hills
+it-s-hot|the man sweating under a fierce sun, wiping his forehead
+it-s-cold|the man shivering in a coat and scarf
+it-s-rainy|rain falling from a grey cloud over a street
+it-s-windy|a tree bending in strong wind with flying leaves
+it-s-cloudy|a sky full of grey and white clouds
+it-s-snowy|snow falling over a house roof
+it-s-warm|a gentle sun half behind a small cloud over a garden
+blue|one thick brush stroke of blue paint with a brush
+green|one thick brush stroke of green paint with a brush
+yellow|one thick brush stroke of yellow paint with a brush
+orange|one thick brush stroke of orange paint with a brush
+purple|one thick brush stroke of purple paint with a brush
+pink|one thick brush stroke of pink paint with a brush
+brown|one thick brush stroke of brown paint with a brush
+black|one thick brush stroke of black paint with a brush
+white|one thick brush stroke of white paint with a brush, edged so it shows on cream
+grey|one thick brush stroke of grey paint with a brush
+gold|one thick brush stroke of shining gold paint with a brush
+see|close view of a pair of human eyes looking
+hear|the man cupping his hand behind his ear to listen
+smell|the man smelling a flower
+taste|the man tasting food from a spoon
+touch|a hand touching a soft cushion
+head|head and neck of the man, front view
+hair|the back of a head with thick brown hair
+face|a smiling woman's face, front view
+eye|one human eye, close view
+ear|one human ear, close view
+mouth|an open smiling mouth with teeth
+neck|close view of a person's neck and shoulders
+arm|a human arm, flexed
+finger|a hand with one index finger raised
+foot|one bare foot
+because|two puzzle pieces fitting together
+trees|a group of three trees
+flowers|a bouquet of flowers
+birds|two small birds on a branch
+next-month|a wall calendar with one page being turned, blank squares
+hello-hi|the man waving hello with a big smile
+good-morning|a sunrise behind a window with a cup of coffee
+good-afternoon|a bright high sun over a Moroccan town
+good-evening|an orange sunset over a town with lit windows
+how-are-you|two people talking, one asking with an open hand
+i-m-fine-thanks|the man smiling with a thumb up
+what-s-your-name|two adults meeting, one pointing politely to ask, a blank name badge
+nice-to-meet-you|two adults shaking hands
+goodbye-bye|the man waving goodbye while walking away with a bag
+see-you-later|two friends parting, one pointing to a wristwatch
+see-you-tomorrow|two colleagues waving at an office door in the evening with a small moon
+good-night|a bedroom window with a crescent moon and a lamp
+teacher|a woman teacher standing at a blank board
+chef|a chef in white jacket and hat
+police-officer|a police officer standing
+mechanic|a car mechanic with a spanner
+hairdresser|a hairdresser cutting a client's hair
+programmer|a programmer at a laptop
+farmer|a farmer in a field with a basket
+student|a young adult student with a backpack holding books
+school-bag|a school backpack
+notebook|a spiral notebook
+pencil|a wooden pencil
+eraser|a rubber eraser
+ruler|a wooden ruler with plain tick marks only
+pencil-case|an open pencil case with pens
+calculator|a pocket calculator with blank buttons
+board|an empty classroom green board with chalk
+homework|a woman writing homework at a desk
+dictionary|a very thick book with a ribbon marker
+exam|an exam paper with ticked boxes and a pencil, no writing
+nurse|a woman nurse in uniform
+a-lot-of|a big heap of many oranges
+sofa|a sofa
+mirror|a standing mirror
+wardrobe|a wooden wardrobe
+cooker|a kitchen cooker with a pot
+tv|a television set
+washing-machine|a washing machine
+picture|a framed landscape painting on a wall
+plant|a potted house plant
+get-up|the man getting out of bed, stretching
+take-a-shower|a man taking a shower, head and shoulders above a frosted screen
+brush-my-teeth|the man brushing his teeth
+get-dressed|the man putting on his jacket
+have-breakfast|the man eating breakfast at a table
+go-to-work|the man walking to work with a bag
+start-work|the man sitting down at an office desk, morning light
+have-lunch|the man eating lunch with a plate of salad
+finish-work|the man closing his laptop and standing up, evening window
+go-home|the man opening the door of his house
+cook-dinner|the man cooking dinner at a stove, night window
+do-homework|the man writing at a desk with books and a lamp
+watch-tv|the man on a sofa watching television
+read-a-book|the man reading a book in an armchair
+go-to-bed|the man getting into bed, moon in window
+flat|an apartment building with balconies
+usually|a calendar page with most of its squares ticked, no numbers
+never|a calendar page with every square empty and one large cross, no numbers
+cheese|a wedge of cheese
+eggs|several brown eggs in a bowl
+meat|a raw cut of beef on a board
+pasta|a plate of spaghetti with tomato sauce
+salad|a bowl of fresh salad
+soup|a bowl of Moroccan harira soup with a spoon
+pizza|a whole pizza
+burger|a burger
+banana|a bunch of bananas
+chocolate|a bar of chocolate
+mint-tea|a glass of Moroccan mint tea with a teapot
+coffee|a glass of Moroccan coffee with milk
+orange-juice|a glass of orange juice with an orange
+apple-juice|a glass of apple juice with a green apple
+lemonade|a glass of lemonade with lemon slices
+hot-chocolate|a mug of hot chocolate with steam
+smoothie|a strawberry smoothie in a glass
+milkshake|a milkshake with a straw
+fizzy-drink|a can and glass of fizzy cola, no logo
+sparkling-water|a bottle and glass of sparkling water with bubbles
+iced-coffee|a tall glass of iced coffee with ice cubes
+green-tea|a cup of green tea with tea leaves
+avocado-juice|a glass of avocado juice with a halved avocado
+herbal-tea|a cup of herbal tea with dried herbs and flowers
+bicycle|a bicycle, side view
+motorbike|a motorbike
+car|a small car
+taxi|a Moroccan petit taxi car, red, with roof sign without letters
+lorry-truck|a large lorry
+train|a modern train
+tram|a city tramway
+plane|an aeroplane in the sky
+helicopter|a helicopter
+boat|a small blue wooden fishing boat
+scooter|a kick scooter
+metro|a metro train entering an underground station
+on-foot|the man walking on a pavement
+waiter|a waiter carrying a tray
+half-an-hour|a clock face with exactly half of it shaded saffron, no numbers
+mosque|a Moroccan mosque with a square minaret
+hospital|a hospital building with a red crescent
+supermarket|a shopping trolley full of food in a supermarket aisle
+park|a city park with a bench and trees
+petrol-station|a petrol station with a pump
+post-office|a post office building with a yellow letter box
+bus-station|a bus station with buses and a shelter
+hotel|a hotel building entrance
+cinema|a cinema hall with a screen and red seats
+cafe|a cafe terrace with tables
+go-straight-on|a road seen from above with a large saffron arrow pointing straight up
+turn-left|a road junction seen from above with a large saffron arrow turning left
+turn-right|a road junction seen from above with a large saffron arrow turning right
+take-the-first-left|a very simple street map seen from above: one vertical road from the bottom edge to the top edge and exactly two side streets going left, one LOW near the bottom and one HIGH near the top; a thick saffron arrow starts at the bottom of the vertical road, goes up a short way and turns left into the LOW side street (the first one reached); the arrow never reaches the high street
+at-the-roundabout|a roundabout seen from above with a saffron arrow going round it
+at-the-traffic-lights|a car stopped at traffic lights
+opposite|two houses facing each other across a street
+on-the-corner|a small shop on a street corner
+cash-machine|a woman using a cash machine
+bench|a park bench
+bus-stop|a bus stop sign and shelter without text
+car-park|a car park seen from above with parked cars
+stadium|a football stadium
+swimming-pool|a swimming pool
+gym|a gym with dumbbells and a treadmill
+playground|a children's playground with a slide and swings
+tree|one large tree
+bin|a rubbish bin
+museum|a museum building with columns
+beach|a sandy beach with the sea
+building|a tall city building
+swim|a man swimming in a pool
+run|the man running
+drive|the man driving a car
+ride-a-bike|the man riding a bicycle
+sing|a woman singing into a microphone
+dance|a couple dancing
+play-the-guitar|the man playing a guitar
+speak|the man speaking, with plain sound waves
+write|a hand writing in a notebook
+read|a woman reading a book
+draw|a woman drawing on a sketch pad
+climb|a man climbing a rock
+jump|the man jumping in the air
+fix|the man repairing a chair with tools
+fly|a bird flying beside an aeroplane
+pilot|a woman pilot in uniform
+firefighter|a firefighter with a hose
+scientist|a woman scientist with a flask
+artist|a painter at an easel
+factory-worker|a factory worker with a hard hat at a machine
+businessman|a businessman in a suit with a briefcase
+judge|a judge with a gavel
+reading|a person reading under a tree
+swimming|a woman swimming in the sea
+cooking|the man stirring a pot in an apron
+drawing|hands drawing a landscape with coloured pencils
+singing|a man singing on a small stage
+dancing|a woman dancing
+running|a woman jogging in a park
+cycling|a cyclist with a helmet on a road
+hiking|a hiker with a backpack on a mountain path
+camping|a tent beside a campfire at dusk
+fishing|a man fishing with a rod by a river
+gardening|a woman planting in a garden
+taking-photos|the man taking a photo with a camera
+playing-chess|two people playing chess
+playing-video-games|a young man playing a video game with a controller
+travelling|the man with a suitcase and a plane overhead
+quiet|a finger held to the lips asking for quiet
+visit|a woman knocking on a door holding flowers to visit
+helping-people|a man helping an old woman carry her bags
+sick|a sick man in bed with a thermometer
+cold|a woman blowing her nose with a tissue
+toothache|a man holding his swollen cheek in pain
+stomach-ache|a woman holding her stomach in pain
+injection|a medical syringe
+plaster|an adhesive plaster on a finger
+clinic|a small clinic building with a red crescent
+checks|a doctor examining a patient with a stethoscope
+infection|a magnified germ under a magnifying glass
+t-shirt|a t-shirt
+shirt|a collared shirt
+jeans|a pair of jeans
+dress|a woman's dress on a hanger
+jacket|a jacket
+scarf|a scarf
+socks|a pair of socks
+trainers|a pair of sports trainers
+shoes|a pair of leather shoes
+djellaba|a Moroccan djellaba
+old-medina|an old Moroccan medina alley with arches
+sweater|a knitted sweater
+choose|a hand choosing one of three shirts on a rail
+everyone|a whole family group of all ages standing together
+smartphone|a smartphone with a plain screen
+laptop|an open laptop
+battery|a battery
+charger|a phone charger with cable
+wi-fi|a router with plain wireless waves
+photo|a printed photograph of a landscape
+selfie|a woman taking a selfie
+message|a phone showing blank speech bubbles
+video-call|a laptop with a person on a video call
+password|a padlock on a phone screen with dots
+app|a phone screen with blank app icons
+notification|a bell with a small red dot above a phone
+grandfather|an elderly man with a white beard
+afraid|a frightened man
+shows|a young woman showing something on a phone to an old man
+stay-close|an old man and a young woman sitting close together
+lying|a man lying on a sofa under a blanket
+blanket|a folded blanket
+feet|two bare feet
+foggy|a street in thick fog
+stormy|a storm with dark clouds, rain and wind over the sea
+lightning|a lightning bolt in a dark sky
+thunder|a dark cloud with a bolt and a woman covering her ears
+rainbow|a rainbow over hills
+degrees|a thermometer in the sun, no numbers
+the-weather-forecast|a television presenter pointing at a weather map with sun and clouds
+raincoat|a raincoat
+sunglasses|a pair of sunglasses
+sun-cream|a tube of sun cream, no text
+boots|a pair of rubber boots
+mild|a pleasant day with soft sun, light cloud and a light jacket on a chair
+region|a landscape of fields, hills and a small village with one large map pin standing over the village, no map outline
+kinds|three different kinds of fruit baskets side by side
+own|the man hugging his own bag proudly
+office|an office room with desk and computer
+factory|a factory building with chimneys
+manager|a woman manager at a desk
+cv|a document with a small portrait photo and plain lines, no text
+day-off|the man relaxing in a hammock
+goal|a target with an arrow in the centre
+intern|a young intern with a badge learning from a colleague
+learns|a woman studying with books and a laptop
+online|a laptop with a globe behind it
+always|a calendar page with every square ticked, no numbers
+ramadan|a crescent moon and a Moroccan lantern
+eid|a family embracing in festive clothes in front of a mosque
+wedding|a Moroccan bride and groom
+birthday|a birthday cake with candles
+present|a gift box with a bow held in two hands
+invitation|an open envelope with a decorated card, no text
+party|people celebrating with confetti
+sweets|a tray of Moroccan sweets
+kaftan|an elegant Moroccan kaftan
+music|a Moroccan lute and drum
+prepare|a woman preparing a tea tray
+dates|a bowl of dates
+each-other|two friends helping each other carry a table
+news|a folded newspaper with plain lines, no text
+every-afternoon|a clock and an afternoon sun over a repeated row of three calendar pages, no numbers
+getting-married|a couple holding hands showing wedding rings
+starts|a runner leaving a start line
+telephone|a classic telephone
+calendar|a desk calendar with blank squares
+fishing-rod|a fishing rod with a float
+key|a brass key
+vase|a decorated Moroccan clay vase
+houses|a row of Moroccan houses
+guitar|a guitar
+juice-bar|two glasses of fresh juice on a cafe counter
+compass|a compass
+map-city|a folded city map with a pin
+dinner|a table set with a tagine for dinner
+interview-scene|two people at a job interview across a desk
+friends|two young adults chatting
+face-grandfather|head and shoulders portrait of an elderly Moroccan man, white beard and white cap
+face-grandmother|head and shoulders portrait of an elderly Moroccan woman with a headscarf
+face-man|head and shoulders portrait of a man in his forties with short dark hair and beard
+face-woman|head and shoulders portrait of a woman in her forties with a headscarf
+face-young-man|head and shoulders portrait of a young man in his twenties, no beard
+face-young-woman|head and shoulders portrait of a young woman with long dark hair
+face-boy|head and shoulders portrait of a small boy
+face-girl|head and shoulders portrait of a small girl
+mouse|a small grey mouse sitting, side view
+point-hand|a hand with the index finger pointing to the right
+"""
+MORE = """
+much|a very full basket overflowing with oranges
+rabbit|a sitting rabbit
+computer|a desktop computer
+doctor|a doctor in a white coat with a stethoscope
+face-man-2|head and shoulders portrait of a man in his forties with a full beard and glasses
+face-woman-2|head and shoulders portrait of a woman in her forties with red-brown curly hair
+"""
+CLUES = """
+clock|a round wall clock with plain tick marks, no numbers
+tape|a video cassette tape without label text
+pine|one pine tree
+cape|a person wearing a long red cape, seen from behind
+sandwich|a sandwich
+tomato|tomatoes, one cut in half
+funny|a man laughing loudly while another tells a joke
+"""
+
+# Pictures for the example sentences (Starter 7–8, Lessons 2, 3, 4, 5 and 8): drawn after the first review.
+AUDIT = '''
+adj-sweet|a slice of cream cake with a strawberry on top and a little sugar sprinkled around it
+adj-salty|a bowl of salted crisps with a glass salt shaker beside it
+adj-hot|a cup of hot tea with thick steam rising from it
+adj-cold|a glass of iced water with ice cubes and frost on the glass
+adj-soft|a fluffy white cat asleep on a soft cushion
+adj-hard|a heavy grey stone with a hammer resting on it
+adj-loud|a large loudspeaker playing loud music, sound waves and music notes coming out of it
+adj-quiet|the man in a library holding one finger to his lips, shelves of books behind him
+adj-big|a big grey elephant, seen whole, with a small bird on its back
+adj-small|a very small mouse next to a coin to show how tiny it is
+smell-coffee|the man with closed eyes happily smelling a cup of steaming coffee
+body-two-eyes|close-up of the man's face looking at us, both eyes wide open and clearly visible
+body-ten-fingers|two open hands side by side with all ten fingers spread out
+body-black-hair|a woman seen from the shoulders up with long shiny black hair
+body-brown-eyes|a close-up of a woman's face from the nose up with large brown eyes
+body-touch-nose|the man touching the tip of his nose with one finger, smiling
+body-raise-hand|the man raising his right hand high in a classroom
+body-close-eyes|the man with both eyes closed, calm and smiling
+body-open-mouth|the man opening his mouth wide, saying ah, seen from the front
+age-ask|a man and a woman talking face to face, friendly, above them one speech bubble holding a birthday cake with candles
+status-single|the man standing alone, smiling, hands in his pockets, a clear empty space beside him
+status-engaged|a young couple, the woman proudly showing the ring on her finger, the man smiling
+status-married|a bride and groom in wedding clothes holding hands
+status-divorced|a man and a woman standing back to back with a gap between them, a broken ring on the ground between their feet
+status-widowed|an elderly woman gently holding a framed photograph of her late husband, a soft sad smile
+cafe-talk|two men chatting at a small cafe table with coffee glasses, one in a shirt, one in a work jacket
+ali-garage|the man in overalls standing proudly in front of his small car garage with a car inside
+english-class|two adult students shaking hands at their desks in a classroom, the teacher at the board behind them
+ap-tall|a very tall man standing next to a doorway, his head almost touching the top of the frame
+ap-short|a short woman stretching up to reach a high shelf
+ap-young|a young man of about twenty in a hoodie, smiling
+ap-old|an elderly man with white hair and beard leaning on a walking stick
+ap-slim|a slim woman in a long dress standing straight
+ap-big|a broad, heavy-built man in a shirt
+ap-long-hair|a woman with very long brown hair down to her waist, from behind and the side
+ap-short-hair|a woman with a short neat haircut, smiling
+ap-curly|a girl with big curly hair, smiling
+ap-straight|a woman with long straight smooth hair
+ap-strong|a strong man lifting a heavy barbell over his head
+ap-weak|a thin tired man struggling to lift a small box
+ap-friendly|a friendly woman smiling and waving hello
+ap-unfriendly|a man with arms crossed and a frown, turning away
+ap-serious|a man in a dark suit with a serious face holding a folder
+ap-hard-working|a man working at his desk late at night with a lamp and piles of papers
+ap-lazy|a man lying on a sofa doing nothing with a remote control, an empty plate beside him
+ap-shy|a girl hiding half her face behind a book, looking shy
+ap-outgoing|a cheerful woman talking and laughing with a group of friends
+ap-generous|a man giving a loaf of bread and a bag of food to a neighbour
+ap-mean|a man tightly clutching his money bag and looking suspicious
+ap-calm|a woman sitting quietly by the sea with closed eyes, peaceful
+ap-nervous|a man biting his nails, wide eyes, looking worried
+two-books|two books lying side by side
+three-chairs|three chairs in a row
+two-pencil-cases|two pencil cases side by side
+two-dictionaries|two thick dictionaries stacked
+many-students|a group of six students sitting together in a classroom
+english-book|a thick navy blue English textbook with a red ribbon bookmark, no text on the cover
+'''

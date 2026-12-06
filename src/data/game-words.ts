@@ -6,7 +6,7 @@
  * in one pack only, because it is the word's id in the revision box.
  */
 
-export interface GameWord { en: string; ar: string }
+export interface GameWord { en: string; ar: string; /** Its own drawing, when it is not in public/games (the LA KAART book's). */ pic?: string }
 
 /** The word's drawing (public/games), made from the sheets in videos/trailer/character/words. */
 export const wordPicture = (en: string) => `/games/${en.replace(/ /g, '-')}.webp`

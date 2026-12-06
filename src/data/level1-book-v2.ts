@@ -98,17 +98,15 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
     { t: 'bar', title: 'Numbers from 1 to 900' },
     { t: 'numbers' },
     { t: 'bar', title: 'Age - العمر' },
-    { t: 'qa', rows: [
-      ['How old are you?', "I'm 25 (years old).", 'كم عمرك؟', 'عمري 25 سنة.'],
-      ['Are you 18?', "No, I'm not. I'm 19.", 'هل عمرك 18 سنة؟', 'لا، عمري 19 سنة.'],
-      ["I'm 30. And you?", "I'm 27.", 'عمري 30 سنة. وأنت؟', 'عمري 27 سنة.'],
-      ['Are you 40?', 'Yes, I am.', 'هل عمرك 40 سنة؟', 'نعم.'],
+    { t: 'scene', pic: 'age-ask', lines: [
+      'Sara: How old are you? - كم عمرك؟', "Omar: I'm 27. - عمري 27 سنة.",
+      'Sara: Are you 27? - هل عمرك 27 سنة؟', "Hind: No, I'm not. I'm 30. - لا، عمري 30 سنة.",
     ] },
     { t: 'callout', text: 'انتبه: نقول I am 25 years old أو I am 25 فقط. لا نقول I have 25 years ✗' },
     { t: 'bar', title: 'Phone numbers - أرقام الهاتف' },
     { t: 'row', widths: '1fr 1fr', blocks: [
       [{ t: 'bullets', items: ["What's your phone number?", "It's 0661 47 22 90.", 'Is your number 0700 36 88 14?', 'Yes, it is.'] }],
-      [{ t: 'bullets', box: true, heading: 'Tips', items: ['0 = "zero" or "oh"', '22 = "two two" or "double two"', 'Say the number in small groups: 0661 - 47 - 22 - 90'] }],
+      [{ t: 'bullets', box: true, heading: 'Tips', size: 11, items: ['0 = "zero" or "oh"', '22 = "two two" / "double two"', '0661 - 47 - 22 - 90'] }],
     ] },
     { t: 'talk', title: 'At the gym', art: '☎️', lines: lines(`
       Coach: Welcome to the gym! What's your name?
@@ -155,11 +153,18 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       [{ t: 'callout', text: 'نستعمل a قبل الحرف الساكن و an قبل الحرف المتحرك: a nurse – an engineer' }],
     ] },
     { t: 'bar', title: 'Marital status - الحالة الاجتماعية' },
-    { t: 'grid', rows: [
-      { dark: true, cells: ['single', 'engaged', 'married', 'divorced', 'widowed'] },
-      { cells: ['أعزب / عزباء', 'مخطوب(ة)', 'متزوّج(ة)', 'مطلّق(ة)', 'أرمل(ة)'] },
+    { t: 'shots', cols: 5, items: [
+      ['status-single', 'single', 'أعزب / عزباء'], ['status-engaged', 'engaged', 'مخطوب(ة)'], ['status-married', 'married', 'متزوّج(ة)'],
+      ['status-divorced', 'divorced', 'مطلّق(ة)'], ['status-widowed', 'widowed', 'أرمل(ة)'],
     ] },
-    { t: 'talk', title: 'At a language café', cols: 2, size: 11.5, lines: lines(`
+    { t: 'qa', rows: [
+      ['Are you single?', "Yes, I am. / No, I'm not. I'm married.", 'هل أنت أعزب؟', 'نعم. / لا، أنا متزوّج.'],
+      ['Are you married?', "Yes, I am. / No, I'm not. I'm single.", 'هل أنت متزوّج؟', 'نعم. / لا، أنا أعزب.'],
+    ] },
+    { t: 'pageBreak', extra: true },
+    { t: 'talk', title: 'At a language café', size: 14, aside: [
+      { t: 'shots', cols: 1, items: [['cafe-talk', 'Ali and Daniel', 'علي ودانيال'], ['ali-garage', 'Ali is a mechanic.', 'علي ميكانيكي.']] },
+    ], lines: lines(`
       Ali: Hi, I'm Ali. Where are you from?
       Daniel: Hi Ali! I'm from the UK. I'm British.
       Ali: Welcome! I'm Moroccan. What do you do, Daniel?
@@ -172,11 +177,12 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       Daniel: No, she's Spanish. She's a doctor.
       Ali: Nice to meet you, Daniel.
       Daniel: Nice to meet you too!`) },
+    { t: 'bullets', box: true, heading: 'Your turn! - دورك', items: ['Where are you from?', 'What do you do?', 'Are you married or single?', 'Is your best friend married?'] },
   ] },
 
   /* ── 04 · Review conversation (lessons 1–3) ──────────────────────── */
   { n: 4, titleAr: 'محادثة شاملة (الدروس 1–3)', blocks: [
-    { t: 'talk', full: 'Full Conversation - First day at the English course', art: '🏫', size: 13, lines: lines(`
+    { t: 'talk', full: 'Full Conversation - First day at the English course', art: 'english-class', size: 13, lines: lines(`
       Karima: Hi! Is this the English class?
       Bilal: Yes, it is. Good morning! I'm Bilal.
       Karima: Good morning, Bilal. I'm Karima. Nice to meet you.
@@ -212,22 +218,33 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
   { n: 5, titleAr: 'العائلة ووصف الأشخاص', blocks: [
     { t: 'family', vocab: FAMILY_VOCAB, people: FAMILY },
     { t: 'bar', title: 'Who is he to you? - من يكون بالنسبة لك؟' },
-    { t: 'row', widths: '1.2fr 1fr', blocks: [
-      [
-        { t: 'formula', over: ['من', 'يكون', '', 'بالنسبة لـ', ''], cols: [['Who'], ['is'], ['Ilyas'], ['to'], ['Sara?']], note: 'السؤال' },
-        { t: 'formula', over: ['', '', 'ابن سارة'], cols: [['Ilyas'], ['is'], ["Sara's son."]], note: 'الجواب: الاسم + s\' + العلاقة' },
-      ],
-      [{ t: 'bullets', heading: 'examples', items: ['Who is Driss to Yassine?', "Driss is Yassine's grandfather.", 'Who is Lina to Kawtar?', "Lina is Kawtar's niece.", 'Who is Reda to Ghita?', "Reda is Ghita's brother."] }],
+    { t: 'row', widths: '1fr 1fr', blocks: [
+      [{ t: 'formula', over: ['من', 'يكون', '', 'بالنسبة لـ', ''], cols: [['Who'], ['is'], ['Ilyas'], ['to'], ['Sara?']], note: 'السؤال' }],
+      [{ t: 'formula', over: ['', '', 'ابن سارة'], cols: [['Ilyas'], ['is'], ["Sara's son."]], note: 'الجواب: الاسم + s\' + العلاقة' }],
     ] },
+    { t: 'shots', cols: 3, items: [
+      ['face-grandfather', "Driss is Yassine's grandfather.", 'إدريس هو جدّ ياسين.'],
+      ['face-girl', "Lina is Kawtar's niece.", 'لينا ابنة أخت / أخ كوثر.'],
+      ['face-young-man', "Reda is Ghita's brother.", 'رضا هو أخو غيتة.'],
+    ] },
+    { t: 'pageBreak', extra: true },
     { t: 'bar', title: 'Describing people - وصف الأشخاص' },
-    { t: 'row', widths: '1fr 1fr 1.15fr', blocks: [
-      [{ t: 'sub', text: 'Appearance - المظهر' }, { t: 'pairs', cols: 1, side: true, size: 11, items: [['tall – short', 'طويل – قصير'], ['young – old', 'شاب – كبير في السن'], ['slim – big', 'نحيف – ضخم'], ['long hair – short hair', 'شعر طويل – قصير'], ['curly – straight', 'مجعّد – أملس'], ['strong – weak', 'قوي – ضعيف']] }],
-      [{ t: 'sub', text: 'Personality - الشخصية' }, { t: 'pairs', cols: 1, side: true, size: 11, items: [['friendly – unfriendly', 'لطيف – غير ودود'], ['funny – serious', 'مضحك – جادّ'], ['hard-working – lazy', 'مجتهد – كسول'], ['shy – outgoing', 'خجول – اجتماعي'], ['generous – mean', 'كريم – بخيل'], ['calm – nervous', 'هادئ – عصبي']] }],
-      [
-        { t: 'bullets', heading: 'examples', size: 12, items: ['My grandmother is old but very strong.', 'My sister has long curly hair.', 'My uncle is tall and funny.', 'My cousins are friendly and outgoing.'] },
-        { t: 'callout', text: 'تجنّب الكلمات الجارحة مثل ugly / stupid / fat' },
-      ],
+    { t: 'sub', text: 'Appearance - المظهر' },
+    { t: 'shots', cols: 6, items: [
+      ['ap-tall', 'tall', 'طويل'], ['ap-young', 'young', 'شاب'], ['ap-slim', 'slim', 'نحيف'], ['ap-long-hair', 'long hair', 'شعر طويل'], ['ap-curly', 'curly', 'مجعّد'], ['ap-strong', 'strong', 'قوي'],
+      ['ap-short', 'short', 'قصير'], ['ap-old', 'old', 'كبير في السن'], ['ap-big', 'big', 'ضخم'], ['ap-short-hair', 'short hair', 'شعر قصير'], ['ap-straight', 'straight', 'أملس'], ['ap-weak', 'weak', 'ضعيف'],
     ] },
+    { t: 'sub', text: 'Personality - الشخصية' },
+    { t: 'shots', cols: 6, items: [
+      ['ap-friendly', 'friendly', 'لطيف'], ['funny', 'funny', 'مضحك'], ['ap-hard-working', 'hard-working', 'مجتهد'], ['ap-shy', 'shy', 'خجول'], ['ap-generous', 'generous', 'كريم'], ['ap-calm', 'calm', 'هادئ'],
+      ['ap-unfriendly', 'unfriendly', 'غير ودود'], ['ap-serious', 'serious', 'جادّ'], ['ap-lazy', 'lazy', 'كسول'], ['ap-outgoing', 'outgoing', 'اجتماعي'], ['ap-mean', 'mean', 'بخيل'], ['ap-nervous', 'nervous', 'عصبي'],
+    ] },
+    { t: 'sub', text: 'Examples - أمثلة' },
+    { t: 'shots', cols: 4, items: [
+      ['ap-old', 'My grandfather is old but very strong.', 'جدّي كبير في السن لكنه قوي جدًا.'], ['ap-curly', 'My sister has long curly hair.', 'أختي شعرها طويل ومجعّد.'],
+      ['ap-tall', 'My uncle is tall and funny.', 'عمّي طويل ومضحك.'], ['ap-outgoing', 'My cousins are friendly and outgoing.', 'أبناء عمّي لطفاء واجتماعيون.'],
+    ] },
+    { t: 'callout', text: 'تجنّب الكلمات الجارحة مثل ugly / stupid / fat' },
   ] },
 
   /* ── 06 · Introductions and Wh-questions ─────────────────────────── */
@@ -235,6 +252,7 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
     { t: 'banner', title: 'Introductions & Wh-Questions', icons: ['🙋', '❓'] },
     { t: 'text', label: 'Introduce yourself - قدّم نفسك', body: "Hi! My name is Nadia. I'm 31 years old. I'm from Safi, but I live in Marrakech. I'm a pharmacist. I work in a small pharmacy near my house. I'm married and I have one daughter. Her name is Lina. I love cooking and walking by the sea." },
     { t: 'text', label: 'Introduce someone - قدّم شخصًا آخر', body: "This is my brother, Hamid. He is 26 years old. He lives in Casablanca. He is a mechanic. He works in a big garage. He isn't married; he's single. He likes football and video games. He is funny and very kind." },
+    { t: 'pageBreak', extra: true },
     { t: 'bar', title: 'Wh- words - كلمات الاستفهام' },
     { t: 'chips', items: [['WHAT', 'ماذا؟ (أشنو؟)'], ['WHERE', 'أين؟ (فين؟)'], ['WHEN', 'متى؟ (إمتى؟)'], ['WHO', 'من؟ (شكون؟)'], ['WHY', 'لماذا؟ (علاش؟)'], ['HOW', 'كيف؟ (كيفاش؟)'], ['HOW OLD', 'كم عمر…؟']] },
     { t: 'boxes', cols: 3, items: [
@@ -308,23 +326,24 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       ['📏', 'ruler', 'مسطرة'], ['🖍️', 'pencil case', 'مقلمة (تروس)'], ['🧮', 'calculator', 'آلة حاسبة'], ['🟩', 'board', 'سبورة'],
       ['🪑', 'chair', 'كرسي'], ['📝', 'homework', 'واجب منزلي'], ['📖', 'dictionary', 'قاموس'], ['💯', 'exam', 'امتحان'],
     ] },
-    { t: 'bar', title: 'a / an + classroom words' },
-    { t: 'row', widths: '1fr 1fr', blocks: [
-      [{ t: 'bullets', box: true, heading: "It's a… / It's an…", size: 12.5, items: [
-        "It's a pen. - إنه قلم.", "It's a notebook. - إنه دفتر.", "It's a ruler. - إنها مسطرة.",
-        "It's an eraser. - إنها ممحاة.", "It's an exam. - إنه امتحان.", "It's an English book. - إنه كتاب إنجليزي.",
-      ] }],
-      [{ t: 'bullets', box: true, heading: 'One → two - المفرد والجمع', size: 12.5, items: [
-        'a book → two books', 'a chair → three chairs', 'a pencil case → two pencil cases', 'a dictionary → two dictionaries', 'a student → many students',
-      ] }],
+    { t: 'bar', title: "a / an + classroom words" },
+    { t: 'shots', cols: 6, items: [
+      ['pen', "It's a pen.", 'إنه قلم.'], ['notebook', "It's a notebook.", 'إنه دفتر.'], ['ruler', "It's a ruler.", 'إنها مسطرة.'],
+      ['eraser', "It's an eraser.", 'إنها ممحاة.'], ['exam', "It's an exam.", 'إنه امتحان.'], ['english-book', "It's an English book.", 'إنه كتاب إنجليزي.'],
     ] },
+    { t: 'pageBreak' },
+    { t: 'bar', title: 'One → two - المفرد والجمع' },
+    { t: 'shots', cols: 5, items: [
+      ['book', 'a book', 'كتاب'], ['chair', 'a chair', 'كرسي'], ['pencil-case', 'a pencil case', 'مقلمة'], ['dictionary', 'a dictionary', 'قاموس'], ['student', 'a student', 'تلميذ'],
+      ['two-books', 'two books', 'كتابان'], ['three-chairs', 'three chairs', 'ثلاثة كراسي'], ['two-pencil-cases', 'two pencil cases', 'مقلمتان'], ['two-dictionaries', 'two dictionaries', 'قاموسان'], ['many-students', 'many students', 'تلاميذ كثيرون'],
+    ] },
+    { t: 'bar', title: 'Questions - أسئلة' },
     { t: 'qa', rows: [
       ["What's this?", "It's a ruler.", 'ما هذا؟', 'إنها مسطرة.'],
       ['Is this your pen?', "Yes, it is. / No, it isn't.", 'هل هذا قلمك؟', 'نعم. / لا.'],
       ['Do you have a calculator?', "Yes, I do. / No, I don't.", 'هل عندك آلة حاسبة؟', 'نعم. / لا.'],
       ["What's in your school bag?", 'My books, my notebook and my pencil case.', 'ماذا في محفظتك؟', 'كتبي ودفتري ومقلمتي.'],
     ] },
-    { t: 'pageBreak' },
     { t: 'bar', title: 'Useful phrases - عبارات مفيدة' },
     { t: 'row', widths: '1fr 1fr', blocks: [
       [
@@ -600,16 +619,13 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       ['🥗', 'salad', 'سلطة'], ['🍲', 'soup', 'حساء (حريرة)'], ['🍕', 'pizza', 'بيتزا'], ['🍔', 'burger', 'برغر'],
       ['🍎', 'apple', 'تفاحة'], ['🍌', 'banana', 'موزة (بنان)'], ['🍰', 'cake', 'كعكة (حلوى)'], ['🍫', 'chocolate', 'شوكولاتة'],
     ] },
+    { t: 'pageBreak', extra: true },
     { t: 'bar', title: 'Meals - الوجبات' },
     { t: 'grid', rows: [
       { dark: true, cells: ['breakfast', 'lunch', 'dinner', 'a snack'] },
       { cells: ['الفطور', 'الغداء', 'العشاء', 'وجبة خفيفة (كاسكروط)'] },
     ] },
-    { t: 'bullets', box: true, cols: 2, size: 12.5, items: [
-      'For breakfast, I eat bread and cheese. - في الفطور آكل الخبز والجبن.', 'For lunch, I have chicken and rice. - في الغداء آكل الدجاج والأرز.',
-      'For dinner, I eat soup. - في العشاء آكل الحساء.', 'I eat an apple as a snack. - آكل تفاحة كوجبة خفيفة.',
-      'I love couscous on Friday. - أحب الكسكس يوم الجمعة.', 'I eat eggs every morning. - آكل البيض كل صباح.',
-    ] },
+    { t: 'shots', cols: 3, items: [['bread','For breakfast, I eat bread and cheese.','في الفطور آكل الخبز والجبن.'],['chicken','For lunch, I have chicken and rice.','في الغداء آكل الدجاج والأرز.'],['soup','For dinner, I eat soup.','في العشاء آكل الحساء.'],['apple','I eat an apple as a snack.','آكل تفاحة كوجبة خفيفة.'],['dinner','I love couscous on Friday.','أحب الكسكس يوم الجمعة.'],['eggs','I eat eggs every morning.','آكل البيض كل صباح.']] },
     { t: 'pageBreak' },
     { t: 'bar', title: "What do you like? - ماذا تحب؟" },
     { t: 'qa', rows: [
@@ -907,6 +923,7 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       [{ t: 'sub', text: '? Question - السؤال' }, { t: 'pairs', cols: 1, side: true, size: 11, items: [['Do I like…?', 'هل أحب…؟'], ['Do you like…?', 'هل تحب…؟'], ['Does he like…?', 'هل يحب…؟'], ['Does she like…?', 'هل تحب…؟'], ['Do we like…?', 'هل نحب…؟'], ['Do they like…?', 'هل يحبون…؟']] }],
     ] },
     { t: 'callout', text: 'بعد like نضيف ing للفعل: I like swimming. — She doesn\'t like cooking.' },
+    { t: 'pageBreak', extra: true },
     { t: 'talk', title: 'Free time', art: '🎣', size: 12, lines: lines(`
       Malak: What do you like doing in your free time, Ayman?
       Ayman: I like cycling and taking photos.

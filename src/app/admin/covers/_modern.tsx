@@ -61,8 +61,8 @@ function Emblem() {
 
 const PROMISES: [LucideIcon, string, string][] = [
   [MessageCircle, 'Speak from day one', 'تكلّم من أول درس'],
-  [Headphones, 'Audio for every line', 'صوت لكل جملة'],
-  [BookOpen, '19 real-life lessons', '19 درسًا من حياتنا'],
+  [Headphones, 'Audio: lessons 1–19', 'صوت للدروس 1–19'],
+  [BookOpen, '25 real-life lessons', '25 درسًا من حياتنا'],
 ]
 
 export function ModernFront({ photo = '/covers/la-kaart-student.jpg', book = "STUDENT'S BOOK", bookAr = 'كتاب الطالب' }: { photo?: string; book?: string; bookAr?: string }) {
@@ -154,10 +154,10 @@ export function ModernBack({ phone = '+212 707 902 091' }: { phone?: string }) {
         </div>
 
         <p className="mt-6 text-[19px] leading-[1.8]" dir="rtl" style={A(600)}>
-          أول وثيقة تحتاجها في الإنجليزية. تسعة عشر درسًا من حياتنا اليومية في المغرب: تعرّف بنفسك، وتحدّث عن عائلتك وبيتك ويومك، واطلب وتسوّق واسأل عن الطريق. شرح عربي واضح، وصوت لكل جملة تسمعه بمسح الرمز.
+          أول وثيقة تحتاجها في الإنجليزية. خمسة وعشرون درسًا من حياتنا اليومية في المغرب: تعرّف بنفسك، وتحدّث عن عائلتك وبيتك ويومك، واطلب وتسوّق واسأل عن الطريق. شرح عربي واضح، والدروس من 1 إلى 19 تسمعها بمسح الرمز.
         </p>
         <p className="mt-2 text-[15px] leading-[1.6]" style={{ ...E(500), color: GREY }}>
-          Your first document in English: 19 lessons from everyday Moroccan life, explained in Arabic, with audio for every line.
+          Your first document in English: 25 lessons from everyday Moroccan life, explained in Arabic, with audio for lessons 1–19.
         </p>
 
         <div className="mt-7"><Head en="After this book, you can" ar="بعد هاد الكتاب، تقدر" /></div>

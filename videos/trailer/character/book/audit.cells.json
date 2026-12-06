@@ -1,0 +1,72 @@
+{
+ "audit-1.png": [
+  "adj-sweet",
+  "adj-salty",
+  "adj-hot",
+  "adj-cold",
+  "adj-soft",
+  "adj-hard",
+  "adj-loud",
+  "adj-quiet",
+  "adj-big",
+  "adj-small",
+  "smell-coffee",
+  "body-two-eyes"
+ ],
+ "audit-2.png": [
+  "body-ten-fingers",
+  "body-black-hair",
+  "body-brown-eyes",
+  "body-touch-nose",
+  "body-raise-hand",
+  "body-close-eyes",
+  "body-open-mouth",
+  "age-ask",
+  "status-single",
+  "status-engaged",
+  "status-married",
+  "status-divorced"
+ ],
+ "audit-3.png": [
+  "status-widowed",
+  "cafe-talk",
+  "ali-garage",
+  "english-class",
+  "ap-tall",
+  "ap-short",
+  "ap-young",
+  "ap-old",
+  "ap-slim",
+  "ap-big",
+  "ap-long-hair",
+  "ap-short-hair"
+ ],
+ "audit-4.png": [
+  "ap-curly",
+  "ap-straight",
+  "ap-strong",
+  "ap-weak",
+  "ap-friendly",
+  "ap-unfriendly",
+  "ap-serious",
+  "ap-hard-working",
+  "ap-lazy",
+  "ap-shy",
+  "ap-outgoing",
+  "ap-generous"
+ ],
+ "audit-5.png": [
+  "ap-mean",
+  "ap-calm",
+  "ap-nervous",
+  "two-books",
+  "three-chairs",
+  "two-pencil-cases",
+  "two-dictionaries",
+  "many-students",
+  "english-book",
+  "",
+  "",
+  ""
+ ]
+}

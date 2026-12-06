@@ -221,10 +221,14 @@ test.describe('flows', () => {
     const sheets = page.locator('.print-sheet')
     // 170 printed sides (cover, thank-you, contents then on one side, the pages, back cover) plus 22 from binding: a second contents side and 21 blanks
     // the Starter (i–xx) · 78 numbered pages (Lessons 1–19, 6 reviews of two pages, Lessons 20–25 on five pages each, five of answer key) · 15 speaking pages (C1–C15) · 19 tests (T1–T19) · 33 unit title pages (8 Starter, 25 lessons) · back cover
-    await expect(sheets).toHaveCount(3 + 20 + 79 + 15 + 19 + 33 + 1 + 22)
+    // 148 sheets: exercises, tests, reviews and the answer key are built separately, so the printed book holds lessons, speaking pages and unit titles only
+    await expect(sheets).toHaveCount(148)
     expect((await sheets.count()) % 4).toBe(0)
-    // a code slot on every page without a lesson's own audio QR: thank-you, the Starter, the reviews, Lessons 20–25 (no audio yet), the key's pages
-    await expect(page.getByText('QR / CODE')).toHaveCount(1 + 20 + 12 + 30 + 5 + 15 + 19)
+    // the page heads show a code only where there is something to scan; the one empty slot is the thank-you page's
+    await expect(page.getByText('QR / CODE')).toHaveCount(1)
+    // an illustrated unit prints its drawings, and every one of them loads
+    expect(await page.locator('img[src^="/books/lakaart/pictures/"]').count()).toBeGreaterThan(60)
+    await expect.poll(() => page.evaluate(() => [...document.querySelectorAll<HTMLImageElement>('img[src^="/books/lakaart/pictures/"]')].filter(i => !i.complete || !i.naturalWidth).length)).toBe(0)
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(500)
     const tooLong = await page.evaluate(() => [...document.querySelectorAll('.lb-body')].flatMap((b, i) => {

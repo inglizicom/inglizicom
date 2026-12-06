@@ -68,12 +68,12 @@ export const LEVEL1_STARTER: Lesson[] = [
       { q: 'sit · bun · lid · pin', a: 'bun' },
     ] },
     { t: 'exercise', title: 'Change one letter - غيّر حرفًا واحدًا', instr: 'غيّر حرفًا واحدًا لتحصل على كلمة جديدة بالمعنى المطلوب.', cols: 2, lines: true, items: [
-      { q: 'cat 🐱 → 🎩 (قبعة)', a: 'hat' },
-      { q: 'pen 🖊️ → 🐔 (دجاجة)', a: 'hen' },
-      { q: 'bag 👜 → 🐛 (حشرة)', a: 'bug' },
-      { q: 'dog 🐶 → 🪵 (حطبة)', a: 'log' },
-      { q: 'sun ☀️ → 🏃 (يجري)', a: 'run' },
-      { q: 'bed 🛏️ → 🔴 (أحمر)', a: 'red' },
+      { q: 'cat → (قبعة)', a: 'hat' },
+      { q: 'pen → (دجاجة)', a: 'hen' },
+      { q: 'bag → (حشرة)', a: 'bug' },
+      { q: 'dog → (حطبة)', a: 'log' },
+      { q: 'sun → (يجري)', a: 'run' },
+      { q: 'bed → (أحمر)', a: 'red' },
     ] },
     { t: 'exercise', title: 'Write in English - اكتب بالإنجليزية', instr: 'ترجم إلى الإنجليزية دون الرجوع إلى الدرس.', cols: 1, lines: true, items: [
       { q: 'عندي كلب كبير.', a: 'I have a big dog.' },
@@ -270,6 +270,7 @@ export const LEVEL1_STARTER: Lesson[] = [
       ['☀️', "It's sunny.", 'الجو مشمس'], ['🔥', "It's hot.", 'الجو حار'], ['🥶', "It's cold.", 'الجو بارد'], ['🌧️', "It's rainy.", 'الجو ممطر'],
       ['💨', "It's windy.", 'الجو عاصف (فيه الريح)'], ['☁️', "It's cloudy.", 'الجو غائم'], ['🌨️', "It's snowy.", 'الجو مثلج'], ['🌤️', "It's warm.", 'الجو دافئ'],
     ] },
+    { t: 'pageBreak' },
     { t: 'bar', title: 'Talking about seasons' },
     { t: 'qa', rows: [
       ["What's your favourite season?", 'My favourite season is spring.', 'ما فصلك المفضل؟', 'فصلي المفضل هو الربيع.'],
@@ -310,6 +311,7 @@ export const LEVEL1_STARTER: Lesson[] = [
       ['⬛', 'black', 'أسود (كحل)'], ['⬜', 'white', 'أبيض (بيض)'], ['🐘', 'grey', 'رمادي (رمادي)'], ['🏅', 'gold', 'ذهبي'],
     ] },
     { t: 'callout', text: 'اللون يأتي قبل الاسم: a red car ✓ — a car red ✗. ونقول light blue (أزرق فاتح) و dark blue (أزرق غامق).' },
+    { t: 'pageBreak' },
     { t: 'bar', title: 'What colour is it? - ما لونه؟' },
     { t: 'qa', rows: [
       ['What colour is your bag?', "It's black.", 'ما لون حقيبتك؟', 'إنها سوداء.'],
@@ -360,9 +362,15 @@ export const LEVEL1_STARTER: Lesson[] = [
       { cells: ['أرى بعينيّ', 'أسمع بأذنيّ', 'أشمّ بأنفي', 'أتذوّق بلساني', 'ألمس بيديّ'], size: 11 },
     ] },
     { t: 'bar', title: 'Words for the senses - كلمات للحواس' },
-    { t: 'row', widths: '1fr 1fr', blocks: [
-      [{ t: 'pairs', cols: 1, side: true, size: 12, items: [['sweet – salty', 'حلو – مالح'], ['hot – cold', 'ساخن – بارد'], ['soft – hard', 'ناعم – صلب'], ['loud – quiet', 'صاخب – هادئ'], ['big – small', 'كبير – صغير']] }],
-      [{ t: 'bullets', box: true, size: 13, items: ['The cake is sweet. - الكعكة حلوة.', 'My tea is hot. - شايي ساخن.', 'My cat is soft. - قطّي ناعم.', 'The music is loud. - الموسيقى صاخبة.', 'I smell coffee. - أشمّ رائحة القهوة.'] }],
+    // Opposites in columns: the top row and the bottom row are each other's opposite.
+    { t: 'shots', cols: 5, items: [
+      ['adj-sweet', 'sweet', 'حلو'], ['adj-hot', 'hot', 'ساخن'], ['adj-soft', 'soft', 'ناعم'], ['adj-loud', 'loud', 'صاخب'], ['adj-big', 'big', 'كبير'],
+      ['adj-salty', 'salty', 'مالح'], ['adj-cold', 'cold', 'بارد'], ['adj-hard', 'hard', 'صلب'], ['adj-quiet', 'quiet', 'هادئ'], ['adj-small', 'small', 'صغير'],
+    ] },
+    { t: 'sub', text: 'Examples - أمثلة' },
+    { t: 'shots', cols: 5, items: [
+      ['adj-sweet', 'The cake is sweet.', 'الكعكة حلوة.'], ['adj-hot', 'My tea is hot.', 'شايي ساخن.'], ['adj-soft', 'My cat is soft.', 'قطّي ناعم.'],
+      ['adj-loud', 'The music is loud.', 'الموسيقى صاخبة.'], ['smell-coffee', 'I smell coffee.', 'أشمّ رائحة القهوة.'],
     ] },
     { t: 'qa', rows: [
       ['What do you see?', 'I see a big tree.', 'ماذا ترى؟', 'أرى شجرة كبيرة.'],
@@ -407,13 +415,13 @@ export const LEVEL1_STARTER: Lesson[] = [
       { cells: ['عين ← عينان', 'أذن ← أذنان', 'يد ← يدان', 'قدم ← قدمان', 'سن ← أسنان'], size: 11 },
     ] },
     { t: 'callout', text: 'نضيف s للجمع: eye → eyes. لكن انتبه: foot → feet و tooth → teeth.' },
+    { t: 'pageBreak' },
     { t: 'bar', title: 'My body - جسمي' },
-    { t: 'bullets', box: true, cols: 2, size: 13.5, items: [
-      'I have two eyes. - عندي عينان.', 'I have ten fingers. - عندي عشرة أصابع.', 'My hair is black. - شعري أسود.', 'My eyes are brown. - عيناي بنّيتان.',
-      'Touch your nose! - المس أنفك!', 'Raise your hand! - ارفع يدك!', 'Close your eyes! - أغمض عينيك!', 'Open your mouth! - افتح فمك!',
+    { t: 'shots', cols: 4, items: [
+      ['body-two-eyes', 'I have two eyes.', 'عندي عينان.'], ['body-ten-fingers', 'I have ten fingers.', 'عندي عشرة أصابع.'], ['body-black-hair', 'My hair is black.', 'شعري أسود.'], ['body-brown-eyes', 'My eyes are brown.', 'عيناي بنّيتان.'],
+      ['body-touch-nose', 'Touch your nose!', 'المس أنفك!'], ['body-raise-hand', 'Raise your hand!', 'ارفع يدك!'], ['body-close-eyes', 'Close your eyes!', 'أغمض عينيك!'], ['body-open-mouth', 'Open your mouth!', 'افتح فمك!'],
     ] },
     { t: 'callout', text: 'لعبة Simon says: الأستاذ يقول "Simon says: touch your nose!" فتلمس أنفك. إذا لم يقل "Simon says" لا تتحرك!' },
-    { t: 'pageBreak' },
     { t: 'banner', title: 'Practice - تمرّن دون النظر إلى الدرس', icons: ['✍️', '🧠'] },
     { t: 'exercise', title: 'Which part of the body? - أيّ عضو؟', instr: 'أغلق الصفحات السابقة، ثم أجب.', cols: 2, lines: true, items: [
       { q: 'You wear a hat on it.', a: 'head' },

@@ -54,6 +54,10 @@ export type Block =
       stretch?: boolean; section?: boolean; tone?: string }
   /** Picture word cards: emoji, English (black), Arabic (boxed). */
   | { t: 'cards'; items: [icon: string, en: string, ar: string][]; cols?: number; /** icon above the words, for narrow columns */ stack?: boolean }
+  /** Example sentences with their drawings (La Kaart): a picture key (public/books/lakaart/pictures), the sentence, its Arabic. Picture above the sentence, `cols` to a row. */
+  | { t: 'shots'; items: [pic: string, en: string, ar?: string][]; cols?: number }
+  /** A short exchange with one scene beside it: "A: …" lines in two colours, a drawing on the side. */
+  | { t: 'scene'; pic: string; lines: string[]; ar?: string }
   /** Word pairs as black/white labels (English on top unless `arTop`). */
   | { t: 'pairs'; items: Pair[]; cols: number; arTop?: boolean; side?: boolean; size?: number }
   /** Question → answer rows (white / black), with optional Arabic. */
@@ -123,7 +127,9 @@ export type Block =
   /** A lesson's parts as numbered steps across the page ("1 Vocabulary · 2 Expressions…"), each in its part's colour (`tone`, see LessonPage's toneOf). */
   | { t: 'steps'; items: [en: string, ar: string, tone: string][] }
   /** The lesson continues on a new printed page (same lesson number, same QR code). */
-  | { t: 'pageBreak' }
+  | { t: 'pageBreak'
+      /** A page added to a recorded lesson (1–19): numbered "03b", so no later page moves. */
+      extra?: boolean }
   /* ── one-off pictures ── */
   | { t: 'family'; vocab?: Pair[]; people?: FamilyPeople }
   | { t: 'preps'; items: [kind: 'behind' | 'on' | 'between' | 'under' | 'front' | 'next', en: string, ar: string][] }

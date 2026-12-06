@@ -13,6 +13,7 @@ import { PagedBook, sentenceMap, type BookPage } from '../../viiza/_app/Book'
 import { GamesPanel } from '../../viiza/_app/Games'
 import { fromJson } from '../../piirmi/_app/serial'
 import { L } from './theme'
+import { kaartUrl } from '@/data/level1-book-pages'
 
 /**
  * One unit of LA KAART interactive: the printed lesson, made to be used.
@@ -128,7 +129,7 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
         <div style={PAGE_VARS}>
           {p.divider
             ? <DividerPage info={BOOK_INFO} {...p.divider} colour={KAART_PALETTE[0]} titleAr={p.lesson.titleAr} filename={p.filename} />
-            : <LessonPage info={BOOK_INFO} lesson={p.lesson} pageNo={p.pageNo} pageLabel={p.label} talkNo={talkNo} exNo={exNo} filename={p.filename} qr={p.qr} toneOf={kaartTone} stackCards spread workbook />}
+            : <LessonPage info={BOOK_INFO} lesson={p.lesson} pageNo={p.pageNo} pageLabel={p.label} talkNo={talkNo} exNo={exNo} filename={p.filename} qr={p.qr ?? kaartUrl(p.unit)} toneOf={kaartTone} stackCards spread workbook />}
         </div>
       ),
     }))
