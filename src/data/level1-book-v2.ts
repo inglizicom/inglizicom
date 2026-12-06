@@ -73,6 +73,7 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       [{ t: 'bullets', items: ['How do you spell your name?', "It's S-A-M-I-R."] }],
       [{ t: 'bullets', items: ['Vowels - الحروف المتحركة: A E I O U', 'Double letters: Y-A-S-S-I-N-E = double S'] }],
     ] },
+    { t: 'pageBreak', extra: true },
     { t: 'talk', title: 'At a café', cols: 2, lines: lines(`
       Samir: Hi! Good morning.
       Hind: Good morning! How are you?
@@ -326,12 +327,12 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       ['📏', 'ruler', 'مسطرة'], ['🖍️', 'pencil case', 'مقلمة (تروس)'], ['🧮', 'calculator', 'آلة حاسبة'], ['🟩', 'board', 'سبورة'],
       ['🪑', 'chair', 'كرسي'], ['📝', 'homework', 'واجب منزلي'], ['📖', 'dictionary', 'قاموس'], ['💯', 'exam', 'امتحان'],
     ] },
+    { t: 'pageBreak' },
     { t: 'bar', title: "a / an + classroom words" },
-    { t: 'shots', cols: 6, items: [
+    { t: 'shots', cols: 3, items: [
       ['pen', "It's a pen.", 'إنه قلم.'], ['notebook', "It's a notebook.", 'إنه دفتر.'], ['ruler', "It's a ruler.", 'إنها مسطرة.'],
       ['eraser', "It's an eraser.", 'إنها ممحاة.'], ['exam', "It's an exam.", 'إنه امتحان.'], ['english-book', "It's an English book.", 'إنه كتاب إنجليزي.'],
     ] },
-    { t: 'pageBreak' },
     { t: 'bar', title: 'One → two - المفرد والجمع' },
     { t: 'shots', cols: 5, items: [
       ['book', 'a book', 'كتاب'], ['chair', 'a chair', 'كرسي'], ['pencil-case', 'a pencil case', 'مقلمة'], ['dictionary', 'a dictionary', 'قاموس'], ['student', 'a student', 'تلميذ'],
@@ -344,6 +345,7 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       ['Do you have a calculator?', "Yes, I do. / No, I don't.", 'هل عندك آلة حاسبة؟', 'نعم. / لا.'],
       ["What's in your school bag?", 'My books, my notebook and my pencil case.', 'ماذا في محفظتك؟', 'كتبي ودفتري ومقلمتي.'],
     ] },
+    { t: 'pageBreak', extra: true },
     { t: 'bar', title: 'Useful phrases - عبارات مفيدة' },
     { t: 'row', widths: '1fr 1fr', blocks: [
       [
@@ -393,6 +395,11 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
   /* ── 09 · Verbs and pronouns = simple sentences ──────────────────── */
   { n: 9, titleAr: 'الضمائر والأفعال = جمل بسيطة', blocks: [
     { t: 'banner', title: 'Pronouns + Verbs = Simple Sentences' },
+    { t: 'bar', title: 'Who is it? - من هو الفاعل؟' },
+    { t: 'shots', cols: 4, items: [
+      ['pr-i', 'I', 'أنا — المتكلم'], ['pr-you', 'you', 'أنتَ / أنتِ — شخص واحد'], ['pr-he', 'he', 'هو — رجل أو ولد'], ['pr-she', 'she', 'هي — امرأة أو بنت'],
+      ['pr-it', 'it', 'لغير العاقل — شيء أو حيوان'], ['pr-we', 'we', 'نحن — أنا ومعي غيري'], ['pr-you-all', 'you', 'أنتم — عدة أشخاص'], ['pr-they', 'they', 'هم / هنّ — عدة أشخاص'],
+    ] },
     // One table, a pronoun per row: eight columns in half a page cut "they" and "have".
     { t: 'grid', boxed: true, title: 'Subject pronouns + verbs - الضمائر والأفعال', rows: [
       { dark: true, cells: ['pronoun', 'الضمير', 'to be', 'to have', 'to go', 'to do'] },
@@ -401,27 +408,27 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
         ['he', 'هو', 'is', 'has', 'goes', 'does'], ['she', 'هي', 'is', 'has', 'goes', 'does'],
         ['it', 'لغير العاقل', 'is', 'has', 'goes', 'does'], ['we', 'نحن', 'are', 'have', 'go', 'do'],
         ['you', 'أنتم', 'are', 'have', 'go', 'do'], ['they', 'هم', 'are', 'have', 'go', 'do'],
-      ].map(cells => ({ cells, size: 13 }))),
+      ].map(cells => ({ cells, size: 12 }))),
     ] },
     { t: 'callout', text: 'مع he / she / it نضيف s للفعل: I live → she lives' },
-    { t: 'boxes', cols: 2, items: [
-      { title: 'to be', lines: ['I am a student.', 'You are my friend.', 'She is a doctor.', 'We are Moroccan.'] },
-      { title: 'to have', lines: ['I have a car.', 'You have a nice house.', 'He has two brothers.', 'They have a dog.'] },
-      { title: 'to go', lines: ['I go to work by bus.', 'You go to school.', 'She goes to the gym.', 'We go to the beach.'] },
-      { title: 'to do', lines: ['I do my homework.', 'You do sport.', 'He does the shopping.', 'They do yoga.'] },
+    { t: 'pageBreak', extra: true },
+    { t: 'bar', title: 'to be · to have · to go · to do' },
+    { t: 'shots', cols: 4, items: [
+      ['student', 'I am a student.', 'أنا طالب.'], ['friends', 'You are my friend.', 'أنت صديقي.'], ['doctor', 'She is a doctor.', 'هي طبيبة.'], ['flag', 'We are Moroccan.', 'نحن مغاربة.'],
+      ['car', 'I have a car.', 'عندي سيارة.'], ['houses', 'You have a nice house.', 'عندك منزل جميل.'], ['two-brothers', 'He has two brothers.', 'عنده أخوان.'], ['dog', 'They have a dog.', 'عندهم كلب.'],
+      ['bus', 'I go to work by bus.', 'أذهب إلى العمل بالحافلة.'], ['school', 'You go to school.', 'تذهب إلى المدرسة.'], ['gym', 'She goes to the gym.', 'هي تذهب إلى النادي.'], ['go-to-the-beach', 'We go to the beach.', 'نذهب إلى الشاطئ.'],
+      ['do-homework', 'I do my homework.', 'أنجز واجبي.'], ['running', 'You do sport.', 'تمارس الرياضة.'], ['shop', 'He does the shopping.', 'هو يتسوّق.'], ['yoga', 'They do yoga.', 'هم يمارسون اليوغا.'],
     ] },
     { t: 'pageBreak' },
-    { t: 'row', widths: '1fr 1.25fr', blocks: [
-      [{ t: 'grid', boxed: true, title: 'Small words - كلمات صغيرة', rows: [
-        { dark: true, cells: ['and', 'but', 'or'], size: 11 }, { cells: ['و', 'لكن', 'أو'], size: 10.5 },
-        { dark: true, cells: ['because', 'if', 'in'], size: 11 }, { cells: ['لأن', 'إذا', 'في'], size: 10.5 },
-        { dark: true, cells: ['with', 'without', 'to'], size: 11 }, { cells: ['مع', 'بدون', 'إلى'], size: 10.5 },
-        { dark: true, cells: ['before', 'after', 'between'], size: 11 }, { cells: ['قبل', 'بعد', 'بين'], size: 10.5 },
-      ] }],
-      [{ t: 'sub', text: 'to has four jobs - to لها أربع وظائف' }, { t: 'shots', cols: 2, items: [
-        ['school', 'I go to school.', 'إلى: الاتجاه'], ['give-to', 'Give the book to her.', 'لـ: لمن؟'],
-        ['english-class', 'I want to learn English.', 'to + فعل: أريد أن…'], ['nine-to-five', 'I work from 9 to 5.', 'من… إلى…'],
-      ] }],
+    { t: 'grid', boxed: true, title: 'Small words - كلمات صغيرة', rows: [
+      { dark: true, cells: ['and', 'but', 'or', 'because', 'if', 'in'], size: 13 }, { cells: ['و', 'لكن', 'أو', 'لأن', 'إذا', 'في'], size: 12 },
+      { dark: true, cells: ['with', 'without', 'to', 'before', 'after', 'between'], size: 13 }, { cells: ['مع', 'بدون', 'إلى', 'قبل', 'بعد', 'بين'], size: 12 },
+      { dark: true, cells: ['at', 'on', 'for', 'from', 'by', 'about'], size: 13 }, { cells: ['عند / في', 'على / في', 'لـ / من أجل', 'من', 'بواسطة / عند', 'حول / عن'], size: 12 },
+    ] },
+    { t: 'sub', text: 'to has four jobs - to لها أربع وظائف' },
+    { t: 'shots', cols: 4, items: [
+      ['school', 'I go to school.', 'إلى: الاتجاه'], ['give-to', 'Give the book to her.', 'لـ: لمن؟'],
+      ['english-class', 'I want to learn English.', 'to + فعل: أريد أن…'], ['nine-to-five', 'I work from 9 to 5.', 'من… إلى…'],
     ] },
     { t: 'shots', cols: 4, items: [
       ['live-with-family', 'I live in Rabat with my family.', 'أعيش في الرباط مع عائلتي.'], ['cat-and-dog', 'She has a cat and a dog.', 'لديها قطة وكلب.'],
@@ -463,18 +470,15 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       ['🧺', 'washing machine', 'آلة الغسيل'], ['🛁', 'bath', 'حوض الاستحمام'], ['🖼️', 'picture', 'لوحة / صورة'], ['🪴', 'plant', 'نبتة'],
     ] },
     { t: 'bar', title: 'My house - بيتي' },
-    { t: 'row', widths: '1fr 1fr', blocks: [
-      [{ t: 'bullets', box: true, size: 12.5, items: [
-        'My bedroom is small but nice. - غرفة نومي صغيرة لكنها جميلة.', 'The sofa is in the living room. - الأريكة في الصالون.',
-        'The fridge is in the kitchen. - الثلاجة في المطبخ.', 'My bed is big. - سريري كبير.',
-        'I have a plant in my bedroom. - عندي نبتة في غرفة نومي.', 'I watch TV in the living room. - أشاهد التلفاز في الصالون.',
-      ] }],
-      [{ t: 'qa', rows: [
-        ['Where is your bed?', "It's in my bedroom."],
-        ['What colour is your sofa?', "It's blue."],
-        ['Is your kitchen big?', "No, it isn't. It's small."],
-        ['Do you have a balcony?', 'Yes, I do.'],
-      ] }],
+    { t: 'shots', cols: 6, items: [
+      ['bed', 'My bedroom is small but nice.', 'غرفة نومي صغيرة لكنها جميلة.'], ['sofa', 'The sofa is in the living room.', 'الأريكة في الصالون.'], ['fridge', 'The fridge is in the kitchen.', 'الثلاجة في المطبخ.'],
+      ['plant', 'I have a plant in my bedroom.', 'عندي نبتة في غرفة نومي.'], ['tv', 'I watch TV in the living room.', 'أشاهد التلفاز في الصالون.'], ['lamp', 'My lamp is next to my bed.', 'مصباحي بجانب سريري.'],
+    ] },
+    { t: 'qa', rows: [
+      ['Where is your bed?', "It's in my bedroom.", 'أين سريرك؟', 'إنه في غرفة نومي.'],
+      ['What colour is your sofa?', "It's blue.", 'ما لون أريكتك؟', 'إنها زرقاء.'],
+      ['Is your kitchen big?', "No, it isn't. It's small.", 'هل مطبخك كبير؟', 'لا، إنه صغير.'],
+      ['Do you have a balcony?', 'Yes, I do.', 'هل عندك شرفة؟', 'نعم.'],
     ] },
     { t: 'pageBreak' },
     { t: 'bar', title: 'Prepositions - حروف الجر' },
@@ -511,18 +515,15 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       ['📝', 'do homework', 'أُنجز الواجبات'], ['📺', 'watch TV', 'أشاهد التلفاز'], ['📖', 'read a book', 'أقرأ كتابًا'], ['😴', 'go to bed', 'أذهب إلى السرير'],
     ] },
     { t: 'bar', title: 'My day - يومي' },
-    { t: 'row', widths: '1fr 1fr', blocks: [
-      [{ t: 'bullets', box: true, size: 12.5, items: [
-        'I wake up at 6:30. - أستيقظ على الساعة 6:30.', 'I take a shower and brush my teeth. - أستحم وأنظّف أسناني.',
-        'I have breakfast at 7:00. - أتناول الفطور على الساعة 7.', 'I go to work at 7:45. - أذهب إلى العمل على 7:45.',
-        'I have lunch at 1:00. - أتناول الغداء على الساعة 1.', 'I go to bed at 11:00. - أنام على الساعة 11.',
-      ] }],
-      [{ t: 'qa', rows: [
-        ['What time do you get up?', 'I get up at seven.'],
-        ['When do you have lunch?', "At one o'clock."],
-        ['What do you do in the evening?', 'I watch TV and read a book.'],
-        ['What time do you go to bed?', 'At eleven.'],
-      ] }],
+    { t: 'shots', cols: 6, items: [
+      ['wake-up', 'I wake up at 6:30.', 'أستيقظ على 6:30.'], ['take-a-shower', 'I take a shower and brush my teeth.', 'أستحم وأنظّف أسناني.'], ['have-breakfast', 'I have breakfast at 7:00.', 'أتناول الفطور على 7.'],
+      ['go-to-work', 'I go to work at 7:45.', 'أذهب إلى العمل على 7:45.'], ['have-lunch', 'I have lunch at 1:00.', 'أتناول الغداء على 1.'], ['go-to-bed', 'I go to bed at 11:00.', 'أنام على الساعة 11.'],
+    ] },
+    { t: 'qa', rows: [
+      ['What time do you get up?', 'I get up at seven.', 'في أي ساعة تنهض؟', 'أنهض على السابعة.'],
+      ['When do you have lunch?', "At one o'clock.", 'متى تتناول الغداء؟', 'على الواحدة.'],
+      ['What do you do in the evening?', 'I watch TV and read a book.', 'ماذا تفعل في المساء؟', 'أشاهد التلفاز وأقرأ كتابًا.'],
+      ['What time do you go to bed?', 'At eleven.', 'في أي ساعة تنام؟', 'على الحادية عشرة.'],
     ] },
     { t: 'callout', text: 'نقول at + الساعة: at seven, at 6:30 — على الساعة السابعة.' },
     { t: 'pageBreak' },
@@ -576,16 +577,10 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       ['tv', 'I rarely watch TV.', 'نادرًا ما أشاهد التلفاز.'], ['coffee', 'I never drink coffee at night.', 'لا أشرب القهوة ليلًا أبدًا.'],
     ] },
     { t: 'pageBreak' },
-    { t: 'row', widths: '1fr 1fr', blocks: [
-      [
-        { t: 'sub', text: 'الظرف يأتي قبل الفعل… ولكن بعد to be' },
-        { t: 'grid', rows: [{ cells: ['I', 'always', 'drink tea.'], size: 11.5 }, { cells: ['She', 'never', 'works on Sunday.'], size: 11.5 }, { dark: true, cells: ['He is', 'often', 'late.'], size: 11.5 }] },
-      ],
-      [
-        { t: 'sub', text: 'How often…? - كم مرة؟' },
-        { t: 'bullets', box: true, size: 11.5, items: ['once a week - مرة في الأسبوع', 'twice a week - مرتين في الأسبوع', 'every day - كل يوم', 'on Mondays - أيام الإثنين', 'أيام الأسبوع تبدأ دائمًا بحرف كبير: Monday'] },
-      ],
-    ] },
+    { t: 'sub', text: 'ترتيب الجملة - الظرف يأتي قبل الفعل… ولكن بعد to be' },
+    { t: 'formula', cols: [['I', 'She'], ['always', 'never'], ['drink tea.', 'works on Sunday.']], over: ['الفاعل', 'الظرف', 'الفعل'], note: 'subject + adverb + verb' },
+    { t: 'formula', cols: [['He', 'She is'], ['often', 'always'], ['late.', 'happy.']], over: ['الفاعل', 'الظرف', 'الصفة'], note: 'to be + adverb: after to be (is / are / am)' },
+    { t: 'bullets', box: true, heading: 'How often…? - كم مرة؟', cols: 2, size: 12.5, items: ['once a week - مرة في الأسبوع', 'twice a week - مرتين في الأسبوع', 'every day - كل يوم', 'on Mondays - أيام الإثنين', 'أيام الأسبوع تبدأ دائمًا بحرف كبير: Monday'] },
     { t: 'shots', cols: 4, items: [
       ['gym', 'I go to the gym twice a week.', 'أذهب إلى القاعة مرتين في الأسبوع.'], ['english-class', 'I study English every day.', 'أدرس الإنجليزية كل يوم.'],
       ['cinema', 'I go to the cinema once a month.', 'أذهب إلى السينما مرة في الشهر.'], ['calendar', 'I work on Mondays.', 'أعمل أيام الإثنين.'],
@@ -667,27 +662,21 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       ['🍓', 'smoothie', 'عصير فواكه مخفوق'], ['🥤', 'milkshake', 'حليب مخفوق'], ['🥫', 'fizzy drink', 'مشروب غازي (مونادا)'], ['🫧', 'sparkling water', 'ماء غازي'],
       ['🧊', 'iced coffee', 'قهوة مثلّجة'], ['🌿', 'green tea', 'شاي أخضر'], ['🥑', 'avocado juice', 'عصير أفوكا'], ['🌼', 'herbal tea', 'شاي أعشاب'],
     ] },
-    { t: 'grid', rows: [
-      { dark: true, cells: ['a cup of coffee', 'a glass of water', 'a bottle of juice', 'a can of soda'], size: 11.5 },
-      { cells: ['فنجان قهوة', 'كأس ماء', 'قنينة عصير', 'علبة مشروب غازي'], size: 11.5 },
+    { t: 'shots', cols: 4, items: [
+      ['coffee', 'a cup of coffee', 'فنجان قهوة'], ['water', 'a glass of water', 'كأس ماء'], ['bottle-of-juice', 'a bottle of juice', 'قنينة عصير'], ['can-of-soda', 'a can of soda', 'علبة مشروب غازي'],
+    ] },
+    { t: 'pageBreak' },
+    { t: 'bar', title: 'Asking and answering' },
+    { t: 'qacards', cols: 2, items: [
+      ['offer-drink', 'Would you like a drink?', 'Yes, please. A glass of water.', 'هل تريد مشروبًا؟', 'نعم من فضلك، كأس ماء.'],
+      ['mint-tea', "What's your favourite drink?", "It's mint tea.", 'ما مشروبك المفضل؟', 'الشاي بالنعناع.'],
+      ['coffee', 'How do you like your coffee?', 'With milk and no sugar.', 'كيف تحب قهوتك؟', 'بالحليب وبدون سكر.'],
+      ['adj-hot', 'Hot or cold?', "Cold, please. It's hot today!", 'ساخن أم بارد؟', 'بارد، الجو حار اليوم!'],
     ] },
     { t: 'shots', cols: 3, items: [
       ['water', 'I drink a glass of water every morning.', 'أشرب كأس ماء كل صباح.'], ['coffee', 'I have a cup of coffee after lunch.', 'أشرب فنجان قهوة بعد الغداء.'],
       ['gym', 'I take a bottle of water to the gym.', 'آخذ قنينة ماء إلى قاعة الرياضة.'], ['mint-tea', 'I drink mint tea with my family.', 'أشرب الشاي مع عائلتي.'],
       ['fizzy-drink', "I don't drink fizzy drinks.", 'لا أشرب المشروبات الغازية.'], ['orange-juice', 'My favourite drink is orange juice.', 'مشروبي المفضل عصير البرتقال.'],
-    ] },
-    { t: 'pageBreak' },
-    { t: 'bar', title: 'Asking and answering' },
-    { t: 'shots', cols: 5, items: [
-      ['offer-drink', 'Would you like a drink?', 'هل تريد مشروبًا؟'], ['coffee', 'How do you like your coffee?', 'كيف تحب قهوتك؟'],
-      ['adj-hot', 'Hot or cold?', 'ساخن أم بارد؟'], ['tea-or-coffee', 'Would you like tea or coffee?', 'شاي أم قهوة؟'],
-      ['milk', 'Would you like some milk?', 'هل تريد بعض الحليب؟'],
-    ] },
-    { t: 'qa', rows: [
-      ['Would you like a drink?', 'Yes, please. A glass of water.', 'هل تريد مشروبًا؟', 'نعم من فضلك، كأس ماء.'],
-      ["What's your favourite drink?", "It's mint tea.", 'ما مشروبك المفضل؟', 'الشاي بالنعناع.'],
-      ['How do you like your coffee?', 'With milk and no sugar.', 'كيف تحب قهوتك؟', 'بالحليب وبدون سكر.'],
-      ['Hot or cold?', 'Cold, please. It\'s hot today!', 'ساخن أم بارد؟', 'بارد، الجو حار اليوم!'],
     ] },
     { t: 'callout', text: 'Would you like…? = هل تريد…؟ (بأدب). الجواب: Yes, please. أو No, thank you.' },
     { t: 'pageBreak', extra: true },
@@ -735,7 +724,7 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
     { t: 'qa', rows: [["What's this?", "It's my phone.", 'ما هذا؟', 'إنه هاتفي.'], ["What's that?", "That's a lorry.", 'ما ذلك؟', 'تلك شاحنة.'], ['What are these?', 'These are my keys.', 'ما هذه؟', 'هذه مفاتيحي.'], ['What are those?', 'Those are boats.', 'ما تلك؟', 'تلك قوارب.']] },
     { t: 'pageBreak', extra: true },
     { t: 'bar', title: 'More examples - أمثلة أخرى' },
-    { t: 'shots', cols: 3, items: [
+    { t: 'shots', cols: 6, items: [
       ['bag', 'This is my bag.', 'هذه حقيبتي.'], ['car', 'That is my car.', 'تلك سيارتي.'], ['two-books', 'These are my books.', 'هذه كتبي.'],
       ['friends', 'Those are my friends.', 'أولئك أصدقائي.'], ['pen', 'Is this your pen?', 'هل هذا قلمك؟'], ['shoes', 'Are those your shoes?', 'هل تلك أحذيتك؟'],
     ] },
@@ -792,9 +781,10 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
     { t: 'bar', title: 'Giving directions - إعطاء الاتجاهات' },
     { t: 'cards', cols: 4, items: [['⬆️', 'Go straight on', 'امشِ إلى الأمام (نيشان)'], ['⬅️', 'Turn left', 'انعطف يسارًا (ليسر)'], ['➡️', 'Turn right', 'انعطف يمينًا (ليمن)'], ['1️⃣', 'Take the first left', 'خذ أول شارع على اليسار'], ['🔄', 'At the roundabout', 'عند الدوّار (رومبوان)'], ['🚦', 'At the traffic lights', 'عند إشارات المرور (الضو)'], ['↔️', 'Opposite', 'مقابل (قبالة)'], ['📐', 'On the corner', 'في الزاوية (القنت)']] },
     { t: 'sub', text: 'Important questions - أسئلة مهمة' },
-    { t: 'grid', boxed: true, rows: [
-      { dark: true, cells: ['Excuse me, how do I get to the station?', 'Is the hospital near here?', 'Where is the nearest pharmacy?'], size: 11 },
-      { cells: ['Go straight on and take the second right.', "No, it's far. Take a taxi.", "It's on the corner, opposite the bank."], size: 11 },
+    { t: 'qa', rows: [
+      ['Excuse me, how do I get to the station?', 'Go straight on and take the second right.', 'عفوًا، كيف أصل إلى المحطة؟', 'امشِ إلى الأمام وخذ ثاني شارع على اليمين.'],
+      ['Is the hospital near here?', "No, it's far. Take a taxi.", 'هل المستشفى قريب من هنا؟', 'لا، إنه بعيد. خذ سيارة أجرة.'],
+      ['Where is the nearest pharmacy?', "It's on the corner, opposite the bank.", 'أين أقرب صيدلية؟', 'في الزاوية، مقابل البنك.'],
     ] },
     { t: 'bar', title: 'More examples - أمثلة أخرى' },
     { t: 'shots', cols: 3, items: [
@@ -814,19 +804,16 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       ['🏛️', 'museum', 'متحف'], ['🏖️', 'beach', 'شاطئ (البحر)'], ['🏢', 'building', 'عمارة'], ['🛣️', 'street', 'شارع (زنقة)'],
     ] },
     { t: 'bar', title: 'There is / There are - يوجد' },
-    { t: 'row', widths: '1fr 1fr', blocks: [
-      [{ t: 'grid', boxed: true, rows: [
-        { dark: true, cells: ['There is + a / an + one thing'], size: 11 }, { cells: ['There is a bank on my street. - يوجد بنك في شارعي.'], size: 11 },
-        { dark: true, cells: ['There are + two, three, many…'], size: 11 }, { cells: ['There are two cafés near the school. - يوجد مقهيان قرب المدرسة.'], size: 11 },
-        { dark: true, cells: ["There isn't / There aren't any"], size: 11 }, { cells: ["There aren't any buses at night. - لا توجد حافلات ليلًا."], size: 11 },
-      ] }],
-      [{ t: 'qa', rows: [
-        ['Is there a gym near here?', 'Yes, there is.'],
-        ['Is there a cinema in your village?', "No, there isn't."],
-        ['Are there any shops?', 'Yes, there are.'],
-        ['Are there any hotels?', "No, there aren't."],
-        ['How many parks are there?', 'There are three.'],
-      ] }],
+    { t: 'shots', cols: 3, items: [
+      ['bank', 'There is a bank on my street.', 'There is + a / an: يوجد بنك في شارعي.'],
+      ['two-parks', 'There are two parks near the school.', 'There are + 2, 3, many: توجد حديقتان قرب المدرسة.'],
+      ['bus', "There aren't any buses at night.", "There isn't / aren't any: لا توجد حافلات ليلًا."],
+    ] },
+    { t: 'qacards', cols: 4, items: [
+      ['gym', 'Is there a gym near here?', 'Yes, there is.', 'هل توجد قاعة رياضة قريبة؟', 'نعم.'],
+      ['no-cinema', 'Is there a cinema in your village?', "No, there isn't.", 'هل توجد سينما في قريتك؟', 'لا.'],
+      ['shop', 'Are there any shops?', 'Yes, there are.', 'هل توجد محلات؟', 'نعم.'],
+      ['hotel', 'Are there any hotels?', "No, there aren't.", 'هل توجد فنادق؟', 'لا.'],
     ] },
     { t: 'pageBreak' },
     { t: 'bar', title: 'In my neighbourhood - في حيّي' },
@@ -836,6 +823,7 @@ export const LEVEL1_V2_LESSONS: Lesson[] = [
       ['bus-stop', 'There is a bus stop in front of my building.', 'يوجد موقف حافلات أمام عمارتي.'], ['trees', 'There are many trees in my street.', 'توجد أشجار كثيرة في شارعي.'],
     ] },
     { t: 'gapText', label: 'Your neighbourhood - حيّك: أكمل عن حيّك', body: 'In my neighbourhood, there is ___.\nThere are ___.\nThere isn\'t ___.' },
+    { t: 'pageBreak', extra: true },
     { t: 'talk', title: 'The new flat', art: '🏘️', size: 12, lines: lines(`
       Kamal: Do you like your new neighbourhood?
       Nawal: Yes, I love it! There is a big park near my flat.

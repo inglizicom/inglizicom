@@ -106,6 +106,8 @@ function guideLesson(g: Guide): Lesson {
     // Page 3 — Common Answers, Full Conversation
     { t: 'bar', title: 'Common Answers - أجوبة شائعة', icon: '3', tone: 'answers' },
     { t: 'phrases', rows: g.answers },
+    // The conversation has its own page: the scene across the top, the lines in two columns below.
+    { t: 'pageBreak' },
     { t: 'bar', title: 'Full Conversation - محادثة كاملة', icon: '4', tone: 'conversation' },
     { t: 'sub', text: g.talk.title },
     { t: 'script', badges: true, size: 14, lines: lines(g.talk.lines), labels: g.talk.steps },

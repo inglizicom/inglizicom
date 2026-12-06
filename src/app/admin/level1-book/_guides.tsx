@@ -208,18 +208,18 @@ export function FrequencyGuide() {
 /** Four panels: the speaker, the pointing hand, and the object near or far, one or many. */
 export function DemoGuide({ thing = 'car', sing = 'a car', plural = 'cars' }: { thing?: string; sing?: string; plural?: string }) {
   const panel = (word: string, ar: string, far: boolean, many: boolean, say: string, sayAr: string) => {
-    const size = many ? (far ? 30 : 44) : far ? 44 : 70
+    const size = many ? (far ? 26 : 36) : far ? 38 : 58
     return (
-      <div className="flex flex-col" style={{ border: `2px solid ${far ? C.red : C.navy}`, background: '#fff' }}>
+      <div className="flex flex-col min-w-0 overflow-hidden" style={{ border: `2px solid ${far ? C.red : C.navy}`, background: '#fff' }}>
         <div className="flex items-center justify-between px-2.5 py-1" style={{ background: far ? C.red : C.navy, color: '#fff' }}>
           <span className="text-[19px] font-extrabold tracking-wide">{word}</span><span dir="rtl" className="text-[12px] font-bold">{ar}</span>
         </div>
-        <div className="relative flex items-end px-2 pt-2 pb-1" style={{ background: C.paper, height: 112 }}>
-          <img src={pic('face-man')} alt="" className="h-[72px] w-[72px] object-contain shrink-0" />
-          <img src={pic('point-hand')} alt="" className="h-[40px] w-[44px] object-contain shrink-0 -mb-1" />
-          <div className="flex-1 border-b-2 border-dashed self-center mb-6 mx-1" style={{ borderColor: far ? C.red : C.navy, opacity: 0.55, minWidth: far ? 46 : 4, maxWidth: far ? 120 : 8 }} />
+        <div dir="ltr" className="relative flex items-end gap-1 px-2 pt-4 pb-1 overflow-hidden" style={{ background: C.paper, height: 100 }}>
+          <img src={pic('face-man')} alt="" className="h-[58px] w-[58px] object-contain shrink-0" />
+          <img src={pic('point-hand')} alt="" className="h-[32px] w-[34px] object-contain shrink-0 mb-1" />
+          <div className="flex-1 min-w-[6px] border-b-2 border-dashed self-center mb-5" style={{ borderColor: far ? C.red : C.navy, opacity: 0.55 }} />
           <div className="flex items-end shrink-0 pb-1">
-            {Array.from({ length: many ? 3 : 1 }, (_, k) => <img key={k} src={pic(thing)} alt="" style={{ width: size, height: size * 0.9, objectFit: 'contain', marginInlineStart: k ? -6 : 0 }} />)}
+            {Array.from({ length: many ? 3 : 1 }, (_, k) => <img key={k} src={pic(thing)} alt="" style={{ width: size, height: size * 0.9, objectFit: 'contain', marginLeft: k ? -4 : 0 }} />)}
           </div>
           <span className="absolute right-2 top-1 text-[10.5px] font-extrabold" style={{ color: far ? C.red : C.navy }}>{far ? 'there · بعيد' : 'here · قريب'}</span>
         </div>

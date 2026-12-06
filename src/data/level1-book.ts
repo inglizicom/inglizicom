@@ -61,6 +61,8 @@ export type Block =
   /** Word pairs as black/white labels (English on top unless `arTop`). */
   | { t: 'pairs'; items: Pair[]; cols: number; arTop?: boolean; side?: boolean; size?: number }
   /** Question → answer rows (white / black), with optional Arabic. */
+  /** Question-and-answer cards: a drawing of the scene, the question, the answer (with Arabic for each). */
+  | { t: 'qacards'; items: [pic: string, q: string, a: string, qAr?: string, aAr?: string][]; cols?: number }
   | { t: 'qa'; rows: [q: string, a: string, qAr?: string, aAr?: string][] }
   /** Small titled boxes of bullets (WHEN / WHERE …). */
   | { t: 'boxes'; items: { title: string; lines: string[] }[]; cols: number }

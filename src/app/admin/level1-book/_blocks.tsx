@@ -690,6 +690,24 @@ const READING_PICTURES: [RegExp, string][] = [
   [/^Amine is twelve/, 'doctor'], [/^Next week is Eid/, 'eid-shop'], [/^My grandfather Hassan/, 'grandpa'], [/^Morocco has many kinds/, 'morocco'],
   [/^Youssef is twenty-four/, 'youssef'], [/^On the morning of Eid/, 'eid-home'],
 ]
+/**
+ * A conversation's wide picture (public/books/lakaart/talks): the scene the two people are in, drawn
+ * for exactly this exchange. Found from the first two lines, in book order (t01 … t34).
+ */
+const TALK_PICTURES: [RegExp, string][] = [
+  [/^Samir: Hi! Good morning/, 't01'], [/^Receptionist: Good afternoon/, 't02'], [/^Coach: Welcome to the gym/, 't03'], [/^Ali: Hi, I'm Ali\. Where are you from/, 't04'],
+  [/^Karima: Hi! Is this the English class/, 't05'], [/^Meryem: Hi! Are you new here/, 't06'], [/^Hajar: What a nice photo/, 't07'], [/^Rachid: Hello! Are you the new neighbour/, 't08'],
+  [/^Teacher: Good morning, everyone/, 't09'], [/^Yasmine: Hi Mum/, 't10'], [/^Rayan: Mum, where are my keys/, 't11'], [/^Lina: Oh no! Where is my pen/, 't12'],
+  [/^Zineb: Hi, Naima! Come in/, 't13'], [/^Host: Hello, Khadija/, 't14'], [/^Salim: What do you do on Friday/, 't15'], [/^Dad: What do you want for dinner/, 't16'],
+  [/^Waiter: Hello! What would you like to drink/, 't17'], [/^Emily: Excuse me, what's this/, 't18'], [/^Reda: You look tired/, 't19'], [/^Waiter: Good afternoon\. What would you like/, 't20'],
+  [/^Leila: Excuse me, is there a post office/, 't21'], [/^Kamal: Do you like your new neighbourhood/, 't22'], [/^Rayan: Can you play the guitar/, 't23'], [/^Malak: What do you like doing in your free time/, 't24'],
+  [/^Yassine: Good morning\. Can you help me/, 't25'], [/^Ilyas: Excuse me, can you help me/, 't26'], [/^Basma: Hi, Taha\. Where are you/, 't27'], [/^Karim: Hello! I'm looking for jeans/, 't28'],
+  [/^Mum: Hello, Adam! Can you see me/, 't29'], [/^Ali: Let's go to Chefchaouen/, 't30'], [/^Manager: Good morning\. Please sit down\.\nSara:/, 't31'], [/^Salma: Hi Nora/, 't32'],
+  [/^Hamza: Hi, Ikram/, 't33'], [/^Manager: Good morning\. Please sit down\.\nYounes:/, 't34'],
+]
+const talkPicture = (lines: string[]) => { const head = lines.slice(0, 2).join('\n'); return TALK_PICTURES.find(([re]) => re.test(head))?.[1] }
+/** The wide scene above a conversation; the conversation then runs in two compact columns under it. */
+const TalkScene = ({ k }: { k: string }) => <img src={`/books/lakaart/talks/${k}.webp`} alt="" className="w-full block" style={{ aspectRatio: '3 / 1', objectFit: 'cover', border: `2px solid ${KAART.navy}` }} />
 const readingPicture = (body: string) => READING_PICTURES.find(([re]) => re.test(body))?.[1]
 
 /**
@@ -851,14 +869,22 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
       const n = ctx.talkNo.get(b)
       const title = b.full ?? `Conversation ${pad(n ?? 0)}${b.title ? ` · ${b.title}` : ''}`
       const tones = speakersOf(b.lines)
+      const scene = ctx.kaart ? talkPicture(b.lines) : undefined
       const list = (
-        <div data-talk style={{ fontSize: b.size ?? 12.5 }} className="font-bold">
-          <Columns items={b.lines} cols={b.cols ?? 1} render={s => {
+        <div data-talk style={{ fontSize: scene ? 12.5 : b.size ?? 12.5 }} className="font-bold">
+          <Columns items={b.lines} cols={scene ? 2 : b.cols ?? 1} render={s => {
             const m = s.match(/^([^:]{1,18}):\s(.*)$/)
             const tone = ctx.kaart && m ? tones.get(m[1]) : undefined
             if (tone && m) return <SpeakerLine who={m[1]} tone={tone} mono={ctx.mono}><Mixed text={m[2]} /></SpeakerLine>
             return <Bullet>{m ? <><span className="text-[var(--m)] font-extrabold">{m[1]}:</span> <Mixed text={m[2]} /></> : <Mixed text={s} />}</Bullet>
           }} />
+        </div>
+      )
+      if (scene) return (
+        <div className="flex flex-col gap-[6px]">
+          <SectionHead title={title} badge={<MessageCircle size={16} />} />
+          <TalkScene k={scene} />
+          {list}
         </div>
       )
       const side = b.aside
@@ -984,6 +1010,23 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
             </div>
           )
         })}
+      </div>
+    )
+    case 'qacards': return (
+      <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${b.cols ?? 2}, minmax(0, 1fr))` }}>
+        {b.items.map(([pic, q, a, qAr, aAr], i) => (
+          <div key={i} className="flex flex-col min-w-0 p-1.5" style={CARD}>
+            {isDrawn(pic) && <Drawing word={pic} whole className="w-full aspect-[2/1]" />}
+            <div className="mt-1 leading-tight">
+              <div className="text-[13.5px] font-extrabold" style={{ color: KAART.navy }}><Mixed text={q} /></div>
+              {qAr && <div dir="rtl" className="text-[12px] leading-snug" style={{ fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, color: GREY_TEXT }}>{qAr}</div>}
+            </div>
+            <div className="mt-1 px-1.5 py-1 leading-tight" style={{ background: '#FBF0EE', borderInlineStart: `3px solid ${KAART.red}` }}>
+              <div className="text-[13.5px] font-extrabold" style={{ color: KAART.red }}><Mixed text={a} /></div>
+              {aAr && <div dir="rtl" className="text-[12px] leading-snug" style={{ fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, color: GREY_TEXT }}>{aAr}</div>}
+            </div>
+          </div>
+        ))}
       </div>
     )
     case 'qa': return (
@@ -1255,13 +1298,18 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
           </Fragment>
         )
       }
-      if (b.cols === 2) {
+      const scene = ctx.kaart ? talkPicture(b.lines) : undefined
+      if (b.cols === 2 || scene) {
         // Read down the first column, then the second; a rule between them.
+        // (A conversation with its picture: the scene across the top, the lines in two columns below.)
         const half = Math.ceil(b.lines.length / 2)
         return (
-          <div data-talk className="grid grid-cols-2 gap-x-4" style={{ fontSize: b.size ?? 13 }}>
-            <div className="flex flex-col pr-4 border-r-2 border-dashed border-[var(--s)]">{b.lines.slice(0, half).map((s, i) => line(s, i, true))}</div>
-            <div className="flex flex-col">{b.lines.slice(half).map((s, i) => line(s, half + i, true))}</div>
+          <div className="flex flex-col gap-[6px]">
+            {scene && <TalkScene k={scene} />}
+            <div data-talk className="grid grid-cols-2 gap-x-4" style={{ fontSize: scene ? 12.5 : b.size ?? 13 }}>
+              <div className="flex flex-col pr-4 border-r-2 border-dashed border-[var(--s)]">{b.lines.slice(0, half).map((s, i) => line(s, i, true))}</div>
+              <div className="flex flex-col">{b.lines.slice(half).map((s, i) => line(s, half + i, true))}</div>
+            </div>
           </div>
         )
       }

@@ -510,4 +510,53 @@ congratulate|a person clapping and giving a thumbs-up to a smiling friend holdin
 get-married|a bride and groom in Moroccan wedding clothes (kaftan and djellaba) standing together smiling
 wish|a person with eyes closed blowing out a birthday cake candle making a wish
 sorry-cant|a person holding both palms up apologetically while a friend holds out an invitation, polite regretful face
+red-pen|a single red ballpoint pen lying diagonally on a cream desk
+phone-black|a modern premium black smartphone, back view slightly angled, three camera lenses in a square module, no logo, matte black
+phone-burgundy|a modern premium burgundy red smartphone, back view slightly angled, three camera lenses in a square module, no logo, deep burgundy
+black-bag|a plain black leather handbag with two handles
+white-car|a clean white small car, three-quarter view
+grey-car|a grey small car, three-quarter view
+pr-i|one man pointing with his thumb at his own chest, confident friendly face, a small yellow arrow pointing at him
+pr-you|one man pointing a finger straight forward toward the viewer at one person, a small navy arrow forward
+pr-he|one man in a yellow jacket standing alone, a small navy arrow pointing at him from the side
+pr-she|one woman in a navy hijab and red top standing alone, a small navy arrow pointing at her from the side
+pr-it|a cat sitting on a sofa next to a phone, a small saffron arrow pointing at them as things (not people)
+pr-we|three people (a man, a woman, a boy) standing close with arms around each other, the man points to himself and to them, saffron circle around the group
+pr-you-all|a teacher pointing with an open hand at a group of four students sitting together, navy arrow
+pr-they|a group of four people standing a little away on the right while a man points toward them from the left, red arrow
+two-brothers|two young men brothers with similar faces standing together smiling
+yoga|a woman doing a yoga tree pose on a mat in a calm room
+bottle-of-juice|a glass bottle of orange juice with a cap
+can-of-soda|a red aluminium can of fizzy drink with condensation drops, no logo
+small-s|a small plain navy t-shirt hanging on a hanger with a tiny size tag, short and narrow
+medium-m|a medium plain navy t-shirt on a hanger, a middle size tag
+large-l|a large wide plain navy t-shirt on a hanger, a big size tag
+too-small|a man trying to wear a tiny shirt that is too tight, buttons straining, a surprised face
+open|an open wooden door with warm light inside
+close|a closed wooden door with a hand pushing it shut
+private|a padlock on a phone screen with a closed eye icon, a person shielding the phone
+fake|a profile picture frame on a phone cracked in half with a mask behind it, suspicious
+careful|a person looking carefully at a phone with a magnifying glass, a yellow caution triangle
+personal-information|an identity card and a bank card with a key beside a phone, a small lock icon
+safe|a phone with a big green shield and a tick
+before-meals|a plate with food not yet touched and a pill with a glass of water to its left, a small clock showing mealtime before eating
+three-times-a-day|three small suns and moons in a row (morning, noon, evening) each with a pill under it
+the-north|a compass with its needle pointing up, a snowy mountain at the top of the picture
+the-south|a compass with its needle pointing down, a desert with palm trees at the bottom of the picture
+punctual|a man arriving at an office door exactly as the wall clock hits the hour, smiling, holding a coffee
+hardworking|a woman working at a desk with a big stack of finished files, determined
+friendly|a smiling person waving warmly at a new colleague
+patient|a calm teacher waiting patiently by a student who is thinking, hourglass on the desk
+honest|a man handing back a wallet he found to its owner, open honest face
+creative|a woman painting colourful shapes with a lightbulb above, brushes and a canvas
+organised|a tidy desk with labelled folders in a neat row and a planner, a person smiling
+polite|a man opening a door for a woman with a small bow and a thank you smile
+on-saturday|a calendar page with a single day circled in saffron at the far right of the week row
+in-june|a calendar page with a bright summer sun above it and a circle around the month
+at-eight|a wall clock showing eight o'clock with a person waking up beside it
+tonight|a night sky with a crescent moon and stars above a lit window of a house
+next-week|a calendar with a large arrow from this week to the next row
+the-1st-first|a calendar with the first day circled in saffron at the top left and a small number one badge
+the-15th-fifteenth|a calendar with a day in the middle of the month circled in saffron and a badge showing fifteen dots
+the-20th-twentieth|a calendar with a day near the end of the month circled in saffron and a badge showing twenty dots
 '''
