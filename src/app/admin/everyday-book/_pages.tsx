@@ -2,8 +2,8 @@
 
 import type { CSSProperties } from 'react'
 import type { EverydayUnit, UnitOpener, WordEntry } from '@/data/everyday-book'
-import { sortKey, TONES, type Tone } from '@/data/everyday-book/tones'
-import { AR, CodeSlot, Footer, Frame, Gloss, HEAD, LessonHeader, lessonColour, Mixed, SectionHead, type BookInfo } from '../level1-book/_blocks'
+import { sortKey, TONES, unitDrawings, type Tone } from '@/data/everyday-book/tones'
+import { AR, CodeSlot, Footer, Frame, Gloss, HEAD, KAART, hasLineIcon, LineIcon, LessonHeader, lessonColour, Mixed, SectionHead, type BookInfo } from '../level1-book/_blocks'
 import { DISPLAY } from './_fonts'
 
 /**
@@ -44,17 +44,21 @@ export function UnitOpenerPage({ info, unit: u, opener, parts, pageNo, filename 
         <div className="flex flex-col min-h-full">
           {/* ── Title ── */}
           <div className="relative bg-[var(--m)] text-white px-10 pt-6 pb-[72px] overflow-hidden text-center">
-            <div className="absolute -left-20 -top-24 w-80 h-80 rounded-full bg-white/10" />
-            <div className="absolute -right-10 bottom-[-90px] w-72 h-72 rounded-full border-[28px] border-white/10" />
-            <span className="absolute right-6 bottom-[-46px] text-[230px] font-extrabold leading-none text-white/10 select-none" style={{ fontFamily: HEAD }}>{pad(u.n)}</span>
+            <div className="absolute -left-20 -top-24 w-80 h-80 rounded-full bg-white/25" />
+            <div className="absolute -right-10 bottom-[-90px] w-72 h-72 rounded-full border-[28px] border-white/25" />
+            <span className="absolute right-6 bottom-[-46px] text-[230px] font-extrabold leading-none text-white/30 select-none" style={{ fontFamily: HEAD }}>{pad(u.n)}</span>
             <div className="relative flex items-start justify-between">
-              <span className="rounded-full bg-white text-[var(--m)] px-4 text-[17px] font-extrabold leading-[34px] tracking-[0.12em]" style={{ fontFamily: HEAD }}>UNIT {pad(u.n)}</span>
+              <span className={`rounded-full px-4 text-[17px] font-extrabold leading-[34px] tracking-[0.12em] bg-white text-[var(--m)]`} style={{ fontFamily: HEAD }}>UNIT {pad(u.n)}</span>
               <CodeSlot info={info} size={64} />
             </div>
-            <div className="relative -mt-4 flex justify-center gap-5">
-              {u.icons.map((icon, i) => (
-                <span key={i} className="w-[104px] h-[104px] rounded-full bg-white/95 shadow-[0_8px_24px_rgba(0,0,0,0.18)] flex items-center justify-center text-[58px] leading-none" style={EMOJI}>{icon}</span>
-              ))}
+            <div className="relative -mt-4 flex justify-center gap-4">
+              {unitDrawings(u.n, u.vocab, 3).length >= 2
+                ? unitDrawings(u.n, u.vocab, 3).map((src, i) => (
+                  <img key={src} src={src} alt="" width={360} height={320} className="w-[150px] h-[132px] object-cover shadow-[0_8px_24px_rgba(0,0,0,0.25)]" style={{ border: '3px solid #F5EFE3', background: '#F5EFE3', transform: `rotate(${(i - 1) * 3}deg)` }} />
+                ))
+                : u.icons.map((icon, i) => (
+                  <span key={i} className="w-[104px] h-[104px] rounded-full bg-white/95 shadow-[0_8px_24px_rgba(0,0,0,0.18)] flex items-center justify-center text-[58px] leading-none" style={EMOJI}>{icon}</span>
+                ))}
             </div>
             <p className="relative mt-4 text-[46px] font-extrabold leading-[1.05]" style={{ fontFamily: HEAD }}>{u.titleEn}</p>
             <p className="relative mt-1 text-[32px] leading-tight text-white/90" dir="rtl" style={DISPLAY}>{u.titleAr}</p>
@@ -81,15 +85,15 @@ export function UnitOpenerPage({ info, unit: u, opener, parts, pageNo, filename 
           <div className="px-[30px] pt-5 pb-3 flex-1 flex flex-col justify-between gap-3">
             {/* ── What's inside, with page numbers ── */}
             <div className="flex flex-col gap-2">
-            <SectionHead title="In this unit - في هذه الوحدة" badge={<span style={EMOJI}>🧩</span>} />
+            <SectionHead title="In this unit - في هذه الوحدة" soft icon="🧩" badge={<span style={EMOJI}>🧩</span>} />
             <div className="grid grid-cols-4 gap-2.5">
               {inside.map(([icon, en, ar, detail, page, tone]) => (
                 <div key={en} className="relative rounded-2xl bg-[var(--s)] px-2 pt-2.5 pb-2 text-center" style={toneVars(info, tone)}>
                   <span className="absolute right-2 top-2 rounded-full bg-[var(--k)] text-white px-2 text-[10.5px] font-extrabold leading-[18px]" style={{ fontFamily: HEAD }}>p. {page}</span>
-                  <p className="text-[30px] leading-none" style={EMOJI}>{icon}</p>
+                  <p className="flex justify-center text-[var(--m)]">{hasLineIcon(icon) ? <LineIcon emoji={icon} size={30} /> : <span className="text-[30px] leading-none" style={EMOJI}>{icon}</span>}</p>
                   <p className="mt-1.5 text-[14.5px] font-extrabold leading-tight text-[var(--m)]">{en}</p>
                   <p className="text-[12px] font-bold leading-tight" dir="rtl" style={{ fontFamily: AR, color: '#526079' }}>{ar}</p>
-                  <p className="mt-1 text-[11px] font-semibold leading-tight opacity-70">{detail}</p>
+                  <p className="mt-1 text-[11px] font-semibold leading-tight opacity-90">{detail}</p>
                 </div>
               ))}
             </div>
@@ -97,7 +101,7 @@ export function UnitOpenerPage({ info, unit: u, opener, parts, pageNo, filename 
 
             {/* ── Goals to tick, in the next colour ── */}
             <div className="flex flex-col gap-2" style={toneVars(info, 'practice')}>
-            <SectionHead title="My goals - أهدافي" badge={<span style={EMOJI}>🎯</span>} />
+            <SectionHead title="My goals - أهدافي" soft icon="🎯" badge={<span style={EMOJI}>🎯</span>} />
             <div className="flex flex-col gap-1.5">
               {opener.canDo.map(([en, ar], i) => (
                 <div key={en} className="flex items-center gap-3 rounded-xl border-[1.5px] border-[var(--s)] px-3 py-1.5">
@@ -200,22 +204,21 @@ export function WordListPage({ info, words, first, pageNo, filename }: { info: B
               <p className="text-[13px] font-bold" dir="rtl" style={{ fontFamily: AR, color: '#526079' }}>كل كلمات الكتاب مرتّبة أبجديًا، مع معناها ورقم الوحدة التي تجدها فيها.</p>
             </div>
           )}
-          <div style={{ columnCount: 3, columnGap: 18, columnRule: '1px solid var(--s)' }}>
+          {/* A table, one word a row: English, Arabic, the unit; a letter band wherever the letter changes. */}
+          <div className="border-2 overflow-hidden" style={{ borderColor: 'var(--m)' }}>
+            <div className="grid text-white text-[13px] font-extrabold uppercase tracking-[0.12em]" style={{ gridTemplateColumns: '1.15fr 1fr 64px', background: 'var(--m)', fontFamily: HEAD }}>
+              <span className="px-3 py-1.5">English</span><span className="px-3 py-1.5 text-right" dir="rtl" style={{ fontFamily: AR, letterSpacing: 0 }}>العربية</span><span className="px-3 py-1.5 text-center">Unit</span>
+            </div>
             {rows.map((r, i) => 'letter' in r ? (
-              <div key={`l${i}`} className="flex items-center gap-2 pt-1.5 pb-0.5 break-inside-avoid" style={{ breakAfter: 'avoid' }}>
-                <span className="w-[24px] h-[24px] rounded-lg bg-[var(--m)] text-white flex items-center justify-center text-[14px] font-extrabold" style={{ fontFamily: HEAD }}>{r.letter}</span>
-                <span className="flex-1 h-[2px] rounded-full bg-[var(--m)] opacity-20" />
+              <div key={`l${i}`} className="flex items-center gap-3 px-3 py-[3px]" style={{ background: '#E9D9BC', borderTop: '1px solid #D9C69F' }}>
+                <span className="text-[22px] font-extrabold leading-none" style={{ fontFamily: HEAD, color: 'var(--m)' }}>{r.letter}</span>
+                <span className="flex-1 h-[2px]" style={{ background: 'var(--m)', opacity: 0.55 }} />
               </div>
             ) : (
-              <div key={i} className="flex items-baseline gap-1.5 py-[3px] border-b border-dotted border-[#E2E8F0] break-inside-avoid">
-                <span className="min-w-0 text-[11.5px] font-bold leading-tight">{listed(r.en)}</span>
-                <span className="flex-1 min-w-[8px]" />
-                <span className="text-[11px] font-bold leading-tight text-right" dir="rtl" style={{ fontFamily: AR, color: '#526079' }}>{r.ar}</span>
-                <span className="shrink-0 flex gap-0.5 self-center">
-                  {r.units.map(n => (
-                    <span key={n} className="w-[17px] h-[17px] rounded-full text-white flex items-center justify-center text-[8.5px] font-extrabold" style={{ background: unitColour(info, n), fontFamily: HEAD }}>{n}</span>
-                  ))}
-                </span>
+              <div key={i} className="grid items-center" style={{ gridTemplateColumns: '1.15fr 1fr 64px', borderTop: '1px solid #E9DBBE', background: i % 2 ? '#F6EEDC' : '#FFFFFF' }}>
+                <span className="px-3 py-[5px] text-[15px] font-bold leading-snug">{listed(r.en)}</span>
+                <span className="px-3 py-[5px] text-[15px] font-bold leading-snug text-right" dir="rtl" style={{ fontFamily: AR, color: '#6B4A3E' }}>{r.ar}</span>
+                <span className="text-center text-[12px] font-extrabold" style={{ fontFamily: HEAD, color: 'var(--m)' }}>{pad(r.units[0])}</span>
               </div>
             ))}
           </div>

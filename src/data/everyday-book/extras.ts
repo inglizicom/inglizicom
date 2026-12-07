@@ -32,7 +32,7 @@ export const EXTRAS: Record<number, UnitExtras> = {
       'I usually / always / sometimes have breakfast at home.',
       'كلمات التكرار usually و always و sometimes تأتي قبل الفعل.',
     ],
-    extra: [['⏰', 'set the alarm', 'أضبط المنبّه'], ['🍵', 'drink tea', 'أشرب الشاي'], ['👓', 'put on my glasses', 'ألبس نظاراتي'], ['🎒', 'pack my bag', 'أجهّز حقيبتي'], ['🚌', 'catch the bus', 'ألحق بالحافلة'], ['🛏️', 'go to bed', 'أذهب إلى النوم']],
+    extra: [['⏰','set the alarm','أضبط المنبّه'],['🍵','drink tea','أشرب الشاي'],['👓','put on my glasses','ألبس نظاراتي'],['🎒','pack my bag','أجهّز حقيبتي'],['🚌','catch the bus','ألحق بالحافلة'],['😴','take a nap','آخذ قيلولة']],
     tip: [
       'Say your routine out loud every morning in English. - قل روتينك بالإنجليزية بصوت مرتفع كل صباح.',
       'Connect your sentences with first, then, after that. - اربط جملك بكلمات الترتيب.',
@@ -48,7 +48,7 @@ export const EXTRAS: Record<number, UnitExtras> = {
       'Can I have…? / Could I have…? / Can I get…? - كلها للطلب.',
       'Small, medium or large? Hot or iced? For here or to go?',
     ],
-    extra: [['🍫', 'hot chocolate', 'شوكولاتة ساخنة'], ['🧁', 'muffin', 'كعكة صغيرة'], ['🍪', 'cookie', 'بسكويت'], ['🥄', 'spoon', 'ملعقة'], ['🥤', 'straw', 'مصّاصة'], ['🍯', 'sweet', 'حلو']],
+    extra: [['🧁','muffin','كعكة صغيرة'],['🍪','cookie','بسكويت'],['🥤','straw','مصّاصة'],['🍯','sweet','حلو'],['🧊','ice cube','مكعّب ثلج'],['🍦','whipped cream','كريمة مخفوقة']],
     tip: [
       'Say please and thank you: it makes every order friendly. - قل من فضلك وشكرًا: يصبح طلبك ألطف.',
       'Not sure? Ask: What do you recommend? - لست متأكدًا؟ اسأل عمّا ينصحك به.',
@@ -64,7 +64,7 @@ export const EXTRAS: Record<number, UnitExtras> = {
       'Do we have any eggs? — Yes, we have some. - any في السؤال، و some في الجواب المثبت.',
       "We're out of bread. - نفد منّا الخبز.",
     ],
-    extra: [['🔪', 'knife', 'سكين'], ['🍳', 'pan', 'مقلاة'], ['🍲', 'pot', 'قِدر'], ['🥣', 'bowl', 'وعاء'], ['🍴', 'fork', 'شوكة'], ['🔥', 'stove', 'الموقد']],
+    extra: [['🥣','bowl','وعاء'],['🍴','fork','شوكة'],['🫖','kettle','غلّاية'],['🍽️','plate','طبق'],['🪵','chopping board','لوح التقطيع'],['🥔','peeler','مقشّرة']],
     tip: [
       'Name the things in your kitchen in English while you cook. - سمِّ أشياء مطبخك بالإنجليزية وأنت تطبخ.',
       'Read a short recipe in English and follow it. - اقرأ وصفة قصيرة بالإنجليزية واتّبعها.',
@@ -80,7 +80,7 @@ export const EXTRAS: Record<number, UnitExtras> = {
       'under the sink · in the drawer · next to the mirror - حروف المكان.',
       'Have you seen my comb? - هل رأيت مشطي؟',
     ],
-    extra: [['🪒', 'razor', 'شفرة الحلاقة'], ['🧻', 'toilet paper', 'ورق المرحاض'], ['🛁', 'bath', 'حوض الاستحمام'], ['🚰', 'sink', 'المغسلة'], ['🧽', 'sponge', 'إسفنجة'], ['🧴', 'body lotion', 'مرطّب الجسم']],
+    extra: [['🪒','razor','شفرة الحلاقة'],['🧻','toilet paper','ورق المرحاض'],['💅','nail clippers','قصّاصة الأظافر'],['🚰','sink','المغسلة'],['🧽','sponge','إسفنجة'],['🧴','body lotion','مرطّب الجسم']],
     tip: [
       'Stick small notes with English words on things in your bathroom. - ألصق أوراقًا صغيرة بأسماء الأشياء على أغراض حمّامك.',
       'Describe what you are doing while you do it. - صِف ما تفعله وأنت تفعله.',
@@ -96,7 +96,7 @@ export const EXTRAS: Record<number, UnitExtras> = {
       'Can I pick it up after five? - pick up تعني يستلم.',
       'Do I need to pay now? - هل عليّ أن أدفع الآن؟',
     ],
-    extra: [['🧦', 'socks', 'جوارب'], ['🧥', 'coat', 'معطف'], ['🧣', 'scarf', 'وشاح'], ['🛏️', 'sheets', 'أغطية السرير'], ['🔘', 'button', 'زر'], ['🧵', 'sew', 'يخيط']],
+    extra: [['🧥','coat','معطف'],['🧣','scarf','وشاح'],['🛏️','sheets','أغطية السرير'],['🔘','button','زر'],['🛌','pillowcases','أغلفة الوسائد'],['🛌','blanket','بطانية']],
     tip: [
       'Keep your receipt: you need it to pick up your clothes. - احتفظ بالإيصال: تحتاجه لاستلام ملابسك.',
       'Show the stain and say what it is: coffee, tea, oil. - أشر إلى البقعة وقل ما هي.',
@@ -112,7 +112,7 @@ export const EXTRAS: Record<number, UnitExtras> = {
       'Is it spicy? Does it come with rice? - لتسأل عن الطبق.',
       'Could we have the bill, please? - لتطلب الفاتورة.',
     ],
-    extra: [['🍝', 'pasta', 'معكرونة'], ['🥩', 'meat', 'لحم'], ['🍟', 'chips', 'بطاطس مقلية'], ['🧂', 'salt and pepper', 'الملح والفلفل'], ['🍹', 'fresh juice', 'عصير طازج'], ['📞', 'book a table', 'يحجز طاولة']],
+    extra: [['🍟','chips','بطاطس مقلية'],['🧂','salt and pepper','الملح والفلفل'],['🍹','fresh juice','عصير طازج'],['🥄','spoon','ملعقة'],['🥫','mayonnaise','مايونيز'],['🍅','ketchup','كاتشب']],
     tip: [
       'Wait for the waiter to show you to a table. - انتظر النادل ليرشدك إلى طاولة.',
       'If there is a problem, say it politely: Excuse me, I ordered the fish. - إن كانت هناك مشكلة، قلها بأدب.',
@@ -128,7 +128,7 @@ export const EXTRAS: Record<number, UnitExtras> = {
       'Do you have this in a larger pack? - لتطلب عبوة أكبر.',
       "It's twenty percent off. - عليه تخفيض بعشرين في المئة.",
     ],
-    extra: [['🧈', 'butter', 'زبدة'], ['🧀', 'cheese', 'جبن'], ['🫒', 'olive oil', 'زيت الزيتون'], ['🧼', 'washing powder', 'مسحوق الغسيل'], ['🍫', 'chocolate', 'شوكولاتة'], ['🥫', 'a can of tomatoes', 'علبة طماطم']],
+    extra: [['🧈','butter','زبدة'],['🫒','olive oil','زيت الزيتون'],['🧼','washing powder','مسحوق الغسيل'],['🥫','a can of tomatoes','علبة طماطم'],['🤧','tissues','مناديل ورقية'],['🗑️','bin bags','أكياس القمامة']],
     tip: [
       'Write your shopping list in English before you go. - اكتب لائحة مشترياتك بالإنجليزية قبل أن تذهب.',
       'Read the labels on the shelves: price, kilo, discount. - اقرأ الملصقات على الرفوف: الثمن والكيلو والتخفيض.',
@@ -160,7 +160,7 @@ export const EXTRAS: Record<number, UnitExtras> = {
       "It's a little too small. - too قبل الصفة تعني مشكلة.",
       'It looks good on you. - تبدو جميلة عليك.',
     ],
-    extra: [['🧢', 'cap', 'قبّعة'], ['🩳', 'shorts', 'سروال قصير'], ['👟', 'trainers', 'حذاء رياضي'], ['🧶', 'sweater', 'كنزة'], ['👜', 'handbag', 'حقيبة يد'], ['🔵', 'blue', 'أزرق']],
+    extra: [['🧢','cap','قبّعة'],['🩳','shorts','سروال قصير'],['🧶','sweater','كنزة'],['👜','handbag','حقيبة يد'],['🧤','gloves','قفّازات'],['👛','wallet','محفظة']],
     tip: [
       'Know your size before you go: S, M, L, XL. - اعرف مقاسك قبل أن تذهب.',
       'Always keep the receipt for an exchange or a refund. - احتفظ دائمًا بالإيصال للاستبدال أو الاسترجاع.',
@@ -176,7 +176,7 @@ export const EXTRAS: Record<number, UnitExtras> = {
       "How have you been? — I've been good, thanks.",
       'Are you free this weekend? - لتقترح لقاءً.',
     ],
-    extra: [['🎂', 'birthday', 'عيد ميلاد'], ['🎬', 'cinema', 'السينما'], ['⚽', 'football', 'كرة القدم'], ['🏖️', 'beach', 'الشاطئ'], ['🎉', 'party', 'حفلة'], ['📸', 'photo', 'صورة']],
+    extra: [['🎂','birthday','عيد ميلاد'],['⚽','football','كرة القدم'],['🎉','party','حفلة'],['📸','photo','صورة'],['🎤','concert','حفل موسيقي'],['💒','wedding','عرس']],
     tip: [
       'Answer, then ask back: And you? What about you? - أجب، ثم اسأل صديقك أيضًا.',
       'End politely: I should get going. Take care! - أنهِ الحديث بلطف.',
@@ -192,7 +192,7 @@ export const EXTRAS: Record<number, UnitExtras> = {
       'Shorter on the sides, longer on top. - أقصر على الجانبين، أطول في الأعلى.',
       'Not too short, please. - ليس قصيرًا جدًا، من فضلك.',
     ],
-    extra: [['🪮', 'comb', 'مشط'], ['✂️', 'scissors', 'مقصّ'], ['🧴', 'hair gel', 'جِل الشعر'], ['💇', 'fringe', 'غُرّة'], ['🪒', 'shave', 'حلاقة'], ['🎨', 'hair colour', 'صبغة الشعر']],
+    extra: [['🪮','comb','مشط'],['💇','fringe','غُرّة'],['🎨','hair colour','صبغة الشعر'],['💨','hair spray','بخّاخ الشعر'],['🧔','sideburns','السوالف'],['🧴','hair wax','شمع الشعر']],
     tip: [
       'Show a photo of the haircut you want. - أرِ الحلاق صورة للقصّة التي تريدها.',
       'Look in the mirror and ask for small changes. - انظر في المرآة واطلب تعديلات صغيرة.',
@@ -208,7 +208,7 @@ export const EXTRAS: Record<number, UnitExtras> = {
       'How often should I take it? — Three times a day.',
       "Don't drive after you take it. - لا تَقُد السيارة بعد تناوله.",
     ],
-    extra: [['🩹', 'plaster', 'لصقة جروح'], ['🌡️', 'thermometer', 'ميزان الحرارة'], ['😷', 'face mask', 'كمامة'], ['🧴', 'cream', 'كريم'], ['💧', 'eye drops', 'قطرة العين'], ['🤧', 'tissues', 'مناديل']],
+    extra: [['😷','face mask','كمّامة'],['🧶','cotton wool','قطن طبي'],['🧴','mouthwash','غسول الفم'],['🍬','cough drops','حلوى السعال'],['💄','lip balm','مرطّب الشفاه'],['🧴','hand sanitiser','معقّم اليدين']],
     tip: [
       'Always read the label before you take a medicine. - اقرأ دائمًا الملصق قبل تناول أي دواء.',
       'Tell the pharmacist about your other medicines and allergies. - أخبر الصيدلي بأدويتك الأخرى وبالحساسية.',
@@ -256,7 +256,7 @@ export const EXTRAS: Record<number, UnitExtras> = {
       "I'd like a return ticket to Rabat. - أريد تذكرة ذهاب وإياب إلى الرباط.",
       'Where should I get off? - أين يجب أن أنزل؟',
     ],
-    extra: [['✈️', 'plane', 'طائرة'], ['🚊', 'tram', 'الترامواي'], ['🧳', 'luggage', 'أمتعة'], ['⏱️', 'delay', 'تأخير'], ['🗺️', 'map', 'خريطة'], ['🚲', 'bike', 'درّاجة']],
+    extra: [['🧳','luggage','أمتعة'],['⏱️','delay','تأخير'],['🚲','bike','درّاجة'],['🎟️','ticket office','شباك التذاكر'],['🚇','subway','مترو الأنفاق'],['⛑️','helmet','خوذة']],
     tip: [
       'Check the departure board for your platform. - تحقّق من لوحة المغادرة لتعرف رصيفك.',
       'Ask the driver to tell you when to get off. - اطلب من السائق أن يخبرك متى تنزل.',
@@ -272,7 +272,7 @@ export const EXTRAS: Record<number, UnitExtras> = {
       "It's next to the hotel, opposite the café. - بجانب الفندق، مقابل المقهى.",
       "You can't miss it. - لن تخطئه.",
     ],
-    extra: [['🏛️', 'museum', 'متحف'], ['🕌', 'mosque', 'مسجد'], ['🏥', 'hospital', 'مستشفى'], ['🌳', 'park', 'حديقة'], ['🏫', 'school', 'مدرسة'], ['🌉', 'bridge', 'جسر']],
+    extra: [['🌉','bridge','جسر'],['🚇','tunnel','نفق'],['⛲','fountain','نافورة'],['🟦','square','ساحة'],['💡','lamp post','عمود إنارة'],['🏛️','town hall','دار البلدية']],
     tip: [
       'Repeat the directions to check you understand. - كرّر التعليمات لتتأكّد أنك فهمت.',
       'Use landmarks: the hotel, the bank, the traffic lights. - استعمل المعالم: الفندق والبنك وإشارة المرور.',
@@ -288,7 +288,7 @@ export const EXTRAS: Record<number, UnitExtras> = {
       'Is breakfast included? - هل الفطور مشمول؟',
       "The air conditioning isn't working. - مكيّف الهواء لا يعمل.",
     ],
-    extra: [['🏊', 'swimming pool', 'مسبح'], ['🛎️', 'room service', 'خدمة الغرف'], ['🧳', 'suitcase', 'حقيبة سفر'], ['🌅', 'view', 'منظر'], ['🅿️', 'car park', 'موقف السيارات'], ['🔔', 'wake-up call', 'مكالمة إيقاظ']],
+    extra: [['🛎️','room service','خدمة الغرف'],['🌆','view','إطلالة'],['🧳','suitcase','حقيبة سفر'],['⏰','wake-up call','مكالمة إيقاظ'],['🧺','towels','مناشف'],['🍫','minibar','ميني بار']],
     tip: [
       'Keep your room number and your key card with you. - احتفظ برقم غرفتك وبطاقتها معك.',
       'Call reception when something is not working. - اتصل بالاستقبال عندما لا يعمل شيء ما.',

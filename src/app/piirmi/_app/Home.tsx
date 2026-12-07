@@ -58,33 +58,33 @@ export function PiirmiHome({ units, reviews, access, free, locked }: { units: Un
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden text-white" style={{ borderBottom: `6px solid ${V.red}`, background: `linear-gradient(150deg, ${P.green} 0%, ${P.greenD} 60%, ${V.navy} 140%)` }}>
+      <section className="relative overflow-hidden" style={{ borderBottom: `6px solid ${P.blue}`, background: 'linear-gradient(150deg, #EEDFC7 0%, #E6D3B0 100%)', color: P.green }}>
         <div className="mx-auto grid max-w-6xl gap-6 px-4 pb-12 pt-8 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:pt-12">
           <div dir="ltr">
-            <div className="text-[11px] font-extrabold tracking-[0.25em]" style={{ color: V.saff }}>EVERYDAY ENGLISH · A1 → A2 · 19 SITUATIONS</div>
-            <h1 className="mt-2 text-[34px] font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-[46px]" style={{ color: '#fff', fontFamily: EN }}>English for<br />your everyday life.</h1>
-            <Ar className="mt-3 text-[16px] font-bold leading-[1.8] text-white/85 sm:text-[18px]">من صباحك إلى المقهى والسوق والطبيب: كل كلمة بصورتها وصوتها، وكل جواب تتدرّب عليه، وفي آخر كل وحدة لعبة وملصق.</Ar>
+            <div className="text-[11px] font-extrabold tracking-[0.25em]" style={{ color: P.blue }}>EVERYDAY ENGLISH · A1 → A2 · 19 SITUATIONS</div>
+            <h1 className="mt-2 text-[34px] font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-[46px]" style={{ color: P.green, fontFamily: EN }}>English for<br />your everyday life.</h1>
+            <Ar className="mt-3 text-[16px] font-bold leading-[1.8] sm:text-[18px]" style={{ color: V.grey }}>من صباحك إلى المقهى والسوق والطبيب: كل كلمة بصورتها وصوتها، وكل جواب تتدرّب عليه، وفي آخر كل وحدة لعبة وملصق.</Ar>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link href={open(next.n) ? `/piirmi/${next.n}` : '#signin'} className="inline-flex items-center gap-2 rounded-[2px] px-5 py-3 text-[15px] font-extrabold shadow-lg transition active:scale-[0.97]" style={{ background: V.saff, color: V.navy }}>
+              <Link href={open(next.n) ? `/piirmi/${next.n}` : '#signin'} className="inline-flex items-center gap-2 rounded-[2px] px-5 py-3 text-[15px] font-extrabold shadow-lg transition active:scale-[0.97]" style={{ background: P.green, color: '#F5EFE3' }}>
                 <Play size={18} /> {done.length ? 'Continue' : 'Start'} · Unit {pad2(next.n)}
               </Link>
-              {open(next.n) && <Link href={`/piirmi/${next.n}#book`} className="inline-flex items-center gap-2 rounded-[2px] border-2 border-white/30 px-4 py-2.5 text-[14px] font-extrabold text-white transition hover:bg-white/10"><BookOpen size={17} /> Read it as a book</Link>}
+              {open(next.n) && <Link href={`/piirmi/${next.n}#book`} className="inline-flex items-center gap-2 rounded-[2px] border-2 px-4 py-2.5 text-[14px] font-extrabold transition hover:bg-white/40" style={{ borderColor: P.green, color: P.green }}><BookOpen size={17} /> Read it as a book</Link>}
             </div>
-            <div className="mt-6 grid max-w-md grid-cols-6 gap-1.5" aria-hidden>
-              {units.filter(u => u.pic).filter((_, i) => i % 3 === 1).slice(0, 6).map(u => <img key={u.n} src={u.pic} alt="" className="aspect-square w-full object-cover" style={{ border: `2px solid ${V.saff}`, background: P.paper }} />)}
+            <div className="mt-6 grid max-w-xl grid-cols-6 gap-2" aria-hidden>
+              {units.filter(u => u.pic).filter((_, i) => i % 3 === 1).slice(0, 6).map((u, i) => <img key={u.n} src={u.pic} alt="" className="aspect-square w-full object-cover shadow-lg" style={{ border: `3px solid ${V.saff}`, background: P.paper, transform: `rotate(${(i % 2 ? 1 : -1) * 2}deg)` }} />)}
             </div>
           </div>
-          <div className="self-center rounded-[2px] p-5 text-[#0E1240] shadow-2xl" style={{ background: '#fff' }} dir="ltr">
+          <div className="self-center rounded-[2px] p-5 text-[color:var(--k-ink,#0E1240)] shadow-2xl" style={{ background: '#fff' }} dir="ltr">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-extrabold tracking-[0.2em]" style={{ color: P.green }}>MY PROGRESS</span>
               <Sparkles size={18} color={V.saff} />
             </div>
             <div className="mt-3 flex items-end gap-3">
               <span className="text-[56px] font-extrabold leading-none" style={{ color: P.green }}>{done.length}</span>
-              <span className="pb-2 text-[15px] font-bold text-[#5B6474]">of {units.length} units done</span>
+              <span className="pb-2 text-[15px] font-bold text-[color:var(--k-grey,#5B6474)]">of {units.length} units done</span>
             </div>
             <div className="mt-3 h-2.5 overflow-hidden rounded-full" style={{ background: P.greenS }}><div className="h-full rounded-full transition-all" style={{ width: `${pct}%`, background: P.green }} /></div>
-            <div className="mt-3 text-[11px] font-bold text-[#5B6474]">{access ? <>STUDENT · <span className="text-[#0E1240]">{access.name}</span> · UNTIL {access.until}</> : 'GUEST · Unit 1 is free to try'}</div>
+            <div className="mt-3 text-[11px] font-bold text-[color:var(--k-grey,#5B6474)]">{access ? <>STUDENT · <span className="text-[color:var(--k-ink,#0E1240)]">{access.name}</span> · UNTIL {access.until}</> : 'GUEST · Unit 1 is free to try'}</div>
           </div>
         </div>
       </section>
@@ -109,9 +109,9 @@ export function PiirmiHome({ units, reviews, access, free, locked }: { units: Un
                 {units.filter(u => u.n >= from && u.n <= to).map(u => {
                   const can = open(u.n), isDone = done.includes(u.n)
                   const card = (
-                    <div className={`relative flex h-full flex-col p-3 transition ${can ? 'hover:-translate-y-0.5 hover:shadow-lg' : 'opacity-60'}`}
+                    <div className={`relative flex h-full flex-col p-3 transition ${can ? 'hover:-translate-y-0.5 hover:shadow-lg' : 'opacity-90'}`}
                       style={{ background: '#fff', boxShadow: '0 2px 14px rgba(14,18,64,0.07)', border: `2px solid ${isDone ? V.saff : P.green}`, borderRadius: 2 }}>
-                      {u.pic ? <img src={u.pic} alt="" loading="lazy" className="mb-2 aspect-[3/2] w-full object-cover" style={{ background: P.paper, filter: can ? undefined : 'grayscale(1)' }} /> : <span className="mb-2 text-[34px] leading-none">{u.icon}</span>}
+                      {u.pic ? <img src={u.pic} alt="" loading="lazy" className="mb-2 aspect-[3/2] w-full object-cover" style={{ background: P.paper }} /> : <span className="mb-2 text-[34px] leading-none">{u.icon}</span>}
                       <div className="flex items-start justify-between gap-1">
                         <span className="rounded-md px-1.5 py-[2px] text-[10px] font-extrabold" style={isDone ? { background: P.green, color: '#fff' } : can ? { background: P.greenS, color: P.green } : { background: '#EEE', color: '#888' }}>
                           {isDone ? <span className="flex items-center gap-0.5"><Check size={10} strokeWidth={3} /> DONE</span> : can ? (free.includes(u.n) && !access ? 'FREE' : 'OPEN') : <span className="flex items-center gap-0.5"><Lock size={10} /> LOCKED</span>}

@@ -9,6 +9,7 @@ import {
 import { BareSheet, THEMES } from '../games/_shared'
 import type { Block, FamilyPeople, FlagId, Lesson } from '@/data/level1-book'
 import { QrLink } from '@/components/QrLink'
+import { MessagesSquare, Mic, BookText, Plus, PenLine, Type, Search, Target, LayoutGrid, KeyRound, CheckCheck } from 'lucide-react'
 import { BOOK_PICTURES } from '@/data/book-pictures'
 import { AmPm, ClockGuide, ConjTable, DemoGuide, FrequencyGuide, WeekGuide } from './_guides'
 
@@ -108,13 +109,19 @@ export interface BookInfo {
   /** Section colours in turn (the series palette when absent). */
   palette?: { m: string; s: string }[]
   /** The LA KAART books' own identity: the cover's blue, saffron and cream, one face per script. */
+  /** Soft headings: beige bands with brown text instead of solid dark blocks (PIIRMI). */
+  soft?: boolean
+  /** The series' name in the page head (default LA KAART English). */
+  seriesName?: string
   series?: 'lakaart'
 }
 
 /* ── LA KAART identity ───────────────────────────────────────────────── */
 
 /** The student space's identity (student-space/_style.tsx), which the cover wears too: navy, brick red and saffron on paper. */
-export const KAART = { navy: '#0F1240', red: '#A3262A', saffron: '#F2B705', saffronSoft: '#FDF1CC', paper: '#F5EEE3', drawing: '#F5EFE3', line: '#E2DACB', grey: '#4F5373' }
+/** The colours are variables with LA KAART's as the fallback, so another series (PIIRMI) repaints the same layout by setting --kk-* above the book. The drawing frame stays fixed: the drawings' own paper is baked in. */
+const kk = (name: string, fallback: string) => `var(--kk-${name},${fallback})`
+export const KAART = { mustard: kk('mustard', '#F2B705'), navy: kk('navy', '#0F1240'), red: kk('red', '#A3262A'), saffron: kk('saffron', '#F2B705'), saffronSoft: kk('soft', '#FDF1CC'), paper: kk('paper', '#F5EEE3'), drawing: '#F5EFE3', line: kk('line', '#E2DACB'), grey: kk('grey', '#4F5373'), beige: kk('beige', '#F5EEE3'), deep: kk('deep', '#A3262A') }
 export const KAART_PALETTE = [{ m: KAART.navy, s: KAART.paper }, { m: KAART.red, s: '#F8EDEA' }, { m: KAART.navy, s: KAART.paper }]
 export const KAART_LOOK = { series: 'lakaart' as const, ink: KAART.navy, palette: KAART_PALETTE }
 /** The student space's shapes, on every page of the book: nearly square corners, a navy rule under each heading. */
@@ -250,7 +257,7 @@ export function Frame({ info, label, filename, colour = { m: BRAND, s: '#EEF1FB'
 
 /** The QR / barcode: the lesson's audio (`url`, a real QR code), the uploaded image, or a dashed slot keeping its place. */
 export function CodeSlot({ info, size, url }: { info: BookInfo; size: number; url?: string }) {
-  if (url) return <span className="shrink-0 rounded-md bg-white p-[2px]"><QrLink url={url} size={size - 12} color="#111111" label={url.includes('/lakart') ? 'Open' : 'Listen'} /></span>
+  if (url) return <span className="shrink-0 rounded-md bg-white p-[2px]"><QrLink url={url} size={size - 12} color="#111111" label={url.includes('/lakart') || url.includes('/piirmi') ? 'Open' : 'Listen'} /></span>
   if (!info.showCode) return null
   if (info.code) return <img src={info.code} alt="code" className="shrink-0 bg-white rounded-md" style={{ width: size, height: size, objectFit: 'contain' }} />
   return (
@@ -271,15 +278,15 @@ function KaartHeader({ info, n, tag, qr }: { info: BookInfo; n: number; tag?: st
   const label = tag ?? `Lesson ${pad(n)}`
   const [, word, number] = label.match(/^(.*?)\s+(\d+)$/) ?? label.match(/^(\S+)\s+(.+)$/) ?? ['', label, '']
   const big = /^\d+$/.test(number)
-  const on = info.mono ? { band: '#E5E7EB', ground: '#000', word: '#fff', ink: '#000', red: '#000' } : { band: KAART.saffron, ground: KAART.navy, word: KAART.saffron, ink: KAART.navy, red: KAART.red }
+  const on = info.mono ? { band: '#E5E7EB', ground: '#000', word: '#fff', ink: '#000', red: '#000' } : info.soft ? { band: KAART.navy, ground: KAART.mustard, word: KAART.navy, ink: '#fff', red: KAART.mustard } : { band: KAART.saffron, ground: KAART.navy, word: KAART.saffron, ink: KAART.navy, red: KAART.red }
   return (
     <div className="absolute top-[8px] h-[66px] flex items-stretch gap-3 overflow-hidden" style={{ ...inset(24), background: on.band, color: on.ink, borderBottom: `3px solid ${on.red}` }} dir="ltr">
-      <div className="w-[88px] shrink-0 flex flex-col items-center justify-center text-white leading-none" style={{ background: on.ground, fontFamily: HEAD }}>
+      <div className="w-[88px] shrink-0 flex flex-col items-center justify-center text-white leading-none" style={{ background: on.ground, fontFamily: HEAD, color: info.soft ? KAART.navy : undefined }}>
         <span className={`${big || !number ? 'text-[10.5px] tracking-[0.18em]' : 'text-[12px] tracking-[0.1em]'} font-extrabold uppercase text-center`} style={{ color: on.word }}>{word}</span>
         {number && <span className={`${big ? 'text-[26px]' : 'text-[13px] uppercase tracking-[0.06em]'} mt-[3px] font-extrabold`}>{number}</span>}
       </div>
       <div className="flex-1 min-w-0 flex flex-col justify-center">
-        <div className="text-[10.5px] font-extrabold uppercase tracking-[0.2em]" style={{ fontFamily: HEAD }}>LA KAART English</div>
+        <div className="text-[10.5px] font-extrabold uppercase tracking-[0.2em]" style={{ fontFamily: HEAD }}>{info.seriesName ?? 'LA KAART English'}</div>
         <div className="text-[19px] font-extrabold leading-tight text-left" style={{ fontFamily: AR }}><bdi dir="rtl">{info.title}</bdi></div>
       </div>
       <div className="shrink-0 flex flex-col items-end justify-center">
@@ -569,7 +576,7 @@ export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new
           <Kaart.Provider value={info.series === 'lakaart'}>
           {sections.map((sec, k) => (
             <section key={k} className="flex flex-col gap-[9px]" style={colourVars(info.mono, toneOf?.(sec[0]) ?? colour ?? pick(info.palette ?? PALETTE, base + k))}>
-              {sec.map((b, i) => <BlockView key={i} b={b} ctx={{ talkNo, barNo, exNo, toneOf, mono: info.mono, stackCards, levels, workbook, kaart: info.series === 'lakaart' }} />)}
+              {sec.map((b, i) => <BlockView key={i} b={b} ctx={{ talkNo, barNo, exNo, toneOf, mono: info.mono, stackCards, levels, workbook, kaart: info.series === 'lakaart', soft: info.soft }} />)}
             </section>
           ))}
           </Kaart.Provider>
@@ -691,6 +698,26 @@ const READING_PICTURES: [RegExp, string][] = [
   [/^Hi! My name is Nadia/, 'nadia'], [/^This is my brother, Hamid/, 'hamid'], [/^(My|His) name is Anas/, 'anas'], [/^Her name is Salma/, 'salma'],
   [/^Amine is twelve/, 'doctor'], [/^Next week is Eid/, 'eid-shop'], [/^My grandfather Hassan/, 'grandpa'], [/^Morocco has many kinds/, 'morocco'],
   [/^Youssef is twenty-four/, 'youssef'], [/^On the morning of Eid/, 'eid-home'],
+  // PIIRMI's readings (p01 … p19), found from their first words
+  [/^I usually wake up at seven o'clock. My a/, 'p01'],
+  [/^Amine works near a café, and he takes a /, 'p02'],
+  [/^On Friday, Sami cooks lunch for his fami/, 'p03'],
+  [/^Lina and Omar share one bathroom, so the/, 'p04'],
+  [/^On Monday morning, Hoda takes some cloth/, 'p05'],
+  [/^On Saturday evening, Nadia and Sami go t/, 'p06'],
+  [/^Amine goes to the supermarket once a wee/, 'p07'],
+  [/^Rania goes to the bakery near her house /, 'p08'],
+  [/^Karim needs a jacket for everyday use — /, 'p09'],
+  [/^Karim is walking to the shops when he se/, 'p10'],
+  [/^Rania does not have an appointment, but /, 'p11'],
+  [/^Salma has a sore throat and a cough. She/, 'p12'],
+  [/^Nadia has not been feeling well for a fe/, 'p13'],
+  [/^On Friday morning, Nadia goes to the mar/, 'p14'],
+  [/^Omar needs to take a train to Rabat, so /, 'p15'],
+  [/^Salma is a little lost. She is looking f/, 'p16'],
+  [/^Layla arrives at the hotel in the evenin/, 'p17'],
+  [/^Karim goes to the bank because the ATM o/, 'p18'],
+  [/^Omar sees a missed call from Sara, so he/, 'p19'],
 ]
 /**
  * A conversation's wide picture (public/books/lakaart/talks): the scene the two people are in, drawn
@@ -706,6 +733,26 @@ const TALK_PICTURES: [RegExp, string][] = [
   [/^Yassine: Good morning\. Can you help me/, 't25'], [/^Ilyas: Excuse me, can you help me/, 't26'], [/^Basma: Hi, Taha\. Where are you/, 't27'], [/^Karim: Hello! I'm looking for jeans/, 't28'],
   [/^Mum: Hello, Adam! Can you see me/, 't29'], [/^Ali: Let's go to Chefchaouen/, 't30'], [/^Manager: Good morning\. Please sit down\.\nSara:/, 't31'], [/^Salma: Hi Nora/, 't32'],
   [/^Hamza: Hi, Ikram/, 't33'], [/^Manager: Good morning\. Please sit down\.\nYounes:/, 't34'],
+  // PIIRMI's conversations (p01 … p19), found from the first line
+  [/^Nour: Morning, Sami! You look wide awake/, 'p01'],
+  [/^Leila: Good morning. Can I see the menu,/, 'p02'],
+  [/^Mum: Hi, Yassine. I'm making lunch. Can /, 'p03'],
+  [/^Ali: Morning! Where's my toothbrush?/, 'p04'],
+  [/^Clerk: Good afternoon. How can I help yo/, 'p05'],
+  [/^Waiter: Good evening! How many people?/, 'p06'],
+  [/^Hamza: Excuse me, where are the baskets?/, 'p07'],
+  [/^Baker: Good morning. What can I get you?/, 'p08'],
+  [/^Assistant: Hello. Can I help you?/, 'p09'],
+  [/^Omar: Hey, Yassir! It's good to see you./, 'p10'],
+  [/^Barber: Hello. Do you have an appointmen/, 'p11'],
+  [/^Pharmacist: Good morning. How can I help/, 'p12'],
+  [/^Receptionist: Good morning. How can I he/, 'p13'],
+  [/^Seller: Good morning! What can I get you/, 'p14'],
+  [/^Driver: Hello. Where to?/, 'p15'],
+  [/^Tourist: Sorry, I'm lost. Can you help m/, 'p16'],
+  [/^Layla: Hello. I'd like to check in, plea/, 'p17'],
+  [/^Clerk: Good morning. How can I help you?/, 'p18'],
+  [/^Nabil: Hi, is this Sara?/, 'p19'],
 ]
 export const talkPicture = (lines: string[]) => { const head = lines.slice(0, 2).join('\n'); return TALK_PICTURES.find(([re]) => re.test(head))?.[1] }
 /**
@@ -793,7 +840,8 @@ type Ctx = { talkNo: Map<Block, number>; barNo: Map<Block, number>; exNo: Map<Bl
   /** An exercise's difficulty on its page: one star for the first, up to three. */
   levels?: Map<Block, number>; workbook?: boolean
   /** La Kaart's own look and drawings. */
-  kaart?: boolean }
+  kaart?: boolean
+  soft?: boolean }
 
 function Blocks({ blocks, ctx }: { blocks: Block[]; ctx: Ctx }) {
   return <div className="flex flex-col gap-[7px]">{blocks.map((b, i) => <BlockView key={i} b={b} ctx={ctx} />)}</div>
@@ -821,7 +869,21 @@ function Columns({ items, cols, render }: { items: string[]; cols: number; rende
 }
 
 /** A section heading: a coloured badge (number or picture), the title in the heading face, a rule. */
-export function SectionHead({ title, badge }: { title: string; badge: ReactNode }) {
+/** PIIRMI's section icons: plain line icons instead of emoji (an emoji brings its own colours, the book has two). */
+const LINE_ICONS: Record<string, LucideIcon> = { '📚': BookOpen, '💬': MessagesSquare, '🗣️': Mic, '📖': BookText, '➕': Plus, '✍️': PenLine, '🔤': Type, '🔎': Search, '🎯': Target, '🧩': LayoutGrid, '🔑': KeyRound, '✏️': Pencil, '✅': CheckCheck }
+export const hasLineIcon = (e: string) => e in LINE_ICONS
+export function LineIcon({ emoji, size = 18, color }: { emoji: string; size?: number; color?: string }) {
+  const I = LINE_ICONS[emoji]
+  return I ? <I size={size} strokeWidth={2.4} color={color} /> : <span style={EMOJI}>{emoji}</span>
+}
+export function SectionHead({ title, badge, soft, icon }: { title: string; badge: ReactNode; soft?: boolean; icon?: string }) {
+  if (soft && icon && icon in LINE_ICONS) return (
+    <div className="kh flex items-center gap-2.5">
+      <span className="kh-badge shrink-0 h-[30px] w-[30px] flex items-center justify-center" style={{ background: KAART.mustard, color: KAART.navy, borderRadius: 2 }}><LineIcon emoji={icon} size={18} /></span>
+      <span className="kh-title text-[21px] font-extrabold leading-tight text-[var(--m)]" style={{ fontFamily: HEAD }}><Mixed text={title} /></span>
+      <span className="kh-rule flex-1 h-[3px]" style={{ background: KAART.mustard }} />
+    </div>
+  )
   return (
     <div className="kh flex items-center gap-2.5">
       <span className="kh-badge shrink-0 h-[30px] min-w-[30px] px-1.5 rounded-full bg-[var(--m)] text-white flex items-center justify-center text-[15px] font-extrabold" style={{ fontFamily: HEAD }}>{badge}</span>
@@ -855,11 +917,11 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         ))}
       </div>
     )
-    case 'bar': return <SectionHead title={b.title} badge={b.icon ? <span style={EMOJI}>{b.icon}</span> : ctx.barNo.get(b) ?? '•'} />
+    case 'bar': return <SectionHead title={b.title} soft={ctx.soft} icon={b.icon} badge={b.icon ? <span style={EMOJI}>{b.icon}</span> : ctx.barNo.get(b) ?? '•'} />
     case 'banner': {
       const [, en = b.title, ar] = b.title.match(EN_AR) ?? []
       if (ctx.kaart) return (
-        <div className="flex items-center justify-between gap-4 px-4 py-2.5 bg-[var(--k)] text-white" style={{ borderBottom: `4px solid ${ctx.mono ? '#000' : KAART.red}` }}>
+        <div className="flex items-center justify-between gap-4 px-4 py-2.5 bg-[var(--k)] text-white" style={{ borderBottom: `4px solid ${ctx.mono ? '#000' : ctx.soft ? KAART.mustard : KAART.red}` }}>
           <span className="text-[23px] font-extrabold leading-tight" style={{ fontFamily: HEAD }}><Mixed text={en} /></span>
           {ar && <bdi dir="rtl" className="text-[19px] font-bold leading-tight text-right" style={{ fontFamily: AR }}>{ar}</bdi>}
         </div>
@@ -1931,9 +1993,9 @@ function KaartTitle({ info, en, ar }: { info: BookInfo; en: string; ar: string }
 
 /** The open book's two contents pages. */
 const SIGN_AR = /^الدرس\s*(\d+)/
-export function KaartContents({ info, entries, part, filename }: { info: BookInfo; entries: ContentsEntry[]; part: 1 | 2; filename: string }) {
-  // The second page starts at Lesson 13.
-  const cut = entries.findIndex(e => /(?:Lesson\s*|الدرس\s*)0?13$/.test(e.sign))
+export function KaartContents({ info, entries, part, filename, all }: { info: BookInfo; entries: ContentsEntry[]; part: 1 | 2; filename: string; /** The whole list on one page. */ all?: boolean }) {
+  // The second page starts at Lesson 13 (Unit 11 in the PIIRMI books).
+  const cut = all ? -1 : entries.findIndex(e => /(?:Lesson\s*|الدرس\s*)0?13$|^Unit\s*0?11$/.test(e.sign))
   const list = cut < 0 ? (part === 1 ? entries : []) : part === 1 ? entries.slice(0, cut) : entries.slice(cut)
   return (
     <Frame info={info} label={`الفهرس ${part}`} filename={`${filename}-${part}`}>
@@ -1941,7 +2003,7 @@ export function KaartContents({ info, entries, part, filename }: { info: BookInf
       <div className="absolute top-[122px] bottom-[48px] flex flex-col" style={inset(48)} dir="rtl">
         {list.map((e, i) => {
           const starter = e.sign.match(/^Starter\s*0?(\d+)$/)
-          const lesson = e.sign.match(SIGN_AR) ?? e.sign.match(/^Lesson\s*0?(\d+)$/)
+          const lesson = e.sign.match(SIGN_AR) ?? e.sign.match(/^(?:Lesson|Unit)\s*0?(\d+)$/)
           const no = starter ? starter[1] : lesson ? pad(Number(lesson[1])) : ''
           // Reviews and speaking pages sit under the lessons they follow, smaller.
           const extra = !no

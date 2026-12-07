@@ -28,7 +28,7 @@ export { EXTRAS, type UnitExtras } from './extras.ts'
 import { EXTRAS } from './extras.ts'
 export const EVERYDAY_UNITS: EverydayUnit[] = [...UNITS_1_7, ...UNITS_8_13, ...UNITS_14_19]
 
-export { TONES, KIND_TONE, sortKey, photoSlug, photoOf, extraPhotoOf, AVATARS, type Tone, type EverydayKind } from './tones.ts'
+export { TONES, KIND_TONE, sortKey, photoSlug, photoOf, extraPhotoOf, unitCover, unitDrawings, AVATARS, type Tone, type EverydayKind } from './tones.ts'
 import { sortKey, photoOf, extraPhotoOf, AVATARS, type EverydayKind } from './tones.ts'
 
 /** One line of the word list: the word, its meaning, and every unit it is taught in. */
@@ -45,8 +45,8 @@ export function split<T>(list: T[], max: number): T[][] {
 }
 
 /* Page capacities, measured on the rendered A4 page (one page reads at zoom ≥ 0.9). */
-/** Nine photographs a vocabulary page, three by three (every unit has a multiple of nine words). */
-export const VOCAB_PER_PAGE = 9
+/** Twelve words on the unit's one vocabulary page, four by three: the page the unit stands on. */
+export const VOCAB_PER_PAGE = 12
 export const LINES_PER_PAGE = 38
 /** A conversation on one page reads in one column up to this many lines, in two columns above it. */
 export const ONE_COLUMN_LINES = 30
@@ -82,6 +82,9 @@ const USE_WORDS: Block = { t: 'bullets', box: true, section: true, tone: 'practi
   'Choose three words and write a sentence about your day with each one. - اختر ثلاث كلمات واكتب بكل واحدة جملة عن يومك.',
 ] }
 
+/** The drawing key of a unit's expression: x01-1 … x19-8 (public/books/lakaart/pictures). */
+export const exprKey = (unit: number, i: number) => `x${String(unit).padStart(2, '0')}-${i + 1}`
+
 export function unitPages(u: EverydayUnit): EverydayPage[] {
   const page = (kind: EverydayKind, titleEn: string, blocks: Block[]): EverydayPage =>
     ({ n: u.n, tag: `Unit ${pad(u.n)}`, titleAr: u.titleAr, titleEn: `${u.titleEn} · ${titleEn}`, kind, unit: u.n, blocks })
@@ -90,41 +93,25 @@ export function unitPages(u: EverydayUnit): EverydayPage[] {
 
   return [
     page('opener', 'Opener', []),
-    // Nine photographs a page, three by three.
-    ...split(u.vocab, VOCAB_PER_PAGE).map((items, i, all) => {
-      const start = all.slice(0, i).reduce((s, p) => s + p.length, 0)
-      return page('vocab', 'Vocabulary', [
-        ...(i ? [] : [{ t: 'banner' as const, title: `${u.titleEn} - ${u.titleAr}`, icons: u.icons, tone: 'vocab' }, { t: 'callout' as const, text: u.goal }]),
-        { t: 'bar', title: `Vocabulary${more(i)} - المفردات`, icon: '📚', tone: 'vocab' },
-        { t: 'tiles', items, cols: 3, start, photos: items.map(([, en]) => photoOf(u.n, en)) },
-        ...(i === 0 ? [LOOK_SAY] : [USE_WORDS, { t: 'lines' as const, n: 2, grow: true }]),
-      ])
-    }),
-    // Two calm pages, never one crowded one: the first closes with «Notice», the second with extra words and a tip.
-    ...split(u.expressions, Math.ceil(u.expressions.length / 2)).map((rows, i, all) => page('expressions', 'Useful expressions', [
-      { t: 'bar', title: `Useful expressions${more(i)} - عبارات مفيدة`, icon: '💬', tone: 'expr' },
-      ...(i ? [] : [{ t: 'callout' as const, text: 'اقرأ السؤال وجوابه بصوت مرتفع، ثم غطِّ الجواب وحاول أن تجيب وحدك.' }]),
-      { t: 'phrases', rows, start: all.slice(0, i).reduce((s, p) => s + p.length, 0) },
-      ...(i === 0
-        ? [
-            { t: 'bullets' as const, box: true, section: true, tone: 'practice', heading: 'Notice - لاحظ 👀', size: 13, items: x.notice },
-            { t: 'bar' as const, title: 'Extra words - كلمات إضافية', icon: '➕', tone: 'practice' },
-            { t: 'tiles' as const, items: x.extra, cols: 6, photos: x.extra.map(([, en]) => extraPhotoOf(u.n, en)) },
-          ]
-        : [
-            { t: 'bullets' as const, box: true, section: true, tone: 'practice', heading: 'Tip - نصيحة 💡', size: 13, items: x.tip },
-            { t: 'bar' as const, title: 'Your turn - دورك', icon: '✍️', tone: 'practice' },
-            { t: 'answers' as const, items: x.yourTurn },
-          ]),
-    ])),
-    ...split(u.talk, LINES_PER_PAGE).map((lines, i, all) => page('talk', 'Conversation', [
-      { t: 'bar', title: `Conversation${more(i)} - المحادثة`, icon: '🗣️', tone: 'talk' },
-      ...(i ? [] : [{ t: 'callout' as const, text: 'اقرأ المحادثة مع صديق: كل واحد يأخذ دورًا، ثم تبادلا الأدوار. كلمات المفردات بالأزرق، و⭐ أمام الجمل المهمة من العبارات المفيدة.' }]),
-      { t: 'script', lines, avatars: AVATARS, mark: markRegex(u),
-        keys: (() => { const from = all.slice(0, i).reduce((s, p) => s + p.length, 0); return keyLines(u).filter(k => k >= from && k < from + lines.length).map(k => k - from) })(),
-        ...(all.length === 1 && lines.length > ONE_COLUMN_LINES ? { cols: 2 as const } : {}) },
-      ...(all.length > 1 ? [i === all.length - 1 ? ROLE_PLAY : BEFORE_YOU_READ] : []),
-    ])),
+    // The unit's one vocabulary page: twelve strong words, then the six extra words in a row.
+    page('vocab', 'Vocabulary', [
+      { t: 'banner', title: `${u.titleEn} - ${u.titleAr}`, icons: u.icons, tone: 'vocab' },
+      { t: 'callout', text: u.goal },
+      { t: 'bar', title: 'Vocabulary - المفردات', icon: '📚', tone: 'vocab' },
+      { t: 'tiles', items: u.vocab, cols: 4, start: 0, photos: u.vocab.map(([, en]) => photoOf(u.n, en)) },
+      { t: 'bar', title: 'Extra words - كلمات إضافية', icon: '➕', tone: 'practice' },
+      { t: 'tiles', items: x.extra, cols: 6, photos: x.extra.map(([, en]) => extraPhotoOf(u.n, en)) },
+    ]),
+    // Eight expressions, each with its own picture: what to say, and the answer you will hear.
+    page('expressions', 'Useful expressions', [
+      { t: 'bar', title: 'Useful expressions - عبارات مفيدة', icon: '💬', tone: 'expr' },
+      { t: 'qacards', cols: 1, items: u.expressions.map(([q, a, qAr, aAr], i) => [exprKey(u.n, i), q, a, qAr, aAr] as [string, string, string, string, string]) },
+    ]),
+    // One conversation, one page: the scene across the top, the lines as a chat under it.
+    page('talk', 'Conversation', [
+      { t: 'bar', title: 'Conversation - المحادثة', icon: '🗣️', tone: 'talk' },
+      { t: 'script', lines: u.talk, avatars: AVATARS, mark: markRegex(u), keys: keyLines(u) },
+    ]),
     // The Level 1 book's reading page: the text in one box, then «Notice» and «Questions» side by side.
     page('reading', 'Reading', [
       { t: 'bar', title: 'Reading - القراءة', icon: '📖', tone: 'reading' },
@@ -209,9 +196,8 @@ export function wordList(units: EverydayUnit[] = EVERYDAY_UNITS): WordEntry[] {
   return [...byWord.values()].sort((a, b) => sortKey(a.en).localeCompare(sortKey(b.en)) || a.en.localeCompare(b.en))
 }
 /** Word list lines per page (three columns; measured on the rendered page). */
-export const WORDS_PER_PAGE = 126
+export const WORDS_PER_PAGE = 24   // one word a row, in a table with room to read
 
-const PROGRESS = front('progress', 'Progress', 'My progress', 'تقدّمي', [])
 
 /* ── Reviews ──────────────────────────────────────────────────────────── */
 
@@ -219,7 +205,7 @@ const PROGRESS = front('progress', 'Progress', 'My progress', 'تقدّمي', []
 export const REVIEWS: [number, number][] = [[1, 5], [6, 10], [11, 15], [16, 19]]
 
 /* A seeded shuffle, so a review is the same on every print. */
-function seeded(seed: number) {   // mulberry32: integer maths only, so it stays random (a float LCG loses its low bits)
+export function seeded(seed: number) {   // mulberry32: integer maths only, so it stays random (a float LCG loses its low bits)
   let s = seed >>> 0
   return () => {
     s = (s + 0x6D2B79F5) >>> 0
@@ -228,13 +214,13 @@ function seeded(seed: number) {   // mulberry32: integer maths only, so it stays
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
 }
-function shuffle<T>(list: T[], r: () => number): T[] {
+export function shuffle<T>(list: T[], r: () => number): T[] {
   const a = [...list]
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] }
   return a
 }
 /* A reply that would fit almost any question ("Yes, of course.") makes a poor quiz answer. */
-const GENERIC = /^(yes|no|sure|of course|ok|okay|certainly|great|thank|thanks|perfect|that's|you're welcome|not yet|here)\b/i
+export const GENERIC = /^(yes|no|sure|of course|ok|okay|certainly|great|thank|thanks|perfect|that's|you're welcome|not yet|here)\b/i
 
 /**
  * A review's three mini quizzes, from its units' own content: words (Arabic →
@@ -355,8 +341,8 @@ export function buildEverydayBook() {
     const r = REVIEWS.findIndex(([, to]) => to === u.n)
     return r < 0 ? pages : [...pages, reviews[r]]
   })
-  const planner = plannerPages(EVERYDAY_PLANNER).map(p => front('planner', 'Study plan', p.titleEn, 'خطة دراستك', p.blocks))
-  const firstUnitPage = 5 + planner.length   // welcome 1, how to use 2, contents 3, the study plan, progress
+  // The book opens on its contents and goes straight to Unit 1: no welcome, how-to, study plan or progress pages.
+  const firstUnitPage = 2
   const at = (p: EverydayPage) => firstUnitPage + body.indexOf(p)
   const startOf = new Map(units.map(({ u, pages }) => [u.n, at(pages[0])]))
   // Exercises are numbered across the reviews; the key names each by number and page.
@@ -388,15 +374,13 @@ export function buildEverydayBook() {
     { t: 'banner', title: 'Contents - محتويات الكتاب', icons: ['📚', '🗺️'] },
     { t: 'grid', rows: [
       { dark: true, span, cells: ['Unit', 'Situation', 'الموقف', 'Page'] },
-      { plain: true, span, size: 13.5, cells: ['', '🗓️  Your study plan', 'خطة دراستك', '4'] },
-      { plain: true, span, size: 13.5, cells: ['', '✅  My progress', 'تقدّمي', String(firstUnitPage - 1)] },
       ...EVERYDAY_UNITS.map(u => ({ span, size: 13.5, cells: [pad(u.n), `${u.icons[0]}  ${u.titleEn}`, u.titleAr, String(startOf.get(u.n))] })),
       { plain: true, span, size: 13.5, cells: ['', '🔁  Reviews 1–4', 'المراجعات', reviews.map(at).join(' · ')], },
       { plain: true, span, size: 13.5, cells: ['', '🔑  Answer key', 'الأجوبة', String(keyAt)] },
       { plain: true, span, size: 13.5, cells: ['', '🔤  Word list A–Z', 'قائمة الكلمات', String(wordsAt)] },
     ] },
   ])
-  const pages: EverydayPage[] = [WELCOME, HOW_TO, contents, ...planner, PROGRESS, ...body, ...keyPages, ...words]
+  const pages: EverydayPage[] = [contents, ...body, ...keyPages, ...words]
   return {
     pages,
     exNo,

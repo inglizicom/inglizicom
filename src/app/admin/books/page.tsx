@@ -11,7 +11,7 @@ import { useIsAdminDomain } from '@/lib/use-crm-path'
 const SERIES: { name: string; pages: [path: string, title: string][] }[] = [
   { name: 'English Shortcut', pages: [['/shortcut-book', 'كتيبات 30 يوما']] },
   { name: 'LA KAART', pages: [['/level1-book', 'كتاب الطالب'], ['/level1-vocab', 'المفردات'], ['/level1-wordbook', 'المفردات المصوّرة'], ['/level1-workbook', 'التمارين'], ['/level1-cards', 'بطاقات اللعب']] },
-  { name: 'PIIRMI', pages: [['/everyday-book', 'كتاب الطالب'], ['/vocab-book', 'المفردات']] },
+  { name: 'PIIRMI', pages: [['/everyday-book', 'كتاب الطالب'], ['/vocab-book', 'المفردات'], ['/piirmi-wordbook', 'المفردات المصوّرة'], ['/piirmi-workbook', 'التمارين']] },
   { name: 'MOSSAFIR', pages: [['/viiza-speaking', 'كتاب الطالب']] },
   { name: 'VIIZA', pages: [['/level2-book', 'كتاب الطالب'], ['/level2-workbook', 'التمارين'], ['/level2-vocab', 'الكلمات والمحادثات']] },
   { name: 'أخرى', pages: [['/games', 'دفتر التمارين'], ['/bac-pack', 'حقيبة الباك'], ['/covers', 'الأغلفة']] },

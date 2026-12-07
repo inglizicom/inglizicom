@@ -18,12 +18,13 @@ import { EMPTY_PROGRESS, mergeProgress, sameProgress, type Progress } from './pr
  * best scores and the stops finished (the passport stamps).
  */
 
+/** Colours as CSS variables with the navy/saffron identity as the fallback, so a product (PIIRMI) can repaint the shared pieces by setting --k-* in its layout. */
 export const V = {
-  navy: '#0E1240', navy2: '#161C58', navy3: '#232A72', ink: '#0E1240',
-  red: '#A3262A', redD: '#7F1D21', redS: '#FBEEEC',
-  saff: '#F2B300', saffD: '#8A6400', saffS: '#FFF5D6',
-  cream: '#FBF6EC', paper: '#F5EFE3', line: '#E6E1D7', grey: '#5B6474',
-  green: '#1E8E5A', greenS: '#E5F5EC', navyS: '#EEF0F8',
+  navy: 'var(--k-navy,#0E1240)', navy2: 'var(--k-navy2,#161C58)', navy3: 'var(--k-navy3,#232A72)', ink: 'var(--k-ink,#0E1240)',
+  red: 'var(--k-red,#A3262A)', redD: 'var(--k-redD,#7F1D21)', redS: 'var(--k-redS,#FBEEEC)',
+  saff: 'var(--k-saff,#F2B300)', saffD: 'var(--k-saffD,#8A6400)', saffS: 'var(--k-saffS,#FFF5D6)',
+  cream: 'var(--k-cream,#FBF6EC)', paper: 'var(--k-paper,#F5EFE3)', line: 'var(--k-line,#E6E1D7)', grey: 'var(--k-grey,#5B6474)',
+  green: 'var(--k-green,#1E8E5A)', greenS: 'var(--k-greenS,#E5F5EC)', navyS: 'var(--k-navyS,#EEF0F8)',
 } as const
 
 export const EN = "'Bricolage Grotesque', 'Noto Kufi Arabic', system-ui, sans-serif"

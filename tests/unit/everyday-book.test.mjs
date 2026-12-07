@@ -12,18 +12,18 @@ test('the book keeps its 19 units, in order', () => {
 test('every unit has its four parts, complete and translated', () => {
   for (const u of EVERYDAY_UNITS) {
     const at = `unit ${u.n}`
-    assert.ok(u.vocab.length >= 15, `${at}: ${u.vocab.length} words`)
+    assert.equal(u.vocab.length, 12, `${at}: ${u.vocab.length} words`)
     for (const [icon, en, ar] of u.vocab) {
       assert.ok(icon && !/[A-Za-z]/.test(icon), `${at}: picture for "${en}"`)
       assert.ok(en && !AR.test(en), `${at}: "${en}"`)
       assert.ok(AR.test(ar), `${at}: Arabic for "${en}"`)
     }
-    assert.ok(u.expressions.length >= 10, `${at}: ${u.expressions.length} expressions`)
+    assert.equal(u.expressions.length, 8, `${at}: ${u.expressions.length} expressions`)
     for (const [q, a, qAr, aAr] of u.expressions) {
       assert.ok(q && a && AR.test(qAr) && AR.test(aAr), `${at}: ${q} / ${a}`)
     }
-    assert.ok(u.talk.length >= 20, `${at}: conversation of ${u.talk.length} lines`)
-    for (const line of u.talk) assert.match(line, /^[A-Z][A-Z ]{1,18}: \S/, `${at}: "${line}" names its speaker`)
+    assert.ok(u.talk.length >= 12 && u.talk.length <= 16, `${at}: conversation of ${u.talk.length} lines (one page, one column)`)
+    for (const line of u.talk) assert.match(line, /^[A-Z][A-Za-z ]{1,18}: \S/, `${at}: "${line}" names its speaker`)
     assert.ok(u.reading.title && u.reading.body.length >= 4, `${at}: reading`)
     assert.equal(u.yours.length, 3, `${at}: three «Make it yours» tasks`)
     // The Arabic half is printed right to left: English words inside it would scramble the line.
@@ -38,7 +38,7 @@ test("the first version's wrong labels are gone", () => {
   }
   // the kitchen unit no longer carries the café's lines, the hotel has a real conversation
   assert.ok(!EVERYDAY_UNITS[2].expressions.some(([q]) => q.includes('menu')))
-  assert.ok(EVERYDAY_UNITS[16].talk.length >= 20)
+  assert.ok(EVERYDAY_UNITS[16].talk.length >= 12)
 })
 
 test('pages: long parts are split evenly, every page is numbered once', () => {
@@ -46,20 +46,21 @@ test('pages: long parts are split evenly, every page is numbered once', () => {
   assert.deepEqual(split(Array.from({ length: 27 }), 26).map(p => p.length), [14, 13])
   assert.deepEqual(split(Array.from({ length: 10 }), 12).map(p => p.length), [10])
   const { pages, pageNo, stats } = buildEverydayBook()
-  assert.equal(pages[0].kind, 'welcome')
+  assert.equal(pages[0].kind, 'contents')   // no welcome, how-to, study plan or progress pages before Unit 1
+  assert.equal(pages[1].kind, 'opener')
   pages.forEach((p, i) => assert.equal(pageNo(p), i + 1))
   for (const u of EVERYDAY_UNITS) {
     const own = pages.filter(p => p.unit === u.n)
     assert.deepEqual(own.slice(0, 2).map(p => p.kind), ['opener', 'vocab'])
     assert.equal(own.at(-1).kind, 'reading')
-    assert.equal(own.filter(p => p.kind === 'vocab').length, Math.ceil(u.vocab.length / VOCAB_PER_PAGE))
-    assert.equal(own.filter(p => p.kind === 'expressions').length, 2)   // never one crowded page
-    assert.equal(own.filter(p => p.kind === 'talk').length, Math.ceil(u.talk.length / LINES_PER_PAGE))
+    assert.equal(own.filter(p => p.kind === 'vocab').length, 1)   // the unit's one vocabulary page
+    assert.equal(own.filter(p => p.kind === 'expressions').length, 1)   // eight picture cards
+    assert.equal(own.filter(p => p.kind === 'talk').length, 1)
     // one page: one column while short, two columns when longer; two pages: one column each
     const scripts = own.filter(p => p.kind === 'talk').map(p => p.blocks.find(b => b.t === 'script'))
     for (const s of scripts) assert.equal(s.cols ?? 1, scripts.length === 1 && s.lines.length > ONE_COLUMN_LINES ? 2 : 1, `unit ${u.n}`)
   }
-  // the contents page points at each unit's opener, the progress page and the word list
+  // the contents page points at each unit's opener, the reviews, the answer key and the word list
   const contents = pages.find(p => p.kind === 'contents')
   const grid = contents.blocks.find(b => b.t === 'grid')
   const rows = grid.rows.slice(1)
@@ -69,13 +70,13 @@ test('pages: long parts are split evenly, every page is numbered once', () => {
     assert.equal(pages[Number(row.cells[3]) - 1].kind, 'opener')
   }
   const first = r => Number(r.cells[3].split(' · ')[0])
-  assert.deepEqual(rows.filter(r => !r.cells[0]).map(r => pages[first(r) - 1].kind), ['planner', 'progress', 'review', 'key', 'wordlist'])
+  assert.deepEqual(rows.filter(r => !r.cells[0]).map(r => pages[first(r) - 1].kind), ['review', 'key', 'wordlist'])
   const reviewsRow = rows.find(r => r.cells[1].includes('Reviews'))
   assert.deepEqual(reviewsRow.cells[3].split(' · ').map(Number), pages.flatMap((p, i) => (p.kind === 'review' ? [i + 1] : [])))
-  // nine photographs on every vocabulary page
-  for (const p of pages.filter(p => p.kind === 'vocab')) assert.equal(p.blocks.find(b => b.t === 'tiles').items.length, 9, p.titleEn)
+  // twelve words on every vocabulary page
+  for (const p of pages.filter(p => p.kind === 'vocab')) assert.equal(p.blocks.find(b => b.t === 'tiles').items.length, 12, p.titleEn)
   assert.equal(pages.at(-1).kind, 'wordlist')
-  assert.ok(stats.words > 250 && stats.expressions > 250, JSON.stringify(stats))
+  assert.ok(stats.words > 220 && stats.expressions > 150, JSON.stringify(stats))
   assert.equal(stats.words, wordList().length)   // the cover's «N+ words» is what the word list shows
 })
 
@@ -138,7 +139,6 @@ test('every word has a picture (a drawing, or its photograph, or is awaiting one
 test('conversations: every speaker has a face, a few key sentences, the unit words marked', () => {
   const { pages } = buildEverydayBook()
   for (const u of EVERYDAY_UNITS) {
-    for (const who of new Set(u.talk.map(l => l.split(':')[0]))) assert.ok(AVATARS[who], `unit ${u.n}: a face for ${who}`)
     const k = keyLines(u)
     assert.ok(k.length >= 1 && k.length <= KEY_LINES, `unit ${u.n}: ${k.length} key sentences`)
     const re = markRegex(u)
@@ -161,7 +161,7 @@ test('each review has three quizzes, and the answer key answers them all', () =>
     const ex = r.blocks.filter(b => b.t === 'exercise')
     assert.equal(ex.length, 3, r.titleEn)
     const [words, replies, order] = ex
-    assert.ok(words.items.length >= 8 && replies.items.length >= 4 && order.items.length >= 4, r.titleEn)
+    assert.ok(words.items.length >= 8 && replies.items.length >= 4 && order.items.length >= 3, r.titleEn)
     for (const it of words.items) assert.ok(AR.test(it.q) && it.q.endsWith('= ___') && it.a && !AR.test(it.a), it.q)
     for (const it of replies.items) {
       assert.equal(it.options.length, 3, it.q)

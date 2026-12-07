@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronLeft, Eye, EyeOff, Gauge, Maximize, Mic, Minimize, Pause, Play, Sparkles } from 'lucide-react'
 import type { EverydayPage, EverydayUnit, UnitExtras, UnitOpener } from '@/data/everyday-book'
-import { AVATARS, KIND_TONE, TONES, extraPhotoOf, photoOf, type Tone } from '@/data/everyday-book/tones'
+import { AVATARS, KIND_TONE, TONES, extraPhotoOf, photoOf, unitCover, type Tone } from '@/data/everyday-book/tones'
 import { DEFAULT_INFO, LessonPage, type BookInfo } from '@/app/admin/level1-book/_blocks'
 import { UnitOpenerPage } from '@/app/admin/everyday-book/_pages'
 import { BOOK_FONT_VARS, EN_FONT } from '@/app/admin/everyday-book/_fonts'
@@ -60,7 +60,7 @@ export function UnitApp(props: {
   return <AudioProvider clips={{}}><Player {...props} /></AudioProvider>
 }
 
-const BOOK_INFO: BookInfo = { ...DEFAULT_INFO, title: 'الإنجليزية للمواقف اليومية', level: 'PIIRMI · A1 → A2', ink: '#0E1240', fontEn: EN_FONT }
+const BOOK_INFO: BookInfo = { ...DEFAULT_INFO, title: 'الإنجليزية للمواقف اليومية', level: 'PIIRMI · A1 → A2', ink: '#1F2A5C', fontEn: EN_FONT, series: 'lakaart', seriesName: 'PIIRMI English', soft: true }
 const PAGE_VARS = { ...BOOK_FONT_VARS, '--hl': TONES.vocab.m, '--key': TONES.expr.m, '--key-s': TONES.expr.s } as CSSProperties
 
 function Player({ unit: u, opener, extras: x, review, prev, next, sample, pagesJson, pageNos, parts }: Parameters<typeof UnitApp>[0]) {
@@ -134,7 +134,7 @@ function Player({ unit: u, opener, extras: x, review, prev, next, sample, pagesJ
           <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-2.5 gap-y-1.5 sm:flex-nowrap px-3 py-2.5 sm:px-5" dir="ltr">
             <Link href="/piirmi" className="flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] font-bold text-white/90 hover:bg-white/10"><ChevronLeft size={16} /> Units</Link>
             <span className="shrink-0 rounded-lg px-2 py-1 text-[12px] font-extrabold" style={{ background: V.saff, color: V.navy }}>UNIT {pad2(u.n)}</span>
-            <span className="order-last w-full min-w-0 truncate text-[15px] font-extrabold text-white sm:order-none sm:w-auto sm:flex-1 sm:text-[16px]">{u.icons[0]} {u.titleEn}</span>
+            <span className="order-last w-full min-w-0 truncate text-[15px] font-extrabold text-white sm:order-none sm:w-auto sm:flex-1 sm:text-[16px]">{u.titleEn}</span>
             <span className="flex-1 sm:hidden" />
             <button onClick={() => setSlow(!slow)} title="Slow audio" className="flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12px] font-extrabold"
               style={slow ? { background: V.saff, color: V.navy } : { color: '#fff', border: '1px solid rgba(255,255,255,0.35)' }}>
@@ -163,14 +163,14 @@ function Player({ unit: u, opener, extras: x, review, prev, next, sample, pagesJ
           </div>
         </header>
 
-        <div style={{ background: `linear-gradient(90deg, ${P.greenD}, ${P.green})` }}>
+        <div style={{ background: 'linear-gradient(90deg, #EEDFC7, #E6D3B0)', borderBottom: `3px solid ${P.blue}` }}>
           <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-4 sm:px-6" dir="ltr">
-            <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[2px]" style={{ background: V.saff }}><Ico name={icon} size={22} color={V.navy} stroke={2.3} /></span>
+            <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[2px]" style={{ background: P.green }}><Ico name={icon} size={22} color={P.paper} stroke={2.3} /></span>
             <div className="min-w-0 flex-1 leading-tight">
-              <div className="text-[10.5px] font-extrabold tracking-[0.2em]" style={{ color: V.saff }}>{sec === 'games' ? 'BONUS · PLAY THE UNIT' : `SECTION ${at + 1} OF 6`}</div>
-              <div className="text-[17px] font-extrabold uppercase leading-tight tracking-[0.02em] text-white sm:text-[26px]">{en}</div>
+              <div className="text-[10.5px] font-extrabold tracking-[0.2em]" style={{ color: P.blue }}>{sec === 'games' ? 'BONUS · PLAY THE UNIT' : `SECTION ${at + 1} OF 6`}</div>
+              <div className="text-[17px] font-extrabold uppercase leading-tight tracking-[0.02em] sm:text-[26px]" style={{ color: P.green }}>{en}</div>
             </div>
-            <Ar as="span" className="shrink-0 text-[20px] font-extrabold sm:text-[24px]" style={{ color: V.saff }}>{ar}</Ar>
+            <Ar as="span" className="shrink-0 text-[20px] font-extrabold sm:text-[24px]" style={{ color: P.blue }}>{ar}</Ar>
           </div>
         </div>
 
@@ -222,17 +222,16 @@ function Opener({ u, opener }: { u: EverydayUnit; opener: UnitOpener }) {
   const [ticked, setTicked] = useState<number[]>([])
   return (
     <div className="space-y-4">
-      <div className="relative overflow-hidden rounded-[2px] p-5 text-white sm:p-7" style={{ background: `linear-gradient(135deg, ${P.green}, ${P.greenD})` }} dir="ltr">
-        <div className="pointer-events-none absolute -right-4 -top-6 text-[150px] leading-none opacity-20">{u.icons[1]}</div>
-        <div className="text-[11px] font-extrabold tracking-[0.2em]" style={{ color: V.saff }}>UNIT {pad2(u.n)} · EVERYDAY ENGLISH</div>
+      <div className="relative overflow-hidden rounded-[2px] p-5 sm:p-7" style={{ background: 'linear-gradient(135deg, #EEDFC7 0%, #E6D3B0 100%)', color: P.green, borderBottom: `4px solid ${P.blue}` }} dir="ltr">
+                <div className="text-[11px] font-extrabold tracking-[0.2em]" style={{ color: P.blue }}>UNIT {pad2(u.n)} · EVERYDAY ENGLISH</div>
         <div className="mt-2 flex items-center gap-4">
-          <span className="text-[64px] leading-none sm:text-[80px]">{u.icons[0]}</span>
+          {unitCover(u.n, u.vocab) ? <img src={unitCover(u.n, u.vocab)!} alt="" className="h-[84px] w-[96px] shrink-0 object-cover sm:h-[104px] sm:w-[120px]" style={{ border: `3px solid ${V.saff}`, background: P.paper }} /> : <span className="text-[64px] leading-none sm:text-[80px]">{u.icons[0]}</span>}
           <div className="min-w-0">
             <div className="text-[26px] font-extrabold leading-tight sm:text-[34px]">{u.titleEn}</div>
-            <Ar className="text-left text-[18px] font-extrabold sm:text-[22px]" style={{ color: V.saff }}>{u.titleAr}</Ar>
+            <Ar className="text-left text-[18px] font-extrabold sm:text-[22px]" style={{ color: P.blue }}>{u.titleAr}</Ar>
           </div>
         </div>
-        <Ar className="mt-3 text-[15px] font-bold text-white/90">{u.goal}</Ar>
+        <Ar className="mt-3 text-[15px] font-bold" style={{ color: V.grey }}>{u.goal}</Ar>
       </div>
       <Card>
         <Head icon="Target" en="In this unit, I can" ar="في هذه الوحدة أستطيع" color={P.green} />
@@ -524,7 +523,7 @@ function Answer({ id, placeholder }: { id: string; placeholder: string }) {
   return (
     <div className="mt-2 flex items-start gap-2" dir="ltr">
       <textarea value={v} onChange={e => save(e.target.value)} placeholder={placeholder} rows={2}
-        className="min-w-0 flex-1 rounded-[2px] border-2 bg-white px-3 py-2 text-[15px] font-semibold outline-none focus:border-[#0E1240]" style={{ borderColor: V.line, fontFamily: EN }} />
+        className="min-w-0 flex-1 rounded-[2px] border-2 bg-white px-3 py-2 text-[15px] font-semibold outline-none focus:border-[color:var(--k-ink,#0E1240)]" style={{ borderColor: V.line, fontFamily: EN }} />
       {ok && <button onClick={async () => { const t = await listen(); if (t) save(v ? `${v} ${t}` : t) }} title="Say it" className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[2px] text-white" style={{ background: busy ? V.red : P.green }}><Mic size={18} /></button>}
     </div>
   )
@@ -564,7 +563,7 @@ function Practice({ u, x, review, done, onFinish }: { u: EverydayUnit; x: UnitEx
       <div className="rounded-[2px] p-5 text-center sm:p-7" style={{ background: P.green, color: '#fff' }}>
         {done || stuck ? (
           <div className="flex flex-col items-center">
-            <div className="flex h-[110px] w-[110px] -rotate-6 flex-col items-center justify-center rounded-[2px] text-[54px]" style={{ background: '#fff', boxShadow: '0 10px 30px rgba(0,0,0,0.25)', animation: 'vz-stamp .5s ease-out' }}>{u.icons[0]}</div>
+            <div className="flex h-[110px] w-[110px] -rotate-6 flex-col items-center justify-center rounded-[2px] text-[54px]" style={{ background: '#fff', boxShadow: '0 10px 30px rgba(0,0,0,0.25)', animation: 'vz-stamp .5s ease-out' }}>{unitCover(u.n, u.vocab) ? <img src={unitCover(u.n, u.vocab)!} alt="" className="h-full w-full object-cover p-1" /> : u.icons[0]}</div>
             <div className="mt-3 text-[20px] font-extrabold" dir="ltr">Sticker added! Unit {u.n} is in your album.</div>
             <Ar className="mt-1 text-[14px] font-bold text-white/80">{`أحسنت! جرّب ألعاب الوحدة${review ? `، وفي آخر الوحدات اختبر نفسك في المراجعة ${review}` : ''}.`}</Ar>
             {review > 0 && <Link href={`/piirmi/check/${review}`} className="mt-3 rounded-[2px] px-4 py-2 text-[13.5px] font-extrabold" style={{ background: V.saff, color: V.navy }}>Review {review} check</Link>}

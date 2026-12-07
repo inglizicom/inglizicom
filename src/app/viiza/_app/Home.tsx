@@ -98,24 +98,24 @@ export function Home({ parts, stops, access, free, locked }: { parts: PartCard[]
             </div>
           </div>
           {/* Boarding pass */}
-          <div className="relative self-center rounded-3xl p-5 text-[#0E1240] shadow-2xl" style={{ background: V.cream }} dir="ltr">
+          <div className="relative self-center rounded-3xl p-5 text-[color:var(--k-ink,#0E1240)] shadow-2xl" style={{ background: V.cream }} dir="ltr">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-extrabold tracking-[0.2em]" style={{ color: V.red }}>BOARDING PASS</span>
-              <span className="text-[11px] font-extrabold tracking-[0.2em] text-[#5B6474]">LEVEL 3 · A2 → B1</span>
+              <span className="text-[11px] font-extrabold tracking-[0.2em] text-[color:var(--k-grey,#5B6474)]">LEVEL 3 · A2 → B1</span>
             </div>
             <div className="mt-3 flex items-end justify-between">
-              <div><div className="text-[10px] font-bold text-[#5B6474]">FROM</div><div className="text-[30px] font-extrabold leading-none">HOME</div></div>
+              <div><div className="text-[10px] font-bold text-[color:var(--k-grey,#5B6474)]">FROM</div><div className="text-[30px] font-extrabold leading-none">HOME</div></div>
               <Plane size={26} color={V.red} />
-              <div className="text-right"><div className="text-[10px] font-bold text-[#5B6474]">TO</div><div className="text-[30px] font-extrabold leading-none">WORLD</div></div>
+              <div className="text-right"><div className="text-[10px] font-bold text-[color:var(--k-grey,#5B6474)]">TO</div><div className="text-[30px] font-extrabold leading-none">WORLD</div></div>
             </div>
             <div className="my-4 border-t-2 border-dashed" style={{ borderColor: V.line }} />
             <div className="grid grid-cols-3 gap-2 text-center">
               {[['STAMPS', `${done.length}/34`], ['PROGRESS', `${pct}%`], ['NEXT', `STOP ${pad2(next.n)}`]].map(([k, v]) => (
-                <div key={k}><div className="text-[10px] font-bold text-[#5B6474]">{k}</div><div className="text-[18px] font-extrabold">{v}</div></div>
+                <div key={k}><div className="text-[10px] font-bold text-[color:var(--k-grey,#5B6474)]">{k}</div><div className="text-[18px] font-extrabold">{v}</div></div>
               ))}
             </div>
             <div className="mt-4 h-2 overflow-hidden rounded-full" style={{ background: V.line }}><div className="h-full rounded-full transition-all" style={{ width: `${pct}%`, background: V.red }} /></div>
-            <div className="mt-3 text-[11px] font-bold text-[#5B6474]">{access ? <>PASSENGER · <span className="text-[#0E1240]">{access.name}</span> · VALID UNTIL {access.until}</> : 'PASSENGER · GUEST (Stop 1 is free to try)'}</div>
+            <div className="mt-3 text-[11px] font-bold text-[color:var(--k-grey,#5B6474)]">{access ? <>PASSENGER · <span className="text-[color:var(--k-ink,#0E1240)]">{access.name}</span> · VALID UNTIL {access.until}</> : 'PASSENGER · GUEST (Stop 1 is free to try)'}</div>
           </div>
         </div>
       </section>
@@ -251,7 +251,7 @@ export function SignIn({ locked, onDone, product = 'viiza', unitWord = 'المح
           <div className="flex gap-2" dir="ltr">
             <input value={token} onChange={e => setToken(e.target.value.toUpperCase())} onKeyDown={e => e.key === 'Enter' && submit()}
               placeholder="ING-XXXXXXXX" autoCapitalize="characters" autoComplete="off" spellCheck={false}
-              className="min-w-0 flex-1 rounded-xl border-2 px-4 py-3 text-[17px] font-extrabold tracking-[0.12em] outline-none focus:border-[#0E1240]" style={{ borderColor: V.line, fontFamily: 'ui-monospace, Consolas, monospace' }} />
+              className="min-w-0 flex-1 rounded-xl border-2 px-4 py-3 text-[17px] font-extrabold tracking-[0.12em] outline-none focus:border-[color:var(--k-ink,#0E1240)]" style={{ borderColor: V.line, fontFamily: 'ui-monospace, Consolas, monospace' }} />
             <button onClick={submit} disabled={busy} className="flex shrink-0 items-center gap-2 rounded-xl px-5 text-[15px] font-extrabold text-white disabled:opacity-60" style={{ background: V.navy }}>
               {busy ? <Loader2 size={18} className="animate-spin" /> : <>Open <ChevronLeft size={18} className="rotate-180" /></>}
             </button>

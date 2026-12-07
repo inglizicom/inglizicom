@@ -52,6 +52,8 @@ const FOUNDER_PAGES = [
   '/admin/level1-cards',
   '/admin/level1-vocab',
   '/admin/level1-wordbook',
+  '/admin/piirmi-wordbook',
+  '/admin/piirmi-workbook',
   '/admin/level1-workbook',
   '/admin/level2-vocab',
   '/admin/covers',
@@ -304,8 +306,8 @@ test.describe('flows', () => {
     const sheets = page.locator('.print-sheet')
     await expect(sheets.first()).toBeVisible()
     const count = await sheets.count()
-    // cover, why, thanks, certificate, next, back · welcome, how to, contents, progress · 5+ pages a unit · word list
-    expect(count).toBeGreaterThanOrEqual(6 + 4 + 19 * 5 + 2)
+    // cover, certificate, next, back · contents · 5+ pages a unit · word list
+    expect(count).toBeGreaterThanOrEqual(4 + 1 + 19 * 5 + 2)
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(1000)
     const tooLong = await page.evaluate(() => [...document.querySelectorAll('.lb-body')].flatMap((b, i) => {
@@ -314,7 +316,7 @@ test.describe('flows', () => {
     }))
     expect(tooLong).toEqual([])
     await expect(page.locator('.print-sheet', { hasText: 'Three Nights at the Hotel' }).last()).toContainText('Make it yours')   // the opener names the reading too
-    await expect(page.locator('.print-sheet', { hasText: 'Unit 17' }).filter({ hasText: 'Conversation - المحادثة' }).first()).toContainText('Layla Hamdan')
+    await expect(page.locator('.print-sheet', { hasText: 'Layla Hamdan' }).first()).toBeAttached()   // the hotel conversation is printed
     // each unit opens on its own page, the word list and the certificate close the book
     await expect(page.locator('.print-sheet', { hasText: 'Key phrase' })).toHaveCount(19)
     await expect(page.locator('.print-sheet', { hasText: 'Word list' }).filter({ hasText: 'appointment' })).toHaveCount(1)
@@ -322,7 +324,7 @@ test.describe('flows', () => {
     // every vocabulary photo loads, and on the admin domain too (its /everyday-book route must not swallow them)
     // (a picture still to be uploaded tries .webp, .png, .jpg, then shows its sign: give it time to settle)
     await expect.poll(() => page.evaluate(() => [...document.querySelectorAll<HTMLImageElement>('.print-sheet img')].filter(i => i.complete && !i.naturalWidth).length), { timeout: 15_000 }).toBe(0)
-    const photo = await page.request.get('/everyday-book/vocab/u01/wake-up.webp?_admin=1')
+    const photo = await page.request.get('/everyday-book/vocab/u01/comb-my-hair.webp?_admin=1')
     expect(photo.status()).toBe(200)
     expect(photo.headers()['content-type']).toContain('image/webp')
     const pdf = (await page.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1')

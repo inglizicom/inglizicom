@@ -208,11 +208,14 @@ export const sideOf = (no: number): 'right' | 'left' => (no % 2 ? 'left' : 'righ
  * right), every unit opens on the front of a new leaf, and the whole comes out
  * in fours, as printers fold it.
  */
-export function bindBook(pages: Page[]): Slot[] {
-  const out: Slot[] = [
-    { kind: 'cover-front' }, { kind: 'blank' },
-    { kind: 'thanks' }, { kind: 'contents', part: 1 }, { kind: 'contents', part: 2 }, { kind: 'blank' },
-  ]
+export function bindBook(pages: Page[], opts: { lean?: boolean } = {}): Slot[] {
+  // `lean` (the PIIRMI vocabulary book and workbook): no thank-you page and one contents page, facing the blank inside of the cover.
+  const out: Slot[] = opts.lean
+    ? [{ kind: 'cover-front' }, { kind: 'blank' }, { kind: 'contents', part: 1 }]
+    : [
+      { kind: 'cover-front' }, { kind: 'blank' },
+      { kind: 'thanks' }, { kind: 'contents', part: 1 }, { kind: 'contents', part: 2 }, { kind: 'blank' },
+    ]
   for (const page of pages) {
     // The next side is out.length + 1: even means the back of a leaf.
     if (opensLeaf(page) && out.length % 2 === 1) out.push({ kind: 'blank' })

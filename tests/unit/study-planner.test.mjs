@@ -37,6 +37,8 @@ for (const [name, cfg, build] of [['Level 2', L2_PLANNER, buildLevel2Book], ['Ev
     assert.equal(pages[3].blocks.filter(b => b.t === 'gapText').length, cfg.reviewsAfter.length)
   })
 
+  // The everyday book opens on its contents and carries no planner pages (its planner config stays for the weekly plan).
+  if (name === 'Everyday English') continue
   test(`${name}: the planner sits after the contents, and the contents point at it`, () => {
     const { pages } = build()
     const first = pages.findIndex(p => p.kind === 'planner')

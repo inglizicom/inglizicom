@@ -5,10 +5,11 @@ import { buildEverydayBook, EVERYDAY_UNITS, KIND_TONE, OPENERS, TONES, type Ever
 import { Field, GamesHeader, INP, PrintAllButton, THEMES } from '../games/_shared'
 import { DEFAULT_COVER, type CoverInfo, type CoverStat } from '../games/_cover'
 import { SeriesCover } from '../level2-book/_cover'
-import { DEFAULT_INFO, LessonPage, ThanksPage, type BookInfo } from '../level1-book/_blocks'
-import { CertificatePage, Imprint, NextStepPage, ValuePage } from './_matter'
+import { DEFAULT_INFO, LessonPage, type BookInfo } from '../level1-book/_blocks'
+import { CertificatePage, NextStepPage } from './_matter'
 import { ProgressPage, UnitOpenerPage, WordListPage } from './_pages'
 import { BOOK_FONT_VARS, EN_FONT } from './_fonts'
+import { PIIRMI_VARS } from '../../piirmi/_app/theme'
 
 /**
  * /admin/everyday-book — «الإنجليزية للمواقف اليومية» (A1 → A2), the main
@@ -24,18 +25,18 @@ import { BOOK_FONT_VARS, EN_FONT } from './_fonts'
  * in src/data/everyday-book.
  */
 
-const INFO_KEY = 'everyday-book-info-v2'
+const INFO_KEY = 'everyday-book-info-v8'   // v8: blue #1F2A5C + mustard #E0A11A, burgundy #7A1F2C (an older saved ink would keep old banners)
 const COVER_KEY = 'everyday-book-cover-v2'   // v2: the cover in the book's brown and gold
 
 const BOOK_INFO: BookInfo = {
-  ...DEFAULT_INFO, title: 'الإنجليزية للمواقف اليومية', level: 'PIIRMI · A1 → A2', ink: '#0E1240', fontEn: EN_FONT,
+  ...DEFAULT_INFO, title: 'الإنجليزية للمواقف اليومية', level: 'PIIRMI · A1 → A2', ink: '#1F2A5C', fontEn: EN_FONT, series: 'lakaart', seriesName: 'PIIRMI English', soft: true,
 }
 const BOOK_COVER: CoverInfo = { ...DEFAULT_COVER, palette: 'brown', phone1: '+212 707 902 091' }
 
 type View = 'book' | 'front' | 'reviews' | 'end' | number
 /** The book's faces, and its highlights in the colour key: vocabulary words blue, key sentences on the expressions' green. */
-const PAGE_VARS = { ...BOOK_FONT_VARS, '--hl': TONES.vocab.m, '--key': TONES.expr.m, '--key-s': TONES.expr.s } as CSSProperties
-const FRONT: EverydayPage['kind'][] = ['welcome', 'howto', 'contents', 'planner', 'progress']
+const PAGE_VARS = { ...BOOK_FONT_VARS, '--hl': TONES.vocab.m, '--key': TONES.expr.m, '--key-s': TONES.expr.s, ...PIIRMI_VARS } as CSSProperties
+const FRONT: EverydayPage['kind'][] = ['contents']
 
 function useSaved<T extends object>(key: string, initial: T) {
   const [value, setValue] = useState<T>(initial)
@@ -62,7 +63,7 @@ export default function EverydayBookPage() {
   const [view, setView] = useState<View>('book')
   const [saved, setInfo] = useSaved<BookInfo>(INFO_KEY, BOOK_INFO)
   // The faces are the book's, not a saved setting (an older copy saved another English face).
-  const info: BookInfo = { ...saved, fontEn: EN_FONT }
+  const info: BookInfo = { ...saved, fontEn: EN_FONT, series: 'lakaart', seriesName: 'PIIRMI English', soft: true }
   const [cover, setCover] = useSaved<CoverInfo>(COVER_KEY, BOOK_COVER)
   const book = useMemo(buildEverydayBook, [])
   const { stats } = book
@@ -71,7 +72,7 @@ export default function EverydayBookPage() {
   const withEnd = view === 'book' || view === 'end'
   const shown = book.pages.filter((p: EverydayPage) =>
     view === 'book' ? true : view === 'front' ? FRONT.includes(p.kind) : view === 'end' ? p.kind === 'key' || p.kind === 'wordlist' : view === 'reviews' ? p.kind === 'review' : p.unit === view)
-  const count = (withFront ? 3 : 0) + shown.length + (withEnd ? 3 : 0)
+  const count = (withFront ? 1 : 0) + shown.length + (withEnd ? 3 : 0)
   const prefix = `everyday${info.buyer.trim() ? `-${slug(info.buyer)}` : ''}`
 
   const coverStats: CoverStat[] = [
@@ -172,8 +173,6 @@ export default function EverydayBookPage() {
         <div className="space-y-8 min-w-0">
           {withFront && <>
             <SeriesCover series="piirmi" book="book" side="front" filename={`${prefix}-000-cover`} />
-            <ValuePage info={info} stats={stats} units={EVERYDAY_UNITS} filename={`${prefix}-000-why`} />
-            <ThanksPage info={info} filename={`${prefix}-000-thanks`} note={<Imprint info={info} />} />
           </>}
           {shown.map(p => {
             const no = book.pageNo(p)

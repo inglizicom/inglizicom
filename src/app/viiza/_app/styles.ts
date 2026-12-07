@@ -1,6 +1,6 @@
 /** The CSS every interactive book shares of the four: sharp corners (the printed pages keep their own), scrollbars, the stamp and shake animations, the book view's sheet. */
 export const APP_CSS = `
-body { background: #F5EFE3 }
+body { background: var(--k-paper, #F5EFE3) }
 [class*="rounded"]:not(.vz-bookpage *) { border-radius: 2px !important }
 .no-scrollbar::-webkit-scrollbar { display: none }
 .no-scrollbar { scrollbar-width: none }

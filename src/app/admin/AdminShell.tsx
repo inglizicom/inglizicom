@@ -16,6 +16,8 @@ const TITLES: [string, string][] = [
   ['/level1-cards', 'LA KAART · بطاقات اللعب'],
   ['/level1-vocab', 'LA KAART · المفردات'],
   ['/level1-wordbook', 'LA KAART · المفردات المصوّرة'],
+  ['/piirmi-wordbook', 'PIIRMI · المفردات المصوّرة'],
+  ['/piirmi-workbook', 'PIIRMI · التمارين'],
   ['/level1-workbook', 'LA KAART · التمارين'],
   ['/level2-vocab', 'VIIZA · الكلمات والمحادثات'],
   ['/covers', 'الأغلفة'],
