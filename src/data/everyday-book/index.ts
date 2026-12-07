@@ -62,7 +62,7 @@ export const ONE_COLUMN_LINES = 30
  * pictures the author is still to drop in (as public/everyday-book/vocab/
  * uNN/<word>.png); until then their card shows the word's picture sign.
  */
-export const AWAITING_PHOTOS: string[] = ['19:ringtone', '19:silent mode', '19:contact']   // drawings still to come (image credits ran out)
+export const AWAITING_PHOTOS: string[] = []   // all drawn
 
 
 /** Under the first half of a conversation that runs over two pages: the pre-reading step, where the page has room. */
