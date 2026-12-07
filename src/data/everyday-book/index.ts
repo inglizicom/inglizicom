@@ -105,7 +105,7 @@ export function unitPages(u: EverydayUnit): EverydayPage[] {
     // Eight expressions, each with its own picture: what to say, and the answer you will hear.
     page('expressions', 'Useful expressions', [
       { t: 'bar', title: 'Useful expressions - عبارات مفيدة', icon: '💬', tone: 'expr' },
-      { t: 'qacards', cols: 1, items: u.expressions.map(([q, a, qAr, aAr], i) => [exprKey(u.n, i), q, a, qAr, aAr] as [string, string, string, string, string]) },
+      { t: 'qacards', cols: 2, items: u.expressions.map(([q, a, qAr, aAr], i) => [exprKey(u.n, i), q, a, qAr, aAr] as [string, string, string, string, string]) },
     ]),
     // One conversation, one page: the scene across the top, the lines as a chat under it.
     page('talk', 'Conversation', [
@@ -115,13 +115,13 @@ export function unitPages(u: EverydayUnit): EverydayPage[] {
     // The Level 1 book's reading page: the text in one box, then «Notice» and «Questions» side by side.
     page('reading', 'Reading', [
       { t: 'bar', title: 'Reading - القراءة', icon: '📖', tone: 'reading' },
-      { t: 'text', label: u.reading.title, body: u.reading.body.join('\n'), size: 13.5, plain: true, mark: markRegex(u) },
+      { t: 'text', label: u.reading.title, body: u.reading.body.join('\n'), size: 16.5, plain: true, mark: markRegex(u) },
       { t: 'row', widths: '1fr 1fr', stretch: true, section: true, tone: 'practice', blocks: [
-        [{ t: 'bullets', box: true, heading: 'Notice - لاحظ', size: 12.5, items: x.readNotice }],
-        [{ t: 'bullets', box: true, heading: 'Questions - أسئلة', size: 12.5, items: x.questions }],
+        [{ t: 'bullets', box: true, heading: 'Notice - لاحظ', size: 14, items: x.readNotice }],
+        [{ t: 'bullets', box: true, heading: 'Questions - أسئلة', size: 14, items: x.questions }],
       ] },
       { t: 'bar', title: 'Make it yours - اجعلها خاصة بك', icon: '✍️', tone: 'practice' },
-      { t: 'bullets', items: u.yours, size: 13 },
+      { t: 'bullets', items: u.yours, size: 14.5 },
       { t: 'lines', n: 2, grow: true },
     ]),
   ]

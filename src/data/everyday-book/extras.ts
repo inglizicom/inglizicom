@@ -48,7 +48,7 @@ export const EXTRAS: Record<number, UnitExtras> = {
       'Can I have…? / Could I have…? / Can I get…? - كلها للطلب.',
       'Small, medium or large? Hot or iced? For here or to go?',
     ],
-    extra: [['🧁','muffin','كعكة صغيرة'],['🍪','cookie','بسكويت'],['🥤','straw','مصّاصة'],['🍯','sweet','حلو'],['🧊','ice cube','مكعّب ثلج'],['🍦','whipped cream','كريمة مخفوقة']],
+    extra: [['🧁','muffin','كعكة صغيرة'],['🍽️','tray','صينية'],['🥄','teaspoon','ملعقة صغيرة'],['🍬','sugar','سكر'],['🥤','straw','مصّاصة'],['🥡','takeaway cup','كوب للأخذ']],
     tip: [
       'Say please and thank you: it makes every order friendly. - قل من فضلك وشكرًا: يصبح طلبك ألطف.',
       'Not sure? Ask: What do you recommend? - لست متأكدًا؟ اسأل عمّا ينصحك به.',

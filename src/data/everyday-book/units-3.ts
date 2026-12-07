@@ -20,20 +20,20 @@ export const UNITS_14_19: EverydayUnit[] = [
     talk: script(`
       Seller: Good morning! What can I get you?
       Sofia: Do you have any fresh tomatoes?
-      Seller: Yes. How much would you like?
-      Sofia: Let me see. How much are these?
-      Seller: They're twenty-five dirhams a kilo.
-      Sofia: I'd like one kilo, please.
-      Seller: Is that enough?
-      Sofia: Yes, that's enough. How much is a kilo of onions?
-      Seller: It's twenty dirhams.
-      Sofia: Give me half a kilo, please. That's a little expensive. Can you give me a better price?
-      Seller: I can make it fifty-five.
-      Sofia: Can you make it fifty?
-      Seller: Fifty-five is my best price.
-      Sofia: Okay, deal. I'll take it.
-      Sofia: Not today, thank you. Here's one hundred. Do you have change?
-      Seller: Yes. Here's your change.
+      Seller: Yes, they're very good today. How much would you like?
+      Sofia: How much are they?
+      Seller: They're twenty dirhams a kilo.
+      Sofia: That's a little expensive. Can you give me a better price?
+      Seller: For you, eighteen dirhams a kilo.
+      Sofia: Okay, I'll take two kilos, please.
+      Seller: Anything else?
+      Sofia: Yes, half a kilo of onions. How much are they?
+      Seller: They're ten dirhams a kilo, so five dirhams.
+      Sofia: Great. How much is that altogether?
+      Seller: Two kilos of tomatoes is thirty-six, plus five. That's forty-one dirhams.
+      Sofia: Here's fifty. Do you have change?
+      Seller: Yes. Here's your change, nine dirhams.
+      Sofia: Thank you. Have a nice day!
     `),
     reading: { title: 'Buying Vegetables at the Market', body: [
       'On Friday morning, Nadia goes to the market. She needs tomatoes and onions.',
@@ -109,13 +109,13 @@ export const UNITS_14_19: EverydayUnit[] = [
       ['Thanks a lot for your help.', "You're welcome. Have a nice day.", 'شكرًا جزيلًا على مساعدتك.', 'على الرحب والسعة. يومًا سعيدًا.'],
     ],
     talk: script(`
-      Tourist: Sorry, I'm lost. Can you help me?
+      Tourist: Excuse me, I'm lost. Can you help me?
       Man: Of course. Where are you trying to go?
-      Tourist: Excuse me, how can I get to the bank?
+      Tourist: How can I get to the bank?
       Man: Go straight and turn left at the traffic lights.
       Tourist: Sorry, can you say that again?
       Man: Sure. Turn left at the traffic lights. You can't miss it.
-      Tourist: Where is the nearest pharmacy, too?
+      Tourist: Thank you. Where is the nearest pharmacy, too?
       Man: It's not far from here. Take the second street on the right.
       Tourist: And then?
       Man: Keep going until you reach the corner. It's on your right.
@@ -201,7 +201,7 @@ export const UNITS_14_19: EverydayUnit[] = [
     ],
     talk: script(`
       Clerk: Good morning. How can I help you?
-      Hassan: Good morning. Could you help me, please? I'd like to withdraw five hundred dirhams.
+      Hassan: Good morning. I'd like to withdraw five hundred dirhams, please.
       Clerk: Of course. Could I see your ID, please?
       Hassan: Here you are. I'd also like to deposit one thousand dirhams.
       Clerk: Sure. Could you fill in this form, please?
@@ -209,13 +209,13 @@ export const UNITS_14_19: EverydayUnit[] = [
       Clerk: Please sign at the bottom.
       Hassan: Thanks. I'd also like to make a transfer.
       Clerk: Of course. How much would you like to transfer?
-      Hassan: Two thousand. Is there a fee for the transfer?
+      Hassan: Two thousand dirhams. Is there a fee?
       Clerk: Yes, it's ten dirhams.
       Hassan: How long will the transfer take?
       Clerk: The money arrives today.
       Hassan: One more thing. My card isn't working.
-      Clerk: What seems to be the problem? Let me check. Would you like a receipt?
-      Hassan: Yes, please. Thanks a lot.
+      Clerk: Let me check. Your card is blocked, but I can order a new one.
+      Hassan: Thank you. Could I have a receipt, please?
     `),
     reading: { title: 'A Problem at the Bank', body: [
       'Karim goes to the bank because the ATM outside kept his card this morning. He thinks he entered the wrong PIN three times.',
@@ -251,15 +251,15 @@ export const UNITS_14_19: EverydayUnit[] = [
       Nabil: Is now a good time to talk?
       Sara: I'm a little busy right now. Can you hear me?
       Nabil: Not very well. The connection is bad.
-      Sara: I'll call you back in a minute.
+      Sara: Let me call you back in a minute.
       Nabil: Okay, no problem.
-      Sara: Hi again. Sorry, I missed your call.
-      Nabil: No problem. I just wanted to ask you something. Are we still meeting at seven?
+      Sara: Hi again. Is this better?
+      Nabil: Yes, much better. Are we still meeting at seven?
       Sara: Could we make it eight instead? I'm running late.
       Nabil: Eight works for me. Where should we meet?
       Sara: Let's meet at the café near the station.
       Nabil: Sure. Let me know when you leave.
-      Sara: Hi, I'm on my way. Where are you?
+      Sara: I'm on my way. Where are you?
       Nabil: I'm outside the café.
       Sara: Got it. I'm almost there. See you in a minute.
     `),

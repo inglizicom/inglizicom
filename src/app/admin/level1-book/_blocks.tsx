@@ -580,7 +580,7 @@ export function LessonPage({ info, lesson, pageNo, pageLabel, talkNo, exNo = new
             </section>
           ))}
           </Kaart.Provider>
-          {spread && (
+          {spread && !info.soft && (
             <div data-notes className="hidden flex-col min-h-0 overflow-hidden rounded-xl border-[1.5px] border-dashed border-[#B8C2D3] px-3 py-1.5">
               <div className="text-[13px] font-extrabold text-[#64748B]" style={{ fontFamily: HEAD }}>✏️ <Mixed text="My notes - ملاحظاتي" /></div>
               <div className="flex-1" style={{ backgroundImage: 'repeating-linear-gradient(to bottom, transparent 0 25px, #D5DCE8 25px 26px)' }} />
@@ -749,7 +749,7 @@ const TALK_PICTURES: [RegExp, string][] = [
   [/^Receptionist: Good morning. How can I he/, 'p13'],
   [/^Seller: Good morning! What can I get you/, 'p14'],
   [/^Driver: Hello. Where to?/, 'p15'],
-  [/^Tourist: Sorry, I'm lost. Can you help m/, 'p16'],
+  [/^Tourist: Excuse me, I'm lost. Can you help m/, 'p16'],
   [/^Layla: Hello. I'd like to check in, plea/, 'p17'],
   [/^Clerk: Good morning. How can I help you?/, 'p18'],
   [/^Nabil: Hi, is this Sara?/, 'p19'],
@@ -759,11 +759,11 @@ export const talkPicture = (lines: string[]) => { const head = lines.slice(0, 2)
  * A conversation as a chat: one bubble per line, the speakers alternating left and right, each in
  * their own colour, in small type; a long one runs in two columns. Never zoomed up (`data-chat`).
  */
-function Chat({ lines, mono, labels }: { lines: string[]; mono?: boolean; labels?: Record<number, string> }) {
+function Chat({ lines, mono, labels, soft }: { lines: string[]; mono?: boolean; labels?: Record<number, string>; soft?: boolean }) {
   const tones = speakersOf(lines)
   const order = [...tones.keys()]
   const two = lines.length > 16
-  const size = lines.length <= 14 ? 13.5 : 12.5
+  const size = soft ? 16.5 : lines.length <= 14 ? 13.5 : 12.5
   const half = two ? Math.ceil(lines.length / 2) : lines.length
   const bubble = (s: string, i: number) => {
     const m = s.match(/^([^:]{1,20}):\s(.*)$/)
@@ -774,15 +774,15 @@ function Chat({ lines, mono, labels }: { lines: string[]; mono?: boolean; labels
       <Fragment key={i}>
         {labels?.[i] && <div className="mt-1 mb-0.5 text-center"><span className="rounded-full px-2.5 text-[10.5px] font-extrabold uppercase tracking-[0.1em] text-white leading-[17px] inline-block" style={{ background: KAART.navy, fontFamily: HEAD }}>{labels[i]}</span></div>}
         <div dir="ltr" className={`flex items-end gap-1.5 ${right ? 'flex-row-reverse' : ''}`}>
-          <span className="shrink-0 w-[20px] h-[20px] rounded-full flex items-center justify-center text-[10.5px] font-extrabold text-white leading-none" style={{ background: mono ? '#000' : tone.c, fontFamily: HEAD }}>{who.charAt(0)}</span>
-          <div className="max-w-[84%] px-2.5 py-[3px] leading-snug" style={{ background: mono ? '#F1F1F1' : tone.t, borderRadius: right ? '10px 10px 2px 10px' : '10px 10px 10px 2px', border: `1px solid ${mono ? '#000' : tone.c}33` }}>
-            <b className="font-extrabold text-[10.5px] uppercase tracking-wide mr-1.5" style={{ color: mono ? '#000' : tone.c }}>{who}</b><span className="font-semibold"><Mixed text={text} /></span>
+          <span className={`shrink-0 ${soft ? 'w-[26px] h-[26px] text-[12px]' : 'w-[20px] h-[20px] text-[10.5px]'} rounded-full flex items-center justify-center font-extrabold leading-none`} style={{ background: mono ? '#000' : soft ? (right ? KAART.mustard : KAART.navy) : tone.c, color: soft && right ? KAART.navy : '#fff', fontFamily: HEAD }}>{who.charAt(0)}</span>
+          <div className="max-w-[84%] px-2.5 py-[3px] leading-snug" style={soft ? { background: right ? '#F9E7B5' : '#FFFFFF', borderRadius: right ? '12px 12px 2px 12px' : '12px 12px 12px 2px', border: `1.5px solid ${right ? KAART.mustard : KAART.navy}`, color: KAART.navy, padding: '7px 14px' } : { background: mono ? '#F1F1F1' : tone.t, borderRadius: right ? '10px 10px 2px 10px' : '10px 10px 10px 2px', border: `1px solid ${mono ? '#000' : tone.c}33` }}>
+            <b className="font-extrabold text-[10.5px] uppercase tracking-wide mr-1.5" style={{ color: mono ? '#000' : soft ? (right ? '#8A5A00' : KAART.navy) : tone.c }}>{who}</b><span className="font-semibold"><Mixed text={text} /></span>
           </div>
         </div>
       </Fragment>
     )
   }
-  const col = (from: number, to: number) => <div className="flex flex-col gap-[4px]">{lines.slice(from, to).map((s, k) => bubble(s, from + k))}</div>
+  const col = (from: number, to: number) => <div className={`flex flex-col ${soft ? 'gap-[9px]' : 'gap-[4px]'}`}>{lines.slice(from, to).map((s, k) => bubble(s, from + k))}</div>
   return (
     <div data-chat className={two ? 'grid grid-cols-2 gap-x-4' : ''} style={{ fontSize: size }}>
       {two ? <>{col(0, half)}{col(half, lines.length)}</> : col(0, lines.length)}
@@ -935,7 +935,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
     )
     }
     case 'callout': return (
-      <div className={`flex items-start gap-2 px-3 py-1.5 text-[12.5px] font-bold leading-snug ${ctx.soft ? 'border-l-[4px]' : 'rounded-xl bg-[var(--tip)]'}`} style={ctx.soft ? { borderColor: KAART.mustard } : undefined} dir={isAr(b.text) ? 'rtl' : 'ltr'}>
+      <div className={`flex items-start gap-2 px-3 py-1.5 ${ctx.soft ? 'text-[15px]' : 'text-[12.5px]'} font-bold leading-snug ${ctx.soft ? '' : 'rounded-xl bg-[var(--tip)]'}`} style={ctx.soft ? { borderInlineStart: `4px solid ${KAART.mustard}` } : undefined} dir={isAr(b.text) ? 'rtl' : 'ltr'}>
         <span className="shrink-0" style={EMOJI}>💡</span><span className="flex-1"><Txt s={b.text} /></span>
       </div>
     )
@@ -1136,14 +1136,14 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
       <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${b.cols ?? 2}, minmax(0, 1fr))` }}>
         {b.items.map(([pic, q, a, qAr, aAr], i) => (
           <div key={i} className={`flex min-w-0 p-1.5 ${(b.cols ?? 2) === 1 ? 'flex-row items-center gap-3' : 'flex-col'}`} style={CARD}>
-            {isDrawn(pic) && <Drawing word={pic} whole className={(b.cols ?? 2) === 1 ? 'w-[190px] shrink-0 aspect-[3/2]' : 'w-full aspect-[2/1]'} />}
+            {isDrawn(pic) && <Drawing word={pic} whole className={(b.cols ?? 2) === 1 ? 'w-[190px] shrink-0 aspect-[3/2]' : b.items.length >= 8 ? 'w-full aspect-[5/2]' : 'w-full aspect-[2/1]'} />}
             <div className={(b.cols ?? 2) === 1 ? 'flex-1 min-w-0 flex flex-col gap-1.5 text-[1.12em]' : 'contents'}>
               <div className={`leading-tight ${(b.cols ?? 2) === 1 ? 'flex-1 min-w-0' : 'mt-1'}`}>
-                <div className={`${(b.cols ?? 2) === 1 ? 'text-[16.5px]' : 'text-[13.5px]'} font-extrabold`} style={{ color: KAART.navy }}><Mixed text={q} /></div>
+                <div className={`${(b.cols ?? 2) === 1 ? 'text-[16.5px]' : ctx.soft ? 'text-[15.5px]' : 'text-[13.5px]'} font-extrabold`} style={{ color: KAART.navy }}><Mixed text={q} /></div>
                 {qAr && <div dir="rtl" className={`${(b.cols ?? 2) === 1 ? 'text-[14px]' : 'text-[12px]'} leading-snug`} style={{ fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, color: GREY_TEXT }}>{qAr}</div>}
               </div>
               <div className="mt-1 px-1.5 py-1 leading-tight" style={ctx.soft ? { borderInlineStart: `3px solid ${KAART.mustard}` } : { background: '#FBF0EE', borderInlineStart: `3px solid ${KAART.red}` }}>
-                <div className={`${(b.cols ?? 2) === 1 ? 'text-[16.5px]' : 'text-[13.5px]'} font-extrabold`} style={{ color: ctx.soft ? KAART.navy : KAART.red }}><Mixed text={a} /></div>
+                <div className={`${(b.cols ?? 2) === 1 ? 'text-[16.5px]' : ctx.soft ? 'text-[15.5px]' : 'text-[13.5px]'} font-extrabold`} style={{ color: ctx.soft ? KAART.navy : KAART.red }}><Mixed text={a} /></div>
                 {aAr && <div dir="rtl" className={`${(b.cols ?? 2) === 1 ? 'text-[14px]' : 'text-[12px]'} leading-snug`} style={{ fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, color: GREY_TEXT }}>{aAr}</div>}
               </div>
             </div>
@@ -1206,12 +1206,12 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         )}
         {b.body.includes('\n') && b.plain ? (
           // Paragraphs in the single-text look; weight and leading on each <p> (the site's global `p` rule sets 400 / 1.75).
-          <div className={ctx.soft ? 'px-1 py-1 space-y-2 text-[var(--ink,#1F2A5C)]' : 'rounded-r-xl bg-[var(--s)] border-l-[4px] border-[var(--m)] px-3.5 py-2 space-y-1.5'} style={{ fontSize: b.size ?? 13 }}>
+          <div className={ctx.soft ? 'px-4 py-3 space-y-2.5 text-[#1F2A5C] bg-[#F6ECD3] border-l-[5px] border-[#E0A11A]' : 'rounded-r-xl bg-[var(--s)] border-l-[4px] border-[var(--m)] px-3.5 py-2 space-y-1.5'} style={{ fontSize: b.size ?? 13 }}>
             {b.body.split('\n').map((para, i) => <p key={i} className="font-bold leading-[1.6]"><Marked text={para} re={b.mark} /></p>)}
           </div>
         ) : b.body.includes('\n') ? (
           // Several paragraphs: numbered in the margin, so questions can point at "§2".
-          <div className={`${ctx.soft ? 'pl-2 pr-1 py-1' : 'rounded-r-xl bg-[var(--s)] border-l-[4px] border-[var(--m)] pl-2 pr-3.5 py-2'} font-bold leading-[1.55] space-y-1`} style={{ fontSize: b.size ?? 13 }}>
+          <div className={`${ctx.soft ? 'pl-3 pr-4 py-3 bg-[#F6ECD3] border-l-[5px] border-[#E0A11A] text-[#1F2A5C]' : 'rounded-r-xl bg-[var(--s)] border-l-[4px] border-[var(--m)] pl-2 pr-3.5 py-2'} font-bold leading-[1.55] space-y-1`} style={{ fontSize: b.size ?? 13 }}>
             {b.body.split('\n').map((para, i) => (
               <p key={i} className="flex gap-1.5">
                 <span className="shrink-0 w-4 text-right text-[10.5px] font-extrabold text-[var(--m)] pt-[2px]">{i + 1}</span>
@@ -1220,7 +1220,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
             ))}
           </div>
         ) : (
-          <p className={`${ctx.soft ? 'px-1 py-1' : 'rounded-r-xl bg-[var(--s)] border-l-[4px] border-[var(--m)] px-3.5 py-2'} font-bold leading-[1.6]`} style={{ fontSize: b.size ?? 13 }}>{b.mark ? <Marked text={b.body} re={b.mark} /> : b.body}</p>
+          <p className={`${ctx.soft ? 'px-4 py-3 bg-[#F6ECD3] border-l-[5px] border-[#E0A11A] text-[#1F2A5C]' : 'rounded-r-xl bg-[var(--s)] border-l-[4px] border-[var(--m)] px-3.5 py-2'} font-bold leading-[1.6]`} style={{ fontSize: b.size ?? 13 }}>{b.mark ? <Marked text={b.body} re={b.mark} /> : b.body}</p>
         )}
       </div>
     )
@@ -1428,7 +1428,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         return (
           <div className="flex flex-col gap-[6px]">
             {scene && <TalkScene k={scene} />}
-            {scene ? <Chat lines={b.lines} mono={ctx.mono} labels={b.labels} /> : <div data-talk className="grid grid-cols-2 gap-x-4" style={{ fontSize: b.size ?? 13 }}>
+            {scene ? <Chat lines={b.lines} mono={ctx.mono} labels={b.labels} soft={ctx.soft} /> : <div data-talk className="grid grid-cols-2 gap-x-4" style={{ fontSize: b.size ?? 13 }}>
               <div className="flex flex-col pr-4 border-r-2 border-dashed border-[var(--s)]">{b.lines.slice(0, half).map((s, i) => line(s, i, true))}</div>
               <div className="flex flex-col">{b.lines.slice(half).map((s, i) => line(s, half + i, true))}</div>
             </div>}
@@ -2019,6 +2019,33 @@ export function KaartContents({ info, entries, part, filename, all }: { info: Bo
         })}
       </div>
       <Footer info={info} page={part === 1 ? 'Contents' : 'Contents 2'} />
+    </Frame>
+  )
+}
+
+/**
+ * The PIIRMI book's contents: one clear table, the unit number, the situation in English and in Arabic,
+ * and the page, each on a line of its own with room to breathe; reviews, key and word list under the units.
+ */
+export interface TocRow { no?: string; en: string; ar: string; page: string }
+export function PiirmiContents({ info, rows, filename }: { info: BookInfo; rows: TocRow[]; filename: string }) {
+  return (
+    <Frame info={info} label="الفهرس" filename={filename}>
+      <KaartTitle info={info} en="Contents" ar="الفهرس" />
+      <div dir="ltr" className="absolute top-[118px] bottom-[52px] flex flex-col" style={inset(44)}>
+        <div className="grid items-end pb-1.5 text-[12px] font-extrabold uppercase tracking-[0.16em]" style={{ gridTemplateColumns: '56px 1fr 1fr 120px', borderBottom: `3px solid ${KAART.navy}`, color: KAART.navy, fontFamily: HEAD }}>
+          <span>Unit</span><span>Situation</span><span dir="rtl" className="text-right" style={{ fontFamily: AR, letterSpacing: 0 }}>الموقف</span><span className="text-right">Page</span>
+        </div>
+        {rows.map((r, i) => (
+          <div key={i} className={`grid items-center ${r.no ? 'flex-1' : 'h-[34px]'}`} style={{ gridTemplateColumns: '56px 1fr 1fr 120px', borderBottom: r.no ? '1px solid #E4D7BC' : undefined, marginTop: !r.no && rows[i - 1]?.no ? 10 : 0 }}>
+            <span className="text-[22px] font-extrabold leading-none" style={{ color: KAART.navy, fontFamily: HEAD }}>{r.no ?? ''}</span>
+            <span className={`font-extrabold leading-tight ${r.no ? 'text-[17px]' : 'text-[15px]'}`} style={{ color: KAART.navy, fontFamily: HEAD }}>{r.en}</span>
+            <span dir="rtl" className={`text-right leading-tight ${r.no ? 'text-[17px]' : 'text-[15px]'}`} style={{ fontFamily: AR, fontWeight: 700, color: KAART.navy }}>{r.ar}</span>
+            <span className={`text-right font-extrabold whitespace-nowrap ${r.no ? 'text-[17px]' : 'text-[14px]'}`} style={{ color: KAART.navy, fontFamily: HEAD }}><span style={{ borderBottom: `3px solid ${KAART.mustard}` }}>{r.page}</span></span>
+          </div>
+        ))}
+      </div>
+      <Footer info={info} page="Contents" />
     </Frame>
   )
 }

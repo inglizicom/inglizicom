@@ -5,7 +5,7 @@ import { buildEverydayBook, EVERYDAY_UNITS, KIND_TONE, OPENERS, TONES, type Ever
 import { Field, GamesHeader, INP, PrintAllButton, THEMES } from '../games/_shared'
 import { DEFAULT_COVER, type CoverInfo, type CoverStat } from '../games/_cover'
 import { SeriesCover } from '../level2-book/_cover'
-import { DEFAULT_INFO, LessonPage, type BookInfo } from '../level1-book/_blocks'
+import { DEFAULT_INFO, LessonPage, PiirmiContents, type BookInfo, type TocRow } from '../level1-book/_blocks'
 import { CertificatePage, NextStepPage } from './_matter'
 import { ProgressPage, UnitOpenerPage, WordListPage } from './_pages'
 import { BOOK_FONT_VARS, EN_FONT } from './_fonts'
@@ -180,6 +180,17 @@ export default function EverydayBookPage() {
             if (p.kind === 'opener' && p.unit) {
               const parts = { vocab: book.unitPage(p.unit, 'vocab'), expressions: book.unitPage(p.unit, 'expressions'), talk: book.unitPage(p.unit, 'talk'), reading: book.unitPage(p.unit, 'reading') }
               return <UnitOpenerPage key={no} info={info} unit={EVERYDAY_UNITS[p.unit - 1]} opener={OPENERS[p.unit]} parts={parts} pageNo={no} filename={filename} />
+            }
+            if (p.kind === 'contents') {
+              const pg = (k: EverydayPage['kind']) => book.pages.findIndex(q => q.kind === k) + 1
+              const reviews = book.pages.map((q, i) => (q.kind === 'review' ? i + 1 : 0)).filter(Boolean)
+              const rows: TocRow[] = [
+                ...EVERYDAY_UNITS.map(u => ({ no: pad(u.n), en: u.titleEn, ar: u.titleAr, page: pad(book.unitPage(u.n, 'opener')) })),
+                { en: 'Reviews 1-4', ar: 'المراجعات', page: reviews.map(pad).join(' · ') },
+                { en: 'Answer key', ar: 'الأجوبة', page: pad(pg('key')) },
+                { en: 'Word list A-Z', ar: 'قائمة الكلمات', page: pad(pg('wordlist')) },
+              ]
+              return <PiirmiContents key={no} info={info} rows={rows} filename={filename} />
             }
             if (p.kind === 'progress') return <ProgressPage key={no} info={info} units={EVERYDAY_UNITS} pageNo={no} filename={filename} />
             if (p.kind === 'wordlist') return <WordListPage key={no} info={info} words={p.words ?? []} first={book.pages.find(q => q.kind === 'wordlist') === p} pageNo={no} filename={filename} />

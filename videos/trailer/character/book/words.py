@@ -1201,4 +1201,8 @@ cancel|cancel: one clear picture of this, set in "Meeting a Friend"; if it is an
 reschedule|reschedule: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji 🔁)
 surprise|surprise: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji 🎁)
 old-friend|old friend: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji 🧓)
+mint-tea|mint tea: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji 🫖)
+fresh-orange-juice|fresh orange juice: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji 🫖)
+extra-shot|extra shot: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji 🫖)
+takeaway-cup|takeaway cup: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji 🫖)
 """

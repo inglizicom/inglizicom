@@ -24,15 +24,15 @@ export const UNITS_8_13: EverydayUnit[] = [
       Salma: I'd like two baguettes, please.
       Baker: Of course. Anything else?
       Salma: Do you have whole-wheat bread?
-      Baker: Sorry, we're out of it today.
-      Salma: Do you have anything similar?
-      Baker: We have this fresh loaf instead.
+      Baker: Sorry, we're out of it today. We have this fresh loaf instead.
       Salma: That looks good. I'll take one. Are the croissants fresh?
       Baker: Yes, they were made this morning.
       Salma: How much is one?
       Baker: They're six dirhams each.
       Salma: Four, please.
-      Baker: How much is it altogether? That comes to seventy-five dirhams.
+      Baker: Anything else?
+      Salma: No, that's all. How much is it altogether?
+      Baker: That comes to thirty-five dirhams.
       Salma: Here you are. Thank you.
     `),
     reading: { title: 'Fresh from the Bakery', body: [

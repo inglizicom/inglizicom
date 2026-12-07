@@ -51,7 +51,7 @@ export const UNITS_1_7: EverydayUnit[] = [
   {
     n: 2, titleEn: 'At the Café', titleAr: 'في المقهى', icons: ['☕', '🥐'],
     goal: 'تعلّم كيف تطلب المشروبات والوجبات الخفيفة، وتسأل عن الخيارات، وتدفع بطريقة طبيعية.',
-    vocab: words('📋 menu = قائمة الطعام | 🧑‍🍳 counter = الكاونتر | ☕ cappuccino = كابتشينو | 🥪 sandwich = شطيرة | 🍰 cheesecake = تشيز كيك | 🍽️ tray = صينية | 🥄 teaspoon = ملعقة صغيرة | 🧊 iced = مثلّج | 🍬 sugar = سكر | 🛍️ for here / to go = هنا / للأخذ | 💳 cash / card = نقدًا / بالبطاقة | 🧾 receipt = إيصال'),
+    vocab: words('📋 menu = قائمة الطعام | 🧑‍🍳 counter = الكاونتر | ☕ cappuccino = كابتشينو | 🥪 sandwich = شطيرة | 🍰 cheesecake = تشيز كيك | 🍵 mint tea = شاي بالنعناع | 🍊 fresh orange juice = عصير برتقال طازج | 🧊 iced = مثلّج | ☕ extra shot = جرعة إسبريسو إضافية | 🛍️ for here / to go = هنا / للأخذ | 💳 cash / card = نقدًا / بالبطاقة | 🧾 receipt = إيصال'),
     expressions: [
       ['Can I see the menu, please?', 'Sure. Here you are.', 'هل يمكنني رؤية قائمة الطعام، من فضلك؟', 'بالتأكيد. تفضّل.'],
       ['What do you recommend?', 'The cappuccino is very popular.', 'بماذا تنصحني؟', 'الكابتشينو مطلوب جدًا.'],
@@ -204,14 +204,14 @@ export const UNITS_1_7: EverydayUnit[] = [
       Clerk: Sure. What do you have?
       Karim: This jacket and these two shirts.
       Clerk: Okay. There's a stain here on the sleeve.
-      Karim: I see it. I think it's coffee. Can you remove it?
-      Clerk: We'll do our best. This one needs dry cleaning.
-      Karim: Yes, of course. Can you iron the shirts too?
-      Clerk: Yes, of course. How about Tuesday?
+      Karim: I know. I think it's coffee. Can you remove it?
+      Clerk: We'll do our best. The jacket needs dry cleaning.
+      Karim: That's fine. Can you iron the shirts too?
+      Clerk: Yes, of course.
       Karim: How much will it cost?
       Clerk: It'll be ninety dirhams altogether.
       Karim: When will it be ready?
-      Clerk: It'll be ready on Tuesday afternoon.
+      Clerk: On Tuesday afternoon.
       Karim: Can I pick it up after five?
       Clerk: Yes, we're open until seven. Here's your receipt.
       Karim: Thank you. I appreciate it.
@@ -246,17 +246,18 @@ export const UNITS_1_7: EverydayUnit[] = [
     ],
     talk: script(`
       Waiter: Good evening! How many people?
-      Rita: A table for two, please. Can we see the menu, please?
-      Waiter: Certainly. Here you are.
-      Rita: What do you recommend?
-      Waiter: The chicken is very popular.
-      Rita: Is this spicy?
+      Rita: A table for two, please.
+      Waiter: Certainly. Follow me. Here's the menu.
+      Rita: Thank you. What do you recommend?
+      Waiter: The chicken tagine is very popular.
+      Rita: Is it spicy?
       Waiter: Only a little.
-      Waiter: Are you ready to order?
-      Rita: I'll have the chicken, please.
+      Rita: Okay, I'll have the chicken tagine, please.
       Waiter: Would you like something to drink?
       Rita: Can I have water, please?
-      Rita: Everything was very good. Could we have the bill, please?
+      Waiter: Of course. Would you like a starter or a dessert?
+      Rita: No, thanks. That's enough for me.
+      Rita: Excuse me, could we have the bill, please?
       Waiter: Of course. One moment, please.
       Rita: Is the tip included?
       Waiter: No, the tip isn't included.
