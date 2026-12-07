@@ -12,7 +12,7 @@ test('the book keeps its 19 units, in order', () => {
 test('every unit has its four parts, complete and translated', () => {
   for (const u of EVERYDAY_UNITS) {
     const at = `unit ${u.n}`
-    assert.equal(u.vocab.length, 12, `${at}: ${u.vocab.length} words`)
+    assert.equal(u.vocab.length, 16, `${at}: ${u.vocab.length} words`)
     for (const [icon, en, ar] of u.vocab) {
       assert.ok(icon && !/[A-Za-z]/.test(icon), `${at}: picture for "${en}"`)
       assert.ok(en && !AR.test(en), `${at}: "${en}"`)
@@ -52,7 +52,8 @@ test('pages: long parts are split evenly, every page is numbered once', () => {
   for (const u of EVERYDAY_UNITS) {
     const own = pages.filter(p => p.unit === u.n)
     assert.deepEqual(own.slice(0, 2).map(p => p.kind), ['opener', 'vocab'])
-    assert.equal(own.at(-1).kind, 'reading')
+    assert.equal(own.at(-1).kind, 'check')   // the reading check closes the unit
+    assert.equal(own.filter(p => p.kind === 'reading').length, 1)
     assert.equal(own.filter(p => p.kind === 'vocab').length, 1)   // the unit's one vocabulary page
     assert.equal(own.filter(p => p.kind === 'expressions').length, 1)   // eight picture cards
     assert.equal(own.filter(p => p.kind === 'talk').length, 1)
@@ -73,8 +74,8 @@ test('pages: long parts are split evenly, every page is numbered once', () => {
   assert.deepEqual(rows.filter(r => !r.cells[0]).map(r => pages[first(r) - 1].kind), ['review', 'key', 'wordlist'])
   const reviewsRow = rows.find(r => r.cells[1].includes('Reviews'))
   assert.deepEqual(reviewsRow.cells[3].split(' · ').map(Number), pages.flatMap((p, i) => (p.kind === 'review' ? [i + 1] : [])))
-  // twelve words on every vocabulary page
-  for (const p of pages.filter(p => p.kind === 'vocab')) assert.equal(p.blocks.find(b => b.t === 'tiles').items.length, 12, p.titleEn)
+  // sixteen words on every vocabulary page
+  for (const p of pages.filter(p => p.kind === 'vocab')) assert.equal(p.blocks.find(b => b.t === 'tiles').items.length, 16, p.titleEn)
   assert.equal(pages.at(-1).kind, 'wordlist')
   assert.ok(stats.words > 220 && stats.expressions > 150, JSON.stringify(stats))
   assert.equal(stats.words, wordList().length)   // the cover's «N+ words» is what the word list shows
@@ -102,7 +103,7 @@ test('every unit has its notice, six extra words, a tip, and four reading questi
     assert.equal(x.yourTurn.length, 3, at)
     for (const q of x.yourTurn) assert.match(q, /^[A-Z][^؀-ۿ]*\byou(r)?\b[^؀-ۿ]*\?$/, `${at}: "${q}" asks about the student`)
     for (const q of x.questions) assert.match(q, /^[A-Z][^؀-ۿ]*\?$/, `${at}: "${q}"`)
-    assert.equal(x.extra.length, 6, at)
+    assert.equal(x.extra.length, 12, at)
     const taught = new Set(u.vocab.map(([, en]) => en.toLowerCase()))
     for (const [icon, en, ar] of x.extra) {
       assert.ok(icon && !/[A-Za-z]/.test(icon) && !AR.test(en) && AR.test(ar), `${at}: ${en}`)
@@ -180,8 +181,8 @@ test('each review has three quizzes, and the answer key answers them all', () =>
   const key = pages.filter(p => p.kind === 'key').flatMap(p => p.blocks.filter(b => b.t === 'key').flatMap(b => b.items))
   for (const u of EVERYDAY_UNITS) {
     const row = key.find(k => k.label.startsWith(`Unit ${String(u.n).padStart(2, '0')} `))
-    assert.ok(row && row.answers.length === 4 && row.answers.every(Boolean), `unit ${u.n} reading answers`)
-    assert.equal(pages[Number(row.label.split('p. ')[1]) - 1].kind, 'reading')
+    assert.ok(row && row.answers.length === 11 && row.answers.every(Boolean), `unit ${u.n} reading answers`)
+    assert.equal(pages[Number(row.label.split('p. ')[1]) - 1].kind, 'check')
   }
   for (const [b, n] of exNo) {
     const row = key.find(k => k.label.startsWith(`Ex. ${n} `))

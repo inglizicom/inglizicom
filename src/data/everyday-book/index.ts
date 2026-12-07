@@ -4,6 +4,7 @@ import { UNITS_1_7 } from './units-1.ts'
 import { UNITS_8_13 } from './units-2.ts'
 import { UNITS_14_19 } from './units-3.ts'
 import { PATTERNS } from './context.ts'
+import { ROUND2 } from './round2-data.ts'
 import { plannerPages, type PlannerConfig } from '../study-planner.ts'
 
 /**
@@ -27,7 +28,11 @@ export type { EverydayUnit } from './types.ts'
 export { OPENERS, type UnitOpener } from './openers.ts'
 export { EXTRAS, type UnitExtras } from './extras.ts'
 import { EXTRAS } from './extras.ts'
-export const EVERYDAY_UNITS: EverydayUnit[] = [...UNITS_1_7, ...UNITS_8_13, ...UNITS_14_19]
+/** Round two: the new conversations and four more words a unit, over the units' first version. */
+export const EVERYDAY_UNITS: EverydayUnit[] = [...UNITS_1_7, ...UNITS_8_13, ...UNITS_14_19].map(u => {
+  const r = ROUND2[u.n]
+  return r ? { ...u, talk: r.talk, vocab: [...u.vocab, ...r.vocabAdd] } : u
+})
 
 export { TONES, KIND_TONE, sortKey, photoSlug, photoOf, extraPhotoOf, unitCover, unitDrawings, AVATARS, type Tone, type EverydayKind } from './tones.ts'
 import { sortKey, photoOf, extraPhotoOf, AVATARS, type EverydayKind } from './tones.ts'
@@ -46,8 +51,8 @@ export function split<T>(list: T[], max: number): T[][] {
 }
 
 /* Page capacities, measured on the rendered A4 page (one page reads at zoom ≥ 0.9). */
-/** Twelve words on the unit's one vocabulary page, four by three: the page the unit stands on. */
-export const VOCAB_PER_PAGE = 12
+/** Sixteen words on the unit's one vocabulary page, four by four: the page the unit stands on. */
+export const VOCAB_PER_PAGE = 16
 export const LINES_PER_PAGE = 38
 /** A conversation on one page reads in one column up to this many lines, in two columns above it. */
 export const ONE_COLUMN_LINES = 30
@@ -57,7 +62,7 @@ export const ONE_COLUMN_LINES = 30
  * pictures the author is still to drop in (as public/everyday-book/vocab/
  * uNN/<word>.png); until then their card shows the word's picture sign.
  */
-export const AWAITING_PHOTOS: string[] = []   // all in (the author's pictures arrived on 2026-10-09)
+export const AWAITING_PHOTOS: string[] = ['19:ringtone', '19:silent mode', '19:contact']   // drawings still to come (image credits ran out)
 
 
 /** Under the first half of a conversation that runs over two pages: the pre-reading step, where the page has room. */
@@ -94,10 +99,9 @@ export function unitPages(u: EverydayUnit): EverydayPage[] {
 
   return [
     page('opener', 'Opener', []),
-    // The unit's one vocabulary page: twelve strong words, then the six extra words in a row.
+    // The unit's one vocabulary page: sixteen strong words, then the twelve extra words in two rows.
     page('vocab', 'Vocabulary', [
       { t: 'banner', title: `${u.titleEn} - ${u.titleAr}`, icons: u.icons, tone: 'vocab' },
-      { t: 'callout', text: u.goal },
       { t: 'bar', title: 'Vocabulary - المفردات', icon: '📚', tone: 'vocab' },
       { t: 'tiles', items: u.vocab, cols: 4, start: 0, photos: u.vocab.map(([, en]) => photoOf(u.n, en)) },
       { t: 'bar', title: 'Extra words - كلمات إضافية', icon: '➕', tone: 'practice' },
@@ -122,14 +126,19 @@ export function unitPages(u: EverydayUnit): EverydayPage[] {
     page('reading', 'Reading', [
       { t: 'bar', title: 'Reading - القراءة', icon: '📖', tone: 'reading' },
       { t: 'text', label: u.reading.title, body: u.reading.body.join('\n'), size: 16.5, plain: true, mark: markRegex(u) },
-      { t: 'row', widths: '1fr 1fr', stretch: true, section: true, tone: 'practice', blocks: [
-        [{ t: 'bullets', box: true, heading: 'Notice - لاحظ', size: 14, items: x.readNotice }],
-        [{ t: 'bullets', box: true, heading: 'Questions - أسئلة', size: 14, items: x.questions }],
-      ] },
+      { t: 'bullets', box: true, section: true, tone: 'practice', heading: 'Notice - لاحظ', size: 14, items: x.readNotice },
       { t: 'bar', title: 'Make it yours - اجعلها خاصة بك', icon: '✍️', tone: 'practice' },
       { t: 'bullets', items: u.yours, size: 14.5 },
       { t: 'lines', n: 2, grow: true },
     ]),
+    // Reading check: True or False with a justification, the comprehension questions, and what some words of the text refer to.
+    ...(ROUND2[u.n] ? [page('check', 'Reading check', [
+      { t: 'bar', title: 'Reading check - اختبر فهمك', icon: '✅', tone: 'reading' },
+      { t: 'exercise', title: 'True or False? Justify - صحيح أم خطأ؟ برّر', instr: 'Circle True or False, then copy the words from the text that prove it. - ضع دائرة حول الجواب، ثم انقل من النص ما يثبته.', size: 14, lines: true,
+        items: ROUND2[u.n].tf.map(([q]) => ({ q: `☐ True   ☐ False   ·   ${q}`, a: '' })) },
+      { t: 'exercise', title: 'Comprehension questions - أسئلة الفهم', instr: 'Answer in a full sentence. - أجب بجملة كاملة.', size: 14, lines: true, items: x.questions.map(q => ({ q, a: '' })) },
+      { t: 'exercise', title: 'What do the words refer to? - إلى ماذا تشير الكلمات؟', instr: 'Look back at the text and write what each word means here. - عُد إلى النص واكتب إلى ماذا تشير كل كلمة.', size: 14, lines: true, items: ROUND2[u.n].refs.map(([w]) => ({ q: w, a: '' })) },
+    ])] : []),
   ]
 }
 
@@ -337,6 +346,15 @@ export const EVERYDAY_PLANNER: PlannerConfig = {
   ],
 }
 
+/** The answer key of a unit's reading check: True or False with the proof, the questions, and the references. */
+export function readingAnswers(n: number): string[] {
+  const r = ROUND2[n]
+  const x = EXTRAS[n]
+  return r
+    ? [...r.tf.map(([, v, why], i) => `${i + 1}. ${v ? 'True' : 'False'}: ${why}`), ...x.answers.map((a, i) => `Q${i + 1}. ${a}`), ...r.refs.map(([w, what]) => `${w} = ${what}`)]
+    : x.answers
+}
+
 /** Every page in book order with its number (Welcome is page 1). */
 export function buildEverydayBook() {
   const units = EVERYDAY_UNITS.map(u => ({ u, pages: unitPages(u) }))
@@ -355,11 +373,12 @@ export function buildEverydayBook() {
   const exNo = new Map<Block, number>()
   for (const p of reviews) for (const b of p.blocks) if (b.t === 'exercise') exNo.set(b, exNo.size + 1)
   const keyPages: EverydayPage[] = [
-    front('key', 'Answer key', 'Answer key · Reading', 'الأجوبة', [
-      { t: 'banner', title: 'Answer key - الأجوبة', icons: ['🔑', '✅'] },
-      { t: 'bar', title: 'Reading questions - أسئلة القراءة', icon: '📖' },
-      { t: 'key', items: units.map(({ u, pages }) => ({ label: `Unit ${pad(u.n)} · p. ${at(pages.find(p => p.kind === 'reading')!)}`, answers: EXTRAS[u.n].answers })) },
-    ]),
+    // The reading answers, seven units a page (True or False with its proof, the questions, the references).
+    ...[[0, 7], [7, 13], [13, 19]].map(([from, to], i) => front('key', 'Answer key', `Answer key · Reading ${i + 1}`, 'الأجوبة', [
+      ...(i === 0 ? [{ t: 'banner', title: 'Answer key - الأجوبة', icons: ['🔑', '✅'] } as Block] : []),
+      { t: 'bar', title: `Reading check - اختبر فهمك (${from + 1}–${to})`, icon: '📖' },
+      { t: 'key', items: units.slice(from, to).map(({ u, pages }) => ({ label: `Unit ${pad(u.n)} · p. ${at(pages.find(p => p.kind === 'check') ?? pages.find(p => p.kind === 'reading')!)}`, answers: readingAnswers(u.n) })) },
+    ])),
     front('key', 'Answer key', 'Answer key · Reviews', 'الأجوبة', [
       { t: 'bar', title: 'Reviews - المراجعات', icon: '🔁' },
       { t: 'key', items: reviews.flatMap(p => p.blocks.flatMap(b => (b.t === 'exercise' ? [{ label: `Ex. ${exNo.get(b)} · p. ${at(p)}`, answers: b.items.map(it => it.a) }] : []))) },

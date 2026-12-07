@@ -1308,7 +1308,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
     case 'exercise': return ctx.workbook ? <ExerciseCard b={b} no={ctx.exNo.get(b)} level={ctx.levels?.get(b)} kaart={ctx.kaart} /> : (
       <div className="flex flex-col gap-1">
         <div className="flex items-baseline gap-2 flex-wrap">
-          <span className="rounded-md bg-[var(--m)] text-white px-2 py-[1px] text-[12.5px] font-extrabold" style={{ fontFamily: HEAD }}>Exercise {ctx.exNo.get(b) ?? ''}</span>
+          {ctx.exNo.has(b) && <span className="rounded-md bg-[var(--m)] text-white px-2 py-[1px] text-[12.5px] font-extrabold" style={{ fontFamily: HEAD }}>Exercise {ctx.exNo.get(b)}</span>}
           <span className="text-[14.5px] font-extrabold text-[var(--m)] leading-tight" style={{ fontFamily: HEAD }}><Mixed text={b.title} /></span>
           {ctx.levels?.has(b) && <span className="ml-auto text-[11px] leading-none" style={EMOJI} title="level">{'⭐'.repeat(ctx.levels.get(b)!)}</span>}
         </div>

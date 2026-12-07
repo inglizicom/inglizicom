@@ -11,6 +11,8 @@
  * the wrong side of the line.
  */
 
+import { ROUND2 } from './round2-data.ts'
+
 export interface UnitExtras {
   /** «Your turn»: three questions the student answers about their own life. */
   yourTurn: string[]
@@ -330,3 +332,6 @@ export const EXTRAS: Record<number, UnitExtras> = {
     answers: ["With \"Is now a good time to talk?\"", "\"I'll call you back.\"", "A voice message.", "Their location."],
   },
 }
+
+// Round two: six more extra words a unit (the vocabulary page holds twelve).
+for (const [n, r] of Object.entries(ROUND2)) EXTRAS[Number(n)].extra = [...EXTRAS[Number(n)].extra, ...r.extraAdd]
