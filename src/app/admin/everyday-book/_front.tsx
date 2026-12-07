@@ -35,7 +35,7 @@ export function ThankYouPage({ info, filename }: { info: BookInfo; filename: str
   )
 }
 
-/** The page behind the thank-you: copyright, edition, ISBN and legal deposit at its foot. */
+/** The page behind the thank-you: copyright and edition at its foot; the ISBN and legal-deposit lines appear only once the numbers are filled in (isbn.ts). */
 export function ImprintPage({ info, filename, which = 'book', title }: { info: BookInfo; filename: string; which?: 'book' | 'vocab' | 'workbook'; title: string }) {
   const ids = BOOK_IDS[which]
   const ok = isbnOk(ids.isbn)
@@ -48,8 +48,8 @@ export function ImprintPage({ info, filename, which = 'book', title }: { info: B
         <p>© {year} {info.teacher} · Inglizi.com. All rights reserved.</p>
         <p>No part of this book may be copied, photographed, shared or sold, in whole or in part, without the author&apos;s written permission.</p>
         <p className="mt-2">First edition, {year}.</p>
-        <p>ISBN: {ok ? <b>{prettyIsbn(ids.isbn)}</b> : <span className="inline-block min-w-[200px] border-b border-dashed" style={{ borderColor: KAART.navy }}>&nbsp;</span>}</p>
-        <p>Legal deposit (الإيداع القانوني): {ids.deposit ? <b>{ids.deposit}</b> : <span className="inline-block min-w-[200px] border-b border-dashed" style={{ borderColor: KAART.navy }}>&nbsp;</span>}</p>
+        {ok && <p>ISBN: <b>{prettyIsbn(ids.isbn)}</b></p>}
+        {ids.deposit && <p>Legal deposit (الإيداع القانوني): <b>{ids.deposit}</b></p>}
         <p className="mt-2">{info.website || 'www.inglizi.com'} · WhatsApp {info.phone}</p>
         <p className="mt-3 text-[12px]" dir="rtl" style={{ fontFamily: AR }}>جميع الحقوق محفوظة. لا يجوز نسخ هذا الكتاب أو تصويره أو مشاركته أو بيعه، كليًا أو جزئيًا، دون إذن كتابي من المؤلف.</p>
       </div>

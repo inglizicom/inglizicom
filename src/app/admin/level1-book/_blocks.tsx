@@ -257,7 +257,7 @@ export function Frame({ info, label, filename, colour = { m: BRAND, s: '#EEF1FB'
 
 /** The QR / barcode: the lesson's audio (`url`, a real QR code), the uploaded image, or a dashed slot keeping its place. */
 export function CodeSlot({ info, size, url }: { info: BookInfo; size: number; url?: string }) {
-  if (url) return <span className="shrink-0 rounded-md bg-white p-[2px]"><QrLink url={url} size={size - 12} color="#111111" label={url.includes('/lakart') || url.includes('/piirmi') ? 'Open' : 'Listen'} /></span>
+  if (url) return <span className="shrink-0 rounded-md bg-white p-[2px]"><QrLink url={url} size={size - 12} color="#111111" label={url.includes('/lakart') ? 'Open' : 'Listen'} /></span>
   if (!info.showCode) return null
   if (info.code) return <img src={info.code} alt="code" className="shrink-0 bg-white rounded-md" style={{ width: size, height: size, objectFit: 'contain' }} />
   return (
