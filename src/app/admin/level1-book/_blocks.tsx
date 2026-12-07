@@ -2017,7 +2017,7 @@ function HangingSign({ text }: { text: string }) {
 }
 
 /** The heading of La Kaart's own pages (thank you, contents). */
-function KaartTitle({ info, en, ar }: { info: BookInfo; en: string; ar: string }) {
+export function KaartTitle({ info, en, ar }: { info: BookInfo; en: string; ar: string }) {
   return (
     <div className="absolute top-[40px]" style={inset(48)} dir="rtl">
       <div className="flex items-end justify-between gap-4">

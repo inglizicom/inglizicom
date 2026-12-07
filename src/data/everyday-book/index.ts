@@ -365,8 +365,8 @@ export function buildEverydayBook() {
     const r = REVIEWS.findIndex(([, to]) => to === u.n)
     return r < 0 ? pages : [...pages, reviews[r]]
   })
-  // The book opens on its contents and goes straight to Unit 1: no welcome, how-to, study plan or progress pages.
-  const firstUnitPage = 2
+  // The book opens on its contents, a blank page, then Unit 1 (no welcome, how-to, study plan or progress pages: the printed front matter is drawn by the admin page).
+  const firstUnitPage = 3   // the contents is page 1 and the blank page after it page 2, so Unit 1 opens on a right-hand page
   const at = (p: EverydayPage) => firstUnitPage + body.indexOf(p)
   const startOf = new Map(units.map(({ u, pages }) => [u.n, at(pages[0])]))
   // Exercises are numbered across the reviews; the key names each by number and page.
@@ -405,7 +405,8 @@ export function buildEverydayBook() {
       { plain: true, span, size: 13.5, cells: ['', '🔤  Word list A–Z', 'قائمة الكلمات', String(wordsAt)] },
     ] },
   ])
-  const pages: EverydayPage[] = [contents, ...body, ...keyPages, ...words]
+  const blank = front('blank', 'Blank', 'Blank page', '', [])
+  const pages: EverydayPage[] = [contents, blank, ...body, ...keyPages, ...words]
   return {
     pages,
     exNo,

@@ -189,7 +189,7 @@ export type Slot =
   | { kind: 'cover-front' }
   | { kind: 'cover-back' }
   | { kind: 'blank' }
-  | { kind: 'thanks' }
+  | { kind: 'thanks'; /** The page behind the thank-you: copyright, ISBN. */ imprint?: boolean }
   | { kind: 'contents'; part: 1 | 2 }
   | { kind: 'page'; page: Page }
 
@@ -208,10 +208,10 @@ export const sideOf = (no: number): 'right' | 'left' => (no % 2 ? 'left' : 'righ
  * right), every unit opens on the front of a new leaf, and the whole comes out
  * in fours, as printers fold it.
  */
-export function bindBook(pages: Page[], opts: { lean?: boolean } = {}): Slot[] {
+export function bindBook(pages: Page[], opts: { lean?: boolean; /** Lean binding with the thank-you and imprint pages in front of the contents. */ thanks?: boolean } = {}): Slot[] {
   // `lean` (the PIIRMI vocabulary book and workbook): no thank-you page and one contents page, facing the blank inside of the cover.
   const out: Slot[] = opts.lean
-    ? [{ kind: 'cover-front' }, { kind: 'blank' }, { kind: 'contents', part: 1 }]
+    ? [{ kind: 'cover-front' }, { kind: 'blank' }, ...(opts.thanks ? [{ kind: 'thanks' }, { kind: 'thanks', imprint: true }] as Slot[] : []), { kind: 'contents', part: 1 }]
     : [
       { kind: 'cover-front' }, { kind: 'blank' },
       { kind: 'thanks' }, { kind: 'contents', part: 1 }, { kind: 'contents', part: 2 }, { kind: 'blank' },

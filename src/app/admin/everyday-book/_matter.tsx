@@ -1,6 +1,6 @@
 'use client'
 
-import { Check, Globe, Languages, MessageCircle, PenLine, Phone, Users } from 'lucide-react'
+import { BookOpen, Check, GraduationCap, Globe, Languages, MessageCircle, PenLine, Phone, Users } from 'lucide-react'
 import type { EverydayUnit } from '@/data/everyday-book'
 import { AR, CodeSlot, Frame, HEAD, type BookInfo } from '../level1-book/_blocks'
 import { DISPLAY, EN_FONT } from './_fonts'
@@ -16,7 +16,7 @@ import { DISPLAY, EN_FONT } from './_fonts'
  * would repaint <h1>–<h3>.
  */
 
-const GOLD = { m: '#E0A100', s: '#FFF6DB' }
+const GOLD = { m: '#E0A11A', s: '#F6ECD3' }   // the PIIRMI mustard and cream
 const intl = (phone: string) => (phone.startsWith('0') ? `+212 ${phone.slice(1, 4)} ${phone.slice(4, 7)} ${phone.slice(7)}` : phone)
 
 export interface BookStats { units: number; words: number; expressions: number; lines: number }
@@ -131,7 +131,7 @@ export function CertificatePage({ info, stats, filename }: { info: BookInfo; sta
   const level = info.level.replace(/^level\s*/i, '')
   return (
     <Frame info={info} label="شهادة الإتمام" filename={filename} colour={GOLD}>
-      <div className="absolute inset-0 bg-[#FFFCF3]" style={{ fontFamily: AR }} dir="ltr">
+      <div className="absolute inset-0 bg-[#FBF7EC]" style={{ fontFamily: AR }} dir="ltr">
         <div className="absolute inset-[22px] border-[3px] border-[var(--m)] rounded-[6px]" />
         <div className="absolute inset-[32px] border border-[var(--m)] rounded-[3px] opacity-60" />
         <span className={`${corner} left-[13px] top-[13px]`} /><span className={`${corner} right-[13px] top-[13px]`} />
@@ -154,8 +154,8 @@ export function CertificatePage({ info, stats, filename }: { info: BookInfo; sta
             <div className="mt-2 w-[520px] h-[82px] border-b-2 border-dotted border-[var(--k)] flex items-end justify-center pb-1">
               {name && <span className="text-[46px] font-bold leading-none whitespace-nowrap text-[var(--k)]" style={{ fontFamily: /[؀-ۿ]/.test(name) ? AR : EN_FONT }}>{name}</span>}
             </div>
-            <p className="mt-7 text-[16px] font-bold text-[#6b5a48]" style={{ fontFamily: EN_FONT }}>has successfully completed the course book</p>
-            <p className="mt-1 text-[28px] font-extrabold text-[var(--k)]" style={{ fontFamily: EN_FONT }}>English for Everyday Situations</p>
+            <p className="mt-7 text-[16px] font-bold text-[#6b5a48]" style={{ fontFamily: EN_FONT }}>has successfully completed the student's book</p>
+            <p className="mt-1 text-[28px] font-extrabold text-[var(--k)]" style={{ fontFamily: EN_FONT }}>PIIRMI English · A1 → A2</p>
             <p className="text-[18px] font-bold text-[#6b5a48]" dir="rtl">{name ? (info.buyerFemale ? 'قد أتمّت' : 'قد أتمّ') : 'قد أتمّ (ت)'} بنجاح كتاب «{info.title}»</p>
             <p className="mt-3 rounded-full bg-[var(--s)] px-5 py-1 text-[13.5px] font-extrabold text-[var(--k)]" style={{ fontFamily: EN_FONT }}>
               Level {level} · {stats.units} situations · {Math.floor(stats.words / 10) * 10}+ words · {Math.floor(stats.expressions / 10) * 10}+ expressions
@@ -169,8 +169,8 @@ export function CertificatePage({ info, stats, filename }: { info: BookInfo; sta
                 <p className="mt-1.5 text-[13px] font-extrabold" style={{ fontFamily: EN_FONT }}>Date · <span style={{ fontFamily: AR }}>التاريخ</span></p>
               </div>
               <div className="flex justify-center">
-                <div className="relative w-[136px] h-[136px] rounded-full bg-[var(--m)] text-white flex flex-col items-center justify-center shadow-[0_6px_18px_rgba(160,110,0,0.35)]">
-                  <div className="absolute inset-[7px] rounded-full border-2 border-dashed border-white/70" />
+                <div className="relative w-[136px] h-[136px] rounded-full bg-[var(--m)] text-[var(--k)] flex flex-col items-center justify-center shadow-[0_6px_18px_rgba(31,42,92,0.25)]">
+                  <div className="absolute inset-[7px] rounded-full border-2 border-dashed border-[var(--k)]/60" />
                   <span className="text-[13px] tracking-[0.3em]">★★★</span>
                   <span className="text-[20px] font-extrabold leading-tight" style={{ fontFamily: EN_FONT }}>{level}</span>
                   <span className="text-[14px] font-extrabold" style={{ fontFamily: AR }}>تمّ بنجاح</span>
@@ -205,9 +205,9 @@ const CAN_DO = [
 ]
 
 const NEXT: [string, string, string, string][] = [
-  ['📒', 'دفتر التمارين', 'Workbook', 'تمارين ممتعة لكل وحدة: صِل، أكمل، رتّب، ترجم… لتثبيت ما تعلّمته.'],
-  ['📗', 'كتاب المفردات', 'Vocabulary book', 'كلمات وعبارات ومحادثات إضافية لكل موقف، مع أمثلة مترجمة.'],
-  ['🎓', 'الحصص المباشرة', 'Live classes', 'تكلّم مع أستاذ ومجموعة، وطبّق كل موقف في محادثات حقيقية.'],
+  ['workbook', 'دفتر التمارين', 'Workbook', 'تمارين لكل وحدة: كلمات وردود وترتيب جمل وأسئلة قراءة، لتثبيت ما تعلّمته.'],
+  ['vocab', 'كتاب المفردات', 'Vocabulary book', 'كل كلمات PIIRMI بصورها وترجمتها، وحدة بوحدة ومن A إلى Z.'],
+  ['live', 'الحصص المباشرة', 'Live classes', 'تكلّم مع أستاذ حقيقي يصحّح أخطاءك، وطبّق كل موقف في محادثة حقيقية.'],
 ]
 
 export function NextStepPage({ info, filename }: { info: BookInfo; filename: string }) {
@@ -215,7 +215,7 @@ export function NextStepPage({ info, filename }: { info: BookInfo; filename: str
     <Frame info={info} label="خطوتك التالية" filename={filename} colour={GOLD}>
       <div className="absolute inset-0" style={{ fontFamily: AR }} dir="rtl">
         <div className="px-10 pt-14 text-center">
-          <p className="text-[64px] leading-none">🎉</p>
+          <p className="flex justify-center text-[var(--k)]"><Check size={64} strokeWidth={2.4} /></p>
           <p className="mt-4 text-[44px] leading-tight text-[var(--k)]" style={DISPLAY}>أحسنت! لقد أنهيت الكتاب</p>
           <p dir="ltr" className="mt-1 text-[16px] font-bold text-[var(--m)]" style={{ fontFamily: HEAD }}>Well done! You've finished all the situations.</p>
         </div>
@@ -236,7 +236,7 @@ export function NextStepPage({ info, filename }: { info: BookInfo; filename: str
           <div className="mt-3 grid grid-cols-3 gap-3">
             {NEXT.map(([icon, ar, en, text]) => (
               <div key={en} className="rounded-2xl border-[1.5px] border-[var(--s)] shadow-[0_4px_14px_rgba(42,29,18,0.08)] px-4 py-5 text-center">
-                <p className="text-[48px] leading-none">{icon}</p>
+                <p className="flex justify-center text-[var(--k)]">{icon === 'workbook' ? <PenLine size={46} strokeWidth={1.6} /> : icon === 'vocab' ? <BookOpen size={46} strokeWidth={1.6} /> : <GraduationCap size={46} strokeWidth={1.6} />}</p>
                 <p className="mt-2.5 text-[18px] font-extrabold text-[var(--k)]">{ar}</p>
                 <p dir="ltr" className="text-[10.5px] font-extrabold tracking-[0.18em] uppercase text-[var(--m)]">{en}</p>
                 <p className="mt-2 text-[13.5px] font-bold leading-snug text-[#6b5a48]">{text}</p>

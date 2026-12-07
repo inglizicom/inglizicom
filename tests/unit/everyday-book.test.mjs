@@ -47,7 +47,8 @@ test('pages: long parts are split evenly, every page is numbered once', () => {
   assert.deepEqual(split(Array.from({ length: 10 }), 12).map(p => p.length), [10])
   const { pages, pageNo, stats } = buildEverydayBook()
   assert.equal(pages[0].kind, 'contents')   // no welcome, how-to, study plan or progress pages before Unit 1
-  assert.equal(pages[1].kind, 'opener')
+  assert.equal(pages[1].kind, 'blank')   // a blank page after the contents, so Unit 1 opens on a right-hand page
+  assert.equal(pages[2].kind, 'opener')
   pages.forEach((p, i) => assert.equal(pageNo(p), i + 1))
   for (const u of EVERYDAY_UNITS) {
     const own = pages.filter(p => p.unit === u.n)

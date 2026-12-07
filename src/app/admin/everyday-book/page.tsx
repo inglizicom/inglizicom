@@ -5,8 +5,9 @@ import { buildEverydayBook, EVERYDAY_UNITS, KIND_TONE, OPENERS, TONES, type Ever
 import { Field, GamesHeader, INP, PrintAllButton, THEMES } from '../games/_shared'
 import { DEFAULT_COVER, type CoverInfo, type CoverStat } from '../games/_cover'
 import { SeriesCover } from '../level2-book/_cover'
-import { DEFAULT_INFO, LessonPage, PiirmiContents, type BookInfo, type TocRow } from '../level1-book/_blocks'
+import { BlankPage, DEFAULT_INFO, LessonPage, PiirmiContents, type BookInfo, type TocRow } from '../level1-book/_blocks'
 import { CertificatePage, NextStepPage } from './_matter'
+import { ImprintPage, RoadmapPage, ThankYouPage } from './_front'
 import { ProgressPage, UnitOpenerPage, WordListPage } from './_pages'
 import { BOOK_FONT_VARS, EN_FONT } from './_fonts'
 import { PIIRMI_VARS } from '../../piirmi/_app/theme'
@@ -36,7 +37,9 @@ const BOOK_COVER: CoverInfo = { ...DEFAULT_COVER, palette: 'brown', phone1: '+21
 type View = 'book' | 'front' | 'reviews' | 'end' | number
 /** The book's faces, and its highlights in the colour key: vocabulary words blue, key sentences on the expressions' green. */
 const PAGE_VARS = { ...BOOK_FONT_VARS, '--hl': TONES.vocab.m, '--key': TONES.expr.m, '--key-s': TONES.expr.s, ...PIIRMI_VARS } as CSSProperties
-const FRONT: EverydayPage['kind'][] = ['contents']
+const FRONT: EverydayPage['kind'][] = ['contents', 'blank']
+/** Pages before the contents: inside cover, thank-you, imprint, roadmap, blank. */
+const FRONT_MATTER = 5
 
 function useSaved<T extends object>(key: string, initial: T) {
   const [value, setValue] = useState<T>(initial)
@@ -72,7 +75,10 @@ export default function EverydayBookPage() {
   const withEnd = view === 'book' || view === 'end'
   const shown = book.pages.filter((p: EverydayPage) =>
     view === 'book' ? true : view === 'front' ? FRONT.includes(p.kind) : view === 'end' ? p.kind === 'key' || p.kind === 'wordlist' : view === 'reviews' ? p.kind === 'review' : p.unit === view)
-  const count = (withFront ? 1 : 0) + shown.length + (withEnd ? 3 : 0)
+  // Printing: the interior (everything between the covers) must be a multiple of four, with one blank page behind the last.
+  const interior = (withFront ? FRONT_MATTER : 0) + shown.length + (withEnd ? 2 : 0)
+  const padEnd = withEnd ? ((4 - ((interior + 1) % 4)) % 4) + 1 : 0
+  const count = (withFront ? 1 : 0) + interior + padEnd + (withEnd ? 1 : 0)
   const prefix = `everyday${info.buyer.trim() ? `-${slug(info.buyer)}` : ''}`
 
   const coverStats: CoverStat[] = [
@@ -107,7 +113,7 @@ export default function EverydayBookPage() {
         <aside className="space-y-4 print:hidden lg:sticky lg:top-24 self-start">
           <Field label="عرض" hint={`${book.pages.length} صفحة مرقّمة + الغلاف وصفحتا التسويق والشكر والشهادة والغلاف الخلفي.`}>
             <select value={String(view)} onChange={e => setView(['book', 'front', 'reviews', 'end'].includes(e.target.value) ? e.target.value as View : Number(e.target.value))} className={INP}>
-              <option value="book">الكتاب كاملًا ({book.pages.length + 6} صفحة)</option>
+              <option value="book">الكتاب كاملًا ({book.pages.length + 11} صفحة)</option>
               <option value="front">البداية (الغلاف، لماذا هذا الكتاب، الشكر، الترحيب، الفهرس، خطة الدراسة، تقدّمي)</option>
               {EVERYDAY_UNITS.map(u => <option key={u.n} value={u.n}>الوحدة {u.n} — {u.titleAr}</option>)}
               <option value="reviews">المراجعات (4 صفحات)</option>
@@ -173,6 +179,11 @@ export default function EverydayBookPage() {
         <div className="space-y-8 min-w-0">
           {withFront && <>
             <SeriesCover series="piirmi" book="book" side="front" filename={`${prefix}-000-cover`} />
+            <BlankPage filename={`${prefix}-001-inside-cover`} />
+            <ThankYouPage info={info} filename={`${prefix}-002-thank-you`} />
+            <ImprintPage info={info} title="PIIRMI English · Student's Book (A1 → A2)" filename={`${prefix}-003-imprint`} />
+            <RoadmapPage info={info} filename={`${prefix}-004-roadmap`} />
+            <BlankPage filename={`${prefix}-005-blank`} />
           </>}
           {shown.map(p => {
             const no = book.pageNo(p)
@@ -192,6 +203,7 @@ export default function EverydayBookPage() {
               ]
               return <PiirmiContents key={no} info={info} rows={rows} filename={filename} />
             }
+            if (p.kind === 'blank') return <BlankPage key={no} filename={filename} />
             if (p.kind === 'progress') return <ProgressPage key={no} info={info} units={EVERYDAY_UNITS} pageNo={no} filename={filename} />
             if (p.kind === 'wordlist') return <WordListPage key={no} info={info} words={p.words ?? []} first={book.pages.find(q => q.kind === 'wordlist') === p} pageNo={no} filename={filename} />
             return (
@@ -203,6 +215,7 @@ export default function EverydayBookPage() {
           {withEnd && <>
             <CertificatePage info={info} stats={stats} filename={`${prefix}-997-certificate`} />
             <NextStepPage info={info} filename={`${prefix}-998-next`} />
+            {Array.from({ length: padEnd }, (_, i) => <BlankPage key={i} filename={`${prefix}-998-blank-${i + 1}`} />)}
             <SeriesCover series="piirmi" book="book" side="back" filename={`${prefix}-999-back-cover`} />
           </>}
         </div>

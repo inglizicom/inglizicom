@@ -6,6 +6,7 @@ import { buildPiirmiWorkbookPages } from '@/data/piirmi-workbook'
 import { Field, GamesHeader, INP, PrintAllButton } from '../games/_shared'
 import { BlankPage, DEFAULT_INFO, KAART_LOOK, KaartContents, kaartTone, LessonPage, PageSide, type BookInfo } from '../level1-book/_blocks'
 import { SeriesCover } from '../level2-book/_cover'
+import { ImprintPage, ThankYouPage } from '../everyday-book/_front'
 import { PIIRMI_VARS } from '../../piirmi/_app/theme'
 
 /**
@@ -21,7 +22,7 @@ export default function Level1WorkbookPage() {
   const [view, setView] = useState<string>('book')
   const info: BookInfo = { ...DEFAULT_INFO, ...KAART_LOOK, title: 'كتاب التمارين — الإنجليزية للمواقف اليومية', level: 'PIIRMI · A1 → A2', ink: '#1F2A5C', seriesName: 'PIIRMI English', soft: true }
   const { pages, contents, exNo } = useMemo(() => buildPiirmiWorkbookPages(prefix), [])
-  const bound = useMemo(() => bindBook(pages, { lean: true }).map((slot, i) => ({ slot, no: i + 1 })), [pages])
+  const bound = useMemo(() => bindBook(pages, { lean: true, thanks: true }).map((slot, i) => ({ slot, no: i + 1 })), [pages])
   const shown = view === 'book' ? bound : bound.filter(b => b.slot.kind === 'page' && b.slot.page.sign === view)
   const signs = [...new Set(pages.map(p => p.sign))]
 
@@ -44,7 +45,7 @@ export default function Level1WorkbookPage() {
               {slot.kind === 'cover-front' ? <SeriesCover series="piirmi" book="workbook" side="front" filename={`${prefix}-00-cover`} />
                 : slot.kind === 'cover-back' ? <SeriesCover series="piirmi" book="workbook" side="back" filename={`${prefix}-99-back-cover`} />
                 : slot.kind === 'blank' ? <BlankPage filename={`${prefix}-blank-${no}`} />
-                : slot.kind === 'thanks' ? null   // lean binding has none
+                : slot.kind === 'thanks' ? (slot.imprint ? <ImprintPage info={info} which="workbook" title="PIIRMI English · Workbook (A1 → A2)" filename={`${prefix}-02-imprint`} /> : <ThankYouPage info={info} filename={`${prefix}-01-thank-you`} />)
                 : slot.kind === 'contents' ? <KaartContents info={info} entries={contents} all part={slot.part} filename={`${prefix}-00-contents`} />
                 : slot.page.divider ? null
                 : <LessonPage info={info} lesson={slot.page.lesson} pageNo={slot.page.pageNo} pageLabel={slot.page.label} talkNo={new Map()} exNo={exNo}
