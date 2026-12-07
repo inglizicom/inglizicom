@@ -673,7 +673,7 @@ const Drawing = ({ word, className, whole }: { word: string; className: string; 
  * the line's tint, so a reader sees who is talking before reading the name.
  */
 const SPEAKER = [
-  { c: KAART.navy, t: '#E9EAF4' }, { c: KAART.red, t: '#F8E6E4' }, { c: '#2E6B4F', t: '#E3F0E8' }, { c: '#9A6A00', t: KAART.saffronSoft },
+  { c: KAART.navy, t: '#E9EAF4' }, { c: kk('sp2', KAART.red), t: '#F8E6E4' }, { c: '#2E6B4F', t: '#E3F0E8' }, { c: '#9A6A00', t: KAART.saffronSoft },
 ]
 const speakersOf = (lines: string[]) => {
   const out = new Map<string, (typeof SPEAKER)[number]>()
@@ -686,7 +686,7 @@ const speakersOf = (lines: string[]) => {
 /** One spoken line: coloured dot with the speaker's initial, the name, the words. */
 function SpeakerLine({ who, tone, children, mono }: { who: string; tone: (typeof SPEAKER)[number]; children: ReactNode; mono?: boolean }) {
   return (
-    <div dir="ltr" className="flex items-start gap-2 rounded-[3px] px-2 py-[1.5px] leading-snug" style={{ background: mono ? '#F1F1F1' : tone.t, borderLeft: `3px solid ${mono ? '#000' : tone.c}` }}>
+    <div dir="ltr" className="flex items-start gap-2 rounded-[3px] px-2 py-[1.5px] leading-snug" style={{ background: mono ? '#F1F1F1' : kk('linebg', tone.t), borderLeft: `3px solid ${mono ? '#000' : tone.c}` }}>
       <span className="shrink-0 w-[17px] h-[17px] mt-[1px] rounded-full flex items-center justify-center text-[10px] font-extrabold text-white leading-none" style={{ background: mono ? '#000' : tone.c, fontFamily: HEAD }}>{who.charAt(0)}</span>
       <span className="min-w-0"><b className="font-extrabold" style={{ color: mono ? '#000' : tone.c }}>{who}:</b> {children}</span>
     </div>
@@ -935,7 +935,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
     )
     }
     case 'callout': return (
-      <div className="flex items-start gap-2 rounded-xl px-3 py-1.5 text-[12.5px] font-bold leading-snug bg-[var(--tip)]" dir={isAr(b.text) ? 'rtl' : 'ltr'}>
+      <div className={`flex items-start gap-2 px-3 py-1.5 text-[12.5px] font-bold leading-snug ${ctx.soft ? 'border-l-[4px]' : 'rounded-xl bg-[var(--tip)]'}`} style={ctx.soft ? { borderColor: KAART.mustard } : undefined} dir={isAr(b.text) ? 'rtl' : 'ltr'}>
         <span className="shrink-0" style={EMOJI}>💡</span><span className="flex-1"><Txt s={b.text} /></span>
       </div>
     )
@@ -1142,8 +1142,8 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
                 <div className={`${(b.cols ?? 2) === 1 ? 'text-[16.5px]' : 'text-[13.5px]'} font-extrabold`} style={{ color: KAART.navy }}><Mixed text={q} /></div>
                 {qAr && <div dir="rtl" className={`${(b.cols ?? 2) === 1 ? 'text-[14px]' : 'text-[12px]'} leading-snug`} style={{ fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, color: GREY_TEXT }}>{qAr}</div>}
               </div>
-              <div className="mt-1 px-1.5 py-1 leading-tight" style={{ background: '#FBF0EE', borderInlineStart: `3px solid ${KAART.red}` }}>
-                <div className={`${(b.cols ?? 2) === 1 ? 'text-[16.5px]' : 'text-[13.5px]'} font-extrabold`} style={{ color: KAART.red }}><Mixed text={a} /></div>
+              <div className="mt-1 px-1.5 py-1 leading-tight" style={ctx.soft ? { borderInlineStart: `3px solid ${KAART.mustard}` } : { background: '#FBF0EE', borderInlineStart: `3px solid ${KAART.red}` }}>
+                <div className={`${(b.cols ?? 2) === 1 ? 'text-[16.5px]' : 'text-[13.5px]'} font-extrabold`} style={{ color: ctx.soft ? KAART.navy : KAART.red }}><Mixed text={a} /></div>
                 {aAr && <div dir="rtl" className={`${(b.cols ?? 2) === 1 ? 'text-[14px]' : 'text-[12px]'} leading-snug`} style={{ fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, color: GREY_TEXT }}>{aAr}</div>}
               </div>
             </div>
@@ -1206,12 +1206,12 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         )}
         {b.body.includes('\n') && b.plain ? (
           // Paragraphs in the single-text look; weight and leading on each <p> (the site's global `p` rule sets 400 / 1.75).
-          <div className="rounded-r-xl bg-[var(--s)] border-l-[4px] border-[var(--m)] px-3.5 py-2 space-y-1.5" style={{ fontSize: b.size ?? 13 }}>
+          <div className={ctx.soft ? 'px-1 py-1 space-y-2 text-[var(--ink,#1F2A5C)]' : 'rounded-r-xl bg-[var(--s)] border-l-[4px] border-[var(--m)] px-3.5 py-2 space-y-1.5'} style={{ fontSize: b.size ?? 13 }}>
             {b.body.split('\n').map((para, i) => <p key={i} className="font-bold leading-[1.6]"><Marked text={para} re={b.mark} /></p>)}
           </div>
         ) : b.body.includes('\n') ? (
           // Several paragraphs: numbered in the margin, so questions can point at "§2".
-          <div className="rounded-r-xl bg-[var(--s)] border-l-[4px] border-[var(--m)] pl-2 pr-3.5 py-2 font-bold leading-[1.55] space-y-1" style={{ fontSize: b.size ?? 13 }}>
+          <div className={`${ctx.soft ? 'pl-2 pr-1 py-1' : 'rounded-r-xl bg-[var(--s)] border-l-[4px] border-[var(--m)] pl-2 pr-3.5 py-2'} font-bold leading-[1.55] space-y-1`} style={{ fontSize: b.size ?? 13 }}>
             {b.body.split('\n').map((para, i) => (
               <p key={i} className="flex gap-1.5">
                 <span className="shrink-0 w-4 text-right text-[10.5px] font-extrabold text-[var(--m)] pt-[2px]">{i + 1}</span>
@@ -1220,7 +1220,7 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
             ))}
           </div>
         ) : (
-          <p className="rounded-r-xl bg-[var(--s)] border-l-[4px] border-[var(--m)] px-3.5 py-2 font-bold leading-[1.6]" style={{ fontSize: b.size ?? 13 }}>{b.mark ? <Marked text={b.body} re={b.mark} /> : b.body}</p>
+          <p className={`${ctx.soft ? 'px-1 py-1' : 'rounded-r-xl bg-[var(--s)] border-l-[4px] border-[var(--m)] px-3.5 py-2'} font-bold leading-[1.6]`} style={{ fontSize: b.size ?? 13 }}>{b.mark ? <Marked text={b.body} re={b.mark} /> : b.body}</p>
         )}
       </div>
     )
@@ -2009,8 +2009,8 @@ export function KaartContents({ info, entries, part, filename, all }: { info: Bo
           const extra = !no
           return (
             <div key={`${e.sign}-${i}`} className={`flex items-center gap-3 ${extra ? 'h-[30px] pr-[52px]' : 'h-[40px] border-t'}`} style={{ borderColor: '#E3E0D2' }}>
-              {!extra && <span dir="ltr" className="w-[40px] shrink-0 text-right text-[17px] font-extrabold" style={{ color: info.mono ? '#000' : starter ? KAART.red : KAART.navy }}>{starter && <small className="mr-[3px] text-[11px]">S</small>}{no}</span>}
-              {extra && <span dir="ltr" className="shrink-0 text-[11px] font-extrabold uppercase tracking-wider" style={{ color: info.mono ? '#000' : KAART.red }}>{e.sign}</span>}
+              {!extra && <span dir="ltr" className="w-[40px] shrink-0 text-right text-[17px] font-extrabold" style={{ color: info.mono ? '#000' : starter && !info.soft ? KAART.red : KAART.navy }}>{starter && <small className="mr-[3px] text-[11px]">S</small>}{no}</span>}
+              {extra && <span dir="ltr" className="shrink-0 text-[11px] font-extrabold uppercase tracking-wider" style={{ color: info.mono ? '#000' : info.soft ? KAART.navy : KAART.red }}>{e.sign}</span>}
               <span dir="rtl" className={`min-w-0 truncate text-[var(--k)] ${extra ? 'text-[14px] font-medium' : 'text-[17px] font-bold'}`} style={{ fontFamily: AR }}><RtlMixed text={e.title} /></span>
               <span className="flex-1 self-end mb-[10px] border-b border-dotted" style={{ borderColor: '#B9B6A6' }} />
               <span className={`w-[34px] shrink-0 text-right font-extrabold text-[var(--k)] ${extra ? 'text-[12px]' : 'text-[14px]'}`}>{e.page}</span>

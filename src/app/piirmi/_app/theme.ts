@@ -18,5 +18,7 @@ export const PIIRMI_VARS = {
   '--k-saff': '#E0A11A', '--k-saffD': '#1F2A5C', '--k-saffS': '#EFE0C6',
   '--k-cream': '#F7F0E2', '--k-paper': '#EEDFC7', '--k-line': '#D6C29A', '--k-grey': '#6B4A3E', '--k-navyS': '#EDDCC9',
   '--k-green': '#1E8E5A', '--k-greenS': '#E5F5EC',
+  '--kk-sp2': '#34437F',
+  '--kk-linebg': 'transparent',
   '--kk-navy': '#1F2A5C', '--kk-red': '#7A1F2C', '--kk-mustard': '#E0A11A', '--kk-saffron': '#E9D9BC', '--kk-soft': '#EFE0C6', '--kk-paper': '#F5EFE3', '--kk-line': '#D6C29A', '--kk-grey': '#6B4A3E', '--kk-beige': '#EEDFC7', '--kk-deep': '#1F2A5C',
 } as const

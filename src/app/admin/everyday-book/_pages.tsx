@@ -199,25 +199,25 @@ export function WordListPage({ info, words, first, pageNo, filename }: { info: B
       <div dir="ltr" className="lb-body absolute inset-x-[24px] overflow-hidden" style={{ top: 84, bottom: 38 }}>
         <div className="flex flex-col gap-2.5">
           {first && (
-            <div className="rounded-2xl bg-[var(--s)] py-2 text-center">
-              <p className="text-[27px] font-extrabold leading-tight text-[var(--m)]" style={{ fontFamily: HEAD }}><span style={EMOJI}>🔤</span> <Mixed text="Word list A–Z - قائمة الكلمات" /></p>
-              <p className="text-[13px] font-bold" dir="rtl" style={{ fontFamily: AR, color: '#526079' }}>كل كلمات الكتاب مرتّبة أبجديًا، مع معناها ورقم الوحدة التي تجدها فيها.</p>
+            <div className="pb-2 text-center" style={{ borderBottom: '4px solid #E0A11A' }}>
+              <p className="text-[27px] font-extrabold leading-tight text-[var(--m)]" style={{ fontFamily: HEAD }}><Mixed text="Word list A–Z - قائمة الكلمات" /></p>
+              <p className="text-[13px] font-bold" dir="rtl" style={{ fontFamily: AR, color: 'var(--m)' }}>كل كلمات الكتاب مرتّبة أبجديًا، مع معناها ورقم الوحدة التي تجدها فيها.</p>
             </div>
           )}
           {/* A table, one word a row: English, Arabic, the unit; a letter band wherever the letter changes. */}
-          <div className="border-2 overflow-hidden" style={{ borderColor: 'var(--m)' }}>
-            <div className="grid text-white text-[13px] font-extrabold uppercase tracking-[0.12em]" style={{ gridTemplateColumns: '1.15fr 1fr 64px', background: 'var(--m)', fontFamily: HEAD }}>
+          <div>
+            <div className="grid text-[13px] font-extrabold uppercase tracking-[0.12em] text-[var(--m)]" style={{ gridTemplateColumns: '1.15fr 1fr 64px', borderBottom: '3px solid #1F2A5C', fontFamily: HEAD }}>
               <span className="px-3 py-1.5">English</span><span className="px-3 py-1.5 text-right" dir="rtl" style={{ fontFamily: AR, letterSpacing: 0 }}>العربية</span><span className="px-3 py-1.5 text-center">Unit</span>
             </div>
             {rows.map((r, i) => 'letter' in r ? (
-              <div key={`l${i}`} className="flex items-center gap-3 px-3 py-[3px]" style={{ background: '#E9D9BC', borderTop: '1px solid #D9C69F' }}>
+              <div key={`l${i}`} className="flex items-center gap-3 px-3 py-[3px]" style={{ borderTop: '1px solid #D6C29A' }}>
                 <span className="text-[22px] font-extrabold leading-none" style={{ fontFamily: HEAD, color: 'var(--m)' }}>{r.letter}</span>
-                <span className="flex-1 h-[2px]" style={{ background: 'var(--m)', opacity: 0.55 }} />
+                <span className="flex-1 h-[2px]" style={{ background: '#E0A11A' }} />
               </div>
             ) : (
-              <div key={i} className="grid items-center" style={{ gridTemplateColumns: '1.15fr 1fr 64px', borderTop: '1px solid #E9DBBE', background: i % 2 ? '#F6EEDC' : '#FFFFFF' }}>
-                <span className="px-3 py-[5px] text-[15px] font-bold leading-snug">{listed(r.en)}</span>
-                <span className="px-3 py-[5px] text-[15px] font-bold leading-snug text-right" dir="rtl" style={{ fontFamily: AR, color: '#6B4A3E' }}>{r.ar}</span>
+              <div key={i} className="grid items-center" style={{ gridTemplateColumns: '1.15fr 1fr 64px', borderTop: '1px solid #E4D7BC' }}>
+                <span className="px-3 py-[5px] text-[15px] font-bold leading-snug text-[var(--m)]">{listed(r.en)}</span>
+                <span className="px-3 py-[5px] text-[15px] font-bold leading-snug text-right" dir="rtl" style={{ fontFamily: AR, color: '#1F2A5C' }}>{r.ar}</span>
                 <span className="text-center text-[12px] font-extrabold" style={{ fontFamily: HEAD, color: 'var(--m)' }}>{pad(r.units[0])}</span>
               </div>
             ))}

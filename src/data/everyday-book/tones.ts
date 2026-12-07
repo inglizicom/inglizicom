@@ -17,10 +17,10 @@ export type EverydayKind = 'welcome' | 'howto' | 'contents' | 'planner' | 'progr
 export const TONES = {
   // two colours, the deep red and the cream: each kind of section its own shade of red on its own tint of cream
   vocab: { m: '#1F2A5C', s: '#EDDCC9' },
-  expr: { m: '#7A1F2C', s: '#EFE0C6' },
+  expr: { m: '#1F2A5C', s: '#EFE0C6' },
   talk: { m: '#141C42', s: '#E8D3BE' },
   reading: { m: '#34437F', s: '#EFDCCB' },
-  practice: { m: '#7A1F2C', s: '#EDDCC9' },
+  practice: { m: '#1F2A5C', s: '#EDDCC9' },
   brand: { m: '#1F2A5C', s: '#F5EFE3' },
 } as const
 export type Tone = keyof typeof TONES
