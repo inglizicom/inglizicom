@@ -907,7 +907,7 @@ hairbrush|hairbrush: one clear picture of this, set in "In the Bathroom"; if it 
 nail-clippers|nail clippers: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji 💅)
 tumble-dryer|tumble dryer: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji 🌀)
 collar|collar: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji 👔)
-zip|zip: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji 🤐)
+zip|zip: a close-up of the metal zip fastener (zipper) of a navy jacket, half open, only the jacket front and the zip pull, NO face and NO mouth
 sleeve|sleeve: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji 👕)
 pocket|pocket: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji 👖)
 wrinkled|wrinkled: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji 😩)

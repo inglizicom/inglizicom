@@ -1175,11 +1175,13 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
             {isDrawn(pic) && <Drawing word={pic} whole className={(b.cols ?? 2) === 1 ? 'w-[190px] shrink-0 aspect-[3/2]' : b.items.length >= 8 ? 'w-full aspect-[5/2]' : 'w-full aspect-[2/1]'} />}
             <div className={(b.cols ?? 2) === 1 ? 'flex-1 min-w-0 flex flex-col gap-1.5 text-[1.12em]' : 'contents'}>
               <div className={`leading-tight ${(b.cols ?? 2) === 1 ? 'flex-1 min-w-0' : 'mt-1'}`}>
-                <div className={`${(b.cols ?? 2) === 1 ? 'text-[16.5px]' : ctx.soft ? 'text-[15.5px]' : 'text-[13.5px]'} font-extrabold`} style={{ color: KAART.navy }}><Mixed text={q} /></div>
+                {ctx.soft && <span className="mr-1.5 inline-block px-1.5 py-[1px] align-middle text-[10px] font-extrabold tracking-wider text-white" style={{ background: KAART.navy }}>Q</span>}
+                <div className={`${ctx.soft ? 'inline' : ''} ${(b.cols ?? 2) === 1 ? 'text-[16.5px]' : ctx.soft ? 'text-[15.5px]' : 'text-[13.5px]'} font-extrabold`} style={{ color: KAART.navy }}><Mixed text={q} /></div>
                 {qAr && <div dir="rtl" className={`${(b.cols ?? 2) === 1 ? 'text-[14px]' : 'text-[12px]'} leading-snug`} style={{ fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, color: GREY_TEXT }}>{qAr}</div>}
               </div>
-              <div className="mt-1 px-1.5 py-1 leading-tight" style={ctx.soft ? { borderInlineStart: `3px solid ${KAART.mustard}` } : { background: '#FBF0EE', borderInlineStart: `3px solid ${KAART.red}` }}>
-                <div className={`${(b.cols ?? 2) === 1 ? 'text-[16.5px]' : ctx.soft ? 'text-[15.5px]' : 'text-[13.5px]'} font-extrabold`} style={{ color: ctx.soft ? KAART.navy : KAART.red }}><Mixed text={a} /></div>
+              <div className="mt-1 px-1.5 py-1 leading-tight" style={ctx.soft ? { background: '#F6ECD3', borderInlineStart: `4px solid ${KAART.mustard}` } : { background: '#FBF0EE', borderInlineStart: `3px solid ${KAART.red}` }}>
+                {ctx.soft && <span className="mr-1.5 inline-block px-1.5 py-[1px] align-middle text-[10px] font-extrabold tracking-wider" style={{ background: KAART.mustard, color: KAART.navy }}>A</span>}
+                <div className={`${ctx.soft ? 'inline font-semibold' : 'font-extrabold'} ${(b.cols ?? 2) === 1 ? 'text-[16.5px]' : ctx.soft ? 'text-[15.5px]' : 'text-[13.5px]'}`} style={{ color: ctx.soft ? KAART.navy : KAART.red }}><Mixed text={a} /></div>
                 {aAr && <div dir="rtl" className={`${(b.cols ?? 2) === 1 ? 'text-[14px]' : 'text-[12px]'} leading-snug`} style={{ fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, color: GREY_TEXT }}>{aAr}</div>}
               </div>
             </div>
