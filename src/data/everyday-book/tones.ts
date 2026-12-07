@@ -6,7 +6,7 @@
 
 import { BOOK_PICTURES } from '../book-pictures.ts'
 
-export type EverydayKind = 'welcome' | 'howto' | 'contents' | 'planner' | 'progress' | 'opener' | 'vocab' | 'expressions' | 'talk' | 'reading' | 'review' | 'key' | 'wordlist'
+export type EverydayKind = 'welcome' | 'howto' | 'contents' | 'planner' | 'progress' | 'opener' | 'vocab' | 'context' | 'expressions' | 'talk' | 'reading' | 'review' | 'key' | 'wordlist'
 
 /**
  * The book's colour key: one colour per kind of section, the same in every
@@ -27,7 +27,7 @@ export type Tone = keyof typeof TONES
 /** The colour of a page (its frame, and any section without a tone of its own). */
 export const KIND_TONE: Record<EverydayKind, Tone> = {
   welcome: 'brand', howto: 'brand', contents: 'brand', planner: 'brand', progress: 'brand', opener: 'brand', wordlist: 'brand', key: 'brand',
-  vocab: 'vocab', expressions: 'expr', talk: 'talk', reading: 'reading', review: 'practice',
+  vocab: 'vocab', context: 'vocab', expressions: 'expr', talk: 'talk', reading: 'reading', review: 'practice',
 }
 
 /* The word list's alphabetical key: "a missed call" files under M, "to go" under G. */

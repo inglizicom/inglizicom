@@ -699,25 +699,25 @@ const READING_PICTURES: [RegExp, string][] = [
   [/^Amine is twelve/, 'doctor'], [/^Next week is Eid/, 'eid-shop'], [/^My grandfather Hassan/, 'grandpa'], [/^Morocco has many kinds/, 'morocco'],
   [/^Youssef is twenty-four/, 'youssef'], [/^On the morning of Eid/, 'eid-home'],
   // PIIRMI's readings (p01 … p19), found from their first words
-  [/^I usually wake up at seven o'clock. My a/, 'p01'],
-  [/^Amine works near a café, and he takes a /, 'p02'],
-  [/^On Friday, Sami cooks lunch for his fami/, 'p03'],
-  [/^Lina and Omar share one bathroom, so the/, 'p04'],
-  [/^On Monday morning, Hoda takes some cloth/, 'p05'],
-  [/^On Saturday evening, Nadia and Sami go t/, 'p06'],
-  [/^Amine goes to the supermarket once a wee/, 'p07'],
-  [/^Rania goes to the bakery near her house /, 'p08'],
-  [/^Karim needs a jacket for everyday use — /, 'p09'],
-  [/^Karim is walking to the shops when he se/, 'p10'],
-  [/^Rania does not have an appointment, but /, 'p11'],
-  [/^Salma has a sore throat and a cough. She/, 'p12'],
-  [/^Nadia has not been feeling well for a fe/, 'p13'],
-  [/^On Friday morning, Nadia goes to the mar/, 'p14'],
-  [/^Omar needs to take a train to Rabat, so /, 'p15'],
-  [/^Salma is a little lost. She is looking f/, 'p16'],
-  [/^Layla arrives at the hotel in the evenin/, 'p17'],
-  [/^Karim goes to the bank because the ATM o/, 'p18'],
-  [/^Omar sees a missed call from Sara, so he/, 'p19'],
+  [/^Most people start the day when the ala/, 'p01'],
+  [/^Cafés are part of everyday life. Peopl/, 'p02'],
+  [/^In most homes, the kitchen is the busi/, 'p03'],
+  [/^A good bathroom has a few important th/, 'p04'],
+  [/^Doing the laundry is a weekly job in m/, 'p05'],
+  [/^Eating out is a pleasure in many citie/, 'p06'],
+  [/^A supermarket has many aisles, and eve/, 'p07'],
+  [/^A bakery opens very early, because peo/, 'p08'],
+  [/^Buying clothes is easier when you know/, 'p09'],
+  [/^Friends are important, but busy lives /, 'p10'],
+  [/^A good haircut starts with an appointm/, 'p11'],
+  [/^The pharmacy is the first place many p/, 'p12'],
+  [/^When you are not feeling well, the fir/, 'p13'],
+  [/^The traditional market is full of colo/, 'p14'],
+  [/^Cities have many ways to travel. A tax/, 'p15'],
+  [/^Asking for directions is easy when you/, 'p16'],
+  [/^At a hotel, the stay starts at the rec/, 'p17'],
+  [/^Most people have an account at a bank./, 'p18'],
+  [/^Phones are the main way to stay in tou/, 'p19'],
 ]
 /**
  * A conversation's wide picture (public/books/lakaart/talks): the scene the two people are in, drawn
@@ -1132,6 +1132,42 @@ function BlockView({ b, ctx }: { b: Block; ctx: Ctx }) {
         </div>
       )
     }
+    case 'patterns': return (
+      // One sentence on a big picture card, the changing part marked; under it the other words that fit the same place, as small cards.
+      <div className="flex flex-col gap-[14px]">
+        {b.items.map((it, i) => {
+          const at = it.q.indexOf(it.slot)
+          return (
+            <div key={i} className="flex flex-col gap-[6px]">
+              <div className="flex items-center gap-3 p-2" style={{ ...CARD, border: `2px solid ${KAART.navy}`, background: '#fff' }}>
+                {isDrawn(it.pic) && <Drawing word={it.pic} whole className="w-[190px] shrink-0 aspect-[3/2]" />}
+                <div className="flex-1 min-w-0 flex flex-col gap-1">
+                  <div className="text-[21px] font-extrabold leading-tight" style={{ color: KAART.navy }}>
+                    {at < 0 ? it.q : <>{it.q.slice(0, at)}<span style={{ background: '#F9E7B5', borderBottom: `3px solid ${KAART.mustard}`, padding: '0 3px' }}>{it.slot}</span>{it.q.slice(at + it.slot.length)}</>}
+                  </div>
+                  <div dir="rtl" className="text-[14px] leading-snug" style={{ fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, color: GREY_TEXT }}>{it.qAr}</div>
+                  {it.a && <div className="mt-0.5 px-2 py-0.5 text-[15px] font-bold" style={{ borderInlineStart: `3px solid ${KAART.mustard}`, color: KAART.navy }}>{it.a}</div>}
+                </div>
+              </div>
+              <div className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.12em]" style={{ color: KAART.navy, fontFamily: HEAD }}>
+                <span className="px-2 leading-[18px]" style={{ background: KAART.mustard }}>Change the words</span>
+                <span dir="rtl" style={{ fontFamily: AR, letterSpacing: 0, textTransform: 'none', fontSize: 13 }}>غيّر الكلمات</span>
+                <span className="flex-1 h-[2px]" style={{ background: KAART.mustard }} />
+              </div>
+              <div className="grid grid-cols-4 gap-2">
+                {it.options.map(([en, ar, pic], k) => (
+                  <div key={k} className="flex flex-col p-1" style={{ ...CARD, border: `1.5px solid ${KAART.navy}33`, background: '#fff' }}>
+                    {isDrawn(pic) && <Drawing word={pic} whole className="w-full aspect-[3/2]" />}
+                    <div className="mt-1 text-center text-[14px] font-extrabold leading-tight" style={{ color: KAART.navy }}>{en}</div>
+                    <div dir="rtl" className="text-center text-[12px] leading-snug" style={{ fontFamily: AR, fontWeight: 'var(--ar-weight, 700)' as unknown as number, color: GREY_TEXT }}>{ar}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    )
     case 'qacards': return (
       <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${b.cols ?? 2}, minmax(0, 1fr))` }}>
         {b.items.map(([pic, q, a, qAr, aAr], i) => (

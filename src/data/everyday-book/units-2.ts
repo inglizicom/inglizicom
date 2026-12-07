@@ -6,7 +6,7 @@ export const UNITS_8_13: EverydayUnit[] = [
   {
     n: 8, titleEn: 'At the Bakery', titleAr: 'في المخبزة', icons: ['🥖', '🥐'],
     goal: 'تعلّم كيف تسأل عن أنواع الخبز والمعجّنات والكميات والأسعار، وما هو طازج اليوم.',
-    vocab: words('🥖 baguette = باغيت | 🍞 whole-wheat bread = خبز القمح الكامل | 🍞 loaf = رغيف | 🥐 croissant = كرواسون | 🥧 pastry = معجّنات | 🫓 sesame bread = خبز بالسمسم | 🔢 dozen = دزينة | 🔥 oven = فرن | 👨‍🍳 baker = الخبّاز | 🥖 crust = القشرة | ✂️ slice = شريحة | 🌾 flour = دقيق'),
+    vocab: words('🥖 baguette = باغيت | 🍞 whole-wheat bread = خبز القمح الكامل | 🍞 loaf = رغيف | 🥐 croissant = كرواسون | 🥐 pain au chocolat = خبز بالشوكولاتة | 🫓 msemen = مسمّن | 🫓 sesame bread = خبز بالسمسم | 🥧 pastry = معجّنات | 🍩 doughnut = دونات | 🔢 dozen = دزينة | ✂️ slice = شريحة | 🍞 sliced bread = خبز مقطّع'),
     expressions: [
       ['Good morning. What can I get you?', "Good morning. What's fresh today?", 'صباح الخير. ماذا تريد؟', 'صباح الخير. ما الطازج اليوم؟'],
       ['The baguettes are fresh and still warm.', "I'd like two baguettes, please.", 'الباغيت طازج وما زال دافئًا.', 'أريد قطعتين من الباغيت، من فضلك.'],
@@ -35,12 +35,10 @@ export const UNITS_8_13: EverydayUnit[] = [
       Baker: That comes to thirty-five dirhams.
       Salma: Here you are. Thank you.
     `),
-    reading: { title: 'Fresh from the Bakery', body: [
-      'Rania goes to the bakery near her house most mornings. The first thing she asks is, "What\'s fresh today?"',
-      'Today the baguettes are fresh and still warm, so she takes two. She also wants whole-wheat bread, but Hakim is out of it today. Instead, he shows her a fresh loaf that was made this morning. It looks good, so she takes one.',
-      'The croissants are fresh too. They are six dirhams each, and Rania takes four. Then she changes her mind and asks for two more, so that is six croissants altogether.',
-      'Hakim has chocolate cake and vanilla cake. He says the chocolate one is very popular, so Rania takes a small piece.',
-      'Everything comes to seventy-five dirhams. She pays by card and asks for a bag.',
+    reading: { title: "The Neighbourhood Bakery", body: [
+      "A bakery opens very early, because people want fresh bread for breakfast. The baker works at the oven all night, and the first baguettes are warm at six o'clock.",
+      "Most bakeries sell many kinds of bread: a baguette, a loaf, whole-wheat bread and sesame bread. There are also croissants, pain au chocolat, msemen and a pastry or a doughnut for the sweet tooth. Some people buy a dozen at once.",
+      "A good loaf has a crisp crust and a soft inside. People buy it by the loaf or by the slice, and they eat it the same day.",
     ] },
     yours: [
       'Ask what is fresh today and order your bread. - اسأل عن الطازج اليوم واطلب خبزك.',
@@ -52,7 +50,7 @@ export const UNITS_8_13: EverydayUnit[] = [
   {
     n: 9, titleEn: 'At the Clothes Shop', titleAr: 'في متجر الملابس', icons: ['👕', '🛍️'],
     goal: 'تعلّم كيف تسأل عن المقاس واللون والسعر، تجرّب الملابس، وتطلب مقاسًا أو لونًا آخر.',
-    vocab: words('👕 T-shirt = تيشيرت | 🧥 jacket = جاكيت | 👖 trousers = بنطلون | 👗 dress = فستان | 🧥 hoodie = هودي | 🪢 belt = حزام | 👔 tie = ربطة عنق | 🛌 pyjamas = بيجاما | 🚪 fitting room = غرفة القياس | 📏 size = المقاس | 💸 refund = استرجاع المبلغ | 🏷️ sale = تخفيضات'),
+    vocab: words('👕 T-shirt = تيشيرت | 🧥 jacket = جاكيت | 👖 trousers = بنطلون | 👗 dress = فستان | 🧥 hoodie = هودي | 🧶 sweater = كنزة | 🚪 fitting room = غرفة القياس | 📏 size = المقاس | 👗 try on = أجرّب | 📏 too small = صغير جدًا | 💸 refund = استرجاع المبلغ | 🏷️ sale = تخفيضات'),
     expressions: [
       ['Hello. Can I help you?', "Yes, I'm looking for a jacket.", 'مرحبًا. هل يمكنني مساعدتك؟', 'نعم، أبحث عن سترة.'],
       ['How about this one?', 'I like it. Do you have it in my size?', 'ما رأيك في هذه؟', 'تعجبني. هل لديكم منها بمقاسي؟'],
@@ -69,23 +67,22 @@ export const UNITS_8_13: EverydayUnit[] = [
       Assistant: How about this one?
       Amine: I like it. Do you have it in my size?
       Assistant: What size do you usually wear?
-      Amine: I usually wear a medium.
-      Amine: Can I try it on?
+      Amine: I usually wear a medium. Can I try it on?
       Assistant: Of course. The fitting rooms are over there.
-      Assistant: How does it fit?
       Amine: It's a little too small.
       Assistant: Would you like a larger size?
-      Amine: Yes. Can I try the large?
-      Assistant: Of course. It looks good on you.
+      Amine: Yes, please. Can I try the large?
+      Assistant: Of course. How does it fit?
+      Amine: It fits well. I like it.
+      Assistant: It looks good on you.
       Amine: Great. I'll take it. How much is it?
       Assistant: It's three hundred and fifty dirhams.
+      Amine: Perfect. Can I pay by card?
     `),
-    reading: { title: 'Karim Buys a Jacket', body: [
-      'Karim needs a jacket for everyday use — something simple and comfortable. He goes to a clothes shop after work, and Hala helps him.',
-      'She shows him a jacket, and Karim likes the style. He asks if they have it in black. They do, so he tries it on. The fitting rooms are next to the mirror.',
-      'The medium is a little too small, so he asks for a large. Unfortunately, they do not have the large in black. They only have it in white and grey.',
-      'Karim looks at the grey one. He actually likes that colour too, so he tries it on again. This time it fits him well, and Hala says it looks good on him.',
-      'The normal price is three hundred and fifty dirhams, but today there is twenty percent off. Karim pays two hundred and eighty dirhams and keeps the receipt.',
+    reading: { title: "Choosing Clothes", body: [
+      "Buying clothes is easier when you know your size. In a shop, you can pick a T-shirt, a jacket, trousers or a dress and take them to the fitting room.",
+      "Always try on the clothes before you buy them. If an item is too small or too big, ask for another size. A sweater or a hoodie that fits well is more comfortable and lasts longer.",
+      "Look for a sale to save money, and keep the receipt. Most shops give a refund or let you exchange an item within a few days.",
     ] },
     yours: [
       'Ask for an item in your size and your favourite colour. - اطلب قطعة بمقاسك ولونك المفضّل.',
@@ -126,12 +123,10 @@ export const UNITS_8_13: EverydayUnit[] = [
       Omar: Take care.
       Yassir: You too. I'll text you.
     `),
-    reading: { title: 'An Old Friend in the Street', body: [
-      'Karim is walking to the shops when he sees Salma. They have not seen each other for a long time, so they stop to talk.',
-      'Both of them are busy. Salma has a lot of work, and she says she has not had much free time. Karim feels the same. He is working on a new project, and it is keeping him busy.',
-      "They talk about their families. Salma's sister started university this year. She loves it, but she says she has a lot of work. Karim's brother started a new job. He likes it, and he is still learning a lot.",
-      "They decide to meet again and catch up properly. Saturday is not good for Karim, because he is visiting his family, but Sunday afternoon works for both of them. They agree on four o'clock.",
-      'Then Salma looks at the time. Her class starts in ten minutes, so she says goodbye and goes.',
+    reading: { title: "Staying in Touch", body: [
+      "Friends are important, but busy lives make it hard to meet. That is why many people try to keep in touch with a short message or a call. A small message can make an old friend very happy.",
+      "When friends finally get together, they catch up on news: work, family and plans for the weekend. They hang out in a café, go for a walk or have lunch together.",
+      "Sometimes plans change. It is polite to cancel early and to reschedule for another day. A surprise invitation is always a good way to say, \"I'm thinking of you.\"",
     ] },
     yours: [
       'Greet a friend you have not seen for a while and ask for news. - حيِّ صديقًا لم تره منذ مدة واسأله عن أخباره.',
@@ -143,7 +138,7 @@ export const UNITS_8_13: EverydayUnit[] = [
   {
     n: 11, titleEn: 'At the Barber / Hair Salon', titleAr: 'عند الحلاق / صالون الشعر', icons: ['💈', '✂️'],
     goal: 'تعلّم كيف تشرح قصّة الشعر التي تريدها، تسأل عن الطول والتفاصيل، وتسأل عن السعر.',
-    vocab: words('💈 barber = الحلّاق | 🏠 hair salon = صالون الحلاقة | 📅 appointment = موعد | ✂️ haircut = قصّة شعر | ✂️ trim = تقليم | 🧔 beard = لحية | ↔️ sides = الجانبان | 🌊 wavy = مموّج | 🌀 curly = مجعّد | 🎀 ponytail = ذيل الحصان | 🪒 shave = حلاقة | 🔌 clippers = ماكينة الحلاقة'),
+    vocab: words('💈 barber = الحلّاق | 🏠 hair salon = صالون الحلاقة | 📅 appointment = موعد | ✂️ haircut = قصّة شعر | ✂️ trim = تقليم | 🧔 beard = لحية | ↔️ sides = الجانبان | 🪒 shave = حلاقة | 🔌 clippers = ماكينة الحلاقة | 💇 fringe = غُرّة | 🎨 hair colour = صبغة الشعر | 🌀 curly = مجعّد'),
     expressions: [
       ['Hello. Do you have an appointment?', "No, I don't. Is that OK?", 'مرحبًا. هل لديك موعد؟', 'لا. هل هذا مناسب؟'],
       ['How would you like it?', 'Just a little shorter, please.', 'كيف تريد قصّة شعرك؟', 'أقصر قليلًا فقط، من فضلك.'],
@@ -172,12 +167,10 @@ export const UNITS_8_13: EverydayUnit[] = [
       Barber: It's one hundred and twenty dirhams.
       Adam: Thanks. I'm happy with it.
     `),
-    reading: { title: 'A Haircut on a Busy Day', body: [
-      'Rania does not have an appointment, but she goes to the hair salon anyway. Karim tells her there is a short wait — about ten minutes. That is fine, so she sits down and waits.',
-      'When it is her turn, Karim asks what she would like today. Rania wants a haircut, but not a big change. She asks for it just a little shorter.',
-      'She wants the sides a little shorter and the back short too, but she asks Karim to leave the top a little longer. Not too short, she says.',
-      'First Karim washes her hair. While he is cutting, he stops and asks how the length looks. The top looks good, but Rania asks him to make the sides a little shorter.',
-      'At the end, she takes a look in the mirror. It is exactly what she wanted. The haircut is one hundred and twenty dirhams, and she pays by card.',
+    reading: { title: "A Visit to the Barber", body: [
+      "A good haircut starts with an appointment. In a busy barber shop or hair salon, it is better to book a time, especially on Fridays and before holidays.",
+      "The barber asks how you want it: a trim or a short cut, shorter on the sides or longer on top. Many men also trim their beard or have a shave. The clippers make the lines clean.",
+      "At the end, you look in the mirror and say if you like it. If it is not right, say so politely, and the barber will fix it. The price is usually fixed, and a small tip is welcome.",
     ] },
     yours: [
       'Describe the haircut you want: sides, back and top. - صِف القصّة التي تريدها: الجانبان والخلف والأعلى.',
@@ -217,12 +210,10 @@ export const UNITS_8_13: EverydayUnit[] = [
       Nadia: Thank you for your help.
       Pharmacist: You're welcome. Get well soon.
     `),
-    reading: { title: 'At the Pharmacy', body: [
-      'Salma has a sore throat and a cough. She has had them for about three days. She does not have a fever, but the cough is worse at night, and she cannot sleep well.',
-      'She goes to the pharmacy near her house and explains the problem. The pharmacist asks if she is taking any other medicine or has any allergies. She is not, and she has no allergies.',
-      'The pharmacist shows her a cough medicine. There are tablets and there is syrup, and Salma prefers syrup. She takes one spoon three times a day, after meals. The instructions are on the label.',
-      'The syrup can make her a little sleepy, so she should not drive after she takes it. The pharmacist also tells her to drink a lot of water and rest. If she is not better in three days, she should see a doctor.',
-      'The syrup is forty-five dirhams. Salma pays by card and goes home to rest.',
+    reading: { title: "A Trip to the Pharmacy", body: [
+      "The pharmacy is the first place many people go for a small health problem, such as a headache, a sore throat or a cough. The pharmacist listens, asks a few questions and suggests a medicine.",
+      "It is important to say how long you have had the problem and if you have a fever. The pharmacist then gives the right dose and explains when to take it: for example, three times a day, after meals.",
+      "Read the label, and ask about side effects. A painkiller is not right for every problem, and an antibiotic needs a prescription. If you do not feel better in a few days, see a doctor.",
     ] },
     yours: [
       'Describe a small health problem and how long you have had it. - صِف مشكلة صحية بسيطة ومنذ متى تعاني منها.',
@@ -263,12 +254,10 @@ export const UNITS_8_13: EverydayUnit[] = [
       Hind: No, I don't.
       Doctor: Rest at home and drink a lot of water. Take this prescription to the pharmacy.
     `),
-    reading: { title: 'Nadia Sees the Doctor', body: [
-      "Nadia has not been feeling well for a few days, so she calls the clinic near her house. She asks for an appointment, and the receptionist gives her one at four o'clock the same day.",
-      'When she arrives, she gives her name and takes a seat in the waiting room. The wait is not long, and soon the doctor calls her in.',
-      'Nadia explains her symptoms. She has a cough and a headache, and she feels very tired. The cough started about three days ago, and it is about the same now.',
-      'The doctor asks if she has a fever. Nadia is not sure, but she felt hot last night, so the doctor checks her temperature. Her stomach also hurts a little on one side.',
-      'The doctor asks if Nadia takes any medication or has any allergies. She does not. Her temperature is thirty-eight, so she has a fever. The doctor thinks it is the flu, gives her a prescription, and tells her to rest at home and drink a lot of water.',
+    reading: { title: "Seeing a Doctor", body: [
+      "When you are not feeling well, the first step is to call the clinic and make an appointment. At the reception, you give your name and wait in the waiting room.",
+      "The nurse checks your temperature and blood pressure. Then the doctor asks about your symptoms, when they started and if you have any allergy.",
+      "After the check-up, the doctor may ask for a blood test or write a prescription. Take it to the pharmacy and follow the instructions. Rest and drinking water help more than people think.",
     ] },
     yours: [
       'Call the clinic and book an appointment for today. - اتصل بالعيادة واحجز موعدًا لليوم.',

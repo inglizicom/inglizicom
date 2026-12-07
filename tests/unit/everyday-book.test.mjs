@@ -24,7 +24,7 @@ test('every unit has its four parts, complete and translated', () => {
     }
     assert.ok(u.talk.length >= 12 && u.talk.length <= 16, `${at}: conversation of ${u.talk.length} lines (one page, one column)`)
     for (const line of u.talk) assert.match(line, /^[A-Z][A-Za-z ]{1,18}: \S/, `${at}: "${line}" names its speaker`)
-    assert.ok(u.reading.title && u.reading.body.length >= 4, `${at}: reading`)
+    assert.ok(u.reading.title && u.reading.body.length >= 3, `${at}: reading`)
     assert.equal(u.yours.length, 3, `${at}: three «Make it yours» tasks`)
     // The Arabic half is printed right to left: English words inside it would scramble the line.
     for (const t of u.yours) assert.ok(!/[A-Za-z]/.test(t.split(' - ')[1] ?? 'x'), `${at}: "${t}"`)
@@ -200,4 +200,35 @@ test('the word list holds every word once, A to Z, with the units it is taught i
   }
   const { pages } = buildEverydayBook()
   assert.equal(pages.filter(p => p.kind === 'wordlist').flatMap(p => p.words).length, list.length)
+})
+
+test('vocabulary in context: three patterns a unit, each with four drawn alternatives that fit the slot', async () => {
+  const { PATTERNS } = await import('../../src/data/everyday-book/context.ts')
+  const { BOOK_PICTURES } = await import('../../src/data/book-pictures.ts')
+  for (const u of EVERYDAY_UNITS) {
+    const ps = PATTERNS[u.n]
+    assert.equal(ps.length, 3, `unit ${u.n}: three patterns`)
+    for (const p of ps) {
+      assert.ok(p.q.includes(p.slot), `unit ${u.n}: "${p.slot}" is in "${p.q}"`)
+      assert.ok(BOOK_PICTURES.has(p.pic), `unit ${u.n}: drawing ${p.pic}`)
+      assert.equal(p.options.length, 4)
+      for (const [en, ar, pic] of p.options) assert.ok(en && ar && BOOK_PICTURES.has(pic), `unit ${u.n}: option ${en} (${pic})`)
+      assert.equal(new Set(p.options.map(o => o[0])).size, 4, `unit ${u.n}: four different options`)
+    }
+  }
+})
+
+test('conversations alternate speakers, so nobody answers themselves', () => {
+  for (const u of EVERYDAY_UNITS) {
+    const who = u.talk.map(l => l.split(':')[0])
+    who.forEach((w, i) => { if (i) assert.notEqual(w, who[i - 1], `unit ${u.n} line ${i + 1}: ${w} speaks twice in a row`) })
+  }
+})
+
+test('readings are plain texts: no named people, no first person', () => {
+  for (const u of EVERYDAY_UNITS) {
+    const text = u.reading.body.join(' ')
+    assert.ok(!/\b(I|my|me|we|our)\b/.test(text.replace(/"[^"]*"/g, '')), `unit ${u.n}: first person outside quotes`)
+    assert.ok(u.reading.body.length >= 3 && text.split(' ').length >= 70, `unit ${u.n}: three paragraphs, 70+ words`)
+  }
 })

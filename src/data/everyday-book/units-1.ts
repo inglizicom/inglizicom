@@ -25,21 +25,20 @@ export const UNITS_1_7: EverydayUnit[] = [
       Nour: Do you take a shower in the morning?
       Sami: Yes, usually. I take a quick shower.
       Nour: And what do you do after that?
-      Sami: After that, I get dressed and comb my hair. Then I make coffee.
+      Sami: I get dressed and comb my hair. Then I make coffee.
       Nour: What do you usually have for breakfast?
-      Sami: I usually have coffee and bread. What about you?
-      Sami: What do you do before you leave?
-      Nour: I check my phone, grab my bag, and put on my shoes.
-      Sami: What time do you leave home?
-      Nour: At about eight. What about you?
-      Sami: Same. Are you ready to go?
+      Sami: Coffee and bread. What about you?
+      Nour: Just coffee. I'm always in a hurry. What do you do before you leave?
+      Sami: I check my phone, grab my bag, and put on my shoes.
+      Nour: What time do you leave home?
+      Sami: At about eight. Are you ready to go?
       Nour: Yes, I'm ready. Let's go.
+      Sami: Great. Let's walk together.
     `),
-    reading: { title: 'My Morning Routine', body: [
-      "I usually wake up at seven o'clock. My alarm goes off at seven, and I turn it off. I don't always get out of bed right away, but I try not to stay in bed for too long.",
-      'First, I go to the bathroom, wash my face, and brush my teeth. Then I take a quick shower, get dressed, and comb my hair.',
-      "After that, I make coffee and have breakfast. I usually have coffee and bread. Sometimes I check my phone while I'm having breakfast, but I try to keep it short.",
-      "Before I leave home, I grab my bag and put on my shoes. I usually leave at about eight o'clock. When I'm ready on time, my morning feels much easier.",
+    reading: { title: "A Typical Morning", body: [
+      "Most people start the day when the alarm goes off. They turn off the alarm, get out of bed and make the bed. Then they go to the bathroom, wash their face and comb their hair.",
+      "After that, many people make coffee and have a quick breakfast. Bread, eggs and olive oil are common choices. Some people check their phone while they eat, but a calm breakfast is better for the day.",
+      "Before they leave home, people grab their bag, put on their shoes and lock the door. In big cities, many people leave at about eight o'clock to get to work or school on time.",
     ] },
     yours: [
       'Say what time you wake up and leave home. - قل في أي ساعة تستيقظ وتخرج من البيت.',
@@ -80,12 +79,10 @@ export const UNITS_1_7: EverydayUnit[] = [
       Leila: Could I have the receipt, please?
       Waiter: Sure. Here you are.
     `),
-    reading: { title: "Amine's Coffee Break", body: [
-      'Amine works near a café, and he takes a break there every afternoon. The café is usually busy, so he waits at the counter and looks at the menu.',
-      'Today the server, Sara, asks him, "What would you like?" Amine orders a medium coffee. He likes it hot, with a little milk and no sugar.',
-      'Then Sara asks, "Would you like anything to eat?" Amine is hungry, so he takes a cheese sandwich. Before he pays, he changes his mind and adds a small orange juice too.',
-      'It is for here today, because he has time. The coffee and the food are sixty-two dirhams. Amine pays by card and asks for the receipt.',
-      'He sits near the window with his coffee. He has twenty minutes before he goes back to work. When he is in a hurry, he takes his coffee to go instead.',
+    reading: { title: "Café Life", body: [
+      "Cafés are part of everyday life. People go there in the morning for a coffee, at lunchtime for a sandwich, or in the evening to meet friends. Mint tea and fresh orange juice are very popular.",
+      "At the counter, you look at the menu and order. The server asks, \"For here or to go?\" Some people ask for an extra shot in their coffee. Others choose a cheesecake or a muffin with it.",
+      "When you finish, you can pay in cash or by card. It is polite to ask for the receipt, and many people leave a small tip.",
     ] },
     yours: [
       'Order your favourite drink: size, hot or iced, milk or sugar. - اطلب مشروبك المفضّل: الحجم، ساخن أو مثلّج، حليب أو سكر.',
@@ -126,12 +123,10 @@ export const UNITS_1_7: EverydayUnit[] = [
       Mum: No. The food is ready. Let's eat.
       Yassine: Great. It looks really good.
     `),
-    reading: { title: 'Sami Cooks Lunch', body: [
-      'On Friday, Sami cooks lunch for his family: chicken and rice. First he checks the fridge. He has chicken, rice and some vegetables, but there is no bread, so he will buy some later.',
-      'Nour helps him. She washes the vegetables and peels them. Sami starts cooking the chicken. He adds a little oil, then a little salt.',
-      'He boils some water for the rice. He needs about two cups. While the food is cooking, he mixes it well and tastes it. It is good, but it needs a little more salt.',
-      'The chicken is not ready yet, so they wait five more minutes. Nour sets the table and puts some water on it.',
-      'Everything smells good, and they are both hungry. When the chicken is ready, they sit down and eat together. After lunch, Sami makes some tea.',
+    reading: { title: "Cooking at Home", body: [
+      "In most homes, the kitchen is the busiest room. Before cooking, people check the fridge to see what they have. If they are out of something, they go to the shop or change the recipe.",
+      "To make a simple lunch, they boil some water for the rice, fry the eggs and peel the vegetables. A knife, a pan and a pot are the most useful tools, and the stove is always ready. At the end, they add some salt and taste the food.",
+      "When the food is ready, someone sets the table and the family eats together. It is a good habit, and it saves money too.",
     ] },
     yours: [
       'Ask for help in the kitchen: wash, cut, boil, set the table. - اطلب المساعدة في المطبخ: اغسل، اقطع، اغلِ، جهّز الطاولة.',
@@ -143,7 +138,7 @@ export const UNITS_1_7: EverydayUnit[] = [
   {
     n: 4, titleEn: 'In the Bathroom', titleAr: 'في الحمّام والعناية الشخصية', icons: ['🪥', '🚿'],
     goal: 'تعلّم أدوات الحمّام والأفعال اليومية المرتبطة بالنظافة والعناية الشخصية.',
-    vocab: words('🪥 toothbrush = فرشاة الأسنان | 🦷 toothpaste = معجون الأسنان | 🧼 soap = صابون | 🧺 towel = منشفة | 🧴 shampoo = شامبو | 🧴 conditioner = بلسم الشعر | 🚰 tap = الصنبور | 🚽 toilet = المرحاض | 🛁 bathtub = حوض الاستحمام | 🧴 shower gel = جل الاستحمام | 💨 hairdryer = مجفّف الشعر | 🪮 hairbrush = فرشاة الشعر'),
+    vocab: words('🪥 toothbrush = فرشاة الأسنان | 🦷 toothpaste = معجون الأسنان | 🧼 soap = صابون | 🧺 towel = منشفة | 🧴 shampoo = شامبو | 🧴 conditioner = بلسم الشعر | 🪒 razor = شفرة الحلاقة | 🚽 toilet = المرحاض | 🛁 bathtub = حوض الاستحمام | 🧴 shower gel = جل الاستحمام | 💨 hairdryer = مجفّف الشعر | 🪮 hairbrush = فرشاة الشعر'),
     expressions: [
       ["Where's my toothbrush?", "It's next to the mirror.", 'أين فرشاة أسناني؟', 'إنها بجانب المرآة.'],
       ['Do we have any toothpaste?', "Yes, there's some under the sink.", 'هل لدينا معجون أسنان؟', 'نعم، يوجد بعضه تحت المغسلة.'],
@@ -171,11 +166,10 @@ export const UNITS_1_7: EverydayUnit[] = [
       Sara: Are you almost ready?
       Ali: Almost. I just need to put on deodorant.
     `),
-    reading: { title: 'Getting Ready in the Morning', body: [
-      'Lina and Omar share one bathroom, so the morning is always busy. Omar goes in first. He brushes his teeth, but there is only a little toothpaste left. There is a new tube under the sink. Then he takes a shower and washes his hair with shampoo.',
-      'Lina waits outside. She is in a hurry, because she needs the bathroom before they leave. Omar says he will be about five minutes, so she takes a quick shower after him.',
-      'She cannot find her comb. It is next to the mirror, where she put it that morning. Her hair is still wet, so she uses the hairdryer from the drawer.',
-      'Omar shaves and looks for his razor. It is next to the mirror too. At the end, they both put on deodorant, take a quick look in the mirror, and they are ready.',
+    reading: { title: "A Clean Start", body: [
+      "A good bathroom has a few important things: a toothbrush, toothpaste, soap and a clean towel. Most people brush their teeth in the morning and again before bed.",
+      "In the shower, people use shampoo for their hair and shower gel for their body. Some also use conditioner. After the shower, they dry themselves with a towel and dry their hair with a hairdryer.",
+      "Many people also use a razor to shave, and they comb their hair with a hairbrush. A tidy bathroom saves time, especially when several people share it in the morning.",
     ] },
     yours: [
       'Ask where three bathroom things are, and answer. - اسأل عن مكان ثلاثة أغراض في الحمّام، وأجب.',
@@ -216,12 +210,10 @@ export const UNITS_1_7: EverydayUnit[] = [
       Clerk: Yes, we're open until seven. Here's your receipt.
       Karim: Thank you. I appreciate it.
     `),
-    reading: { title: 'A Visit to the Laundry', body: [
-      'On Monday morning, Hoda takes some clothes to the laundry near her house. She has one jacket and two shirts.',
-      'There is a stain on the front of the jacket. She thinks it is coffee. Farid, the man at the counter, looks at it and says they will do their best.',
-      'The jacket needs dry cleaning, but they can wash the shirts normally. Hoda asks him to iron the shirts too. The jacket is fifty dirhams and the two shirts are forty, so it is ninety altogether.',
-      'Farid tells her the clothes will be ready on Tuesday afternoon. The laundry is open until seven, so she can pick them up after work. She does not pay now; she pays when she picks up her clothes.',
-      'On Tuesday, the stain is gone and the shirts look good. Hoda pays by card and takes her clothes home.',
+    reading: { title: "Laundry Day", body: [
+      "Doing the laundry is a weekly job in most homes. People wash their clothes with some detergent, then hang them up or use a tumble dryer. After that, they fold the clothes and put them away.",
+      "Some clothes need special care. A suit or a good jacket usually goes to the dry cleaner. If there is a stain on the collar or the sleeve, it is better to clean it quickly, before it dries.",
+      "Before wearing a shirt, people iron it and put it on a hanger. They also check the pocket and the zip, so nothing is lost or broken.",
     ] },
     yours: [
       'Explain a stain on your clothes and ask if they can remove it. - اشرح بقعة على ملابسك واسأل إن كانوا يستطيعون إزالتها.',
@@ -255,19 +247,17 @@ export const UNITS_1_7: EverydayUnit[] = [
       Rita: Okay, I'll have the chicken tagine, please.
       Waiter: Would you like something to drink?
       Rita: Can I have water, please?
-      Waiter: Of course. Would you like a starter or a dessert?
-      Rita: No, thanks. That's enough for me.
-      Rita: Excuse me, could we have the bill, please?
+      Waiter: Of course. Here is your tagine. Enjoy your meal!
+      Rita: Thank you. It's delicious. Could we have the bill, please?
       Waiter: Of course. One moment, please.
       Rita: Is the tip included?
       Waiter: No, the tip isn't included.
+      Rita: Okay. Here you are. Thank you.
     `),
-    reading: { title: 'Dinner at a Restaurant', body: [
-      'On Saturday evening, Nadia and Sami go to a restaurant near the market. They ask for a table for two, and the waiter, Karim, shows them the way.',
-      'There are a lot of choices on the menu, so they ask Karim what he recommends. He says the chicken is very popular and the fish is also very good. Nadia asks if the chicken is spicy. It is only a little spicy, and it comes with rice and salad.',
-      'Nadia orders the chicken and Sami orders the fish. They share one vegetable soup as a starter, and they ask for a bottle of water.',
-      'When the food arrives, there is a small problem. Karim brings chicken to Sami, but Sami ordered the fish. Karim says sorry and changes it right away.',
-      'After the meal, they do not want dessert. They ask for the bill and pay by card.',
+    reading: { title: "Eating Out", body: [
+      "Eating out is a pleasure in many cities. You make a booking for a table, or you just walk in. A waiter brings the menu and the dish of the day, and you take your time to choose.",
+      "A normal meal has a starter, a main course and a dessert. Many people choose a tagine, couscous, steak or seafood. Water and fresh juice are the usual drinks.",
+      "At the end, you ask for the bill. A napkin, a clean table and a friendly waiter make the meal better. Most people leave a tip of about ten percent.",
     ] },
     yours: [
       'Book a table, order a starter, a main course and a drink. - احجز طاولة واطلب مقبّلات وطبقًا رئيسيًا ومشروبًا.',
@@ -295,7 +285,7 @@ export const UNITS_1_7: EverydayUnit[] = [
       Staff: They're by the entrance, next to the carts.
       Hamza: Thanks. And where can I find the milk?
       Staff: It's in aisle four.
-      Hamza: Is this on sale?
+      Hamza: Is this milk on sale?
       Staff: Yes, it's twenty percent off.
       Hamza: Do you have a cheaper one?
       Staff: Yes, this one is cheaper. The larger packs are on the bottom shelf.
@@ -308,12 +298,10 @@ export const UNITS_1_7: EverydayUnit[] = [
       Hamza: A large one. Can I pay by card?
       Cashier: Of course. Please tap your card here.
     `),
-    reading: { title: "Amine's Weekly Shopping", body: [
-      'Amine goes to the supermarket once a week, usually on Saturday. He takes a shopping cart and starts with the milk.',
-      'The milk is in aisle four, on the left. The eggs are in the same aisle, on the shelf next to the milk. He needs rice too, but rice is in aisle six, near the bottled water.',
-      'There is a five-kilo pack of rice on the bottom shelf. That is too much for Amine, so he takes the smaller one.',
-      'The bakery section is at the back of the store, and the fruit and vegetables are straight ahead. Tomatoes are fifteen dirhams a kilo today, and he takes one kilo. The chicken is on sale with a twenty percent discount, so he takes that too.',
-      'At the checkout, Youssef tells him the total is two hundred and forty-seven dirhams. Amine pays by card and asks for the receipt.',
+    reading: { title: "At the Supermarket", body: [
+      "A supermarket has many aisles, and every shelf has a different type of product. Customers take a shopping cart or a basket at the entrance and walk through the aisles with their list.",
+      "Smart shoppers look at the price and the expiry date. A special offer or a larger pack can save money. Frozen food stays in its section until you reach the checkout.",
+      "At the checkout, the cashier scans the barcode of each item. There is often a queue, so some people use the self-checkout. You can pay by card and ask for a plastic bag if you need one.",
     ] },
     yours: [
       'Ask where three products are in the supermarket. - اسأل عن مكان ثلاثة منتجات في السوبرماركت.',

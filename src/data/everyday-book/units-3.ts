@@ -6,7 +6,7 @@ export const UNITS_14_19: EverydayUnit[] = [
   {
     n: 14, titleEn: 'At the Traditional Market', titleAr: 'في السوق التقليدي', icons: ['🍅', '⚖️'],
     goal: 'تعلّم كيف تسأل عن الأسعار والكميات، وتتفاوض على السعر بطريقة بسيطة ومهذّبة.',
-    vocab: words('🍅 tomatoes = طماطم | 🥔 potatoes = بطاطس | 🧅 onions = بصل | ⚖️ kilo = كيلو | ½ half a kilo = نصف كيلو | 🏷️ discount = تخفيض | 💰 bargain = صفقة رابحة | 🗣️ haggle = يساوم | ⚖️ scale = الميزان | 🌿 spices = توابل | 🫒 olives = زيتون | 🏪 stall = بسطة'),
+    vocab: words('🍅 tomatoes = طماطم | ⚖️ kilo = كيلو | ½ half a kilo = نصف كيلو | 💰 better price = سعر أفضل | 🏷️ discount = تخفيض | 💰 bargain = صفقة رابحة | 🗣️ haggle = يساوم | ⚖️ scale = الميزان | 🌿 spices = توابل | 🫒 olives = زيتون | 🏪 stall = بسطة | 🍅 ripe = ناضج'),
     expressions: [
       ['Do you have any fresh tomatoes?', 'Yes. How much would you like?', 'هل لديك طماطم طازجة؟', 'نعم. كم تريد؟'],
       ['How much are these?', "They're twenty-five dirhams a kilo.", 'بكم هذه؟', 'بخمسة وعشرين درهمًا للكيلوغرام.'],
@@ -35,12 +35,10 @@ export const UNITS_14_19: EverydayUnit[] = [
       Seller: Yes. Here's your change, nine dirhams.
       Sofia: Thank you. Have a nice day!
     `),
-    reading: { title: 'Buying Vegetables at the Market', body: [
-      'On Friday morning, Nadia goes to the market. She needs tomatoes and onions.',
-      'Karim tells her the tomatoes are very fresh — they came in this morning. They are twenty-five dirhams a kilo, and Nadia takes two kilos. The onions are twenty dirhams a kilo, and she asks for half a kilo.',
-      'Karim adds it up: the tomatoes and onions come to sixty dirhams. Nadia thinks that is a little expensive, so she asks for a better price.',
-      'Karim says he can make it fifty-five. Nadia asks if he can make it fifty, but he says fifty is too low, and fifty-five is his best price. In the end, they agree on fifty-five.',
-      'Karim also offers her a kilo of potatoes, but she already has some at home. She gives him one hundred dirhams, takes her change and a bag, and goes home.',
+    reading: { title: "The Souk", body: [
+      "The traditional market is full of colour and noise. Every stall sells something different: tomatoes, olives, spices, mint and fruit. Sellers call to people and invite them to taste.",
+      "Prices are not always fixed. You can haggle and ask for a better price, but always with a smile. A discount is common when you buy a kilo or more.",
+      "Check that the fruit is ripe, and look at the scale when the seller weighs it. A good bargain makes both the seller and the buyer happy, and it is part of the fun.",
     ] },
     yours: [
       'Ask the price of two vegetables and choose the quantity. - اسأل عن ثمن نوعين من الخضر واختر الكمية.',
@@ -52,7 +50,7 @@ export const UNITS_14_19: EverydayUnit[] = [
   {
     n: 15, titleEn: 'Taxis, Buses & Trains', titleAr: 'سيارات الأجرة والحافلات والقطارات', icons: ['🚕', '🚆'],
     goal: 'تعلّم كيف تسأل عن الوجهة والوقت والسعر، تشتري تذكرة، وتسأل عن الرصيف ومكان النزول.',
-    vocab: words('🚕 taxi driver = سائق التاكسي | 💵 fare = أجرة الركوب | 🎫 ticket machine = آلة التذاكر | 🎫 return ticket = تذكرة ذهاب وإياب | 🎟️ single ticket = تذكرة ذهاب فقط | 🚏 platform = الرصيف | 🗓️ timetable = جدول المواعيد | ⏱️ delayed = متأخّر | 🧍 passenger = راكب | 🚉 station = المحطة | ⏭️ next stop = المحطة القادمة | 📟 meter = العدّاد'),
+    vocab: words('🚕 taxi driver = سائق التاكسي | 💵 fare = أجرة الركوب | 🎫 ticket machine = آلة التذاكر | 🎟️ ticket office = شباك التذاكر | 🎫 return ticket = تذكرة ذهاب وإياب | 🎟️ single ticket = تذكرة ذهاب فقط | 🚏 platform = الرصيف | 🗓️ timetable = جدول المواعيد | ⏱️ delayed = متأخّر | ⏭️ next stop = المحطة القادمة | 🚏 get off = أنزل | 🧳 luggage = أمتعة'),
     expressions: [
       ['Can you take me to the train station?', 'Sure. Which station?', 'هل يمكنك أن توصلني إلى محطة القطار؟', 'بالتأكيد. أي محطة؟'],
       ['How much is the fare?', "It's about forty dirhams.", 'كم ثمن الرحلة؟', 'حوالي أربعين درهمًا.'],
@@ -80,12 +78,10 @@ export const UNITS_14_19: EverydayUnit[] = [
       Youssef: Where should I get off?
       Passenger: Get off at the third stop.
     `),
-    reading: { title: 'Getting to Rabat', body: [
-      'Omar needs to take a train to Rabat, so he takes a taxi to the main train station. He asks the driver, Karim, to stop at the main entrance.',
-      'Karim tells him the station is about twenty minutes away and the fare is about forty dirhams. Omar wants to take the eight-thirty train.',
-      "At the station, Omar asks for a return ticket to Rabat. Unfortunately, the eight-thirty train is full. There are seats on the nine o'clock train instead, so he takes that one. The ticket is one hundred and twenty dirhams, and he pays by card.",
-      'The train leaves from platform two. Huda tells him to go straight ahead and he will see it on his left.',
-      'On the train, Omar finds a free seat next to Sami, who is also going to Rabat.',
+    reading: { title: "Getting Around the City", body: [
+      "Cities have many ways to travel. A taxi is fast, and the fare depends on the meter or on the price you agree before the trip. A bus or a tram is cheaper.",
+      "For a train, you buy a ticket at the ticket office or at a ticket machine: a single ticket for one trip, or a return ticket for the way back. Check the timetable and the platform. If the train is delayed, the station shows a new time.",
+      "On a bus, listen for the next stop, and press the button early to get off. Keep your luggage close, and take care of your phone in crowded places.",
     ] },
     yours: [
       'Take a taxi: say where you are going and ask the fare. - استقلّ سيارة أجرة: قل إلى أين تذهب واسأل عن الثمن.',
@@ -126,12 +122,10 @@ export const UNITS_14_19: EverydayUnit[] = [
       Tourist: Thanks a lot for your help.
       Man: You're welcome. Have a nice day.
     `),
-    reading: { title: 'Finding the Bank', body: [
-      'Salma is a little lost. She is looking for the bank on Green Street, so she stops a man in the street and asks for help.',
-      'Amine knows the street. He tells her it is not far from here. She should go straight down the street until she reaches the traffic lights, and then turn left.',
-      "After the lights, she keeps going until she reaches a large hotel. The bank is next to the hotel, on her right, and it is opposite a café. Amine says she can't miss it.",
-      'Salma asks if it is far on foot. It is only about five minutes, so she decides to walk.',
-      'Before she goes, she asks one more thing. She needs a pharmacy too. There is one behind the bank — she just has to walk past the bank and she will see it.',
+    reading: { title: "Finding Your Way", body: [
+      "Asking for directions is easy when you know a few useful sentences. People usually start with \"Excuse me, where is the nearest…\" and then listen for landmarks: a corner, a roundabout, a junction or the traffic lights.",
+      "Typical directions are: go straight, turn left at the traffic lights, go past the bank and stop at the corner. If you reach a dead end, turn around. A shortcut across the park can save a few minutes.",
+      "Use the pavement and the crossing to walk safely. If you do not understand, ask the person to say it again, slowly, and repeat the directions to be sure.",
     ] },
     yours: [
       'Ask how to get to a place near your home. - اسأل عن الطريق إلى مكان قريب من بيتك.',
@@ -172,11 +166,10 @@ export const UNITS_14_19: EverydayUnit[] = [
       Layla: Thank you. What time is check-out?
       Receptionist: Check-out is at twelve.
     `),
-    reading: { title: 'Three Nights at the Hotel', body: [
-      'Layla arrives at the hotel in the evening and goes to reception. She has a reservation for three nights, under the name Layla Hamdan. Sami asks for her passport and checks the booking: a double room for three nights.',
-      'He gives her a key card. Her room is 302, on the third floor. Breakfast is included and is served from seven to ten, on the ground floor next to reception. The Wi-Fi password is on a card in her room.',
-      'Later that evening, Layla calls reception. The air conditioning in her room is not working. She has tried it twice, but nothing happens. Sami says he will send someone up in about ten minutes. She also asks for an extra towel.',
-      'When she checks out, the problem has been fixed and everything was great. She pays the bill by card and leaves her luggage at reception until five.',
+    reading: { title: "Staying in a Hotel", body: [
+      "At a hotel, the stay starts at the reception. You say you have a reservation, show your passport and receive a key card. A single room or a double room is usually on one of the upper floors.",
+      "Most hotels have a Wi-Fi password, air conditioning and housekeeping that cleans the room every day. Breakfast is often included on the ground floor. If the hotel is fully booked, ask early for an extra bed.",
+      "If something does not work, call the reception and explain the problem calmly. On the last day, check-out is usually at twelve. Leave the key card at the front desk.",
     ] },
     yours: [
       'Check in: give your name, show your passport, ask about breakfast. - سجّل الدخول: قدّم اسمك وجوازك واسأل عن الفطور.',
@@ -188,7 +181,7 @@ export const UNITS_14_19: EverydayUnit[] = [
   {
     n: 18, titleEn: 'At the Bank', titleAr: 'في البنك', icons: ['🏦', '💳'],
     goal: 'تعلّم كيف تسحب المال وتودعه وتحوّله، وتطلب المساعدة عند وجود مشكلة في البطاقة.',
-    vocab: words('🏧 ATM = الصرّاف الآلي | 🏦 account = حساب | 💸 withdraw = يسحب | 📥 deposit = يودع | 🔁 transfer = يحوّل | 💲 fee = رسوم | 🔢 PIN = الرقم السرّي | 📝 form = استمارة | 💰 balance = الرصيد | 📄 bank statement = كشف الحساب | ✍️ signature = توقيع | 🪪 ID = بطاقة الهوية'),
+    vocab: words('🏧 ATM = الصرّاف الآلي | 🏦 account = حساب | 💸 withdraw = يسحب | 📥 deposit = يودع | 🔁 transfer = يحوّل | 💲 fee = رسوم | 🔢 PIN = الرقم السرّي | 💰 balance = الرصيد | 📄 bank statement = كشف الحساب | ✍️ signature = توقيع | 📈 exchange rate = سعر الصرف | 💳 bank card = بطاقة بنكية'),
     expressions: [
       ['Good morning. Could you help me, please?', 'Of course. How can I help you?', 'صباح الخير. هل يمكنك مساعدتي، من فضلك؟', 'بالطبع. كيف يمكنني مساعدتك؟'],
       ['How much would you like to withdraw?', "I'd like to withdraw five hundred dirhams.", 'كم تريد أن تسحب؟', 'أريد سحب خمسمئة درهم.'],
@@ -217,12 +210,10 @@ export const UNITS_14_19: EverydayUnit[] = [
       Clerk: Let me check. Your card is blocked, but I can order a new one.
       Hassan: Thank you. Could I have a receipt, please?
     `),
-    reading: { title: 'A Problem at the Bank', body: [
-      'Karim goes to the bank because the ATM outside kept his card this morning. He thinks he entered the wrong PIN three times.',
-      'He explains the problem to Salma at the counter. She asks to see his ID and checks his details. The bank has his card, so he fills in a form, signs at the bottom, and gets his card back.',
-      'Karim also needs some cash, so he withdraws five hundred dirhams at the counter.',
-      "Then he transfers one thousand dirhams to his sister's account. The fee is ten dirhams, and the money arrives today, because her account is with the same bank. Karim checks the details, and the transfer is complete.",
-      'He asks for a receipt for the cash and one for the transfer. Before he leaves, he asks how to change his PIN. He can change it at the ATM.',
+    reading: { title: "Banking Basics", body: [
+      "Most people have an account at a bank. With a bank card and a PIN, they can use an ATM to withdraw cash or check their balance.",
+      "To deposit money, you fill in a form and show your ID. A transfer is the easy way to send money to another account, but there is often a small fee, and you may need a signature.",
+      "Once a month, the bank sends a bank statement. Read it carefully and check every line. Never share your PIN, and tell the bank at once if your card is lost or does not work.",
     ] },
     yours: [
       'Ask to withdraw, deposit or transfer an amount of money. - اطلب سحب مبلغ أو إيداعه أو تحويله.',
@@ -263,12 +254,10 @@ export const UNITS_14_19: EverydayUnit[] = [
       Nabil: I'm outside the café.
       Sara: Got it. I'm almost there. See you in a minute.
     `),
-    reading: { title: 'A Change of Plan', body: [
-      'Omar sees a missed call from Sara, so he calls her back. He asks if it is a good time to talk. Sara says yes — she wants to check their plans for tonight.',
-      'At first the connection is bad, and Omar cannot hear her very well. He tells her he will call her back in a minute. The second time, the line is much better.',
-      'They were meeting at seven, but Sara asks if they can make it eight instead. Eight works for Omar. They decide to meet at the café near the station, and Sara sends him the location.',
-      'In the evening, Omar is running late — about ten minutes. He sends a message to say he is on his way, and Sara says she will wait inside.',
-      'When he arrives, he cannot find her. He calls again, and she comes out to meet him.',
+    reading: { title: "Phone Habits", body: [
+      "Phones are the main way to stay in touch. A good call starts with \"Is now a good time to talk?\" If there is a bad connection, people say \"I'll call you back\" and try again in a minute.",
+      "A missed call is not a problem: you can call back later or send a message. Many people reply to a message with a voice message or a quick video call. In a group chat, a short answer is enough.",
+      "When plans change, people write \"I'm running late\" or \"I'm on my way\". They send their location and say \"almost there\" so the other person can wait. Do not forget to charge your phone before you leave.",
     ] },
     yours: [
       'Call a friend, check the plan and change the time. - اتصل بصديق، تأكّد من الموعد وغيّر الوقت.',

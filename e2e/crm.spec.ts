@@ -315,7 +315,7 @@ test.describe('flows', () => {
       return inner.getBoundingClientRect().bottom > b.getBoundingClientRect().bottom + 1 ? [i + 1] : []
     }))
     expect(tooLong).toEqual([])
-    await expect(page.locator('.print-sheet', { hasText: 'Three Nights at the Hotel' }).last()).toContainText('Make it yours')   // the opener names the reading too
+    await expect(page.locator('.print-sheet', { hasText: 'Staying in a Hotel' }).last()).toContainText('Make it yours')   // the opener names the reading too
     await expect(page.locator('.print-sheet', { hasText: 'Layla Hamdan' }).first()).toBeAttached()   // the hotel conversation is printed
     // each unit opens on its own page, the word list and the certificate close the book
     await expect(page.locator('.print-sheet', { hasText: 'Key phrase' })).toHaveCount(19)

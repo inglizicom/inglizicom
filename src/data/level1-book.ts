@@ -64,6 +64,7 @@ export type Block =
   /** Question-and-answer cards: a drawing of the scene, the question, the answer (with Arabic for each). */
   /** Word order: sentences built from coloured parts (s subject, a adverb, v verb / rest), each under its own label. */
   | { t: 'order'; rows: { title: string; titleAr: string; parts: [text: string, kind: 's' | 'a' | 'v'][][] }[] }
+  | { t: 'patterns'; items: { q: string; qAr: string; slot: string; pic: string; a?: string; options: [en: string, ar: string, pic: string][] }[] }
   | { t: 'qacards'; items: [pic: string, q: string, a: string, qAr?: string, aAr?: string][]; cols?: number }
   | { t: 'qa'; rows: [q: string, a: string, qAr?: string, aAr?: string][] }
   /** Small titled boxes of bullets (WHEN / WHERE …). */

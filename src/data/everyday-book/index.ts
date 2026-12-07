@@ -3,6 +3,7 @@ import type { EverydayUnit } from './types.ts'
 import { UNITS_1_7 } from './units-1.ts'
 import { UNITS_8_13 } from './units-2.ts'
 import { UNITS_14_19 } from './units-3.ts'
+import { PATTERNS } from './context.ts'
 import { plannerPages, type PlannerConfig } from '../study-planner.ts'
 
 /**
@@ -101,6 +102,11 @@ export function unitPages(u: EverydayUnit): EverydayPage[] {
       { t: 'tiles', items: u.vocab, cols: 4, start: 0, photos: u.vocab.map(([, en]) => photoOf(u.n, en)) },
       { t: 'bar', title: 'Extra words - كلمات إضافية', icon: '➕', tone: 'practice' },
       { t: 'tiles', items: x.extra, cols: 6, photos: x.extra.map(([, en]) => extraPhotoOf(u.n, en)) },
+    ]),
+    // Vocabulary in context: one sentence, three of its slots, and the other words that fit the same slot.
+    page('context', 'Vocabulary in context', [
+      { t: 'bar', title: 'Vocabulary in context - المفردات في سياقها', icon: '🧩', tone: 'vocab' },
+      { t: 'patterns', items: PATTERNS[u.n] },
     ]),
     // Eight expressions, each with its own picture: what to say, and the answer you will hear.
     page('expressions', 'Useful expressions', [
