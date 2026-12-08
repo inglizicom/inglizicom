@@ -4,7 +4,7 @@
 //   node tools/lesson-editor/edit.mjs            watch Downloads
 //   node tools/lesson-editor/edit.mjs file.webm  edit one file
 // Captions: the edited voice is transcribed with OpenAI Whisper (key OPENAI_API_KEY from .env.local; the audio of the
-// lesson is sent to OpenAI) and burned in; an .srt is saved too. Skip with --no-captions.
+// lesson is sent to OpenAI) and burned in; an .srt is saved too. Off by default; add --captions to turn them on.
 // Optional files in tools/lesson-editor/assets: intro.mp4, outro.mp4, logo.png (corner logo).
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync, unlinkSync } from 'node:fs'
@@ -46,7 +46,7 @@ function keepSpans(file, total) {
 }
 
 
-const NO_CAPTIONS = process.argv.includes('--no-captions')
+const NO_CAPTIONS = !process.argv.includes('--captions')   // off unless asked: the lesson shows its own text
 const key = () => {
   if (process.env.OPENAI_API_KEY) return process.env.OPENAI_API_KEY
   try { return readFileSync(join(HERE, '..', '..', '.env.local'), 'utf8').match(/^OPENAI_API_KEY=(.+)$/m)?.[1].trim().replace(/^["']|["']$/g, '') } catch { return '' }

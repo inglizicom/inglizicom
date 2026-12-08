@@ -15,7 +15,7 @@ const FONTS = [
   { id: 'ar', label: 'عربي', css: "'Noto Kufi Arabic', sans-serif" },
 ]
 const COLOURS = ['#0E1240', '#A3262A', '#F2B300', '#FFFFFF', '#1C7C54']
-const SIZES = [22, 32, 46, 64]
+const SIZES = [22, 32, 46, 64, 90]
 
 export function Studio({ zoom, setZoom, onPrev, onNext, prevLabel, nextLabel, onExit }: {
   zoom: number; setZoom: (z: number) => void
@@ -118,15 +118,18 @@ function TextBoard({ onClose }: { onClose: () => void }) {
   const [colour, setColour] = useState(COLOURS[0])
   const [bg, setBg] = useState(true)
   const [pos, setPos] = useState({ x: 120, y: 120 })
+  const [box, setBox] = useState<'S' | 'M' | 'L' | 'F'>('M')
   const drag = useRef<{ dx: number; dy: number } | null>(null)
   const ed = useRef<HTMLDivElement>(null)
   useEffect(() => { ed.current?.focus() }, [])
   return (
-    <div className="fixed z-[55] w-[min(560px,90vw)] shadow-2xl" style={{ left: pos.x, top: pos.y }} dir="ltr"
+    <div className="fixed z-[55] shadow-2xl" style={{ left: box === 'F' ? 16 : pos.x, top: box === 'F' ? 16 : pos.y, width: box === 'F' ? 'calc(100vw - 32px)' : { S: 'min(340px,90vw)', M: 'min(600px,90vw)', L: 'min(980px,94vw)' }[box] }} dir="ltr"
       onPointerMove={e => drag.current && setPos({ x: e.clientX - drag.current.dx, y: e.clientY - drag.current.dy })}
       onPointerUp={() => { drag.current = null }}>
       <div className="flex cursor-move items-center gap-1.5 rounded-t-xl bg-[#0E1240] px-2 py-1.5 text-white" onPointerDown={e => { drag.current = { dx: e.clientX - pos.x, dy: e.clientY - pos.y }; (e.currentTarget.parentElement as HTMLElement).setPointerCapture(e.pointerId) }}>
         {FONTS.map(f => <button key={f.id} onPointerDown={e => e.stopPropagation()} onClick={() => setFont(f)} className="rounded-full px-2.5 py-0.5 text-[12px] font-extrabold" style={{ fontFamily: f.css, background: font.id === f.id ? '#F2B300' : 'transparent', color: font.id === f.id ? '#0E1240' : '#fff' }}>{f.label}</button>)}
+        <span className="mx-1 h-4 w-px bg-white/30" />
+        {(['S', 'M', 'L', 'F'] as const).map(b => <button key={b} title={{ S: 'Small box', M: 'Medium box', L: 'Large box', F: 'Whole screen' }[b]} onPointerDown={e => e.stopPropagation()} onClick={() => setBox(b)} className="rounded border px-1.5 text-[11px] font-extrabold" style={{ borderColor: '#ffffff66', background: box === b ? '#fff' : 'transparent', color: box === b ? '#0E1240' : '#fff' }}>{b === 'F' ? '⛶' : b}</button>)}
         <span className="mx-1 h-4 w-px bg-white/30" />
         {SIZES.map(s => <button key={s} onPointerDown={e => e.stopPropagation()} onClick={() => setSize(s)} className="rounded px-1.5 text-[12px] font-extrabold" style={{ background: size === s ? '#F2B300' : 'transparent', color: size === s ? '#0E1240' : '#fff' }}>{s}</button>)}
         <span className="mx-1 h-4 w-px bg-white/30" />
@@ -135,8 +138,8 @@ function TextBoard({ onClose }: { onClose: () => void }) {
         <button onPointerDown={e => e.stopPropagation()} onClick={onClose} className="ml-auto rounded p-1 hover:bg-white/15"><X size={14} /></button>
       </div>
       <div ref={ed} contentEditable suppressContentEditableWarning dir="auto" spellCheck={false}
-        className="min-h-[120px] max-h-[60vh] overflow-auto rounded-b-xl p-4 outline-none"
-        style={{ fontFamily: font.css, fontSize: size, color: colour, lineHeight: 1.5, fontWeight: 700, background: bg ? 'rgba(251,246,236,0.96)' : 'transparent', textShadow: !bg && colour === '#FFFFFF' ? '0 1px 6px #000a' : undefined }} />
+        className="overflow-auto rounded-b-xl p-4 outline-none"
+        style={{ resize: 'both', minHeight: { S: 90, M: 160, L: 300, F: 'calc(100vh - 90px)' }[box], maxHeight: box === 'F' ? undefined : '80vh', fontFamily: font.css, fontSize: size, color: colour, lineHeight: 1.5, fontWeight: 700, background: bg ? 'rgba(251,246,236,0.96)' : 'transparent', textShadow: !bg && colour === '#FFFFFF' ? '0 1px 6px #000a' : undefined }} />
     </div>
   )
 }
