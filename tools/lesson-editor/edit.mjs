@@ -21,7 +21,13 @@ const SILENCE_DB = -38, MIN_SILENCE = 1.3, PAD = 0.3   // cut pauses longer than
 mkdirSync(RAW, { recursive: true })
 
 const run = (cmd, args) => spawnSync(cmd, args, { encoding: 'utf8', maxBuffer: 1 << 28 })
-const duration = f => parseFloat(run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).stdout)
+const duration = f => {
+  // browser recordings (.webm) have no duration in their header, so read the real length by decoding once
+  const h = parseFloat(run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).stdout)
+  if (h > 0 && Number.isFinite(h)) return h
+  const t = [...run('ffmpeg', ['-hide_banner', '-i', f, '-f', 'null', '-']).stderr.matchAll(/time=(\d+):(\d+):([\d.]+)/g)].pop()
+  return t ? +t[1] * 3600 + +t[2] * 60 + +t[3] : 0
+}
 
 /** Speech spans of the file: everything outside silences longer than MIN_SILENCE. */
 function keepSpans(file, total) {
