@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { Check, Eye, Headphones, Mic, X } from 'lucide-react'
 import { BOOK_LEVELS, insidePages } from '@/data/books'
 import { BUCKET, bookSections, clipPath, type Clip } from '@/data/level1-audio'
-import { COURSE_ALONE_MAD, LAKAART_BUNDLE, LAKAART_PRICE_MAD, lakaartOrderLink } from '@/data/lakaart-offer'
+import { COURSE_ALONE_MAD, LAKAART_BUNDLE, LAKAART_PRICE_MAD, OFFER_ENDS_AR, lakaartOrderLink } from '@/data/lakaart-offer'
 import { TalkDemo, WordDemo, StickyBuy, type DemoCard, type DemoLine } from './_Demo'
 import { FaqList } from '@/components/site/kit'
 import { Alive, CountUp, Drift, Equalizer, Float, Lift, LoopVideo, Marquee, ProgressBar, Reveal, ShineButton, Strike, Words } from './_Motion'
@@ -322,6 +322,7 @@ export default function LaKaartFunnel() {
               <div className="mt-7 border-t border-[#D9D2C3] pt-6 text-center">
                 <p className="text-[14px] font-bold text-[#A3262A]">الدورة وحدها بـ {COURSE_ALONE_MAD} د.م، وفي الباقة معها كل ما سبق</p>
                 <p className="mt-2 text-[64px] sm:text-[76px] font-extrabold leading-none text-[#0E1240]" style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}><CountUp to={LAKAART_PRICE_MAD} duration={2.2} /> <span className="text-[24px]">د.م</span></p>
+                <p className="mt-3 inline-block bg-[#A3262A] px-3 py-1 text-[13px] font-extrabold text-white">السعر ساري {OFFER_ENDS_AR}</p>
                 <p className="mt-2 text-[14px] text-[#454B6B]">دفعة واحدة. بلا اشتراك شهري ولا تجديد تلقائي.</p>
                 <ShineButton href={order} className="mt-6 w-full text-[18px] py-4">اطلب الآن على واتساب</ShineButton>
                 <a href="/lakart/1" className="mt-4 inline-block text-[14px] font-bold text-[#0E1240] underline underline-offset-4">أو افتح الدرس الأول مجانًا قبل أن تقرّر</a>

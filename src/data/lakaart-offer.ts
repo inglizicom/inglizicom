@@ -1,4 +1,8 @@
-import { WHATSAPP } from './books.ts'
+/** The academy's order line (confirmed by the owner, 2026-12-08). */
+export const LAKAART_WHATSAPP = '212764189311'
+/** The price is open until the last day of December 2026. */
+export const OFFER_ENDS = '2026-12-31'
+export const OFFER_ENDS_AR = 'حتى 31 دجنبر'
 
 /**
  * The LA KAART bundle as the funnel (/lakaart) sells it: one price, one list. Change the price here and the page,
@@ -20,4 +24,4 @@ export const LAKAART_BUNDLE = [
 ] as const
 
 export const lakaartOrderLink = (note = '') =>
-  `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`السلام عليكم، أريد باقة LA KAART ENGLISH كاملة (${LAKAART_PRICE_MAD} د.م). ${note}`.trim())}`
+  `https://wa.me/${LAKAART_WHATSAPP}?text=${encodeURIComponent(`السلام عليكم، أريد باقة LA KAART ENGLISH كاملة (${LAKAART_PRICE_MAD} د.م). ${note}`.trim())}`
