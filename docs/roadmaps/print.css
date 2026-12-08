@@ -1,0 +1,27 @@
+:root{--navy:#0E1240;--saff:#F2B300;--red:#A3262A;--paper:#FBF6EC;--grey:#454B6B}
+@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&family=Bricolage+Grotesque:wght@500;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Kufi Arabic','Bricolage Grotesque',sans-serif;color:var(--navy);background:#fff;font-size:10.5pt;line-height:1.55}
+.pg{break-after:page;position:relative;overflow:hidden;background:var(--paper);padding:11mm 11mm 12mm}
+.pg:last-child{break-after:auto}
+.a5{width:148mm;height:210mm}.a4{width:210mm;height:297mm;padding:14mm 16mm}
+.bar{background:var(--navy);color:#fff;margin:-11mm -11mm 6mm;padding:7mm 11mm 5mm;border-bottom:2.2mm solid var(--saff)}
+.a4 .bar{margin:-14mm -16mm 7mm;padding:9mm 16mm 6mm}
+.bar small{font-family:'Bricolage Grotesque';letter-spacing:.35em;font-size:7pt;color:var(--saff);font-weight:800;display:block}
+.bar h1{font-size:19pt;font-weight:800;line-height:1.3}.bar h1 b{color:var(--saff)}
+h2{font-size:12.5pt;font-weight:800;color:var(--red);margin:4mm 0 2mm;border-bottom:.6mm solid var(--saff);padding-bottom:1mm}
+p,li{font-size:10pt}ul{padding-inline-start:5mm}li{margin:1mm 0}
+table{width:100%;border-collapse:collapse;margin:2mm 0}th{background:var(--navy);color:#fff;font-weight:800;padding:1.5mm 2mm;font-size:9pt;text-align:start}
+td{border:.3mm solid #D9D2C3;padding:1mm 2mm;font-size:9.3pt;vertical-align:top;background:#fff}
+.box{background:#fff;border:.5mm solid var(--navy);border-top:2mm solid var(--saff);padding:3mm 4mm;margin:2.5mm 0}
+.red{color:var(--red);font-weight:800}.en{font-family:'Bricolage Grotesque';direction:ltr;unicode-bidi:isolate}
+.foot{position:absolute;bottom:5mm;left:11mm;right:11mm;font-size:7.5pt;color:var(--grey);display:flex;justify-content:space-between}
+.chk{display:inline-block;width:4.3mm;height:4.3mm;border:.4mm solid var(--navy);margin-inline-end:1.2mm;vertical-align:middle;background:#fff}
+.grid{display:grid;gap:1.6mm}.grid3{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:repeat(2,1fr)}
+.cell{background:#fff;border:.3mm solid #D9D2C3;padding:1.4mm 2mm;font-size:8.6pt}
+.big{font-size:22pt;font-weight:800;color:var(--saff);line-height:1}
+.chip{display:inline-block;background:var(--saff);color:var(--navy);font-weight:800;padding:.2mm 2mm;font-size:8.5pt}
+.cell{direction:ltr;display:flex;align-items:center;gap:1mm;padding:.7mm 1.6mm;font-size:7.8pt;line-height:1.25}
+.cell .chk{width:3.4mm;height:3.4mm;margin:0;flex:none}
+.foot span:last-child{direction:ltr}
+.grid{direction:ltr}
