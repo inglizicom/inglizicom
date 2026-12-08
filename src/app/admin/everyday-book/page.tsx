@@ -210,7 +210,7 @@ export default function EverydayBookPage() {
               // The colour key: the page's kind on its frame, each section in the colour of its own kind; room shared out.
               <LessonPage key={no} info={info} lesson={p} pageNo={no} talkNo={new Map()} exNo={book.exNo} spread
                 colour={TONES[KIND_TONE[p.kind]]} toneOf={b => ('tone' in b && b.tone ? TONES[b.tone as Tone] : undefined)} filename={filename}
-                qr={p.unit && !info.code ? `https://www.inglizi.com/piirmi/${p.unit}` : undefined} />
+                qr={p.unit && !info.code ? `https://www.inglizi.com/audio/piirmi/${p.unit}` : undefined} />
             )
           })}
           {withEnd && <>

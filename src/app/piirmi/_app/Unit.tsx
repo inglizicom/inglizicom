@@ -12,6 +12,7 @@ import { Ar, AudioProvider, Btn, Card, closeness, EN, Head, Ico, pad2, Pill, Say
 import { Flashcards, MicCheck, type FlashCard } from '../../viiza/_app/Stop'
 import { PagedBook, sentenceMap, type BookPage } from '../../viiza/_app/Book'
 import { GamesPanel } from '../../viiza/_app/Games'
+import type { UnitVocab } from '@/data/piirmi-vocab-app'
 import { fromJson } from './serial'
 import { P } from './theme'
 
@@ -54,16 +55,16 @@ interface Near { n: number; titleEn: string }
 
 export function UnitApp(props: {
   unit: EverydayUnit; opener: UnitOpener; extras: UnitExtras; review: number; prev: Near | null; next: Near | null; sample: boolean
-  pagesJson: string; pageNos: number[]; parts: { vocab: number; expressions: number; talk: number; reading: number }
+  pagesJson: string; pageNos: number[]; clips: Record<string, string>; vocab: UnitVocab | null; parts: { vocab: number; expressions: number; talk: number; reading: number }
 }) {
   useFonts()
-  return <AudioProvider clips={{}}><Player {...props} /></AudioProvider>
+  return <AudioProvider clips={props.clips}><Player {...props} /></AudioProvider>
 }
 
 const BOOK_INFO: BookInfo = { ...DEFAULT_INFO, title: 'الإنجليزية للمواقف اليومية', level: 'PIIRMI · A1 → A2', ink: '#1F2A5C', fontEn: EN_FONT, series: 'lakaart', seriesName: 'PIIRMI English', soft: true }
 const PAGE_VARS = { ...BOOK_FONT_VARS, '--hl': TONES.vocab.m, '--key': TONES.expr.m, '--key-s': TONES.expr.s } as CSSProperties
 
-function Player({ unit: u, opener, extras: x, review, prev, next, sample, pagesJson, pageNos, parts }: Parameters<typeof UnitApp>[0]) {
+function Player({ unit: u, opener, extras: x, review, prev, next, sample, pagesJson, pageNos, parts, vocab }: Parameters<typeof UnitApp>[0]) {
   const [sec, setSec] = useState<Section>('opener')
   const [book, setBook] = useState(false)
   const { progress, markSeen, markDone, setBest } = useProgress('piirmi')
@@ -177,7 +178,7 @@ function Player({ unit: u, opener, extras: x, review, prev, next, sample, pagesJ
         <main className="mx-auto max-w-5xl px-3 pb-28 pt-5 sm:px-6">
           {sample && !fs.on && <Ar className="mb-4 rounded-[2px] px-4 py-2.5 text-[13.5px] font-bold" style={{ background: V.saffS, color: V.saffD }}>هذه الوحدة عيّنة مجانية. ادخل رمزك في الصفحة الرئيسية لتفتح الوحدات الـ19 كلها.</Ar>}
           {sec === 'opener' && <Opener u={u} opener={opener} />}
-          {sec === 'words' && <Words u={u} x={x} />}
+          {sec === 'words' && <Words u={u} x={x} vocab={vocab} />}
           {sec === 'expressions' && <Expressions u={u} x={x} />}
           {sec === 'talk' && <Talk u={u} />}
           {sec === 'reading' && <Reading u={u} x={x} onScore={v => setBest(`${u.n}:reading`, v)} />}
@@ -267,16 +268,17 @@ function Opener({ u, opener }: { u: EverydayUnit; opener: UnitOpener }) {
 
 function Photo({ src, emoji, alt }: { src: string; emoji: string; alt: string }) {
   const [bad, setBad] = useState(false)
-  return bad
+  return bad || !src
     ? <div className="flex aspect-[4/3] w-full items-center justify-center rounded-[2px] text-[52px]" style={{ background: P.greenS }}>{emoji}</div>
     : <img src={src} alt={alt} loading="lazy" onError={() => setBad(true)} className="aspect-[4/3] w-full rounded-[2px] object-cover" style={{ background: P.greenS }} />
 }
 
-function Words({ u, x }: { u: EverydayUnit; x: UnitExtras }) {
+function Words({ u, x, vocab }: { u: EverydayUnit; x: UnitExtras; vocab: UnitVocab | null }) {
   const [mode, setMode] = useState<'list' | 'cards'>('list')
   const deck: FlashCard[] = [
     ...u.vocab.map(([, en, ar]) => ({ en, ar, img: photoOf(u.n, en), kind: 'Word' })),
     ...x.extra.map(([, en, ar]) => ({ en, ar, img: extraPhotoOf(u.n, en), kind: 'Extra word' })),
+    ...(vocab?.groups.flatMap(g => g.words.map(w => ({ en: w.en, ar: w.ar, img: w.pic, kind: g.en }))) ?? []),
   ]
   return (
     <div className="space-y-4">
@@ -313,6 +315,49 @@ function Words({ u, x }: { u: EverydayUnit; x: UnitExtras }) {
               ))}
             </div>
           </Card>
+          {vocab?.groups.map((g, gi) => (
+            <Card key={g.en}>
+              <Head icon={gi === vocab.groups.length - 1 ? 'Sparkles' : 'BookA'} en={g.en} ar={g.ar} color={gi % 2 ? P.orange : P.blue} />
+              <div className="grid grid-cols-3 gap-3 sm:grid-cols-5" dir="ltr">
+                {g.words.map(w => (
+                  <div key={w.en} className="text-center">
+                    <Photo src={w.pic ?? ''} emoji="🔤" alt={w.en} />
+                    <Say text={w.en} icon={false} className="mt-1.5 text-[13px] font-extrabold" />
+                    <Ar className="text-[11.5px] font-semibold" style={{ color: V.grey }}>{w.ar}</Ar>
+                    {w.ex && <Say text={w.ex} icon={false} className="mt-1 text-[11.5px] italic" style={{ color: V.grey }} />}
+                  </div>
+                ))}
+              </div>
+            </Card>
+          ))}
+          {vocab?.sentences.map(g => (
+            <Card key={g.en}>
+              <Head icon="MessageCircle" en={g.en} ar={g.ar} color={P.green} />
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" dir="ltr">
+                {g.items.map(s => (
+                  <div key={s.en} className="flex items-center gap-3 rounded-[2px] p-2" style={{ border: `1px solid ${V.line}` }}>
+                    {s.pic && <img src={s.pic} alt="" loading="lazy" className="h-16 w-20 shrink-0 object-cover" style={{ background: P.greenS }} />}
+                    <div><Say text={s.en} className="text-[14px] font-bold" /><Ar className="text-left text-[12.5px] font-semibold" style={{ color: V.grey }}>{s.ar}</Ar></div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          ))}
+          {vocab && vocab.qa.length > 0 && (
+            <Card>
+              <Head icon="HelpCircle" en="Questions and answers" ar="أسئلة وأجوبة" color={P.orange} />
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" dir="ltr">
+                {vocab.qa.map(c => (
+                  <div key={c.q} className="rounded-[2px] p-2.5" style={{ border: `1px solid ${V.line}` }}>
+                    <Say text={c.q} className="text-[14px] font-extrabold" style={{ color: P.blue }} />
+                    <Ar className="text-left text-[12px] font-semibold" style={{ color: V.grey }}>{c.qAr}</Ar>
+                    <Say text={c.a} className="mt-1.5 text-[14px] font-bold" />
+                    <Ar className="text-left text-[12px] font-semibold" style={{ color: V.grey }}>{c.aAr}</Ar>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          )}
         </>
       )}
     </div>

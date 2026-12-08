@@ -12,17 +12,22 @@
  *
  * Writes to the production storage. Safe to run again: a file already in the
  * bucket is skipped, so a second run only records what is new or changed.
- * Voices: OpenAI gpt-4o-mini-tts, the delivery set by instructions.
+ * Voices: OpenAI gpt-4o-mini-tts, the delivery set by instructions. PIIRMI (--only=piirmi) is recorded with
+ * ElevenLabs instead: the author's cloned voice "Hamza" (ELEVENLABS_VOICE_HAMZA, a voice id) plus a woman
+ * (ELEVENLABS_VOICE_FEMALE) and a second man (ELEVENLABS_VOICE_MALE) for conversations; ELEVENLABS_API_KEY.
  */
 import { allClips, clipPath, sayOf, vocabSections, BUCKET, SPEEDS } from '../src/data/level1-audio/index.ts'
 import { level2Clips } from '../src/data/level2-audio/index.ts'
 import { viizaClips, viizaTalkClips } from '../src/data/viiza-audio/index.ts'
+import { piirmiClips } from '../src/data/piirmi-audio/index.ts'
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=')).map(([k, v]) => [k, v ?? true]))
 const OPENAI = process.env.OPENAI_API_KEY
+const ELEVEN = process.env.ELEVENLABS_API_KEY
+const ELEVEN_VOICES = { hamza: process.env.ELEVENLABS_VOICE_HAMZA, female: process.env.ELEVENLABS_VOICE_FEMALE, male: process.env.ELEVENLABS_VOICE_MALE }
 const SUPA = process.env.NEXT_PUBLIC_SUPABASE_URL
 const SERVICE = process.env.SUPABASE_SERVICE_ROLE_KEY
-if (!OPENAI || !SUPA || !SERVICE) { console.error('Missing OPENAI_API_KEY, NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY'); process.exit(1) }
+if (!SUPA || !SERVICE || (!OPENAI && args.only !== 'piirmi')) { console.error('Missing OPENAI_API_KEY, NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY'); process.exit(1) }
 
 const supa = (path, init = {}) => fetch(`${SUPA}/storage/v1${path}`, { ...init, headers: { Authorization: `Bearer ${SERVICE}`, apikey: SERVICE, ...(init.headers ?? {}) } })
 
@@ -48,7 +53,25 @@ async function withRetry(what, fn) {
   }
 }
 
+/** ElevenLabs: the cloned voice, slower for the learning speed. */
+async function ttsEleven(clip, speed) {
+  const voice = ELEVEN_VOICES[clip.voice]
+  if (!ELEVEN || !voice) throw new Error(`ElevenLabs needs ELEVENLABS_API_KEY and the voice id of "${clip.voice}" (ELEVENLABS_VOICE_${clip.voice.toUpperCase()})`)
+  const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_128`, {
+    method: 'POST',
+    headers: { 'xi-api-key': ELEVEN, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text: sayOf(clip.en), model_id: 'eleven_multilingual_v2', language_code: 'en',
+      voice_settings: { stability: 0.5, similarity_boost: 0.85, style: 0, use_speaker_boost: true, speed: speed === 'slow' ? 0.75 : 1 } }),
+  })
+  if (!res.ok) throw new Error(`ElevenLabs ${res.status} ${(await res.text()).slice(0, 200)}`)
+  return Buffer.from(await res.arrayBuffer())
+}
+
+/** --openai: record the ElevenLabs voices with OpenAI instead (when the ElevenLabs credit is spent). */
+const OPENAI_STAND_IN = { hamza: 'ash', male: 'echo', female: 'nova' }
 async function tts(clip, speed) {
+  if (clip.voice in ELEVEN_VOICES && !args.openai) return ttsEleven(clip, speed)
+  if (clip.voice in OPENAI_STAND_IN) clip = { ...clip, voice: OPENAI_STAND_IN[clip.voice] }
   const res = await fetch('https://api.openai.com/v1/audio/speech', {
     method: 'POST',
     headers: { Authorization: `Bearer ${OPENAI}`, 'Content-Type': 'application/json' },
@@ -90,8 +113,9 @@ async function existing() {
 
 const wanted = args.only === 'level1-vocab'
   ? Array.from({ length: 19 }, (_, i) => vocabSections(i + 1)).flat().flatMap(s => s.clips)
+  : args.only === 'piirmi' ? piirmiClips()
   : [...allClips(), ...level2Clips(), ...viizaClips(), ...viizaTalkClips()]
-if (args.only && args.only !== 'level1-vocab') { console.error(`Unknown --only=${args.only} (known: level1-vocab)`); process.exit(1) }
+if (args.only && !['level1-vocab', 'piirmi'].includes(args.only)) { console.error(`Unknown --only=${args.only} (known: level1-vocab, piirmi)`); process.exit(1) }
 const clips = [...new Map(wanted.map(c => [clipPath(c, 'normal'), c])).values()]
 const jobs = clips.flatMap(c => SPEEDS.map(speed => ({ clip: c, speed, path: clipPath(c, speed) })))
 const chars = jobs.reduce((s, j) => s + j.clip.en.length, 0)
@@ -116,6 +140,7 @@ async function worker() {
     } catch (e) { failed++; console.error(`✗ ${j.path} «${j.clip.en.slice(0, 40)}»: ${e.message}`) }
   }
 }
-await Promise.all(Array.from({ length: 6 }, worker))
+// ElevenLabs plans allow only a few requests at once.
+await Promise.all(Array.from({ length: args.only === 'piirmi' && !args.openai ? Number(process.env.ELEVEN_CONCURRENCY ?? 3) : 6 }, worker))
 console.log(`done: ${done} recorded, ${failed} failed, ${spent} characters`)
 if (failed) process.exit(1)

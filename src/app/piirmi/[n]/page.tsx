@@ -2,6 +2,8 @@ import { cookies } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
 import { buildEverydayBook, EVERYDAY_UNITS, EXTRAS, OPENERS, REVIEWS } from '@/data/everyday-book'
 import { COOKIE, FREE, currentAccess } from '@/lib/viiza-access'
+import { piirmiUnitVocab } from '@/data/piirmi-vocab-app'
+import { piirmiClipMap } from '@/data/piirmi-audio'
 import { toJson } from '../_app/serial'
 import { UnitApp } from '../_app/Unit'
 
@@ -33,6 +35,8 @@ export default async function PiirmiUnit({ params }: { params: { n: string } }) 
       prev={near(EVERYDAY_UNITS[i - 1])}
       next={near(EVERYDAY_UNITS[i + 1])}
       sample={!access}
+      clips={piirmiClipMap(n)}
+      vocab={piirmiUnitVocab(n)}
       pagesJson={toJson(pages)}
       pageNos={pages.map(p => book.pageNo(p))}
       parts={{ vocab: book.unitPage(n, 'vocab'), expressions: book.unitPage(n, 'expressions'), talk: book.unitPage(n, 'talk'), reading: book.unitPage(n, 'reading') }}

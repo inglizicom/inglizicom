@@ -7,7 +7,7 @@ and <name>.cells.json (the word in each cell) for cut.py.
 Words named on the command line are drawn again.
 """
 import json, sys, pathlib
-from words import BOOK, MORE, CLUES, AUDIT, PIIRMI
+from words import BOOK, MORE, CLUES, AUDIT, PIIRMI, PIIRMI3, PIIRMI4, PIIRMI5, PIIRMI6, PIIRMI7
 
 STYLE = ("Flat editorial vector illustration for an ADULT language course, calm and refined: limited palette of deep navy #0E1240, saffron #F2B300, brick red #A3262A, warm paper cream and a few muted natural tones, clean shapes, soft grain, no outlines glow, not childish, no cartoon faces on objects, no sparkles. "
          "One sheet divided into an exact grid of 4 columns and 3 rows, 12 equal cells separated by plain cream gutters. Each cell has the same plain cream background #F5EFE3 and ONE clear centred subject that fits well inside its cell with a generous margin, nothing crossing into another cell. ABSOLUTELY NO text, letters, numbers or labels anywhere. People are adults unless a child is asked for. "
@@ -15,7 +15,7 @@ STYLE = ("Flat editorial vector illustration for an ADULT language course, calm 
 
 here = pathlib.Path(__file__).parent
 out = here.parents[3] / 'public/books/lakaart/pictures'
-words = dict(line.split('|', 1) for line in (BOOK + MORE + CLUES + AUDIT + PIIRMI).strip().splitlines() if '|' in line)
+words = dict(line.split('|', 1) for line in (BOOK + MORE + CLUES + AUDIT + PIIRMI + PIIRMI3 + PIIRMI4 + PIIRMI5 + PIIRMI6 + PIIRMI7).strip().splitlines() if '|' in line)
 name, again = sys.argv[1], sys.argv[2:]
 todo = [(w, words[w]) for w in (again or words) if again or not (out / f'{w}.webp').exists()]
 sheets = [todo[i:i + 12] for i in range(0, len(todo), 12)]

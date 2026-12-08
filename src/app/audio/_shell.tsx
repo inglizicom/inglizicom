@@ -4,6 +4,7 @@ import { BookA, BookOpen, ChevronDown, Folder, FolderOpen, Layers, Library, Musi
 import { CARD_LESSONS } from '@/data/level1-cards'
 import { INDEX as L2_INDEX } from '@/data/level2-book/plan'
 import { STOPS as VIIZA_STOPS } from '@/data/viiza-book'
+import { EVERYDAY_UNITS } from '@/data/everyday-book'
 import { clipBase, type AudioSection, type Clip } from '@/data/level1-audio'
 import { Player, PlayerCard, PlayerDock, PlayAll, Track, type PlayClip } from './_player'
 
@@ -17,7 +18,7 @@ import { Player, PlayerCard, PlayerDock, PlayAll, Track, type PlayClip } from '.
  * section by section.
  */
 
-export type Shelf = 'book' | 'workbook' | 'vocab' | 'cards' | 'l2book' | 'l2vocab' | 'viiza' | 'viizaTalk'
+export type Shelf = 'book' | 'workbook' | 'vocab' | 'cards' | 'l2book' | 'l2vocab' | 'viiza' | 'viizaTalk' | 'piirmi' | 'piirmiVocab'
 const pad = (n: number) => String(n).padStart(2, '0')
 
 export const SHELVES: { id: Shelf; en: string; ar: string; Icon: LucideIcon; href: (n: number) => string }[] = [
@@ -35,12 +36,18 @@ export const VIIZA_SHELVES: typeof SHELVES = [
   { id: 'viiza', en: 'Travel guide', ar: 'دليل السفر', Icon: BookOpen, href: n => `/audio/viiza/${n}` },
   { id: 'viizaTalk', en: 'Words & conversations', ar: 'الكلمات والمحادثات', Icon: BookA, href: n => `/audio/viiza-talk/${n}` },
 ]
-export const shelfOf = (id: Shelf) => [...SHELVES, ...L2_SHELVES, ...VIIZA_SHELVES].find(s => s.id === id)!
+/** PIIRMI English (A1 → A2): the Student's Book's units and the vocabulary book's. */
+export const PIIRMI_SHELVES: typeof SHELVES = [
+  { id: 'piirmi', en: "Student's Book", ar: 'كتاب الطالب', Icon: BookOpen, href: n => `/audio/piirmi/${n}` },
+  { id: 'piirmiVocab', en: 'Vocabulary book', ar: 'كتاب المفردات', Icon: BookA, href: n => `/audio/piirmi-vocab/${n}` },
+]
+export const shelfOf = (id: Shelf) => [...SHELVES, ...L2_SHELVES, ...VIIZA_SHELVES, ...PIIRMI_SHELVES].find(s => s.id === id)!
 
 /** Each level: its name, its shelves, its lessons and how a lesson is labelled. */
 export const LEVELS = [
   { name: 'Level 1 · A0 → A1', shelves: SHELVES, lessons: CARD_LESSONS, code: (n: number) => `L${pad(n)}` },
   { name: 'Level 2 · A2 → B1', shelves: L2_SHELVES, lessons: L2_INDEX, code: (n: number) => `U${pad(n)}` },
+  { name: 'PIIRMI English · A1 → A2', shelves: PIIRMI_SHELVES, lessons: EVERYDAY_UNITS, code: (n: number) => `P${pad(n)}` },
   { name: 'VIIZA ENGLISH · Travel guide', shelves: VIIZA_SHELVES, lessons: VIIZA_STOPS, code: (n: number) => `S${pad(n)}` },
 ]
 

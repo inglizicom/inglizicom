@@ -21,7 +21,7 @@ import { LEVEL1_VOCAB } from '../level1-vocab/index.ts'
  * or onyx, a class sage); Bouchta the goat is fable.
  */
 
-export type Voice = 'coral' | 'shimmer' | 'ash' | 'onyx' | 'sage' | 'fable'
+export type Voice = 'coral' | 'shimmer' | 'ash' | 'onyx' | 'sage' | 'fable' | 'hamza' | 'female' | 'male'
 export type Speed = 'slow' | 'normal'
 export const SPEEDS: Speed[] = ['slow', 'normal']
 

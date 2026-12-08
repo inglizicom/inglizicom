@@ -1359,3 +1359,1175 @@ screenshot|screenshot: one clear picture of this, set in "Phone & WhatsApp Engli
 power-bank|power bank: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji 🔋)
 smartwatch|smartwatch: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that (hint, the emoji ⌚)
 """
+
+# PIIRMI vocabulary book: the extra words that are not in the Student's Book.
+PIIRMI3 = """
+oversleep|oversleep: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: I overslept and missed the bus.
+snooze-button|snooze button: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: I hit the snooze button twice.
+sleep-in|sleep in: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: On Sundays I sleep in.
+yawn|yawn: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: I yawn all morning without coffee.
+wide-awake|wide awake: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: After a cold shower I am wide awake.
+early-bird|early bird: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: My sister is an early bird.
+pick-an-outfit|pick an outfit: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+button-up|button up: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+tie-my-laces|tie my laces: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+put-on-perfume|put on perfume: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+tidy-the-room|tidy the room: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+take-my-keys|take my keys: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+check-the-weather|check the weather: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+yoghurt|yoghurt: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+boiled-egg|boiled egg: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+porridge|porridge: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+marmalade|marmalade: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+crumbs|crumbs: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+glass-of-milk|a glass of milk: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+fruit-salad|fruit salad: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+flat-white|flat white: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: I will have a flat white, please.
+macchiato|macchiato: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: A macchiato is a small, strong coffee.
+cold-brew|cold brew: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: A cold brew is smooth and strong.
+mineral-water|mineral water: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Mineral water, with ice, please.
+still-water|still water: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: A bottle of still water, please.
+iced-tea|iced tea: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Iced tea is perfect in summer.
+scone|scone: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+brownie|brownie: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+waffle|waffle: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+pancakes|pancakes: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+carrot-cake|carrot cake: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+toasted-sandwich|toasted sandwich: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+no-ice|no ice: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+with-oat-milk|with oat milk: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+refill|a refill: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+chop|chop: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Chop the onions finely.
+dice|dice: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Dice the potatoes and the carrots.
+mix|mix: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Mix the flour and the eggs.
+pour|pour: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Pour the soup into a bowl.
+simmer|simmer: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Let the sauce simmer for ten minutes.
+roast|roast: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: We roast the chicken for an hour.
+pepper|pepper: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cumin|cumin: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+paprika|paprika: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+turmeric|turmeric: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+garlic|garlic: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+ginger|ginger: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+saffron|saffron: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+microwave|microwave: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+blender|blender: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+dishwasher|dishwasher: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cupboard|cupboard: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+drawer|drawer: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+tablespoon|tablespoon: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+oven-glove|oven glove: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+rinse|rinse: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Rinse your hair well.
+lather|lather: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Lather the soap between your hands.
+scrub|scrub: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Scrub your hands for twenty seconds.
+moisturise|moisturise: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: I moisturise my face every morning.
+dry-off|dry off: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Dry off before you leave the bathroom.
+wipe|wipe: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Wipe the mirror with a cloth.
+face-wash|face wash: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+moisturiser|moisturiser: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+perfume|perfume: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+nail-file|nail file: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+make-up-remover|make-up remover: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cologne|cologne: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+plug|plug: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+drain|drain: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+scales|scales: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+medicine-cabinet|medicine cabinet: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+light-switch|light switch: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+bucket|bucket: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+soak|soak: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Soak the shirt in cold water.
+wring-out|wring out: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Wring out the wet towel.
+hand-wash|hand wash: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Hand wash this sweater in cold water.
+press|press: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Please press the suit.
+mend|mend: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: My mother can mend any hole.
+silk|silk: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+linen|linen: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+polyester|polyester: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+faded|faded: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+torn|torn: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+loose-thread|loose thread: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+missing-button|missing button: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+tailor|tailor: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+plumber|plumber: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+electrician|electrician: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+locksmith|locksmith: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+courier|courier: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+shoe-repairer|shoe repairer: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+alterations|alterations: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+rare|rare: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: He eats beef rare.
+broth|broth: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+lamb|lamb: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+beef|beef: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+mixed-grill|mixed grill: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+kebab|kebab: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+roast-chicken|roast chicken: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+pastilla|pastilla: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+waitress|waitress: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+gluten-free|gluten-free: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+leftovers|leftovers: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+packet-of|a packet of: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: a packet of biscuits
+bottle-of|a bottle of: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: a bottle of water
+jar-of|a jar of: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: a jar of honey
+tin-of|a tin of: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: a tin of beans
+pack-of-six|a pack of six: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: a pack of six yoghurts
+litre-of|a litre of: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: a litre of milk
+butcher-s-counter|butcher’s counter: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+fish-counter|fish counter: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+pet-food|pet food: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+check-the-label|check the label: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+loyalty-card|loyalty card: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+voucher|voucher: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+sold-out|sold out: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+knead|knead: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Knead the dough for ten minutes.
+sprinkle|sprinkle: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Sprinkle some sugar on top.
+glaze|glaze: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: We glaze the tart with apricot jam.
+fill|fill: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: They fill the croissants with chocolate.
+melt|melt: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Melt the chocolate slowly.
+dough|dough: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+icing|icing: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+chocolate-chips|chocolate chips: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+raisins|raisins: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+walnuts|walnuts: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+sesame-seeds|sesame seeds: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+soft|soft: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+suit|suit: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+skirt|skirt: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+blouse|blouse: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+underwear|underwear: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+uniform|uniform: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+swimsuit|swimsuit: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+mannequin|mannequin: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+window-display|window display: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+gift-card|gift card: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+thrilled|thrilled: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: I was thrilled to see him again.
+exhausted|exhausted: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: After the journey we were exhausted.
+bored|bored: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: I get bored at home all day.
+nervous|nervous: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: She feels nervous before exams.
+proud|proud: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: My parents are proud of me.
+go-for-a-walk|go for a walk: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+grab-a-coffee|grab a coffee: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+watch-a-film|watch a film: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+play-cards|play cards: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cook-together|cook together: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+visit-relatives|visit relatives: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+go-for-a-drive|go for a drive: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+braid|braid: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: My mother braids my sister’s hair.
+straighten|straighten: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: They straighten her hair with a hot iron.
+curl|curl: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: I curl my hair for parties.
+fade|fade: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+buzz-cut|buzz cut: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+crew-cut|crew cut: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+side-parting|side parting: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+sneeze|sneeze: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: I sneeze a lot in spring.
+shiver|shiver: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: I shiver when I have a fever.
+itchy|itchy: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: My eyes are red and itchy.
+swollen|swollen: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: His ankle is swollen.
+rash|rash: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The baby has a rash on his arm.
+ear-drops|ear drops: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+inhaler|inhaler: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+antiseptic|antiseptic: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+pills|pills: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+gel|gel: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+shake-well|shake well: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+surgeon|surgeon: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The surgeon will see you at nine.
+specialist|specialist: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: I need to see a specialist.
+paramedic|paramedic: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: A paramedic came in two minutes.
+midwife|midwife: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The midwife visits her every week.
+optician|optician: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The optician tests my eyes.
+physiotherapist|physiotherapist: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The physiotherapist helps my back.
+chest|chest: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+shoulder|shoulder: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+knee|knee: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+ankle|ankle: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+wrist|wrist: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+muscle|muscle: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+joint|joint: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+operation|operation: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+stitches|stitches: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+scan|scan: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+rotten|rotten: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Throw away the rotten apples.
+juicy|juicy: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: These oranges are very juicy.
+sour|sour: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The lemons are too sour.
+lettuce|lettuce: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cucumber|cucumber: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+aubergine|aubergine: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+courgette|courgette: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+pumpkin|pumpkin: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+watermelon|watermelon: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+pomegranate|pomegranate: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+vendor|vendor: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+pile|pile: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+handful|handful: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+small-change|small change: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+overtake|overtake: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The taxi tried to overtake the bus.
+depart|depart: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The train departs at nine.
+arrive|arrive: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: We arrive in Fès at noon.
+commute|commute: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: I commute by train every day.
+hail-a-taxi|hail a taxi: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: It is easy to hail a taxi here.
+cable-car|cable car: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+ferry|ferry: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+coach|coach: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+airport|airport: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+departure-board|departure board: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+seat-belt|seat belt: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+window-seat|window seat: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+beside|beside: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The bank is beside the bakery.
+on-your-left|on your left: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The station is on your left.
+on-your-right|on your right: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The park is on your right.
+halfway|halfway: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The café is halfway down the road.
+crossroads|crossroads: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+main-road|main road: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+side-street|side street: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+motorway|motorway: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+ring-road|ring road: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+old-town|old town: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+rooftop-terrace|rooftop terrace: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The rooftop terrace has a lovely view.
+lift|lift: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The lift is next to the lobby.
+corridor|corridor: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Our room is at the end of the corridor.
+breakfast-buffet|breakfast buffet: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The breakfast buffet is open until ten.
+laundry-service|laundry service: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: There is a laundry service in the hotel.
+spa|spa: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: The spa opens at nine.
+spacious|spacious: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+noisy|noisy: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+dirty|dirty: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cosy|cosy: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+luxurious|luxurious: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+sea-view|sea view: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+borrow|borrow: one clear picture of this, set in "At the Bank"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: I borrowed money from my brother.
+lend|lend: one clear picture of this, set in "At the Bank"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Can you lend me fifty dirhams?
+save|save: one clear picture of this, set in "At the Bank"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: I save a little every month.
+spend|spend: one clear picture of this, set in "At the Bank"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: We spend too much on food.
+cheque|cheque: one clear picture of this, set in "At the Bank"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+dial|dial: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: Dial zero to call reception.
+scroll|scroll: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that. For example: I scroll through photos before bed.
+signal|signal: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+credit|credit: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+voicemail|voicemail: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+screen|screen: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+data|data: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+hotspot|hotspot: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+profile-picture|profile picture: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+attachment|attachment: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+sticker|sticker: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+"""
+
+PIIRMI4 = """
+pillow|pillow: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+mattress|mattress: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+night-light|night light: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+bedside-table|bedside table: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+sunrise|sunrise: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+rooster|rooster: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+dressing-gown|dressing gown: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+doormat|doormat: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+coffee-pot|coffee pot: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+breakfast-tray|breakfast tray: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v01-1|"Did you sleep well?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+v01-2|"I slept like a log.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+v01-3|"Time to get up!": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+v01-4|"Five more minutes, please.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+v01-5|"Where did I put my keys?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+v01-6|"I'm going to be late.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+v01-7|"Hurry up, we're late!": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+v01-8|"I'll skip breakfast today.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+v01-9|"Have you seen my wallet?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+v01-10|"I'll grab something on the way.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+barista|barista: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+coffee-machine|coffee machine: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+teapot|teapot: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+sugar-bowl|sugar bowl: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+coffee-beans|coffee beans: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+milk-jug|milk jug: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+ice-cream|ice cream: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+tea-glass|tea glass: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+crepe|crepe: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+tiramisu|tiramisu: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v02-1|"What can I get you?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+v02-2|"Anything else?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+v02-3|"Would you like it hot or iced?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+v02-4|"I'll have the same.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+v02-5|"Can I have it with oat milk?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+v02-6|"This isn't what I ordered.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+v02-7|"Could you warm it up, please?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+v02-8|"The card machine is down.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+v02-9|"Is the Wi-Fi free?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+v02-10|"Could we have separate bills?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+rolling-pin|rolling pin: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+whisk|whisk: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+measuring-cup|measuring cup: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+baking-tray|baking tray: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+apron|apron: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+saucepan|saucepan: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+food-processor|food processor: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+wooden-spoon|wooden spoon: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+pressure-cooker|pressure cooker: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+tea-towel|tea towel: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v03-1|"Can you pass me the salt?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+v03-2|"Is it ready yet?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+v03-3|"It smells delicious.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+v03-4|"Be careful, it's hot!": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+v03-5|"Let me taste it.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+v03-6|"First, chop the onions.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+v03-7|"Then add a little oil.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+v03-8|"Cook for ten minutes.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+v03-9|"Leave it to cool.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+v03-10|"Serve it hot.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+towel-rail|towel rail: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+toilet-brush|toilet brush: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+soap-dish|soap dish: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+bubble-bath|bubble bath: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+shower-head|shower head: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+hair-clip|hair clip: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+plunger|plunger: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+loofah|loofah: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+bath-salts|bath salts: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+hand-mirror|hand mirror: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v04-1|"Is anyone in the bathroom?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+v04-2|"I'll be out in five minutes.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+v04-3|"Can I use your bathroom?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+v04-4|"Please turn off the light.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+v04-5|"Wash your hands before you eat.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+v04-6|"The water is freezing!": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+v04-7|"The shower is not working.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+v04-8|"There's no hot water.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+v04-9|"The sink is blocked.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+v04-10|"Can you fix it today?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+laundry-bag|laundry bag: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+clothes-peg|clothes peg: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+steam-iron|steam iron: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+sewing-machine|sewing machine: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+needle|needle: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+thread|thread: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+tape-measure|tape measure: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+broom|broom: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+vacuum-cleaner|vacuum cleaner: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+rubber-gloves|rubber gloves: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v05-1|"When can I collect it?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+v05-2|"It'll be ready on Thursday.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+v05-3|"Will this stain come out?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+v05-4|"Do you do alterations?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+v05-5|"How much for a suit?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+v05-6|"There's a leak in the kitchen.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+v05-7|"Can you come today?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+v05-8|"How long will it take?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+v05-9|"Is that the final price?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+v05-10|"Could I have an invoice?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+cutlery|cutlery: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+dining-room|dining room: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+fruit-platter|fruit platter: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+salmon|salmon: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+prawns|prawns: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+sausages|sausages: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+meatballs|meatballs: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+rice-pudding|rice pudding: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+soup-bowl|soup bowl: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cheese-platter|cheese platter: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v06-1|"Are you ready to order?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+v06-2|"What do you recommend?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+v06-3|"I'll have the lamb, please.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+v06-4|"How would you like it cooked?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+v06-5|"Is it spicy?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+v06-6|"Could we have some more bread?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+v06-7|"Everything was delicious.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+v06-8|"Could we split the bill?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+v06-9|"Is service included?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+v06-10|"We're ready for dessert.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+light-bulb|light bulb: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+noodles|noodles: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+candy|candy: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+chewing-gum|chewing gum: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+popcorn|popcorn: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+crisps|crisps: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+plastic-wrap|plastic wrap: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+aluminium-foil|aluminium foil: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+matches|matches: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+spaghetti|spaghetti: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v07-1|"Excuse me, where is the rice?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+v07-2|"Is this in stock?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+v07-3|"We've run out of that.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+v07-4|"It's in aisle five.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+v07-5|"Do you have this in a smaller size?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+v07-6|"Do you need a bag?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+v07-7|"Do you have a loyalty card?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+v07-8|"Can you scan it again?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+v07-9|"I think the price is wrong.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+v07-10|"Can I pay by card?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+cinnamon-roll|cinnamon roll: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+bread-knife|bread knife: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+wedding-cake|wedding cake: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+birthday-cake|birthday cake: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+gingerbread|gingerbread: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+macaroon|macaroon: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+eclair|eclair: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+brioche|brioche: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+chocolate-cake|chocolate cake: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cake-tin|cake tin: one clear picture of this, set in "At the Bakery"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v08-1|"What's fresh today?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+v08-2|"Is it still warm?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+v08-3|"I'd like it sliced, please.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+v08-4|"Could you put it in a bag?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+v08-5|"I'll take two of those.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+v08-6|"Is this sweet or savoury?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+v08-7|"Do you have anything without nuts?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+v08-8|"Do you bake every morning?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+v08-9|"What time do you close?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+v08-10|"Can I order a cake for Saturday?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+beanie|beanie: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+high-heels|high heels: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+backpack|backpack: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+earrings|earrings: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+necklace|necklace: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+bracelet|bracelet: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+tracksuit|tracksuit: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cufflinks|cufflinks: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+flip-flops|flip-flops: one clear picture of this, set in "At the Clothes Shop"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v09-1|"Do you have this in blue?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+v09-2|"Can I see the next size up?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+v09-3|"Does it come in other colours?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+v09-4|"It doesn't suit me.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+v09-5|"I'll think about it.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+v09-6|"Is there a student discount?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+v09-7|"Can I pay in instalments?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+v09-8|"What is your return policy?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+v09-9|"I've lost the receipt.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+v09-10|"Could you wrap it as a gift?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+handshake|handshake: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+picnic-blanket|picnic blanket: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+tea-tray|tea tray: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+dominoes|dominoes: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cinema-ticket|cinema ticket: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+fireworks|fireworks: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+barbecue|barbecue: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+kite|kite: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+frisbee|frisbee: one clear picture of this, set in "Meeting a Friend"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v10-1|"Long time no see!": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+v10-2|"How have you been?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+v10-3|"You haven't changed a bit.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+v10-4|"What are you up to these days?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+v10-5|"Say hello to your family.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+v10-6|"Are you free on Friday?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+v10-7|"I can't make it, sorry.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+v10-8|"Let's meet at the café.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+v10-9|"I'll text you the details.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+v10-10|"It was great to see you.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+shaving-brush|shaving brush: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+hair-band|hair band: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+headband|headband: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+hairpin|hairpin: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+curlers|curlers: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+beard-oil|beard oil: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+nail-polish|nail polish: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+lipstick|lipstick: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+mascara|mascara: one clear picture of this, set in "At the Barber / Hair Salon"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v11-1|"How would you like it?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+v11-2|"Just a trim, please.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+v11-3|"A bit shorter on the top.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+v11-4|"Not too short at the front.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+v11-5|"Can you leave it longer?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+v11-6|"Is that okay?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+v11-7|"Could you do my neckline?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+v11-8|"Can you show me the back?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+v11-9|"That looks great, thanks.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+v11-10|"How long will it take?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+syringe|syringe: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+pill-box|pill box: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+hot-water-bottle|hot water bottle: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+ice-pack|ice pack: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cotton-buds|cotton buds: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+earplugs|earplugs: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+sling|sling: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+contact-lenses|contact lenses: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+baby-formula|baby formula: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+eye-mask|eye mask: one clear picture of this, set in "At the Pharmacy"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v12-1|"I've had a cough for three days.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+v12-2|"I feel weak and tired.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+v12-3|"Is it serious?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+v12-4|"Do you have something for a sore stomach?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+v12-5|"Can I take it with food?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+v12-6|"Drink plenty of water.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+v12-7|"Get some rest.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+v12-8|"Come back if it gets worse.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+v12-9|"Take one tablet twice a day.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+v12-10|"Don't drive after taking this.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+heart|heart: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+lungs|lungs: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+brain|brain: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+skeleton|skeleton: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cast|cast: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+walking-stick|walking stick: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+hearing-aid|hearing aid: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+eye-test|eye test: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+blood-sample|blood sample: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+medical-gloves|medical gloves: one clear picture of this, set in "At the Clinic"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v13-1|"I've been feeling dizzy since yesterday.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+v13-2|"It hurts when I breathe.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+v13-3|"It started two days ago.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+v13-4|"I have trouble sleeping.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+v13-5|"I've hurt my back.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+v13-6|"Open your mouth, please.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+v13-7|"Take a deep breath.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+v13-8|"Does it hurt here?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+v13-9|"You need to rest for a week.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+v13-10|"I'll write you a sick note.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+figs|figs: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+almonds|almonds: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+strawberries|strawberries: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+apricots|apricots: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+peaches|peaches: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+melon|melon: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+mushrooms|mushrooms: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cauliflower|cauliflower: one clear picture of this, set in "At the Traditional Market"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v14-1|"How much is this one?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+v14-2|"That's too expensive for me.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+v14-3|"Can you do it for less?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+v14-4|"Last price?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+v14-5|"I'll take it for fifty.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+v14-6|"Are these fresh today?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+v14-7|"Can I try one?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+v14-8|"Choose the best ones for me.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+v14-9|"Put them in a bag, please.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+v14-10|"Do you have change for a hundred?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+steering-wheel|steering wheel: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+road-sign|road sign: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+bus-driver|bus driver: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+ticket-gate|ticket gate: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+wheel|wheel: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+traffic-cone|traffic cone: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+zebra-crossing|zebra crossing: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+boarding-pass|boarding pass: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+taxi-rank|taxi rank: one clear picture of this, set in "Taxis, Buses & Trains"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v15-1|"To the station, please.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+v15-2|"How much will it be?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+v15-3|"Could you stop here?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+v15-4|"Could you drive a bit slower?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+v15-5|"Can you help me with my bags?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+v15-6|"Which platform does it leave from?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+v15-7|"Is this seat taken?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+v15-8|"Does this bus go to the airport?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+v15-9|"How long is the journey?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+v15-10|"The train has been cancelled.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+gps|GPS: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+arrow|arrow: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+staircase|staircase: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+gate|gate: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+lighthouse|lighthouse: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+castle|castle: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+minaret|minaret: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+footbridge|footbridge: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v16-1|"Is this the right way to the station?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+v16-2|"Is it far from here?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+v16-3|"Could you show me on the map?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+v16-4|"Can I walk there?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+v16-5|"I think I am lost.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+v16-6|"Go straight until the end of the street.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+v16-7|"Take the second turning on the left.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+v16-8|"You'll see it on your right.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+v16-9|"It's about five minutes on foot.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+v16-10|"You can't miss it.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+remote-control|remote control: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+desk|desk: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+armchair|armchair: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+television|television: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+revolving-door|revolving door: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+ice-bucket|ice bucket: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+fruit-basket|fruit basket: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+sunbed|sunbed: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+parasol|parasol: one clear picture of this, set in "At the Hotel"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v17-1|"Can I see your passport, please?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+v17-2|"How many nights are you staying?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+v17-3|"Breakfast is from seven to ten.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+v17-4|"Here is your key. Room 204.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+v17-5|"Is there a lift?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+v17-6|"The room is too noisy.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+v17-7|"Could I change rooms?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+v17-8|"The TV doesn't work.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+v17-9|"Could you send someone to fix it?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+v17-10|"Could you call me a taxi?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+coin|coin: one clear picture of this, set in "At the Bank"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+purse|purse: one clear picture of this, set in "At the Bank"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+credit-card|credit card: one clear picture of this, set in "At the Bank"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+stamp|stamp: one clear picture of this, set in "At the Bank"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cash-register|cash register: one clear picture of this, set in "At the Bank"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+padlock|padlock: one clear picture of this, set in "At the Bank"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+envelope|envelope: one clear picture of this, set in "At the Bank"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+bank-vault|bank vault: one clear picture of this, set in "At the Bank"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+fingerprint|fingerprint: one clear picture of this, set in "At the Bank"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v18-1|"How much is the monthly fee?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+v18-2|"What documents do I need?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+v18-3|"Could I speak to the manager?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+v18-4|"Can I make a transfer abroad?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+v18-5|"How long does it take?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+v18-6|"My card isn't working.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+v18-7|"The ATM kept my card.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+v18-8|"I forgot my PIN.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+v18-9|"There's a mistake on my statement.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+v18-10|"I'd like to block my card.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+usb-stick|usb stick: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+earbuds|earbuds: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+speaker|speaker: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+microphone|microphone: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+router|router: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+selfie-stick|selfie stick: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+phone-stand|phone stand: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+camera|camera: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+keyboard|keyboard: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+printer|printer: one clear picture of this, set in "Phone & WhatsApp English"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v19-1|"Can I speak to Sara, please?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+v19-2|"Could you speak up, please?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+v19-3|"I can't hear you.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+v19-4|"The line is breaking up.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+v19-5|"Can I leave a message?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+v19-6|"Did you get my message?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+v19-7|"I'll send it now.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+v19-8|"Sorry, my battery died.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+v19-9|"Let me know when you arrive.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+v19-10|"Can you send me a photo?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+"""
+
+PIIRMI5 = """
+duvet-cover|duvet cover: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+rub-my-eyes|rub my eyes: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+fasten-my-belt|fasten my belt: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+tuck-in-my-shirt|tuck in my shirt: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+zip-up-my-jacket|zip up my jacket: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cream-cheese|cream cheese: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+peanut-butter|peanut butter: one clear picture of this, set in "Morning Routine"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v01-x1|"Did the alarm wake you?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+v01-x2|"Don't forget your phone.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+q01-1|a short exchange: one person asks "What time do you wake up?" and the other answers "I wake up at seven."; the man and another person (a woman in a headscarf or a friend) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+q01-2|a short exchange: one person asks "Do you have breakfast at home?" and the other answers "Yes, I have yoghurt and tea."; the man and another person (a woman in a headscarf or a friend) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+q01-3|a short exchange: one person asks "Why are you late?" and the other answers "I overslept."; the man and another person (a woman in a headscarf or a friend) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+q01-4|a short exchange: one person asks "What do you wear to work?" and the other answers "A shirt and trousers."; the man and another person (a woman in a headscarf or a friend) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+q01-5|a short exchange: one person asks "How do you get to work?" and the other answers "I take the bus."; the man and another person (a woman in a headscarf or a friend) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+q01-6|a short exchange: one person asks "Are you an early bird?" and the other answers "No, I like to sleep in."; the man and another person (a woman in a headscarf or a friend) in the right place for "Morning Routine"; show the situation, no text or speech bubbles.
+p01-1|skip breakfast: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Morning Routine"; no text.
+p01-2|take a quick shower: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Morning Routine"; no text.
+p01-3|clean my teeth: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Morning Routine"; no text.
+p01-4|put on my clothes: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Morning Routine"; no text.
+p01-5|leave for work: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Morning Routine"; no text.
+p01-6|be late for school: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Morning Routine"; no text.
+regular-size|regular size: three coffee cups in a row, small, medium and large, the medium one marked with a saffron ring, café table
+on-the-side|on the side: a plate of grilled chicken with a small separate bowl of sauce placed on the side of the plate
+the-usual|the usual: a friendly café barista smiling and handing the man his usual coffee and croissant without him ordering
+sugar-free|sugar-free: a cup of coffee with a sugar cube crossed out by a red cross beside it
+pomegranate-juice|pomegranate juice: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+ginger-tea|ginger tea: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+tart|tart: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+pie|pie: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+shortbread|shortbread: one clear picture of this, set in "At the Café"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+extra-hot|extra hot: a coffee cup with a lot of rising steam, small flames drawn on the cup
+light-ice|light ice: a tall glass of iced tea with only two ice cubes
+large-size|large size: one big large cup standing beside a small cup, café table
+v02-x1|"Is that for here or to go?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+v02-x2|"Keep the change.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+q02-1|a short exchange: one person asks "What size would you like?" and the other answers "A regular, please."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+q02-2|a short exchange: one person asks "Would you like sugar?" and the other answers "No, sugar-free, please."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+q02-3|a short exchange: one person asks "Can I see the menu?" and the other answers "Of course, here you are."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+q02-4|a short exchange: one person asks "Do you have oat milk?" and the other answers "Yes, we do."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+q02-5|a short exchange: one person asks "How much is it?" and the other answers "It's twenty dirhams."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+q02-6|a short exchange: one person asks "Would you like a refill?" and the other answers "Yes, please."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Café"; show the situation, no text or speech bubbles.
+p02-1|order a coffee: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Café"; no text.
+p02-2|tap to pay: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Café"; no text.
+p02-3|pay in cash: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Café"; no text.
+p02-4|a cup of tea: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Café"; no text.
+p02-5|a slice of cake: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Café"; no text.
+p02-6|keep the change: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Café"; no text.
+grate|grate: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+peel|peel: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+nutmeg|nutmeg: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cloves|cloves: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cardamom|cardamom: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+sieve|sieve: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+kitchen-scissors|kitchen scissors: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+skewer|skewer: one clear picture of this, set in "In the Kitchen"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v03-x1|"Stir it, please.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+v03-x2|"Taste it and add salt.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+q03-1|a short exchange: one person asks "Where is the salt?" and the other answers "It's in the cupboard."; the man and another person (a woman in a headscarf or a friend) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+q03-2|a short exchange: one person asks "Do you like spicy food?" and the other answers "A little, not too hot."; the man and another person (a woman in a headscarf or a friend) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+q03-3|a short exchange: one person asks "How long do I cook it?" and the other answers "Ten minutes."; the man and another person (a woman in a headscarf or a friend) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+q03-4|a short exchange: one person asks "What are you cooking?" and the other answers "Chicken with cumin and garlic."; the man and another person (a woman in a headscarf or a friend) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+q03-5|a short exchange: one person asks "Is it ready?" and the other answers "Almost. Let it simmer."; the man and another person (a woman in a headscarf or a friend) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+q03-6|a short exchange: one person asks "Can I help?" and the other answers "Yes, please chop the onions."; the man and another person (a woman in a headscarf or a friend) in the right place for "In the Kitchen"; show the situation, no text or speech bubbles.
+p03-1|boil water: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "In the Kitchen"; no text.
+p03-2|fry an egg: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "In the Kitchen"; no text.
+p03-3|chop an onion: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "In the Kitchen"; no text.
+p03-4|add salt: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "In the Kitchen"; no text.
+p03-5|turn on the stove: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "In the Kitchen"; no text.
+p03-6|serve the food: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "In the Kitchen"; no text.
+pat-dry|pat dry: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) patting her face dry with a soft white towel
+squeeze|squeeze: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) squeezing a little cream from a tube onto her hand
+hand-cream|hand cream: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) rubbing hand cream on her hands, a tube of hand cream beside her
+hair-oil|hair oil: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) holding a small bottle of hair oil, bathroom shelf behind her
+eyebrow-pencil|eyebrow pencil: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) holding an eyebrow pencil near a small mirror
+cotton-pad|cotton pad: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) wiping her face gently with a round cotton pad, a bowl of cotton pads beside her
+soap-dispenser|soap dispenser: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+toilet-roll|toilet roll: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+bathroom-shelf|bathroom shelf: one clear picture of this, set in "In the Bathroom"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v04-x1|"Knock before you come in.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+v04-x2|"Could you send a plumber?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+q04-1|a short exchange: one person asks "Is the bathroom free?" and the other answers "Yes, go ahead."; the man and another person (a woman in a headscarf or a friend) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+q04-2|a short exchange: one person asks "Where is the towel?" and the other answers "It's on the rail."; the man and another person (a woman in a headscarf or a friend) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+q04-3|a short exchange: one person asks "Is there hot water?" and the other answers "Yes, turn the tap to the left."; the man and another person (a woman in a headscarf or a friend) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+q04-4|a short exchange: one person asks "What do you use for your face?" and the other answers "A face wash and a moisturiser."; the man and another person (a woman in a headscarf or a friend) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles. The one asked is a woman in a headscarf holding a face wash and a moisturiser.
+q04-5|a short exchange: one person asks "How often do you take a shower?" and the other answers "Every morning."; the man and another person (a woman in a headscarf or a friend) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+q04-6|a short exchange: one person asks "Why is the floor wet?" and the other answers "The sink is blocked."; the man and another person (a woman in a headscarf or a friend) in the right place for "In the Bathroom"; show the situation, no text or speech bubbles.
+p04-1|rinse my mouth: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "In the Bathroom"; no text.
+p04-2|take a bath: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "In the Bathroom"; no text.
+p04-3|wash my hands: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "In the Bathroom"; no text.
+p04-4|dry my hair: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "In the Bathroom"; no text.
+p04-5|shave my beard: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "In the Bathroom"; no text.
+p04-6|flush the toilet: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "In the Bathroom"; no text.
+face-wash|face wash: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) washing her face with foaming face wash at the sink, a bottle of face wash beside her; at home in the bathroom; no text.
+moisturiser|moisturiser: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) putting moisturiser on her cheek from a small jar of cream; at home in the bathroom; no text.
+nail-file|nail file: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) filing her nails with a nail file; at home in the bathroom; no text.
+make-up-remover|make up remover: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) removing make-up from her face with a cotton pad and a bottle of make-up remover; at home in the bathroom; no text.
+moisturise|moisturise: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) smoothing moisturiser on her face; at home in the bathroom; no text.
+perfume|perfume: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) spraying perfume on her wrist from a perfume bottle; at home in the bathroom; no text.
+"""
+
+PIIRMI6 = """
+darn|darn: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+unpick|unpick: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+leather|leather: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+denim|denim: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+velvet|velvet: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+carpenter|carpenter: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+painter|painter: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+cobbler|cobbler: one clear picture of this, set in "Laundry & Everyday Services"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v05-x1|"Can you remove this stain?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+v05-x2|"Do you give a guarantee?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+q05-1|a short exchange: one person asks "Where can I clean this suit?" and the other answers "At the dry cleaner’s."; the man and another person (a woman in a headscarf or a friend) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+q05-2|a short exchange: one person asks "Is the shirt dry yet?" and the other answers "Not yet. It is still wet."; the man and another person (a woman in a headscarf or a friend) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+q05-3|a short exchange: one person asks "Who can fix the tap?" and the other answers "A plumber can."; the man and another person (a woman in a headscarf or a friend) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+q05-4|a short exchange: one person asks "What is it made of?" and the other answers "It is made of wool."; the man and another person (a woman in a headscarf or a friend) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+q05-5|a short exchange: one person asks "Can you shorten these trousers?" and the other answers "Yes, they will be ready on Friday."; the man and another person (a woman in a headscarf or a friend) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+q05-6|a short exchange: one person asks "How much will it cost?" and the other answers "About a hundred dirhams."; the man and another person (a woman in a headscarf or a friend) in the right place for "Laundry & Everyday Services"; show the situation, no text or speech bubbles.
+p05-1|do the laundry: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Laundry & Everyday Services"; no text.
+p05-2|iron a shirt: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Laundry & Everyday Services"; no text.
+p05-3|fold the clothes: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Laundry & Everyday Services"; no text.
+p05-4|hang the clothes: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Laundry & Everyday Services"; no text.
+p05-5|remove a stain: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Laundry & Everyday Services"; no text.
+p05-6|dry-clean a jacket: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Laundry & Everyday Services"; no text.
+well-done|well done: a steak cut open on a plate, brown all the way through; set in "At the Restaurant"; no text.
+crispy|crispy: golden crispy fried chicken pieces on a plate with crunch lines; set in "At the Restaurant"; no text.
+creamy|creamy: a bowl of creamy white soup with a swirl of cream; set in "At the Restaurant"; no text.
+portion|portion: a plate with one neat portion of rice and chicken; set in "At the Restaurant"; no text.
+service-charge|service charge: a restaurant bill with one line highlighted and a coin beside it; set in "At the Restaurant"; no text.
+for-two|for two: a small restaurant table set for two: two plates, two glasses, two chairs; set in "At the Restaurant"; no text.
+grilled|grilled: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+fried|fried: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+harira|harira: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+lentil-soup|lentil soup: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+grilled-fish|grilled fish: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+place-mat|place mat: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+pepper-mill|pepper mill: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+table-number|table number: one clear picture of this, set in "At the Restaurant"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+v06-x1|"Could we have some water?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+v06-x2|"Could I have the bill, please?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+q06-1|a short exchange: one person asks "Do you have a table for two?" and the other answers "Yes, this way, please."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+q06-2|a short exchange: one person asks "What would you like to drink?" and the other answers "Water, please."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+q06-3|a short exchange: one person asks "How would you like the meat?" and the other answers "Well done, please."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+q06-4|a short exchange: one person asks "Is the meat halal?" and the other answers "Yes, all our meat is halal."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+q06-5|a short exchange: one person asks "Would you like a starter?" and the other answers "Yes, a lentil soup, please."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+q06-6|a short exchange: one person asks "How was everything?" and the other answers "It was delicious, thank you."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Restaurant"; show the situation, no text or speech bubbles.
+p06-1|book a table: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Restaurant"; no text.
+p06-2|order a starter: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Restaurant"; no text.
+p06-3|share a dish: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Restaurant"; no text.
+p06-4|ask for the bill: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Restaurant"; no text.
+p06-5|leave a tip: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Restaurant"; no text.
+p06-6|a table for two: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Restaurant"; no text.
+household-goods|household goods: a shop shelf with a bucket, a sponge, light bulbs and a broom; set in "At the Supermarket"; no text.
+toiletries|toiletries: a set of toothpaste, soap, shampoo and a toothbrush; set in "At the Supermarket"; no text.
+fresh-produce|fresh produce: a crate of fresh vegetables and fruit; set in "At the Supermarket"; no text.
+snacks|snacks: crisps, biscuits and a chocolate bar together; set in "At the Supermarket"; no text.
+compare-prices|compare prices: the man holding two packets and looking at their price tags; set in "At the Supermarket"; no text.
+in-stock|in stock: a shelf full of boxes with a green tick sign; set in "At the Supermarket"; no text.
+total|total: a receipt with the total circled and a small calculator; set in "At the Supermarket"; no text.
+bunch-of|a bunch of: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+carton-of|a carton of: one clear picture of this, set in "At the Supermarket"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+dairy|dairy: milk, cheese and yoghurt together; set in "At the Supermarket"; no text.
+cleaning-products|cleaning products: spray bottles, a cloth and rubber gloves; set in "At the Supermarket"; no text.
+baby-products|baby products: nappies, a baby bottle and baby lotion; set in "At the Supermarket"; no text.
+trolley|trolley: a supermarket trolley; set in "At the Supermarket"; no text.
+basket|basket: a shopping basket with food in it; set in "At the Supermarket"; no text.
+best-before|best before: a tin with a date stamp and a small calendar; set in "At the Supermarket"; no text.
+v07-x1|"Is there a discount on this?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+v07-x2|"Could I have a receipt?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+q07-1|a short exchange: one person asks "Where can I find the milk?" and the other answers "In the dairy aisle."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+q07-2|a short exchange: one person asks "How much is this?" and the other answers "It is ten dirhams."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+q07-3|a short exchange: one person asks "Do you need a bag?" and the other answers "No, thanks. I have my own."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+q07-4|a short exchange: one person asks "Is this on offer?" and the other answers "Yes, two for the price of one."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+q07-5|a short exchange: one person asks "Does this have sugar?" and the other answers "Check the label."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+q07-6|a short exchange: one person asks "Can I pay by card?" and the other answers "Yes, at checkout two."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Supermarket"; show the situation, no text or speech bubbles.
+p07-1|push a cart: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Supermarket"; no text.
+p07-2|stand in the queue: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Supermarket"; no text.
+p07-3|pay at the checkout: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Supermarket"; no text.
+p07-4|scan the barcode: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Supermarket"; no text.
+p07-5|check the expiry date: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Supermarket"; no text.
+p07-6|bring a reusable bag: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Supermarket"; no text.
+rise|rise: dough rising in a bowl, risen high under a cloth; set in "At the Bakery"; no text.
+stale|stale: a dry hard old bread with cracks and a sad look; set in "At the Bakery"; no text.
+golden|golden: a golden brown loaf of bread; set in "At the Bakery"; no text.
+savoury|savoury: a savoury pie and a cheese roll; set in "At the Bakery"; no text.
+freshly-baked|freshly baked: bread just out of the oven with steam rising; set in "At the Bakery"; no text.
+homemade|homemade: a homemade cake on a home table with flour around; set in "At the Bakery"; no text.
+bake|bake: the man putting a tray of bread into an oven; set in "At the Bakery"; no text.
+spread|spread: the man spreading butter on a slice of bread; set in "At the Bakery"; no text.
+baking-powder|baking powder: a small tin of baking powder with a spoon; set in "At the Bakery"; no text.
+vanilla|vanilla: vanilla pods and a flower; set in "At the Bakery"; no text.
+cocoa|cocoa: a bowl of cocoa powder and a chocolate piece; set in "At the Bakery"; no text.
+fluffy|fluffy: a very light fluffy sponge cake slice; set in "At the Bakery"; no text.
+flaky|flaky: a flaky layered pastry with crumbs; set in "At the Bakery"; no text.
+chewy|chewy: a chewy soft bagel being pulled apart; set in "At the Bakery"; no text.
+v08-x1|"Is it gluten-free?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+v08-x2|"Could I have it without sugar?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+q08-1|a short exchange: one person asks "What time does the bakery open?" and the other answers "At six in the morning."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+q08-2|a short exchange: one person asks "Is the bread still warm?" and the other answers "Yes, it just came out of the oven."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+q08-3|a short exchange: one person asks "What is in this cake?" and the other answers "Flour, eggs and almonds."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+q08-4|a short exchange: one person asks "Would you like it sliced?" and the other answers "Yes, please."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+q08-5|a short exchange: one person asks "Can I order a birthday cake?" and the other answers "Of course. For when?"; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+q08-6|a short exchange: one person asks "How much is a dozen?" and the other answers "Thirty dirhams."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Bakery"; show the situation, no text or speech bubbles.
+p08-1|a loaf of bread: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Bakery"; no text.
+p08-2|bake a cake: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Bakery"; no text.
+p08-3|a dozen croissants: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Bakery"; no text.
+p08-4|fresh bread: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Bakery"; no text.
+p08-5|a bag of rolls: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Bakery"; no text.
+p08-6|warm from the oven: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Bakery"; no text.
+patterned|patterned: a shirt with a pattern of shapes; set in "At the Clothes Shop"; no text.
+checked|checked: a checked shirt; set in "At the Clothes Shop"; no text.
+fashionable|fashionable: the man in a trendy stylish outfit posing; set in "At the Clothes Shop"; no text.
+formal|formal: the man in a formal suit and tie; set in "At the Clothes Shop"; no text.
+casual|casual: the man in jeans and a T-shirt relaxed; set in "At the Clothes Shop"; no text.
+new-arrivals|new arrivals: a shop display stand with a sign for new arrivals and clothes; set in "At the Clothes Shop"; no text.
+out-of-stock|out of stock: an empty shelf with a sold out sign; set in "At the Clothes Shop"; no text.
+clearance|clearance: a clothes rail with a big sale tag and percent sign; set in "At the Clothes Shop"; no text.
+size-chart|size chart: a size chart table next to a tape measure; set in "At the Clothes Shop"; no text.
+woollen|woollen: a thick woollen jumper with a ball of wool; set in "At the Clothes Shop"; no text.
+long-sleeved|long-sleeved: a long-sleeved shirt; set in "At the Clothes Shop"; no text.
+waistcoat|waistcoat: a waistcoat on a hanger; set in "At the Clothes Shop"; no text.
+cardigan|cardigan: a cardigan on a hanger; set in "At the Clothes Shop"; no text.
+jumper|jumper: a knitted jumper folded; set in "At the Clothes Shop"; no text.
+shop-assistant|shop assistant: a friendly shop assistant standing by clothes rails; set in "At the Clothes Shop"; no text.
+cash-desk|cash desk: a shop cash desk with a till; set in "At the Clothes Shop"; no text.
+carrier-bag|carrier bag: a paper carrier bag with handles; set in "At the Clothes Shop"; no text.
+v09-x1|"Where is the fitting room?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+v09-x2|"Can I exchange it?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+q09-1|a short exchange: one person asks "What size are you?" and the other answers "I am a medium."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+q09-2|a short exchange: one person asks "Can I try it on?" and the other answers "Yes, the fitting room is over there."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+q09-3|a short exchange: one person asks "Does it fit?" and the other answers "It is a bit tight."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+q09-4|a short exchange: one person asks "What colour would you like?" and the other answers "Navy blue, please."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+q09-5|a short exchange: one person asks "How much is this jacket?" and the other answers "It is four hundred dirhams."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+q09-6|a short exchange: one person asks "Would you like a bag?" and the other answers "Yes, please."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Clothes Shop"; show the situation, no text or speech bubbles.
+p09-1|try on a jacket: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Clothes Shop"; no text.
+p09-2|fit well: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Clothes Shop"; no text.
+p09-3|on sale: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Clothes Shop"; no text.
+p09-4|a size too big: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Clothes Shop"; no text.
+p09-5|get a refund: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Clothes Shop"; no text.
+p09-6|exchange for a bigger size: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Clothes Shop"; no text.
+relieved|relieved: the man wiping his forehead with a big smile after good news; set in "Meeting a Friend"; no text.
+free-time|free time: the man relaxing in an armchair with a book and a cup of tea; set in "Meeting a Friend"; no text.
+last-minute|last minute: the man looking at his watch hurrying with a phone; set in "Meeting a Friend"; no text.
+meeting-point|meeting point: a sign saying meeting point in a square with people; set in "Meeting a Friend"; no text.
+turn-up|turn up: the man arriving at a door with a smile and a gift; set in "Meeting a Friend"; no text.
+as-soon-as-possible|as soon as possible: the man running quickly with a clock beside him; set in "Meeting a Friend"; no text.
+in-a-while|in a while: a clock with the man waiting calmly and a small cloud of time; set in "Meeting a Friend"; no text.
+delighted|delighted: the man jumping with joy with open arms; set in "Meeting a Friend"; no text.
+annoyed|annoyed: the man frowning with crossed arms; set in "Meeting a Friend"; no text.
+have-lunch-together|have lunch together: two friends eating lunch at a table; set in "Meeting a Friend"; no text.
+go-shopping|go shopping: the man carrying shopping bags in a market street; set in "Meeting a Friend"; no text.
+play-chess|play chess: two friends playing chess; set in "Meeting a Friend"; no text.
+postpone|postpone: a calendar with an arrow moving a date to the next week; set in "Meeting a Friend"; no text.
+on-time|on time: the man at the door with a clock showing the exact hour; set in "Meeting a Friend"; no text.
+next-weekend|next weekend: a calendar with next weekend circled; set in "Meeting a Friend"; no text.
+v10-x1|"It has been ages!": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+v10-x2|"Shall we meet at six?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+q10-1|a short exchange: one person asks "What have you been doing?" and the other answers "Working a lot."; the man and another person (a woman in a headscarf or a friend) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+q10-2|a short exchange: one person asks "Are you free tonight?" and the other answers "Yes, what do you have in mind?"; the man and another person (a woman in a headscarf or a friend) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+q10-3|a short exchange: one person asks "Where shall we meet?" and the other answers "At the café near the park."; the man and another person (a woman in a headscarf or a friend) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+q10-4|a short exchange: one person asks "What time?" and the other answers "At seven."; the man and another person (a woman in a headscarf or a friend) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+q10-5|a short exchange: one person asks "Why were you late?" and the other answers "The traffic was terrible."; the man and another person (a woman in a headscarf or a friend) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+q10-6|a short exchange: one person asks "Shall we do something next week?" and the other answers "Yes, let us go for a walk."; the man and another person (a woman in a headscarf or a friend) in the right place for "Meeting a Friend"; show the situation, no text or speech bubbles.
+p10-1|catch up with a friend: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Meeting a Friend"; no text.
+p10-2|make plans: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Meeting a Friend"; no text.
+p10-3|stay in contact: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Meeting a Friend"; no text.
+p10-4|cancel a meeting: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Meeting a Friend"; no text.
+p10-5|look forward to it: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Meeting a Friend"; no text.
+p10-6|invite someone round: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Meeting a Friend"; no text.
+thin-out|thin out: a barber thinning hair with thinning scissors; set in "At the Barber / Hair Salon"; no text.
+dandruff|dandruff: a close up of dark shoulder with white flakes of dandruff; set in "At the Barber / Hair Salon"; no text.
+split-ends|split ends: close up of hair ends that are split; set in "At the Barber / Hair Salon"; no text.
+highlights|highlights: a lock of brown hair with lighter golden highlights held by a hairdresser’s hand; set in "At the Barber / Hair Salon"; no text.
+roots|roots: close up of hair roots showing a darker colour near the scalp; set in "At the Barber / Hair Salon"; no text.
+greasy|greasy: shiny greasy hair on a man with a drop of oil; set in "At the Barber / Hair Salon"; no text.
+neat|neat: a man with neatly combed tidy hair; set in "At the Barber / Hair Salon"; no text.
+layered|layered: a woman’s layered haircut seen from behind, hair in layers; set in "At the Barber / Hair Salon"; no text.
+shoulder-length|shoulder-length: hair reaching the shoulders, shown from behind; set in "At the Barber / Hair Salon"; no text.
+blow-dry|blow-dry: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) blow dry in the hair salon; set in "At the Barber / Hair Salon"; no text.
+tie-back|tie back: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) tie back in the hair salon; set in "At the Barber / Hair Salon"; no text.
+hairspray|hairspray: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) hairspray in the hair salon; set in "At the Barber / Hair Salon"; no text.
+scalp|scalp: a head with the scalp parted showing a finger pointing; set in "At the Barber / Hair Salon"; no text.
+undercut|undercut: a man with an undercut hairstyle seen from the side; set in "At the Barber / Hair Salon"; no text.
+bob|bob: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) bob in the hair salon; set in "At the Barber / Hair Salon"; no text.
+hair-dryer|hair dryer: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) hair dryer in the hair salon; set in "At the Barber / Hair Salon"; no text.
+v11-x1|"Could you use the clippers?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+v11-x2|"Do you want some gel?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+q11-1|a short exchange: one person asks "How would you like your hair?" and the other answers "Short at the sides, please."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+q11-2|a short exchange: one person asks "Do you want a shave?" and the other answers "Just the neckline."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+q11-3|a short exchange: one person asks "How much is a haircut?" and the other answers "Fifty dirhams."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+q11-4|a short exchange: one person asks "Is it too short?" and the other answers "No, it is perfect."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+q11-5|a short exchange: one person asks "Do you have an appointment?" and the other answers "Yes, at four o’clock."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+q11-6|a short exchange: one person asks "Would you like some gel?" and the other answers "No, thanks."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Barber / Hair Salon"; show the situation, no text or speech bubbles.
+p11-1|have a haircut: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Barber / Hair Salon"; no text.
+p11-2|trim my beard: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Barber / Hair Salon"; no text.
+p11-3|book an appointment: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Barber / Hair Salon"; no text.
+p11-4|shave my face: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Barber / Hair Salon"; no text.
+p11-5|cut it short: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Barber / Hair Salon"; no text.
+p11-6|a little off the sides: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Barber / Hair Salon"; no text.
+nausea|nausea: the man holding his stomach looking green; set in "At the Pharmacy"; no text.
+on-an-empty-stomach|on an empty stomach: a medicine box with an empty plate and a clock; set in "At the Pharmacy"; no text.
+once-a-day|once a day: a pill with a sun and the number one; set in "At the Pharmacy"; no text.
+every-eight-hours|every eight hours: a pill with three clocks showing morning, afternoon and night; set in "At the Pharmacy"; no text.
+out-of-reach-of-children|out of reach of children: a medicine box on a high shelf out of a child’s reach; set in "At the Pharmacy"; no text.
+do-not-exceed-the-dose|do not exceed the dose: a medicine bottle with a red stop sign and a spoon; set in "At the Pharmacy"; no text.
+for-adults-only|for adults only: a medicine box with an adults only sign; set in "At the Pharmacy"; no text.
+bleed|bleed: the man with a plaster looking at a small bleeding cut on his finger; set in "At the Pharmacy"; no text.
+faint|faint: the man feeling faint holding his head with stars around; set in "At the Pharmacy"; no text.
+capsules|capsules: a few medicine capsules in a hand; set in "At the Pharmacy"; no text.
+cough-syrup|cough syrup: a bottle of cough syrup and a spoon; set in "At the Pharmacy"; no text.
+lozenges|lozenges: a pack of throat lozenges; set in "At the Pharmacy"; no text.
+side-effects|side effects: a medicine leaflet with a warning triangle; set in "At the Pharmacy"; no text.
+dosage|dosage: a spoon, a pill and a small measuring cup; set in "At the Pharmacy"; no text.
+allergic|allergic: the man sneezing with a rash and a flower beside him; set in "At the Pharmacy"; no text.
+v12-x1|"Do you have a prescription?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+v12-x2|"Are there any side effects?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+q12-1|a short exchange: one person asks "What is the matter?" and the other answers "I have a headache."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+q12-2|a short exchange: one person asks "How long have you had it?" and the other answers "Since yesterday."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+q12-3|a short exchange: one person asks "Are you allergic to anything?" and the other answers "Yes, to penicillin."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+q12-4|a short exchange: one person asks "How often do I take it?" and the other answers "Twice a day, after meals."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+q12-5|a short exchange: one person asks "Do you have anything for a cough?" and the other answers "Yes, this syrup."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+q12-6|a short exchange: one person asks "Can I buy it without a prescription?" and the other answers "Yes, you can."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Pharmacy"; show the situation, no text or speech bubbles.
+p12-1|have a headache: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Pharmacy"; no text.
+p12-2|take a tablet: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Pharmacy"; no text.
+p12-3|take medicine: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Pharmacy"; no text.
+p12-4|a bottle of syrup: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Pharmacy"; no text.
+p12-5|twice a day: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Pharmacy"; no text.
+p12-6|catch a cold: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Pharmacy"; no text.
+recovery|recovery: the man resting in bed recovering with a cup of tea, getting better; set in "At the Clinic"; no text.
+sick-leave|sick leave: the man at home in bed with a note and a phone, off work; set in "At the Clinic"; no text.
+medical-certificate|medical certificate: a medical certificate paper with a stamp; set in "At the Clinic"; no text.
+referral|referral: a doctor handing a referral letter to a patient; set in "At the Clinic"; no text.
+paediatrician|paediatrician: a doctor examining a smiling child with a stethoscope; set in "At the Clinic"; no text.
+elbow|elbow: a bent arm with the elbow highlighted; set in "At the Clinic"; no text.
+spine|spine: a back with the spine highlighted; set in "At the Clinic"; no text.
+hip|hip: a body with the hip highlighted; set in "At the Clinic"; no text.
+diagnosis|diagnosis: a doctor explaining results on a screen to a patient; set in "At the Clinic"; no text.
+pulse|pulse: a doctor feeling a patient’s wrist pulse; set in "At the Clinic"; no text.
+medical-record|medical record: a patient file with a folder and a pen; set in "At the Clinic"; no text.
+v13-x1|"Have you had this before?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+v13-x2|"I would like to make an appointment.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+q13-1|a short exchange: one person asks "Do you have an appointment?" and the other answers "Yes, at ten thirty."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+q13-2|a short exchange: one person asks "Where does it hurt?" and the other answers "Here, in my lower back."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+q13-3|a short exchange: one person asks "How long have you had the pain?" and the other answers "About a week."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+q13-4|a short exchange: one person asks "Are you taking any medicine?" and the other answers "Only vitamins."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+q13-5|a short exchange: one person asks "Do I need an X-ray?" and the other answers "Yes, we will do it now."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+q13-6|a short exchange: one person asks "When should I come back?" and the other answers "In two weeks."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Clinic"; show the situation, no text or speech bubbles.
+p13-1|make an appointment: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Clinic"; no text.
+p13-2|take your temperature: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Clinic"; no text.
+p13-3|have a blood test: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Clinic"; no text.
+p13-4|get a prescription: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Clinic"; no text.
+p13-5|feel dizzy: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Clinic"; no text.
+p13-6|see a doctor: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Clinic"; no text.
+bitter|bitter: a bitter lemon-like green fruit with a sour face drawn on a small plate beside the man making a face; set in "At the Traditional Market"; no text.
+raw|raw: raw vegetables and raw meat on a board; set in "At the Traditional Market"; no text.
+organic|organic: a crate of vegetables with a green leaf organic sign; set in "At the Traditional Market"; no text.
+wholesale|wholesale: a big pile of boxes at a wholesale market with a sack; set in "At the Traditional Market"; no text.
+local-produce|local produce: a market stall with a sign saying local and vegetables; set in "At the Traditional Market"; no text.
+seasonal|seasonal: four fruits with a small calendar of seasons; set in "At the Traditional Market"; no text.
+beetroot|beetroot: a bunch of beetroots; set in "At the Traditional Market"; no text.
+okra|okra: a pile of okra pods; set in "At the Traditional Market"; no text.
+artichoke|artichoke: two artichokes; set in "At the Traditional Market"; no text.
+crowded|crowded: a busy crowded market street with many people; set in "At the Traditional Market"; no text.
+spice-seller|spice seller: a spice seller behind pyramids of colourful spices; set in "At the Traditional Market"; no text.
+donkey-cart|donkey cart: a donkey pulling a small cart with vegetables; set in "At the Traditional Market"; no text.
+v14-x1|"What is your best price?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+v14-x2|"Give me half a kilo, please.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+q14-1|a short exchange: one person asks "How much is a kilo?" and the other answers "Twenty dirhams."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+q14-2|a short exchange: one person asks "Are these sweet?" and the other answers "Yes, try one."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+q14-3|a short exchange: one person asks "Can you do it for less?" and the other answers "Okay, eighteen."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+q14-4|a short exchange: one person asks "How many do you want?" and the other answers "A kilo, please."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+q14-5|a short exchange: one person asks "Is this local?" and the other answers "Yes, from my farm."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+q14-6|a short exchange: one person asks "Anything else?" and the other answers "Some mint, please."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Traditional Market"; show the situation, no text or speech bubbles.
+p14-1|weigh the tomatoes: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Traditional Market"; no text.
+p14-2|a kilo of olives: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Traditional Market"; no text.
+p14-3|a bunch of mint: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Traditional Market"; no text.
+p14-4|out of season: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Traditional Market"; no text.
+p14-5|haggle over the price: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Traditional Market"; no text.
+p14-6|sell by weight: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Traditional Market"; no text.
+change-lines|change lines: the man changing from one metro line to another at a station sign; set in "Taxis, Buses & Trains"; no text.
+journey|journey: a road winding through hills with a small car and a dotted line; set in "Taxis, Buses & Trains"; no text.
+destination|destination: a signboard showing destination and a flag at the end of a road; set in "Taxis, Buses & Trains"; no text.
+connection|connection: two trains side by side with arrows between them at a platform; set in "Taxis, Buses & Trains"; no text.
+cancelled|cancelled: a departure board with a red cancelled line; set in "Taxis, Buses & Trains"; no text.
+reserved|reserved: a train seat with a reserved ticket on it; set in "Taxis, Buses & Trains"; no text.
+season-ticket|season ticket: a season ticket card; set in "Taxis, Buses & Trains"; no text.
+on-board|on board: the man stepping onto a bus smiling; set in "Taxis, Buses & Trains"; no text.
+miss|miss: the man running after a bus that has left; set in "Taxis, Buses & Trains"; no text.
+catch|catch: the man jumping onto a train just in time; set in "Taxis, Buses & Trains"; no text.
+underground|underground: a metro train in an underground tunnel station; set in "Taxis, Buses & Trains"; no text.
+lorry|lorry: a big lorry on the road; set in "Taxis, Buses & Trains"; no text.
+train-station|train station: a train station building with a clock; set in "Taxis, Buses & Trains"; no text.
+seat-reservation|seat reservation: a seat reservation ticket for a train seat; set in "Taxis, Buses & Trains"; no text.
+platform-number|platform number: a platform sign with the number 3; set in "Taxis, Buses & Trains"; no text.
+v15-x1|"Could you put the meter on?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+v15-x2|"Where do I change trains?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+q15-1|a short exchange: one person asks "Where to?" and the other answers "To the airport, please."; the man and another person (a woman in a headscarf or a friend) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+q15-2|a short exchange: one person asks "How much is a single ticket?" and the other answers "Ten dirhams."; the man and another person (a woman in a headscarf or a friend) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+q15-3|a short exchange: one person asks "Is this the right platform?" and the other answers "Yes, the train leaves in five minutes."; the man and another person (a woman in a headscarf or a friend) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+q15-4|a short exchange: one person asks "Is the bus late?" and the other answers "Yes, by ten minutes."; the man and another person (a woman in a headscarf or a friend) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+q15-5|a short exchange: one person asks "Where do I get off?" and the other answers "At the next stop."; the man and another person (a woman in a headscarf or a friend) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+q15-6|a short exchange: one person asks "Do you have change?" and the other answers "Sorry, only a fifty."; the man and another person (a woman in a headscarf or a friend) in the right place for "Taxis, Buses & Trains"; show the situation, no text or speech bubbles.
+p15-1|catch a bus: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Taxis, Buses & Trains"; no text.
+p15-2|get on / get off: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Taxis, Buses & Trains"; no text.
+p15-3|buy a return ticket: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Taxis, Buses & Trains"; no text.
+p15-4|miss the train: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Taxis, Buses & Trains"; no text.
+p15-5|book a seat: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Taxis, Buses & Trains"; no text.
+p15-6|check the platform: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Taxis, Buses & Trains"; no text.
+at-the-end-of|at the end of: a long street with the man pointing to the end of it; set in "Asking for Directions"; no text.
+follow|follow: the man following a dotted line on a map and arrows; set in "Asking for Directions"; no text.
+take-the-second-left|take the second left: a road with two turnings on the left and the second one marked with an arrow; set in "Asking for Directions"; no text.
+around-the-bend|around the bend: a road bending with a small building just after the bend; set in "Asking for Directions"; no text.
+long-way|a long way: one clear picture of this, set in "Asking for Directions"; if it is an action or a person's state, the man doing it; if it is a thing or place, only that.
+i-m-lost|I'm lost: the man looking at a map with a question mark confused; set in "Asking for Directions"; no text.
+five-minutes-away|five minutes away: a map with a walking man and a clock saying five minutes; set in "Asking for Directions"; no text.
+the-right-way|the right way: a signpost with a green tick pointing the right way; set in "Asking for Directions"; no text.
+go-straight|go straight: the man pointing straight ahead on a road; set in "Asking for Directions"; no text.
+go-along|go along: the man walking along a river road pointing; set in "Asking for Directions"; no text.
+alley|alley: a narrow old town alley; set in "Asking for Directions"; no text.
+pedestrian-crossing|pedestrian crossing: a zebra crossing with people; set in "Asking for Directions"; no text.
+street-corner|street corner: a street corner with a shop and a lamp; set in "Asking for Directions"; no text.
+cross|cross: the man crossing a road at a zebra crossing; set in "Asking for Directions"; no text.
+distance|distance: a road with distance markers and a ruler; set in "Asking for Directions"; no text.
+uphill|uphill: a steep road going uphill with the man walking up; set in "Asking for Directions"; no text.
+v16-x1|"Which way is the mosque?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+v16-x2|"Turn right at the traffic lights.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+q16-1|a short exchange: one person asks "Where is the post office?" and the other answers "Straight ahead, then left."; the man and another person (a woman in a headscarf or a friend) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+q16-2|a short exchange: one person asks "Is it far?" and the other answers "No, five minutes on foot."; the man and another person (a woman in a headscarf or a friend) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+q16-3|a short exchange: one person asks "Which bus goes to the centre?" and the other answers "Number twelve."; the man and another person (a woman in a headscarf or a friend) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+q16-4|a short exchange: one person asks "Can I walk there?" and the other answers "Yes, it is close."; the man and another person (a woman in a headscarf or a friend) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+q16-5|a short exchange: one person asks "Where is the nearest pharmacy?" and the other answers "Next to the bank."; the man and another person (a woman in a headscarf or a friend) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+q16-6|a short exchange: one person asks "Am I going the right way?" and the other answers "Yes, keep going."; the man and another person (a woman in a headscarf or a friend) in the right place for "Asking for Directions"; show the situation, no text or speech bubbles.
+p16-1|turn left / right: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Asking for Directions"; no text.
+p16-2|carry on: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Asking for Directions"; no text.
+p16-3|walk along the street: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Asking for Directions"; no text.
+p16-4|go past the bank: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Asking for Directions"; no text.
+p16-5|before the bridge: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Asking for Directions"; no text.
+p16-6|by the mosque: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Asking for Directions"; no text.
+vacancy|vacancy: a hotel with a vacancy sign lit; set in "At the Hotel"; no text.
+per-night|per night: a hotel price board showing a price per night with a moon; set in "At the Hotel"; no text.
+full-board|full board: a table with breakfast, lunch and dinner trays; set in "At the Hotel"; no text.
+half-board|half board: a table with breakfast and dinner; set in "At the Hotel"; no text.
+bed-and-breakfast|bed and breakfast: a bed and a breakfast tray; set in "At the Hotel"; no text.
+cancellation|cancellation: a hotel booking with a red cross on it; set in "At the Hotel"; no text.
+booking-confirmation|booking confirmation: a phone showing a booking confirmation tick; set in "At the Hotel"; no text.
+sauna|sauna: a wooden sauna room with steam; set in "At the Hotel"; no text.
+luggage-storage|luggage storage: a hotel luggage storage room with bags on shelves; set in "At the Hotel"; no text.
+twin-beds|twin beds: a hotel room with two single beds; set in "At the Hotel"; no text.
+en-suite|en suite: a bedroom door open to a private bathroom; set in "At the Hotel"; no text.
+room-key|room key: a hotel key card in a hand; set in "At the Hotel"; no text.
+late-checkout|late checkout: a clock showing late checkout one o’clock at a hotel desk; set in "At the Hotel"; no text.
+complimentary|complimentary: a free welcome fruit basket with a gift ribbon; set in "At the Hotel"; no text.
+v17-x1|"I have a reservation.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+v17-x2|"What time is checkout?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+q17-1|a short exchange: one person asks "Do you have a reservation?" and the other answers "Yes, under the name Ahmed."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+q17-2|a short exchange: one person asks "How many nights?" and the other answers "Three nights."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+q17-3|a short exchange: one person asks "What time is breakfast?" and the other answers "From seven to ten."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+q17-4|a short exchange: one person asks "Is the Wi-Fi free?" and the other answers "Yes, the password is on the card."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+q17-5|a short exchange: one person asks "Can I have a late checkout?" and the other answers "Until one o’clock."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+q17-6|a short exchange: one person asks "Could I have an extra towel?" and the other answers "Of course, right away."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Hotel"; show the situation, no text or speech bubbles.
+p17-1|book a room: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Hotel"; no text.
+p17-2|check in: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Hotel"; no text.
+p17-3|check out: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Hotel"; no text.
+p17-4|a quiet room: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Hotel"; no text.
+p17-5|ask for an extra bed: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Hotel"; no text.
+p17-6|a room with a view: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Hotel"; no text.
+owe|owe: the man with empty pockets giving an IOU note to a friend; set in "At the Bank"; no text.
+pay-back|pay back: the man handing money back to a friend; set in "At the Bank"; no text.
+interest|interest: a coin plant growing with a percent sign; set in "At the Bank"; no text.
+debt|debt: a pile of bills with a worried man; set in "At the Bank"; no text.
+income|income: a pay slip with coins coming in; set in "At the Bank"; no text.
+budget|budget: a notebook with a budget table, coins and a pen; set in "At the Bank"; no text.
+tax|tax: a tax form with a percent sign; set in "At the Bank"; no text.
+overdraft|overdraft: a bank statement with a red negative balance; set in "At the Bank"; no text.
+standing-order|standing order: a calendar with monthly arrows to a bank; set in "At the Bank"; no text.
+wire-transfer|wire transfer: two banks with money moving with an arrow; set in "At the Bank"; no text.
+opening-hours|opening hours: a bank door sign with opening hours; set in "At the Bank"; no text.
+customer-service|customer service: a bank employee wearing a headset smiling; set in "At the Bank"; no text.
+lost-card|lost card: a bank card with a question mark and an empty wallet; set in "At the Bank"; no text.
+pay-in|pay in: the man putting money into a bank machine; set in "At the Bank"; no text.
+fill-in|fill in: the man filling in a form with a pen; set in "At the Bank"; no text.
+pension|pension: an elderly man smiling with a pension card; set in "At the Bank"; no text.
+bank-account|bank account: a bank passbook and card; set in "At the Bank"; no text.
+current-account|current account: a bank card with a salary arrow; set in "At the Bank"; no text.
+teller|teller: a bank teller behind a counter smiling; set in "At the Bank"; no text.
+v18-x1|"I would like to open an account.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+v18-x2|"Could you change this note?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+q18-1|a short exchange: one person asks "How can I help you?" and the other answers "I would like to open an account."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+q18-2|a short exchange: one person asks "Do you have your ID?" and the other answers "Yes, here it is."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+q18-3|a short exchange: one person asks "How much would you like to withdraw?" and the other answers "Two thousand dirhams."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+q18-4|a short exchange: one person asks "What is the exchange rate today?" and the other answers "Ten dirhams to the dollar."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+q18-5|a short exchange: one person asks "Could you sign here?" and the other answers "Of course."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+q18-6|a short exchange: one person asks "Is there a fee?" and the other answers "Yes, ten dirhams a month."; the man and another person (a woman in a headscarf or a friend) in the right place for "At the Bank"; show the situation, no text or speech bubbles.
+p18-1|open an account: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Bank"; no text.
+p18-2|withdraw cash: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Bank"; no text.
+p18-3|make a transfer: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Bank"; no text.
+p18-4|check the balance: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Bank"; no text.
+p18-5|exchange money: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Bank"; no text.
+p18-6|enter your PIN: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "At the Bank"; no text.
+forward|forward: a phone with a message being forwarded with an arrow; set in "Phone & WhatsApp English"; no text.
+unblock|unblock: a phone with a blocked contact becoming unblocked; set in "Phone & WhatsApp English"; no text.
+log-in|log in: a phone with a username and password log in screen; set in "Phone & WhatsApp English"; no text.
+storage|storage: a phone showing a full storage bar; set in "Phone & WhatsApp English"; no text.
+status|status: a phone showing a status story circle; set in "Phone & WhatsApp English"; no text.
+offline|offline: a phone with a crossed wifi sign; set in "Phone & WhatsApp English"; no text.
+mute|mute: a phone with a crossed speaker sign; set in "Phone & WhatsApp English"; no text.
+call-back|call back: the man calling back on a phone with an arrow; set in "Phone & WhatsApp English"; no text.
+swipe|swipe: a finger swiping on a phone screen; set in "Phone & WhatsApp English"; no text.
+wallpaper|wallpaper: a phone with a nice landscape wallpaper; set in "Phone & WhatsApp English"; no text.
+screen-protector|screen protector: a phone with a screen protector being applied; set in "Phone & WhatsApp English"; no text.
+airplane-mode|airplane mode: a phone with an aeroplane symbol; set in "Phone & WhatsApp English"; no text.
+read-receipt|read receipt: a phone chat with two blue ticks; set in "Phone & WhatsApp English"; no text.
+last-seen|last seen: a phone chat showing last seen with a clock; set in "Phone & WhatsApp English"; no text.
+link|link: a phone with a link chain symbol; set in "Phone & WhatsApp English"; no text.
+v19-x1|"Who is calling, please?": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+v19-x2|"Send me your location.": a small scene of this being said in real life, the man and one other person (or just the man) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+q19-1|a short exchange: one person asks "Who is calling?" and the other answers "It is Sara."; the man and another person (a woman in a headscarf or a friend) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+q19-2|a short exchange: one person asks "Can you hear me?" and the other answers "Yes, but the line is bad."; the man and another person (a woman in a headscarf or a friend) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+q19-3|a short exchange: one person asks "What is your phone number?" and the other answers "It is zero six one two, three four five."; the man and another person (a woman in a headscarf or a friend) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+q19-4|a short exchange: one person asks "Did you get my voice message?" and the other answers "Yes, I will reply soon."; the man and another person (a woman in a headscarf or a friend) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+q19-5|a short exchange: one person asks "Why did you not answer?" and the other answers "My phone was on silent."; the man and another person (a woman in a headscarf or a friend) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+q19-6|a short exchange: one person asks "Is your battery low?" and the other answers "Yes, I need a charger."; the man and another person (a woman in a headscarf or a friend) in the right place for "Phone & WhatsApp English"; show the situation, no text or speech bubbles.
+p19-1|make a call: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Phone & WhatsApp English"; no text.
+p19-2|leave a voicemail: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Phone & WhatsApp English"; no text.
+p19-3|top up my credit: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Phone & WhatsApp English"; no text.
+p19-4|save a number: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Phone & WhatsApp English"; no text.
+p19-5|miss a call: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Phone & WhatsApp English"; no text.
+p19-6|run late: a clear scene of exactly this phrase, the man doing it (or just the thing), set in "Phone & WhatsApp English"; no text.
+"""
+
+PIIRMI7 = """
+wash-my-hair|wash my hair: the man, always fully dressed and modest (a long-sleeved or normal T-shirt and trousers, no bare chest, no bare shoulders, no robe, no towel on his head), washing his hair with shampoo foam over the bathroom sink, sleeves rolled up; no text.
+rinse|rinse: the man, always fully dressed and modest (a long-sleeved or normal T-shirt and trousers, no bare chest, no bare shoulders, no robe, no towel on his head), rinsing his hair under the bathroom tap, water running; no text.
+dry-off|dry off: the man, always fully dressed and modest (a long-sleeved or normal T-shirt and trousers, no bare chest, no bare shoulders, no robe, no towel on his head), drying his face and hands with a clean towel after washing; no text.
+lather|lather: the man, always fully dressed and modest (a long-sleeved or normal T-shirt and trousers, no bare chest, no bare shoulders, no robe, no towel on his head), rubbing soap into foam between his hands at a sink, sleeves rolled up; no text.
+scrub|scrub: the man, always fully dressed and modest (a long-sleeved or normal T-shirt and trousers, no bare chest, no bare shoulders, no robe, no towel on his head), scrubbing his hands with soap and a small brush at the sink, sleeves rolled up; no text.
+dry-myself|dry myself: the man, always fully dressed and modest (a long-sleeved or normal T-shirt and trousers, no bare chest, no bare shoulders, no robe, no towel on his head), drying his hands and arms with a towel in the bathroom; no text.
+put-on-deodorant|put on deodorant: the man, always fully dressed and modest (a long-sleeved or normal T-shirt and trousers, no bare chest, no bare shoulders, no robe, no towel on his head), holding a deodorant spray can and about to use it, smiling; no text.
+take-a-shower|take a shower: the man, always fully dressed and modest (a long-sleeved or normal T-shirt and trousers, no bare chest, no bare shoulders, no robe, no towel on his head), standing beside a running shower behind a glass door and holding a towel, ready to take a shower; no bare skin shown; no text.
+p01-2|take a quick shower: the man, always fully dressed and modest (a long-sleeved or normal T-shirt and trousers, no bare chest, no bare shoulders, no robe, no towel on his head), looking at his watch beside a running shower and a towel on the rail, hurrying; no bare skin; no text.
+p04-2|take a bath: the man, always fully dressed and modest (a long-sleeved or normal T-shirt and trousers, no bare chest, no bare shoulders, no robe, no towel on his head), sitting on the edge of a bathtub with bubbles, turning the tap on to run a bath; no text.
+v04-2|"I'll be out in five minutes.": the man, always fully dressed and modest (a long-sleeved or normal T-shirt and trousers, no bare chest, no bare shoulders, no robe, no towel on his head), in a yellow jacket, behind a slightly open bathroom door, showing five fingers, friendly; no towel anywhere on his head; no text.
+chest|chest: the man, always fully dressed and modest (a long-sleeved or normal T-shirt and trousers, no bare chest, no bare shoulders, no robe, no towel on his head), in a plain navy T-shirt, pointing with his hand to his chest; no text.
+spine|spine: a clean illustration of a human spine (backbone) bones highlighted on a soft background, like a medical drawing, no person, no skin; no text.
+swim|swim: the man swimming in a pool wearing a dark long-sleeved swim shirt and a swim cap and goggles, modest; no text.
+swimming|swimming: a young Moroccan woman swimming in a pool wearing a full-cover modest swimsuit (long sleeves, leggings, swim headscarf), no text.
+"""

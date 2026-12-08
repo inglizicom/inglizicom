@@ -21,7 +21,7 @@ const prefix = 'piirmi-words'
 
 export default function Level1WordbookPage() {
   const [view, setView] = useState<string>('book')
-  const info: BookInfo = { ...DEFAULT_INFO, ...KAART_LOOK, title: 'كتاب المفردات المصوّر — الإنجليزية للمواقف اليومية', level: 'PIIRMI · A1 → A2', ink: '#1F2A5C', seriesName: 'PIIRMI English', soft: true }
+  const info: BookInfo = { ...DEFAULT_INFO, ...KAART_LOOK, title: 'المفردات الإضافية — الإنجليزية للمواقف اليومية', level: 'PIIRMI · A1 → A2', ink: '#1F2A5C', seriesName: 'PIIRMI English', soft: true }
   const { pages, contents } = useMemo(() => buildPiirmiWordbookPages(prefix), [])
   const bound = useMemo(() => bindBook(pages, { lean: true, thanks: true }).map((slot, i) => ({ slot, no: i + 1 })), [pages])
   const shown = view === 'book' ? bound : bound.filter(b => b.slot.kind === 'page' && b.slot.page.sign === view)
@@ -29,7 +29,7 @@ export default function Level1WordbookPage() {
 
   return (
     <div className="px-6 lg:px-10 py-8 max-w-[1300px] mx-auto" style={PIIRMI_VARS as React.CSSProperties}>
-      <GamesHeader title="كتاب المفردات المصوّر — PIIRMI" back="/admin" />
+      <GamesHeader title="كتاب المفردات والجمل الإضافية — PIIRMI" back="/admin" />
       <div className="grid lg:grid-cols-[300px_1fr] gap-6">
         <aside className="space-y-4 print:hidden lg:sticky lg:top-24 self-start">
           <Field label="عرض" hint={`${pages.length} صفحة مرقّمة. اطبع على الوجهين، والتجليد من اليمين.`}>
