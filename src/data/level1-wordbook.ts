@@ -15,6 +15,14 @@ import { BOOK_PICTURES } from './book-pictures.ts'
 import { KPLUS, type KItem } from './lakart-vocab-plus.ts'
 
 const two = (n: number) => String(n).padStart(2, '0')
+/** Lesson 3's country cards show the real flag (a drawn flag per country: public/books/lakaart/pictures/flag-xx), never a landmark. */
+const FLAGS: Record<string, string> = { morocco: 'ma', uk: 'gb', usa: 'us', france: 'fr', spain: 'es', germany: 'de', turkey: 'tr', egypt: 'eg', china: 'cn', 'saudi arabia': 'sa', italy: 'it', tunisia: 'tn', algeria: 'dz' }
+const flagKey = (en: string) => {
+  const m = /^(?:the )?([A-Za-z ]+?)\.\s+[A-Z][a-z]+\.?$/.exec(en.trim())
+  const code = m && FLAGS[m[1].toLowerCase()]
+  return code ? `flag-${code}` : ''
+}
+
 const keyOf = (en: string) => en.toLowerCase().replace(/^(a|an) /, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 /** A word as the index lists it: phonics "A — apple" is "apple", and no article leads. */
@@ -121,7 +129,7 @@ export function buildWordbookPages(prefix: string) {
       push(`s-${u.n}`, u.n, sign, u.titleAr, `${u.label} · ${u.titleEn}`, [
         { t: 'banner', title: `${u.titleEn} - ${u.titleAr}`, icons: [u.icon, '💬'] },
         { t: 'bar', title: 'In a sentence - في جملة', icon: '💬' },
-        { t: 'shots', cols: 3, items: sentences.map(s => ['', s.en, s.ar] as [string, string, string?]) },
+        { t: 'shots', cols: 3, items: sentences.map(s => [flagKey(s.en), s.en, s.ar] as [string, string, string?]) },
       ], false)
     }
 

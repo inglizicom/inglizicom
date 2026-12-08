@@ -242,7 +242,7 @@ export const PLUS: Record<number, UnitPlus> = {
   },
   15: {
     words: [
-      [['miss', 'أفوّت', 'I missed my bus this morning.'], ['catch', 'ألحق', 'We caught the last train.']],
+      [['seat', 'مقعد', 'This seat is free.'], ['catch', 'ألحق', 'We caught the last train.']],
       [['underground', 'مترو الأنفاق'], ['lorry', 'شاحنة'], ['train station', 'محطة القطار']],
       [['delay', 'تأخير'], ['seat reservation', 'حجز مقعد'], ['platform number', 'رقم الرصيف']],
     ],
