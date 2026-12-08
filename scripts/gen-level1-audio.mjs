@@ -20,6 +20,7 @@ import { allClips, clipPath, sayOf, vocabSections, BUCKET, SPEEDS } from '../src
 import { level2Clips } from '../src/data/level2-audio/index.ts'
 import { viizaClips, viizaTalkClips } from '../src/data/viiza-audio/index.ts'
 import { piirmiClips } from '../src/data/piirmi-audio/index.ts'
+import { kaartExtraClips } from '../src/data/lakart-vocab-app.ts'
 
 const args = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=')).map(([k, v]) => [k, v ?? true]))
 const OPENAI = process.env.OPENAI_API_KEY
@@ -114,8 +115,9 @@ async function existing() {
 const wanted = args.only === 'level1-vocab'
   ? Array.from({ length: 19 }, (_, i) => vocabSections(i + 1)).flat().flatMap(s => s.clips)
   : args.only === 'piirmi' ? piirmiClips()
+  : args.only === 'kaart-extra' ? kaartExtraClips()
   : [...allClips(), ...level2Clips(), ...viizaClips(), ...viizaTalkClips()]
-if (args.only && !['level1-vocab', 'piirmi'].includes(args.only)) { console.error(`Unknown --only=${args.only} (known: level1-vocab, piirmi)`); process.exit(1) }
+if (args.only && !['level1-vocab', 'piirmi', 'kaart-extra'].includes(args.only)) { console.error(`Unknown --only=${args.only} (known: level1-vocab, piirmi, kaart-extra)`); process.exit(1) }
 const clips = [...new Map(wanted.map(c => [clipPath(c, 'normal'), c])).values()]
 const jobs = clips.flatMap(c => SPEEDS.map(speed => ({ clip: c, speed, path: clipPath(c, speed) })))
 const chars = jobs.reduce((s, j) => s + j.clip.en.length, 0)

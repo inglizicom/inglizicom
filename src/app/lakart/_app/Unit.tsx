@@ -12,6 +12,7 @@ import { Ar, AudioProvider, Btn, Card, EN, Head, Ico, Pill, Say, same, useAudio,
 import { Flashcards, MicCheck, type FlashCard } from '../../viiza/_app/Stop'
 import { PagedBook, sentenceMap, type BookPage } from '../../viiza/_app/Book'
 import { GamesPanel } from '../../viiza/_app/Games'
+import type { KUnitVocab } from '@/data/lakart-vocab-app'
 import { fromJson } from '../../piirmi/_app/serial'
 import { L } from './theme'
 import { kaartUrl } from '@/data/level1-book-pages'
@@ -61,17 +62,19 @@ const gameWords = (c: UnitContent) => c.words
 interface Props {
   unit: LakartUnit; content: UnitContent; prev: LakartUnit | null; next: LakartUnit | null; sample: boolean
   pagesJson: string; talkNos: number[]; exNos: number[]
+  /** The vocabulary book's extra words, sentences and questions of the unit, and their clips. */
+  vocab: KUnitVocab | null; extraClips: Record<string, string>
 }
 
 export function UnitApp(props: Props) {
   useFonts()
-  return <AudioProvider clips={props.content.clips}><Player {...props} /></AudioProvider>
+  return <AudioProvider clips={{ ...props.content.clips, ...props.extraClips }}><Player {...props} /></AudioProvider>
 }
 
 const PAGE_VARS = { '--ar-up': '1px' } as CSSProperties
 const BOOK_INFO = { ...DEFAULT_INFO, ...KAART_LOOK }
 
-function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, exNos }: Props) {
+function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, exNos, vocab }: Props) {
   const pairs = useMemo(() => pairsOf(c), [c])
   const words = useMemo(() => gameWords(c), [c])
   const tabs = useMemo(() => SECTIONS.filter(([k]) => ({
@@ -198,7 +201,7 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
 
         <main className="mx-auto max-w-5xl px-3 pb-28 pt-5 sm:px-6">
           {sample && !fs.on && <Ar className="mb-4 rounded-xl px-4 py-2.5 text-[13.5px] font-bold" style={{ background: V.saffS, color: V.saffD }}>هذا الدرس عيّنة مجانية. ادخل رمزك في الصفحة الرئيسية لتفتح الكتاب كاملًا.</Ar>}
-          {sec === 'words' && <Words c={c} />}
+          {sec === 'words' && <Words c={c} vocab={vocab} />}
           {sec === 'expressions' && <Expressions c={c} />}
           {sec === 'talk' && <div className="space-y-6">{c.talks.map((t, i) => <TalkCard key={i} talk={t} no={i + 1} />)}</div>}
           {sec === 'reading' && <Reading c={c} />}
@@ -230,9 +233,12 @@ const wordPic = (en: string) => {
   return BOOK_PICTURES.has(k) ? `/books/lakaart/pictures/${k}.webp` : ''
 }
 
-function Words({ c }: { c: UnitContent }) {
+function Words({ c, vocab }: { c: UnitContent; vocab: KUnitVocab | null }) {
   const [mode, setMode] = useState<'list' | 'cards'>('list')
-  const deck: FlashCard[] = c.words.map(w => ({ en: w.en, ar: w.ar, kind: 'Word', img: wordPic(w.en) || undefined }))
+  const deck: FlashCard[] = [
+    ...c.words.map(w => ({ en: w.en, ar: w.ar, kind: 'Word', img: wordPic(w.en) || undefined })),
+    ...(vocab?.groups.flatMap(g => g.words.map(w => ({ en: w.en, ar: w.ar, kind: g.en, img: w.pic }))) ?? []),
+  ]
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2" dir="ltr">
@@ -254,6 +260,61 @@ function Words({ c }: { c: UnitContent }) {
             ))}
           </div>
         </Card>
+      )}
+      {mode === 'list' && vocab?.groups.map((g, gi) => g.words.length > 0 && (
+        <Card key={g.en}>
+          <Head icon={gi === vocab.groups.length - 1 ? 'Sparkles' : 'BookA'} en={g.en} ar={g.ar} color={L.blue} />
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4" dir="ltr">
+            {g.words.map(w => (
+              <div key={w.en} className="text-center">
+                {w.pic ? <img src={w.pic} alt="" loading="lazy" className="aspect-square w-full object-cover" style={{ border: `2px solid ${V.navy}` }} /> : <div className="aspect-square w-full" style={{ background: V.line }} />}
+                <Say text={w.en} icon={false} className="mt-1.5 text-[13px] font-extrabold" />
+                <Ar className="text-[11.5px] font-semibold" style={{ color: V.grey }}>{w.ar}</Ar>
+                {w.ex && <Say text={w.ex} icon={false} className="mt-1 text-[11.5px] italic" style={{ color: V.grey }} />}
+              </div>
+            ))}
+          </div>
+        </Card>
+      ))}
+      {mode === 'list' && vocab && (
+        <>
+          <Card>
+            <Head icon="MessageCircle" en="Useful sentences" ar="جمل مفيدة" color={L.blue} />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" dir="ltr">
+              {vocab.sentences.map(s => (
+                <div key={s.en} className="flex items-center gap-3 p-2" style={{ border: `1px solid ${V.line}` }}>
+                  {s.pic && <img src={s.pic} alt="" loading="lazy" className="h-16 w-20 shrink-0 object-cover" />}
+                  <div><Say text={s.en} className="text-[14px] font-bold" /><Ar className="text-left text-[12.5px] font-semibold" style={{ color: V.grey }}>{s.ar}</Ar></div>
+                </div>
+              ))}
+            </div>
+          </Card>
+          <Card>
+            <Head icon="HelpCircle" en="Questions and answers" ar="أسئلة وأجوبة" color={L.blue} />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" dir="ltr">
+              {vocab.qa.map(c2 => (
+                <div key={c2.q} className="p-2.5" style={{ border: `1px solid ${V.line}` }}>
+                  <Say text={c2.q} className="text-[14px] font-extrabold" style={{ color: L.blue }} />
+                  <Ar className="text-left text-[12px] font-semibold" style={{ color: V.grey }}>{c2.qAr}</Ar>
+                  <Say text={c2.a} className="mt-1.5 text-[14px] font-bold" />
+                  <Ar className="text-left text-[12px] font-semibold" style={{ color: V.grey }}>{c2.aAr}</Ar>
+                </div>
+              ))}
+            </div>
+          </Card>
+          <Card>
+            <Head icon="AlertTriangle" en="Say it right" ar="قلها صحيحة" color={L.blue} />
+            <div className="space-y-2" dir="ltr">
+              {vocab.mistakes.map(([wrong, right, why]) => (
+                <div key={wrong} className="grid grid-cols-1 gap-1 p-2.5 sm:grid-cols-3" style={{ border: `1px solid ${V.line}` }}>
+                  <div className="text-[13.5px] font-bold text-[#A3262A] line-through">✗ {wrong}</div>
+                  <Say text={right} className="text-[13.5px] font-extrabold" />
+                  <Ar className="text-left text-[12px] font-semibold" style={{ color: V.grey }}>{why}</Ar>
+                </div>
+              ))}
+            </div>
+          </Card>
+        </>
       )}
     </div>
   )

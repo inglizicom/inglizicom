@@ -11,6 +11,7 @@ import { Coins, ChevronLeft, RotateCcw, X, Layers, ListChecks, Shuffle, SpellChe
 import { WORD_PACKS, ALL_GAME_WORDS, wordPicture, type GameWord, type WordPack } from '@/data/game-words'
 import type { KaartPack } from '@/data/kaart-packs'
 import type { PiirmiPack } from '@/data/piirmi-vocab-app'
+import type { KaartExtraPack } from '@/data/lakart-vocab-app'
 import type { WordBox } from '@/lib/word-box'
 import type { CoinSummary } from '@/lib/gamification'
 import WordGame, { GAME_AR, type GameMode } from '../games/WordGame'
@@ -53,7 +54,9 @@ export default function GamesTab({ box, onMark, play, setPlay, coins, onRewards,
   useEffect(() => { let on = true; import('@/data/kaart-packs').then(m => { if (on) setKaart(m.kaartPacks()) }).catch(() => {}); return () => { on = false } }, [])
   const [piirmi, setPiirmi] = useState<PiirmiPack[]>([])
   useEffect(() => { let on = true; import('@/data/piirmi-vocab-app').then(m => { if (on) setPiirmi(m.piirmiPacks()) }).catch(() => {}); return () => { on = false } }, [])
-  const picked: (WordPack & { sentences?: GameWord[] }) | undefined = play?.kind === 'pick' ? [...WORD_PACKS, ...kaart, ...piirmi].find(p => p.id === play.pack) : undefined
+  const [kextra, setKextra] = useState<KaartExtraPack[]>([])
+  useEffect(() => { let on = true; import('@/data/lakart-vocab-app').then(m => { if (on) setKextra(m.kaartExtraPacks()) }).catch(() => {}); return () => { on = false } }, [])
+  const picked: (WordPack & { sentences?: GameWord[] }) | undefined = play?.kind === 'pick' ? [...WORD_PACKS, ...kaart, ...kextra, ...piirmi].find(p => p.id === play.pack) : undefined
 
   const more: { picture: string; title: string; sub: string; on: () => void }[] = [
     { picture: 'study', title: 'مفردات دورتك', sub: 'استمع، اختر، رتّب الحروف', on: onVocab },
@@ -111,6 +114,27 @@ export default function GamesTab({ box, onMark, play, setPlay, coins, onRewards,
                 <button key={p.id} onClick={() => setPlay({ kind: 'pick', pack: p.id })} className={`${BOX} p-2 text-right hover:border-[#0F1240] transition-colors`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.words[0]?.pic} alt="" width={360} height={320} loading="lazy" className="w-full aspect-[9/8] object-contain bg-[#F5EFE3] mb-1.5" />
+                  <div dir="ltr" className="text-[11px] font-bold text-[#A3262A] text-right">{p.en}</div>
+                  <div className="text-[12.5px] font-extrabold text-[#0F1240] leading-tight line-clamp-2">{p.ar}</div>
+                  {p.words.length > 0 && <div className="mt-1.5 h-1 bg-[#F5EEE3]"><div className="h-full bg-[#0E6B4E]" style={{ width: `${(n / p.words.length) * 100}%` }} /></div>}
+                </button>
+              )
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* LA KAART's vocabulary book (extra words), unit by unit */}
+      {kextra.length > 0 && (
+        <section>
+          <Head ar="مفردات LA KAART الإضافية" en="From the LA KAART vocabulary book" />
+          <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-2">
+            {kextra.map(p => {
+              const n = p.words.filter(w => box.known.includes(w.en)).length
+              return (
+                <button key={p.id} onClick={() => setPlay({ kind: 'pick', pack: p.id })} className={`${BOX} p-2 text-right hover:border-[#0F1240] transition-colors`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {p.words[0]?.pic && <img src={p.words[0].pic} alt="" width={360} height={320} loading="lazy" className="w-full aspect-[9/8] object-contain bg-[#F5EFE3] mb-1.5" />}
                   <div dir="ltr" className="text-[11px] font-bold text-[#A3262A] text-right">{p.en}</div>
                   <div className="text-[12.5px] font-extrabold text-[#0F1240] leading-tight line-clamp-2">{p.ar}</div>
                   {p.words.length > 0 && <div className="mt-1.5 h-1 bg-[#F5EEE3]"><div className="h-full bg-[#0E6B4E]" style={{ width: `${(n / p.words.length) * 100}%` }} /></div>}

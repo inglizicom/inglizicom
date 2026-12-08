@@ -12,6 +12,7 @@ import type { Page, ContentsEntry } from './level1-book-pages.ts'
 import { kaartUrl } from './level1-book-pages.ts'
 import { LAKART_UNITS, unitContent } from './lakart-app.ts'
 import { BOOK_PICTURES } from './book-pictures.ts'
+import { KPLUS, type KItem } from './lakart-vocab-plus.ts'
 
 const two = (n: number) => String(n).padStart(2, '0')
 const keyOf = (en: string) => en.toLowerCase().replace(/^(a|an) /, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -25,6 +26,28 @@ const PER_PAGE = 16
 /** Index entries per page (three columns). */
 const INDEX_PER_PAGE = 36
 
+
+/** The extra vocabulary of a unit (lakart-vocab-*.ts): the same four pages in every unit, like the PIIRMI vocabulary book. */
+const kKey = (en: string) => en.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/^(a|an) (?!lot)/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+const kMistakes = (items: [string, string, string][]): Block => ({
+  t: 'grid',
+  rows: [
+    { dark: true, cells: ['✗  Wrong', '✓  Right', 'لماذا؟'], span: [4, 4, 5], size: 13 },
+    ...items.map(([wrong, right, why]) => ({ cells: [wrong, right, `‏${why}`], span: [4, 4, 5], size: 13.5 })),
+  ],
+})
+/** Words as drawn cards (or, with sentences, picture sentences); the ones without a drawing as plain lines under them. */
+function kWords(items: KItem[], title: string, icon: string, examples: boolean, cols: number): Block[] {
+  const drawn = items.filter(([en]) => BOOK_PICTURES.has(kKey(en)))
+  const plain = items.filter(([en]) => !BOOK_PICTURES.has(kKey(en)))
+  const out: Block[] = [{ t: 'bar', title, icon, tone: 'vocab' }]
+  if (drawn.length) out.push(examples
+    ? { t: 'shots', cols, items: drawn.map(([en, ar, ex]) => [kKey(en), ex || cap(en), `${en} · ${ar}`] as [string, string, string]) }
+    : { t: 'cards', cols, items: drawn.map(([en, ar]) => ['', cap(en), ar] as [string, string, string]) })
+  if (plain.length) out.push({ t: 'pairs', cols: 2, size: 13.5, items: plain.map(([en, ar]) => [cap(en), ar] as [string, string]) })
+  return out
+}
+
 export function buildWordbookPages(prefix: string) {
   const pages: Page[] = []
   const entries: { en: string; ar: string; unit: string }[] = []
@@ -35,11 +58,40 @@ export function buildWordbookPages(prefix: string) {
     pages.push({ key, lesson, pageNo: no, label: label ?? two(no), filename: `${prefix}-${two(no)}`, first, sign, unit })
   }
 
+  /** The extra vocabulary of a unit: two pages (thirty words, then sentences, questions and mistakes). */
+  const addExtras = (u: (typeof LAKART_UNITS)[number], first = false) => {
+    const kp = KPLUS[u.n]
+    if (!kp) return
+    const sign = u.label
+    {
+      const banner = (icon: string): Block => ({ t: 'banner', title: `${u.titleEn} - ${u.titleAr}`, icons: [u.icon, icon] })
+      for (const it of [...kp.g1, ...kp.g2, ...kp.g3, ...kp.more]) entries.push({ en: cap(headword(it[0])), ar: clean(it[1]), unit: u.label.replace('Lesson ', 'L').replace('Starter ', 'S') })
+      const t = `${u.label} · ${u.titleEn}`
+      // Two pages: thirty words in three sections of ten (five in a row), then the sentences, questions and mistakes.
+      const all = [...kp.g1, ...kp.g2, ...kp.g3, ...kp.more].map(([en, ar]): KItem => [en, ar])
+      const sections: [string, string, KItem[]][] = [
+        ['More words - المزيد من الكلمات', '🖼️', all.slice(0, 10)],
+        ['Words you will meet - كلمات ستقابلها', '🧩', all.slice(10, 20)],
+        ['Useful words - كلمات مفيدة', '📝', all.slice(20, 30)],
+      ]
+      push(`kx-${u.n}`, u.n, sign, u.titleAr, t, [banner('🔤'), ...sections.flatMap(([title, icon, items]) => kWords(items, title, icon, false, 5))], first)
+      push(`kq-${u.n}`, u.n, sign, u.titleAr, t, [
+        banner('💬'),
+        { t: 'bar', title: 'Useful sentences - جمل مفيدة', icon: '💬', tone: 'expressions' },
+        { t: 'shots', cols: 6, items: kp.talk.map(([en, ar], i) => [`kv${u.n}-${i + 1}`, en, ar] as [string, string, string]) },
+        { t: 'bar', title: 'Questions and answers - أسئلة وأجوبة', icon: '❓', tone: 'conversation' },
+        { t: 'qacards', cols: 3, items: kp.qa.map(([q, a, qAr, aAr], i) => [`kq${u.n}-${i + 1}`, q, a, qAr, aAr] as [string, string, string, string, string]) },
+        { t: 'bar', title: 'Say it right - قلها صحيحة', icon: '⚠️', tone: 'answers' },
+        kMistakes(kp.mistakes),
+      ], false)
+    }
+  }
+
   for (const u of LAKART_UNITS) {
     const c = unitContent(u.n)
     const seen = new Set<string>()
     const words = c.words.filter(w => /[A-Za-z]/.test(w.en) && !seen.has(w.en.toLowerCase()) && !!seen.add(w.en.toLowerCase()))
-    if (words.length < 4) continue
+    if (words.length < 4) { addExtras(u, true); continue }
     const drawn = words.filter(w => BOOK_PICTURES.has(keyOf(w.en)))
     const plain = words.filter(w => !BOOK_PICTURES.has(keyOf(w.en)))
     const sign = u.label
@@ -72,6 +124,8 @@ export function buildWordbookPages(prefix: string) {
         { t: 'shots', cols: 3, items: sentences.map(s => ['', s.en, s.ar] as [string, string, string?]) },
       ], false)
     }
+
+    addExtras(u)
   }
 
   // The A–Z index: every word once, with the unit it comes from.

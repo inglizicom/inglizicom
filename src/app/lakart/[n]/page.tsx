@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation'
 import { LAKART_UNITS, lakartBook, unitBySlug, unitContent, unitPages } from '@/data/lakart-app'
 import { walk } from '@/data/level1-book-pages'
 import { COOKIE, FREE, currentAccess } from '@/lib/viiza-access'
+import { kaartExtraClipMap, kaartUnitVocab } from '@/data/lakart-vocab-app'
 import { toJson } from '../../piirmi/_app/serial'
 import { UnitApp } from '../_app/Unit'
 
@@ -31,6 +32,8 @@ export default async function LakartUnitPage({ params }: { params: { n: string }
     <UnitApp
       unit={u}
       content={unitContent(u.n)}
+      vocab={kaartUnitVocab(u.n)}
+      extraClips={kaartExtraClipMap(u.n)}
       prev={LAKART_UNITS[at - 1] ?? null}
       next={LAKART_UNITS[at + 1] ?? null}
       sample={!access}
