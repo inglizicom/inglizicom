@@ -62,6 +62,7 @@ export function Studio({ zoom, setZoom, onPrev, onNext, prevLabel, nextLabel, on
           <span className="mx-1 h-5 w-px bg-white/25" />
           {rec.state === 'idle' && <button className={btn} onClick={rec.start} title="Record this tab and your microphone"><Circle size={14} fill="#E5484D" color="#E5484D" /> Rec</button>}
           {rec.state === 'recording' && <button className={btn} onClick={rec.stop}><Square size={13} fill="#E5484D" color="#E5484D" /> <span className="tabular-nums">{rec.time}</span> Stop</button>}
+          {rec.saved && <span className="px-2 text-[12px] font-bold text-[#F2B300]">Saved to Downloads ✔</span>}
           {rec.url && <a className={btn} href={rec.url} download={`lakaart-lesson-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.webm`}><Download size={15} /> Save</a>}
           <span className="mx-1 h-5 w-px bg-white/25" />
           <button className={btn} onClick={onExit} title="Exit full screen"><Minimize size={15} /></button>
@@ -77,6 +78,7 @@ function useRecorder() {
   const [state, setState] = useState<'idle' | 'recording'>('idle')
   const [url, setUrl] = useState('')
   const [sec, setSec] = useState(0)
+  const [saved, setSaved] = useState(false)
   const mr = useRef<MediaRecorder | null>(null)
   const streams = useRef<MediaStream[]>([])
   useEffect(() => {
@@ -98,14 +100,15 @@ function useRecorder() {
       const chunks: Blob[] = []
       const r = new MediaRecorder(out, { mimeType: 'video/webm;codecs=vp9,opus', videoBitsPerSecond: 6_000_000 })
       r.ondataavailable = e => e.data.size && chunks.push(e.data)
-      r.onstop = () => { setUrl(URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }))); streams.current.forEach(s => s.getTracks().forEach(t => t.stop())); ctx.close(); setState('idle') }
+      r.onstop = () => { const u = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' })); setUrl(u); setSaved(true)
+        const a = document.createElement('a'); a.href = u; a.download = `lakaart-lesson-${new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')}.webm`; document.body.appendChild(a); a.click(); a.remove(); streams.current.forEach(s => s.getTracks().forEach(t => t.stop())); ctx.close(); setState('idle') }
       screen.getVideoTracks()[0].onended = () => r.state !== 'inactive' && r.stop()
       if (url) URL.revokeObjectURL(url)
-      setUrl(''); setSec(0); r.start(1000); mr.current = r; setState('recording')
+      setUrl(''); setSaved(false); setSec(0); r.start(1000); mr.current = r; setState('recording')
     } catch { setState('idle') }
   }
   const stop = () => mr.current?.state !== 'inactive' && mr.current?.stop()
-  return { state, url, start, stop, time: `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` }
+  return { saved, state, url, start, stop, time: `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` }
 }
 
 /** A movable writing surface: the teacher types over the lesson while explaining. Two fonts, a size and a colour. */
