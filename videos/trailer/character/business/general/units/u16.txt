@@ -1,0 +1,66 @@
+n=16
+title=Meetings|الاجتماعات
+situation=Taking part in a short work meeting|المشاركة في اجتماع عمل قصير
+convo=The Monday meeting|اجتماع يوم الاثنين
+V
+meeting|اجتماع|people sitting around a meeting table with papers
+agenda|جدول الأعمال|a printed agenda with a numbered list of plain lines
+minutes|محضر الاجتماع|a colleague writing notes in a notebook during a meeting
+chair|يرأس الاجتماع|Mr Tazi at the head of the table with a hand raised to open the meeting
+attend|يحضر|a colleague walking into a meeting room with a notebook
+present|حاضر|a colleague raising a hand to say present
+absent|غائب|an empty chair at a meeting table
+topic|موضوع|a whiteboard with one highlighted heading
+opinion|رأي|a colleague speaking with a small thought bubble
+idea|فكرة|a lightbulb above a person at a whiteboard
+agree|يوافق|two colleagues nodding with a thumbs up
+disagree|لا يوافق|a colleague shaking their head politely
+question|سؤال|a colleague raising a hand with a question mark above, no text
+vote|يصوّت|hands raised around a table
+decision|قرار|a green tick on a document in front of the team
+action|مهمة|a task list with a highlighted item
+projector|جهاز العرض|a projector shining a slide of plain charts on a wall
+screen|شاشة|a large meeting screen with a bar chart
+whiteboard|سبورة|a whiteboard with a simple plan
+next meeting|الاجتماع القادم|a calendar with a date circled and a meeting icon
+S
+Welcome to the **meeting**. Here is the **agenda**.|أهلًا بكم في الاجتماع. هذا هو جدول الأعمال.|Mr Tazi opening a meeting with an agenda in hand
+Nadia writes the **minutes**.|نادية تكتب محضر الاجتماع.|Nadia writing notes during a meeting
+Everyone is **present**. One person is **absent**.|الجميع حاضرون وشخص واحد غائب.|a meeting table with one empty chair
+The first **topic** is the new office.|الموضوع الأول هو المكتب الجديد.|a whiteboard with a highlighted heading
+What is your **opinion**? I have an **idea**.|ما رأيك؟ لدي فكرة.|a colleague with a lightbulb speaking at a meeting
+I **agree** with Salma. I **disagree** with Hamza.|أوافق سلمى. ولا أوافق حمزة.|two colleagues, one nodding and one shaking his head politely
+I have a **question**, please.|لدي سؤال، من فضلك.|a colleague with a raised hand at a meeting
+Let us **vote**. That is our **decision**.|لنصوّت. هذا هو قرارنا.|hands raised around a table and a green tick on a document
+Please look at the **screen**. The **projector** shows the numbers.|انظروا إلى الشاشة. جهاز العرض يعرض الأرقام.|a projector showing a chart on a wall in a meeting room
+The **next meeting** is on Monday. Everyone has an **action**.|الاجتماع القادم يوم الاثنين. ولكل شخص مهمة.|a calendar with Monday circled and a task list
+Q
+What is on the agenda?|The new office and the budget.|ما هو في جدول الأعمال؟|المكتب الجديد والميزانية.|a printed agenda with two lines
+Who writes the minutes?|Nadia does.|من يكتب المحضر؟|نادية تفعل.|Nadia writing minutes in a notebook
+Is everyone present?|No, one person is absent.|هل الجميع حاضرون؟|لا، شخص واحد غائب.|a meeting table with one empty chair
+What is your opinion?|I think it is a good idea.|ما رأيك؟|أعتقد أنها فكرة جيدة.|a colleague speaking with a thought bubble
+Do you agree?|Yes, I agree.|هل توافق؟|نعم، أوافق.|two colleagues nodding
+Do you have a question?|Yes, I have one question.|هل لديك سؤال؟|نعم، لدي سؤال واحد.|a colleague with a raised hand
+What is the decision?|We choose the new office.|ما هو القرار؟|نختار المكتب الجديد.|a green tick on a document in front of the team
+When is the next meeting?|It is on Monday at ten.|متى الاجتماع القادم؟|إنه يوم الاثنين في العاشرة.|a calendar with Monday circled and a clock showing ten
+T
+Opening|افتتاح الاجتماع|Mr Tazi opening the meeting with the agenda
+Discussing|النقاش|the team discussing around a table, the man raising his hand
+Closing|ختام الاجتماع|Mr Tazi closing the meeting with a smile and the team standing
+L
+Mr Tazi · Chair|Good morning, everyone. Welcome to the meeting. Here is the agenda.|صباح الخير للجميع. أهلًا بكم في الاجتماع. هذا هو جدول الأعمال.
+Mr Tazi · Chair|Is everyone present? Nadia, can you write the minutes?|هل الجميع حاضرون؟ نادية، هل تكتبين المحضر؟
+Nadia · Assistant|Yes, I can. Salma is absent today.|نعم، أستطيع. سلمى غائبة اليوم.
+Mr Tazi · Chair|The first topic is the new office. What is your opinion, Hamza?|الموضوع الأول هو المكتب الجديد. ما رأيك يا حمزة؟
+Hamza · Colleague|I think it is a good idea. I have an idea about the desks.|أعتقد أنها فكرة جيدة. لدي فكرة عن المكاتب.
+Mr Tazi · Chair|Interesting. Nadia, do you agree?|مثير للاهتمام. نادية، هل توافقين؟
+Nadia · Assistant|I agree with Hamza, but I disagree about the budget.|أوافق حمزة، لكنني لا أوافق بخصوص الميزانية.
+Hamza · Colleague|I have a question. How much is the budget?|لدي سؤال. كم هي الميزانية؟
+Mr Tazi · Chair|It is one hundred thousand dirhams. Please look at the screen.|إنها مئة ألف درهم. انظروا إلى الشاشة من فضلكم.
+Mr Tazi · Chair|Let us vote. Who agrees with the new office?|لنصوّت. من يوافق على المكتب الجديد؟
+Nadia · Assistant|Everyone agrees. That is our decision.|الجميع يوافق. هذا هو قرارنا.
+Mr Tazi · Chair|Thank you. The next meeting is on Monday. Everyone has an action.|شكرًا لكم. الاجتماع القادم يوم الاثنين. ولكل واحد مهمة.
+P
+Meetings are important in my work. Before a meeting, I read the agenda. In the meeting, I listen, and I take notes. The chair opens the meeting, and Nadia writes the minutes.|الاجتماعات مهمة في عملي. قبل الاجتماع أقرأ جدول الأعمال. وفي الاجتماع أستمع وأدوّن الملاحظات. يفتح الرئيس الاجتماع وتكتب نادية المحضر.|the man sitting at a meeting table reading the agenda
+When I speak, I say, In my opinion, or I have an idea. I say, I agree, or, I disagree, in a polite way. If I do not understand, I ask a question.|عندما أتكلم أقول: في رأيي، أو لدي فكرة. وأقول: أوافق، أو لا أوافق، بطريقة مهذبة. وإن لم أفهم أطرح سؤالًا.|the man speaking at the meeting with a hand raised and colleagues listening
+At the end, we vote and we make a decision. Everyone has an action, and we choose the next meeting. A good meeting is short and clear. Thank you for listening.|في النهاية نصوّت ونتخذ قرارًا. ولكل شخص مهمة، ونحدد الاجتماع القادم. الاجتماع الجيد قصير وواضح. شكرًا على الاستماع.|the team standing and shaking hands at the end of the meeting

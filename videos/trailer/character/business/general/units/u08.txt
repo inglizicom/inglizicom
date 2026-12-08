@@ -1,0 +1,66 @@
+n=8
+title=On the Phone|على الهاتف
+situation=Making and answering a work call|إجراء مكالمة عمل والرد عليها
+convo=A phone call|مكالمة هاتفية
+V
+phone|هاتف|an office desk telephone with a green light
+mobile|هاتف محمول|a smartphone in a hand
+call|يتصل|the man holding a phone to his ear and dialling
+answer|يرد|a hand picking up a ringing desk phone
+hang up|ينهي المكالمة|a hand putting a phone down on its cradle
+ring|يرنّ|a desk phone with small sound waves around it
+number|رقم|a keypad with a few buttons highlighted in green
+extension|رقم داخلي|a desk phone with a small label showing three plain dots
+line|الخط|a phone with a cord, the line shown as a green curve
+busy line|الخط مشغول|a phone with a small sage cross above it
+voicemail|بريد صوتي|a phone with a small tape reel icon
+message|رسالة|a notepad with a few handwritten lines next to a phone
+take a message|يدوّن رسالة|a person writing a message on a notepad while holding a phone
+leave a message|يترك رسالة|the man speaking into a phone with a small envelope above
+call back|يعاود الاتصال|a phone with a green arrow curving back
+hold on|ينتظر على الخط|a phone with a small hourglass beside it
+speak up|يتحدث بصوت أعلى|a person speaking into a phone with three sound arcs
+repeat|يكرر|a person speaking with a green circular arrow
+spell|يتهجّى|a person speaking on the phone with small letter blocks in front
+headset|سماعة رأس|a headset with a microphone on a desk
+S
+Hello, Atlas Trading. **Hold on**, please.|ألو، أطلس للتجارة. انتظر على الخط، من فضلك.|Salma answering a call at the reception desk with a headset
+Can I **take a message**?|هل أدوّن رسالة؟|Salma writing a message on a notepad while on the phone
+I will **call back** at three.|سأعاود الاتصال في الثالثة.|the man at his desk with a phone and a wall clock showing three
+Please **speak up**. I cannot hear you.|من فضلك تحدث بصوت أعلى. لا أسمعك.|the man holding the phone away looking puzzled
+Can you **repeat** that, please?|هل تستطيع أن تكرر ذلك، من فضلك؟|the man on the phone with a small green circular arrow
+Can you **spell** your name?|هل تستطيع تهجئة اسمك؟|Salma on the phone with letter blocks on the desk
+My **number** is 0661 23 45 67.|رقمي هو 0661 23 45 67.|the man on the phone writing a number on a pad
+The **line** is **busy** now.|الخط مشغول الآن.|a desk phone with a small cross over it
+I can **leave a message** on the **voicemail**.|أستطيع ترك رسالة على البريد الصوتي.|the man speaking to a phone with an envelope icon
+Thank you for **calling**. Goodbye!|شكرًا على اتصالك. إلى اللقاء!|Salma smiling while putting down the phone
+Q
+Who is calling, please?|This is Hamza El Qasraoui.|من المتصل، من فضلك؟|أنا حمزة القصراوي.|Salma answering a phone call, writing a name on a pad
+Can I speak to Mr Tazi?|Hold on, please.|هل أستطيع التحدث إلى السيد التازي؟|انتظر على الخط، من فضلك.|Salma putting a call on hold
+Is Mr Tazi there?|No, he is in a meeting.|هل السيد التازي موجود؟|لا، هو في اجتماع.|a closed meeting room door with Mr Tazi visible behind glass
+Can I take a message?|Yes, please call me back.|هل أدوّن رسالة؟|نعم، من فضلك اتصل بي.|Salma writing a message while listening on the phone
+What is your number?|It is 0661 23 45 67.|ما رقمك؟|رقمي 0661 23 45 67.|a person writing a number on a notepad
+Can you spell your name?|H-A-M-Z-A.|هل تستطيع تهجئة اسمك؟|H-A-M-Z-A.|Salma writing letters on a pad while on the phone
+Can you repeat that?|Yes, of course.|هل تستطيع أن تكرر ذلك؟|نعم، بالطبع.|a person on the phone with a repeat arrow
+Is the line busy?|Yes, please call back later.|هل الخط مشغول؟|نعم، من فضلك اتصل لاحقًا.|a phone with a busy cross above it
+T
+The call|المكالمة|Salma answering the phone at reception with a headset
+Taking a message|تدوين الرسالة|Salma writing a message on a notepad while on the phone
+Ending the call|إنهاء المكالمة|Salma smiling while putting the phone down
+L
+Salma · Receptionist|Good morning, Atlas Trading. How can I help you?|صباح الخير، أطلس للتجارة. كيف أساعدك؟
+Hamza · Caller|Good morning. Can I speak to Mr Tazi, please?|صباح الخير. هل أستطيع التحدث إلى السيد التازي، من فضلك؟
+Salma · Receptionist|Who is calling, please?|من المتصل، من فضلك؟
+Hamza · Caller|This is Hamza El Qasraoui from Casablanca.|أنا حمزة القصراوي من الدار البيضاء.
+Salma · Receptionist|Sorry, can you spell your surname?|آسفة، هل تستطيع تهجئة اسم عائلتك؟
+Hamza · Caller|Yes. Q-A-S-R-A-O-U-I.|نعم. Q-A-S-R-A-O-U-I.
+Salma · Receptionist|Thank you. I am sorry, Mr Tazi is in a meeting. Can I take a message?|شكرًا. آسفة، السيد التازي في اجتماع. هل أدوّن رسالة؟
+Hamza · Caller|Yes, please. Can he call me back this afternoon?|نعم، من فضلك. هل يستطيع أن يتصل بي هذا بعد الظهر؟
+Salma · Receptionist|Of course. What is your number?|بالطبع. ما رقمك؟
+Hamza · Caller|It is 0661 23 45 67.|إنه 0661 23 45 67.
+Salma · Receptionist|Can you repeat that, please? Speak up a little.|هل تستطيع أن تكرر ذلك، من فضلك؟ تحدث بصوت أعلى قليلًا.
+Hamza · Caller|Yes. 0661 23 45 67. Thank you. Goodbye.|نعم. 0661 23 45 67. شكرًا. إلى اللقاء.
+P
+Hello, this is Atlas Trading. Hold on, please. When I answer the phone, I say hello and I give the name of the company. I speak slowly, and I speak up when the line is bad.|مرحبًا، هنا أطلس للتجارة. انتظر على الخط، من فضلك. عندما أرد على الهاتف أقول مرحبًا وأذكر اسم الشركة. أتحدث ببطء، وأرفع صوتي عندما يكون الخط سيئًا.|the man answering a call at his desk with a headset, speaking calmly
+I ask, Who is calling, please? I take a message, and I ask the caller to spell the name and to repeat the number. I write everything on a notepad.|أسأل: من المتصل، من فضلك؟ أدوّن الرسالة وأطلب من المتصل أن يتهجى الاسم وأن يكرر الرقم. أكتب كل شيء على دفتر.|the man writing a message on a notepad while listening on the phone
+If the line is busy, I leave a message or I call back later. At the end, I say thank you for calling, and I hang up. Thank you for listening.|إن كان الخط مشغولًا، أترك رسالة أو أعاود الاتصال لاحقًا. وفي النهاية أقول شكرًا على اتصالك وأنهي المكالمة. شكرًا على الاستماع.|the man smiling and putting down the phone after a call

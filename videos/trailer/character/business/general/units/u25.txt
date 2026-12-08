@@ -1,0 +1,78 @@
+n=25
+title=This Year and Last Year|هذه السنة والسنة الماضية
+situation=Comparing results with previous years|مقارنة النتائج بالسنوات السابقة
+convo=Comparing two years|مقارنة سنتين
+V
+compare|يقارن|two bar charts side by side with a balanced scale between them
+comparison|مقارنة|a page split in two columns with a small chart in each
+compared with|مقارنةً بـ|a short green bar next to a taller green bar with a curved arrow between them
+higher than|أعلى من|a tall bar standing next to a shorter bar with an upward arrow
+lower than|أقل من|a short bar standing next to a taller bar with a downward arrow
+the same as|مثل|two bars of exactly equal height with an equals sign
+similar to|مشابه لـ|two bars of almost equal height with a wavy equals sign
+different from|مختلف عن|a tall green bar and a short cream bar with a gap sign between them
+last year|السنة الماضية|a calendar page with a leftward arrow and a faded bar chart
+this year|هذه السنة|a calendar page with a bold green circle and a bright bar chart
+two years ago|قبل سنتين|a calendar with two pages flipped back and a faded bar chart
+previous|سابق|a page of a calendar being turned back to the one before
+twice as much|ضعف|a small stack of boxes beside a stack twice as high
+half|نصف|a round cake cut in half, one half highlighted
+percentage|نسبة مئوية|a circle with a small percent sign and a highlighted part
+difference|فرق|two bars with a bracket showing the space between their tops
+gap|فجوة|two lines with a clear space between them and a double arrow
+average|متوسط|a row of bars of different heights with one horizontal line across them
+whereas|بينما|a scale with one side rising and the other side falling
+in contrast|على العكس|an upward green arrow and a downward sage arrow side by side
+S
+A **comparison** helps us, so let me **compare** **this year** with **last year**.|المقارنة تساعدنا، لذلك دعوني أقارن هذه السنة بالسنة الماضية.|the man at a screen with two bar charts side by side
+**Compared with** **two years ago**, our sales are much better.|مقارنةً بما كان قبل سنتين، مبيعاتنا أفضل بكثير.|three bars growing in height from left to right
+Sales are **higher than** last year, but our costs are **lower than** before.|المبيعات أعلى من السنة الماضية لكن تكاليفنا أقل مما كانت.|one rising green bar and one falling sage bar
+Our profit is almost **the same as** last year.|ربحنا تقريبًا مثل السنة الماضية.|two bars of almost equal height with an equals sign
+The first half of the year is **similar to** last year, but the autumn is **different from** it.|النصف الأول من السنة مشابه للسنة الماضية لكن الخريف مختلف عنه.|two pairs of bars: one pair equal, one pair very different
+In December we sold **twice as much** as in the **previous** month.|في دجنبر بعنا ضعف ما بعناه في الشهر السابق.|a stack of boxes twice as high as the one beside it
+Two years ago only **half** of our clients came back; this year it is much more.|قبل سنتين عاد نصف زبائننا فقط؛ وهذه السنة العدد أكبر بكثير.|a half-highlighted circle beside a nearly full circle
+The **percentage** of new clients is thirty, and the **average** for the sector is twenty.|نسبة الزبائن الجدد ثلاثون، ومتوسط القطاع عشرون.|a tall bar and a horizontal average line below its top
+There is a clear **difference** between the two years, and the **gap** is getting smaller.|هناك فرق واضح بين السنتين والفجوة تصغر.|two bar tops with a bracket and a narrowing gap
+Sales went up **whereas** costs stayed stable; **in contrast**, last year both went up.|ارتفعت المبيعات بينما بقيت التكاليف مستقرة؛ وعلى العكس، في السنة الماضية ارتفعا معًا.|an upward arrow beside a flat line, and a pair of upward arrows behind them
+Q
+How are sales this year compared with last year?|They are twenty percent higher.|كيف هي المبيعات هذه السنة مقارنةً بالسنة الماضية؟|هي أعلى بعشرين بالمئة.|a tall bar beside a shorter bar with an upward arrow
+Are costs higher or lower than last year?|They are a little lower.|هل التكاليف أعلى أم أقل من السنة الماضية؟|هي أقل قليلًا.|a short bar beside a taller bar with a downward arrow
+What was the situation two years ago?|It was much weaker.|كيف كان الوضع قبل سنتين؟|كان أضعف بكثير.|a calendar turned back two pages and a very short bar
+Is this year the same as last year?|No, it is quite different.|هل هذه السنة مثل السنة الماضية؟|لا، هي مختلفة تمامًا.|a tall bar and a short bar with a gap sign
+Which month is the best?|December: twice as much as November.|أي شهر هو الأفضل؟|دجنبر: ضعف نوفمبر.|a stack of boxes twice as high as the one beside it
+What is the average for the sector?|About fifteen percent.|ما هو متوسط القطاع؟|حوالي خمسة عشر بالمئة.|a horizontal average line across several bars
+What is the biggest difference?|The number of new clients.|ما أكبر فرق؟|عدد الزبائن الجدد.|two groups of small people icons, one group much bigger
+Is the gap getting bigger?|No, it is getting smaller.|هل الفجوة تكبر؟|لا، إنها تصغر.|a double arrow between two bars becoming shorter
+T
+Two years|سنتان|the man at a screen with three bars for three years, pointing at the first
+This year|هذه السنة|the man smiling at the tallest bar for this year while Mr Tazi looks
+The gap|الفجوة|the man showing a narrowing gap between two lines while Mr Tazi nods
+L
+Mr Tazi · Director|Hamza, how are we doing this year compared with last year?|حمزة، كيف حالنا هذه السنة مقارنةً بالسنة الماضية؟
+Hamza · Manager|Much better. Our sales are twenty percent higher than last year.|أفضل بكثير. مبيعاتنا أعلى بعشرين بالمئة من السنة الماضية.
+Mr Tazi · Director|And the costs?|والتكاليف؟
+Hamza · Manager|They are only slightly higher, so the profit is better.|هي أعلى بقليل فقط، لذلك الربح أفضل.
+Mr Tazi · Director|What was the situation two years ago?|ما كان الوضع قبل سنتين؟
+Hamza · Manager|It was very different. Sales were half of today's figure.|كان مختلفًا جدًا. كانت المبيعات نصف رقم اليوم.
+Mr Tazi · Director|Is December the same as last year?|هل شهر دجنبر مثل السنة الماضية؟
+Hamza · Manager|No. We sold twice as much as in the previous December.|لا. بعنا ضعف ما بعناه في دجنبر السابق.
+Mr Tazi · Director|How do we compare with the average in our sector?|كيف نقارن بمتوسط قطاعنا؟
+Hamza · Manager|The average is fifteen percent, and we are at twenty. That is a clear difference.|المتوسط خمسة عشر بالمئة ونحن عند عشرين. هذا فرق واضح.
+Mr Tazi · Director|Good. Please prepare a comparison of the three years.|جيد. أرجو أن تُعدّ مقارنة للسنوات الثلاث.
+Hamza · Manager|Of course. I will send it tomorrow, with the charts.|بالطبع. سأرسلها غدًا مع الرسوم البيانية.
+P
+Let me compare this year with last year. Compared with last year, our sales are twenty percent higher, but our costs are only slightly higher, so our profit is better. Two years ago, the situation was very different: we were much weaker, and only half of our clients came back.|دعوني أقارن هذه السنة بالسنة الماضية. مقارنةً بالسنة الماضية، مبيعاتنا أعلى بعشرين بالمئة لكن تكاليفنا أعلى قليلًا فقط، لذلك ربحنا أفضل. قبل سنتين كان الوضع مختلفًا جدًا: كنا أضعف بكثير، ولم يعد إلا نصف زبائننا.|the man beside a screen with two bar charts, pointing at the taller one
+There are some interesting differences. In the autumn, we sold twice as much as in the same period last year. The average order is similar to last year, whereas the number of new clients is much higher. In contrast, our sales in the summer are the same as before.|هناك فروق مثيرة للاهتمام. في الخريف بعنا ضعف ما بعناه في الفترة نفسها من السنة الماضية. متوسط الطلبية مشابه للسنة الماضية بينما عدد الزبائن الجدد أعلى بكثير. وعلى العكس، مبيعاتنا في الصيف مثل ما كانت.|the man showing two sets of bars with one pair equal and one pair different
+The gap between us and our main competitor is getting smaller. A comparison like this is useful because it shows what changed and why. Next year I want to be even better than this year. I am proud of this progress, but we cannot relax. Thank you for listening.|الفجوة بيننا وبين منافسنا الرئيسي تصغر. مقارنة كهذه مفيدة لأنها تُظهر ما الذي تغيّر ولماذا. في السنة القادمة أريد أن أكون أفضل من هذه السنة. نحن فخورون بهذا التقدم لكن لا يمكننا أن نسترخي. شكرًا على الاستماع.|the man pointing at a narrowing gap between two lines, smiling
+F
+as … as|بقدر / مثل|Our prices are as good as theirs.|أسعارنا جيدة مثل أسعارهم.
+not as … as|ليس بقدر|This year is not as difficult as last year.|هذه السنة ليست صعبة مثل السنة الماضية.
+the more …, the more …|كلما … كلما|The more we invest, the more we grow.|كلما استثمرنا أكثر نمونا أكثر.
+by + a number|بمقدار|Sales rose by twenty percent.|ارتفعت المبيعات بمقدار عشرين بالمئة.
+slightly / far / much + comparative|درجة الفرق|Costs are slightly lower, but sales are far higher.|التكاليف أقل قليلًا لكن المبيعات أعلى بكثير.
+compared to / compared with|مقارنةً بـ|Compared to last year, we have more clients.|مقارنةً بالسنة الماضية لدينا زبائن أكثر.
+M
+This year is more better than last year.|This year is better than last year.|better صيغة مقارنة جاهزة، فلا نضيف more.
+Sales are higher from last year.|Sales are higher than last year.|بعد صيغة المقارنة نستعمل than.
+The same like last year.|The same as last year.|نقول the same as ولا نقول the same like.
+We sold more twice.|We sold twice as much.|ترتيب الكلمات: twice as much.

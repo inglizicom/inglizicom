@@ -1,0 +1,78 @@
+n=30
+title=Business Verbs|أفعال الأعمال
+situation=What managers and teams do all day|ماذا يفعل المديرون والفرق طوال اليوم
+convo=Planning a product launch|التخطيط لإطلاق منتج
+V
+launch|يطلق|a new product box lifting off like a rocket from a table, calm and simple
+manage|يدير|a manager at the head of a table directing a team with an open hand
+handle|يتعامل مع|a pair of hands carefully holding a stack of orders
+supply|يورّد|a van delivering boxes to three small shops
+process|يعالج الطلبات|an order paper moving along a belt through three small stations
+approve|يوافق رسميًا|a hand stamping a document with a green tick
+outsource|يسند إلى جهة خارجية|a hand passing a work folder through a window to a small building outside
+streamline|يبسّط|a tangled line of arrows becoming one straight arrow
+reschedule|يعيد الجدولة|a calendar with a meeting block being dragged to a new day
+submit|يقدّم|a hand pushing a document into a tray marked for the director
+review|يراجع|a person reading a report with a magnifying glass and a pen
+upgrade|يطوّر|an old computer replaced by a newer faster one with an upward arrow
+monitor|يراقب|a screen with a stock graph and a person watching it closely
+coordinate|ينسّق|three colleagues connecting coloured threads between their desks
+allocate|يخصّص|a hand dividing a pile of coins into three labelled jars
+implement|ينفّذ|a plan paper turning into a finished building model
+promote|يرقّي|a person stepping up one stair with a congratulating hand
+recruit|يوظّف|a manager shaking hands with a new employee beside a desk
+resign|يستقيل|a person leaving an office with a box of personal things
+merge|يدمج|two small circles flowing into one larger green circle
+S
+We **launch** a new product every spring, and Nadia **manages** the project.|نطلق منتجًا جديدًا كل ربيع ونادية تدير المشروع.|a product box lifting off and Nadia leading a team around a table
+I **handle** the orders, and my team **processes** the payments.|أنا أتعامل مع الطلبات وفريقي يعالج المدفوعات.|the man holding order papers beside a colleague at a payment screen
+Our factory **supplies** forty shops in the region.|مصنعنا يورّد لأربعين متجرًا في المنطقة.|a van delivering to a map with many small shop pins
+The director must **approve** the budget before we **submit** it.|على المدير أن يوافق على الميزانية قبل أن نقدّمها.|Mr Tazi stamping a budget paper and a hand putting it in a tray
+Please **review** the report and **upgrade** the old system.|من فضلك راجع التقرير وطوّر النظام القديم.|a person reading a report and a new computer replacing an old one
+If the client is late, we **reschedule** the meeting; to save time, we **streamline** the process.|إذا تأخر الزبون نعيد جدولة الاجتماع؛ ولتوفير الوقت نبسّط الإجراءات.|a late client at a door and a tangled line of arrows becoming straight
+To save money, we **outsource** the printing and **merge** two small departments.|لتوفير المال نسند الطباعة إلى جهة خارجية وندمج قسمين صغيرين.|a folder passing outside and two small circles merging
+A system **monitors** the stock, and Salma will **coordinate** the deliveries.|نظام يراقب المخزون وسلمى ستنسّق التوصيلات.|a stock screen and Salma connecting threads between vans and shelves
+We need to **allocate** more money to marketing and **implement** the new plan.|علينا أن نخصّص مالًا أكثر للتسويق وأن ننفّذ الخطة الجديدة.|coins being divided into three jars and a plan becoming a building model
+We **recruit** talented people, **promote** the best ones, and find someone new when a person **resigns**.|نوظّف أشخاصًا موهوبين ونرقّي الأفضل ونجد شخصًا جديدًا حين يستقيل أحدهم.|a handshake with a new employee, a person stepping up, and a person leaving with a box
+Q
+Who approves the budget?|The director.|من يوافق على الميزانية؟|المدير.|Mr Tazi stamping a document
+What do we do when a client changes the plan?|We reschedule the meeting.|ماذا نفعل حين يغيّر الزبون الخطة؟|نعيد جدولة الاجتماع.|a meeting block being moved on a calendar
+Who handles the complaints?|The customer service team.|من يتعامل مع الشكاوى؟|فريق خدمة الزبائن.|a team of two people with headsets taking a call
+How often do you launch a product?|Once a year, in the spring.|كم مرة تطلقون منتجًا؟|مرة في السنة، في الربيع.|a product box rising with a spring flower beside it
+How do you monitor the stock?|With a simple computer system.|كيف تراقبون المخزون؟|بنظام حاسوبي بسيط.|a stock graph on a screen beside shelves
+Who coordinates the deliveries?|Salma does.|من ينسّق التوصيلات؟|سلمى.|Salma connecting threads between vans
+Why do some employees resign?|Sometimes for a better job.|لماذا يستقيل بعض الموظفين؟|أحيانًا من أجل عمل أفضل.|a person leaving with a box and an arrow toward a bigger building
+What do you do before you submit a report?|I review it carefully.|ماذا تفعل قبل أن تقدّم تقريرًا؟|أراجعه بعناية.|a person reading a report with a magnifying glass
+T
+The plan|الخطة|the man and Salma at a table with a calendar and a product box
+The change|التغيير|the man moving a meeting block on a calendar while Salma looks at the screen
+The decision|القرار|Mr Tazi stamping the plan with a green tick while the man and Salma smile
+L
+Salma · Assistant|Hamza, we want to launch the new chair in April. Do you approve?|حمزة، نريد أن نطلق الكرسي الجديد في أفريل. هل توافق؟
+Hamza · Manager|In principle, yes. But who will manage the project?|من حيث المبدأ نعم. لكن من سيدير المشروع؟
+Salma · Assistant|Nadia. She already handles the orders for this product.|نادية. هي تتعامل أصلًا مع طلبيات هذا المنتج.
+Hamza · Manager|Good. How much money do we need to allocate to marketing?|جيد. كم من المال علينا أن نخصّص للتسويق؟
+Salma · Assistant|About ten percent of the budget. I will submit the figures today.|حوالي عشرة بالمئة من الميزانية. سأقدّم الأرقام اليوم.
+Hamza · Manager|Please review them with Mr Tazi first. He has to approve the budget.|راجعيها مع السيد التازي أولًا. عليه أن يوافق على الميزانية.
+Salma · Assistant|Of course. There is a problem: the supplier cannot deliver before May.|بالطبع. هناك مشكلة: المورّد لا يستطيع التسليم قبل ماي.
+Hamza · Manager|Then we postpone the launch. Can you reschedule the presentation too?|إذن نؤجّل الإطلاق. هل تستطيعين إعادة جدولة العرض أيضًا؟
+Salma · Assistant|Yes. I will update the calendar and inform the team.|نعم. سأحدّث الجدول وأخبر الفريق.
+Hamza · Manager|Who will monitor the stock until then?|من سيراقب المخزون حتى ذلك الحين؟
+Salma · Assistant|The system does it automatically. I will coordinate the deliveries.|النظام يفعل ذلك تلقائيًا. وسأنسّق التوصيلات.
+Hamza · Manager|Perfect. Let us implement the plan next week.|ممتاز. لننفّذ الخطة الأسبوع القادم.
+P
+A good manager does many things at the same time. In my company I manage a small team, and every day I handle orders, review reports and approve small decisions. When the plan changes, I postpone a meeting or reschedule it, and I update the team immediately.|المدير الجيد يفعل أشياء كثيرة في الوقت نفسه. في شركتي أدير فريقًا صغيرًا، وكل يوم أتعامل مع الطلبيات وأراجع التقارير وأوافق على قرارات صغيرة. وحين تتغير الخطة أؤجّل اجتماعًا أو أعيد جدولته وأحدّث الفريق فورًا.|the man at his desk with a calendar, a report and a phone, calm and busy
+Every spring we launch a new product, and every month we monitor the stock and coordinate the deliveries. We allocate money carefully, because a small mistake can cost a lot. We supply forty shops, so we cannot cancel an order without a good reason.|كل ربيع نطلق منتجًا جديدًا وكل شهر نراقب المخزون وننسّق التوصيلات. نخصّص المال بعناية لأن خطأً صغيرًا قد يكلّف الكثير. نورّد لأربعين متجرًا لذلك لا نستطيع أن نلغي طلبية دون سبب وجيه.|a van delivering boxes to many small shop pins and a stock screen
+People are the most important part. We hire good people, we promote the best ones, and when somebody resigns, we replace him with respect. To implement a plan, you need a team that trusts you. Remember: a plan on paper is only a beginning. It becomes real when somebody takes responsibility and delivers on time. Thank you for listening.|الناس هم الجزء الأهم. نوظّف أناسًا جيدين ونرقّي الأفضل، وحين يستقيل أحدهم نستبدله باحترام. ولتنفيذ خطة تحتاج إلى فريق يثق بك. تذكّروا: الخطة على الورق مجرد بداية. تصبح حقيقية حين يتحمّل أحدهم المسؤولية وينجز في الموعد. شكرًا على الاستماع.|the man shaking hands with a new employee while the team applauds
+F
+make a decision|يتخذ قرارًا|We need to make a decision by Friday.|علينا أن نتخذ قرارًا قبل الجمعة.
+meet a deadline|يلتزم بموعد نهائي|Our team always meets its deadlines.|فريقنا يلتزم دائمًا بمواعيده النهائية.
+run a business|يدير عملًا تجاريًا|He runs a small furniture business.|هو يدير عملًا صغيرًا في الأثاث.
+keep records|يحتفظ بسجلات|We keep records of every order.|نحتفظ بسجلات لكل طلبية.
+reach an agreement|يصل إلى اتفاق|After two meetings, we reached an agreement.|بعد اجتماعين وصلنا إلى اتفاق.
+be responsible for|مسؤول عن|Salma is responsible for the deliveries.|سلمى مسؤولة عن التوصيلات.
+M
+I did a mistake in the report.|I made a mistake in the report.|نقول make a mistake ولا نقول do a mistake.
+He is responsible about the stock.|He is responsible for the stock.|نقول responsible for.
+I want that you approve the plan.|I want you to approve the plan.|بعد want نستعمل want someone to do something.
+I will update you the figures.|I will update you on the figures.|نقول update someone on something.

@@ -44,6 +44,8 @@ const ADMIN_ROUTES: Record<string, string> = {
   '/level1-book': '/admin/level1-book',
   '/bac-pack': '/admin/bac-pack',
   '/everyday-book': '/admin/everyday-book',
+  '/business-book': '/admin/business-book',
+  '/business-book-v1': '/admin/business-book-v1',
   '/level2-book': '/admin/level2-book',
   '/viiza-speaking': '/admin/viiza-speaking',
   '/level2-workbook': '/admin/level2-workbook',

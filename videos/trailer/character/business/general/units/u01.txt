@@ -1,0 +1,66 @@
+n=1
+title=Welcome|الترحيب والتعارف
+situation=Welcoming a visitor and introducing yourself at work|استقبال زائر والتعريف بنفسك في العمل
+convo=At reception|عند الاستقبال
+V
+hello|مرحبًا|the man smiling and raising one hand in a friendly formal greeting, upper body
+welcome|ترحيب|the man opening a glass office door with an inviting gesture, welcoming a visitor in
+goodbye|إلى اللقاء|the man waving goodbye with a smile and holding a leather briefcase in the other hand
+handshake|مصافحة|a close-up of two hands shaking in a business handshake, one sleeve forest green, the other warm grey
+introduce|يُقدّم|the man presenting Nadia to a visitor with an open palm gesture, three people standing, upper bodies
+name|اسم|!a desk name plate on a tidy office desk showing the name HAMZA EL QASRAOUI, a pen beside it
+surname|اسم العائلة|a form card with two blank lines, the second line highlighted in sage green, a pen on it
+spell|يتهجّى|five wooden letter blocks in a row spelling H A M Z A
+business card|بطاقة عمل|!a hand in a forest green sleeve holding out one white business card that shows the name HAMZA EL QASRAOUI and two small plain lines under it
+name badge|شارة الاسم|!a name badge with a lanyard clipped to a forest-green blazer lapel, the badge shows the name HAMZA EL QASRAOUI
+colleague|زميل عمل|the man and Nadia sitting side by side at two office desks, smiling at each other
+manager|مدير|Mr Tazi standing confidently with arms folded in front of a glass office wall
+client|زبون|a smartly dressed businesswoman seated at a meeting table holding a closed document folder, facing the viewer
+visitor|زائر|a man in a suit standing in an office lobby with a visitor badge on a lanyard and a small bag
+company|شركة|a modern office building seen from the street, glass facade with green trim and a plain blank sign
+reception|الاستقبال|Salma behind a reception desk with a headset and a computer, smiling
+meeting room|قاعة اجتماعات|an empty meeting room with an oval table, six chairs and a whiteboard, window light
+appointment|موعد|a desk calendar with one day circled in green and a small round clock beside it
+phone number|رقم الهاتف|a hand holding a smartphone showing an abstract dial keypad of plain dots
+email address|عنوان البريد الإلكتروني|an open laptop with a large envelope and an at-sign symbol floating above it
+S
+Hello, **welcome** to our **company**.|مرحبًا، أهلًا بكم في شركتنا.|the man at the office entrance with open arms welcoming a visitor, company building behind
+Please wait at **reception**. The **manager** is coming.|من فضلك انتظر في الاستقبال. المدير قادم.|a visitor sitting in a reception waiting area while Salma is at the reception desk, Mr Tazi walking toward them
+Let me **introduce** my **colleague**, Nadia.|اسمح لي أن أقدّم لك زميلتي نادية.|the man introducing Nadia to a client in an office, open palm gesture
+My **name** is Hamza. My **surname** is El Qasraoui. I will **spell** it: Q-A-S-R-A-O-U-I.|اسمي حمزة. اسم عائلتي القصراوي. سأتهجّاه حرفًا حرفًا.|the man at a reception desk speaking while Salma writes on a form, five small wooden letter blocks on the desk
+Here is my **business card**, with my **phone number**.|هذه بطاقة عملي، وعليها رقم هاتفي.|!the man handing a white business card across a table to a client, the card shows the name HAMZA EL QASRAOUI
+Please write your **email address** here.|من فضلك اكتب عنوان بريدك الإلكتروني هنا.|a visitor writing on a sign-in clipboard form while Salma points to a line
+The **visitor** has an **appointment** at ten o'clock.|لدى الزائر موعد في الساعة العاشرة.|a visitor and Salma at reception, a wall clock showing ten o'clock and a calendar on the desk
+Please wear your **name badge** in the **meeting room**.|من فضلك ضع شارة اسمك في قاعة الاجتماعات.|a woman clipping a name badge on her blazer in front of an open meeting room door
+It is a pleasure to **shake hands** with a new **client**.|يسعدني أن أصافح زبونًا جديدًا.|the man shaking hands with a new client across a meeting table, both smiling
+**Goodbye**, and thank you for your visit.|إلى اللقاء، وشكرًا على زيارتكم.|the man at an office door waving goodbye to a client leaving with a briefcase
+Q
+What is your name?|My name is Hamza El Qasraoui.|ما اسمك؟|اسمي حمزة القصراوي.|the man introducing himself to Salma at a reception desk, smiling
+How do you spell your surname?|Q-A-S-R-A-O-U-I.|كيف تتهجّى اسم عائلتك؟|أتهجّاه حرفًا حرفًا: Q-A-S-R-A-O-U-I.|Salma writing on a card at reception while the man leans in and spells his surname aloud
+Who is the manager?|Mr Tazi is the manager.|من هو المدير؟|السيد التازي هو المدير.|a visitor asking Salma a question at reception, Salma pointing toward Mr Tazi in the background
+Do you have an appointment?|Yes, at ten o'clock.|هل لديك موعد؟|نعم، في الساعة العاشرة.|a visitor at the reception desk while Salma checks an appointment on her computer screen
+What is your phone number?|My phone number is 0661 23 45 67.|ما رقم هاتفك؟|رقم هاتفي 0661 23 45 67.|Salma holding a desk phone and writing a phone number on a notepad
+Can I have your business card?|Of course. Here you are.|هل أستطيع أخذ بطاقة عملك؟|بالطبع. تفضّل.|two business people exchanging business cards, a man and a woman
+Who is this?|This is my colleague, Nadia.|من هذه؟|هذه زميلتي نادية.|the man presenting Nadia to a visitor in an office corridor
+Where is the meeting room?|It is at the end of the corridor.|أين قاعة الاجتماعات؟|في نهاية الممر.|Salma pointing down a corridor toward a meeting room door while a visitor listens
+T
+Arriving|الوصول|a visitor arriving at a bright reception area, Salma smiling at the desk
+Meeting the manager|لقاء المدير|Mr Tazi shaking hands with a visitor in the reception area, Salma beside them
+To the meeting room|نحو قاعة الاجتماعات|four people entering a meeting room together, Mr Tazi first
+L
+Salma · Reception|Good morning. Welcome to Atlas Trading. How can I help you?|صباح الخير. أهلًا بكم في أطلس للتجارة. كيف أساعدك؟
+Hamza · Visitor|Good morning. My name is Hamza El Qasraoui. I have an appointment at ten.|صباح الخير. اسمي حمزة القصراوي. لدي موعد في العاشرة.
+Salma · Reception|Can you spell your surname, please?|هل يمكنك تهجئة اسم عائلتك، من فضلك؟
+Hamza · Visitor|Yes. Q-A-S-R-A-O-U-I.|نعم. Q-A-S-R-A-O-U-I.
+Salma · Reception|Thank you, Mr El Qasraoui. Please write your email address here.|شكرًا يا سيد القصراوي. من فضلك اكتب بريدك الإلكتروني هنا.
+Hamza · Visitor|Of course. Here you are.|بالطبع. تفضّلي.
+Salma · Reception|Please wear this name badge. The manager is coming.|من فضلك ضع هذه الشارة. المدير قادم.
+Mr Tazi · Manager|Good morning, Mr El Qasraoui. I am Tazi, the manager. Nice to meet you.|صباح الخير يا سيد القصراوي. أنا التازي، المدير. تشرفت بلقائك.
+Hamza · Visitor|Nice to meet you, Mr Tazi. Here is my business card.|تشرفت بلقائك يا سيد التازي. هذه بطاقة عملي.
+Mr Tazi · Manager|Thank you. Let me introduce my colleague, Nadia.|شكرًا. اسمح لي أن أقدّم لك زميلتي نادية.
+Nadia · Colleague|Hello, Mr El Qasraoui. Welcome. The meeting room is this way.|مرحبًا يا سيد القصراوي. أهلًا بك. قاعة الاجتماعات من هذا الاتجاه.
+Hamza · Visitor|Thank you, Nadia. After you.|شكرًا يا نادية. تفضّلي.
+P
+Good morning, everyone. My name is Hamza El Qasraoui. My surname is spelled Q-A-S-R-A-O-U-I. I am the sales manager at Atlas Trading, a company in Casablanca. I am from Rabat, but I live in Casablanca now.|صباح الخير للجميع. اسمي حمزة القصراوي. اسم عائلتي يُتهجّى Q-A-S-R-A-O-U-I. أنا مدير المبيعات في «أطلس للتجارة»، وهي شركة في الدار البيضاء. أنا من الرباط، لكنني أعيش في الدار البيضاء الآن.|the man standing and speaking confidently to a small group seated in a meeting room, one hand open
+I work with five colleagues. Every day, we welcome visitors at reception. We meet our clients in the meeting room, and we have many appointments. Our team is friendly, and every client is welcome.|أعمل مع خمسة زملاء. كل يوم نستقبل الزوار في الاستقبال. نلتقي بزبائننا في قاعة الاجتماعات، ولدينا مواعيد كثيرة. فريقنا ودود، وكل زبون مرحَّب به.|the man at his desk with five colleagues working at desks behind him, a pleasant office
+Today I have an appointment with a new client. Here is my business card. It has my phone number and my email address. It is a pleasure to meet you. Thank you very much, and goodbye.|اليوم لدي موعد مع زبون جديد. هذه بطاقة عملي. عليها رقم هاتفي وعنوان بريدي الإلكتروني. يسعدني لقاؤكم. شكرًا جزيلًا، وإلى اللقاء.|!the man holding out his business card toward the viewer with a warm smile, the card shows the name HAMZA EL QASRAOUI

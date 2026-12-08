@@ -1,0 +1,78 @@
+n=36
+title=Managing and Motivating a Team|إدارة الفريق وتحفيزه
+situation=Leading people: feedback, trust, workload and morale|قيادة الناس: الملاحظات والثقة وعبء العمل والمعنويات
+convo=A one-to-one meeting|لقاء فردي
+V
+delegate|يفوّض|a manager handing a task card to a team member
+assignment|مهمة موكلة|a single card with a tick box and a pencil
+responsibility|مسؤولية|a person carrying a bundle of keys with a serious face
+praise|يمدح|a manager clapping and smiling toward an employee
+recognise|يقدّر|a small certificate with a star handed to an employee
+feedback|ملاحظات|two colleagues at a table, one pointing at a paper while the other listens
+appraisal|تقييم|a manager and an employee with a score sheet and a pen
+motivate|يحفّز|a manager lighting a small flame in a lantern with an upward arrow
+encourage|يشجّع|a hand giving a gentle push to a person starting to climb
+support|يدعم|a person holding a ladder for a colleague
+trust|ثقة|a person leaning backward into a colleague's open arms
+workload|عبء العمل|a desk buried under tall stacks of folders
+overtime|ساعات إضافية|a lamp and a clock showing late evening over a working person
+burnout|إرهاق|a tired person at a desk with a nearly empty battery icon
+morale|معنويات|a thermometer-like gauge filled green beside smiling faces
+team spirit|روح الفريق|a team in a circle with hands stacked together
+leadership|قيادة|a person at the front of a group pointing toward a path
+mentor|مرشد|an older man advising a younger person beside a small plant
+coach|مدرّب|a person with a whistle and a clipboard practising with a colleague
+empower|يمكّن|a person unlocking a small cage and letting a colleague go ahead
+S
+A good manager knows how to **delegate** an **assignment**, and gives clear **responsibility**.|المدير الجيد يعرف كيف يفوّض مهمة ويعطي مسؤولية واضحة.|a manager handing a task card to a team member holding keys
+I always **praise** good work and **recognise** effort, even a small one.|أمدح دائمًا العمل الجيد وأقدّر الجهد حتى الصغير.|a manager applauding and handing over a small certificate
+**Feedback** helps people improve, and an **appraisal** gives a full picture once a year.|الملاحظات تساعد الناس على التحسن والتقييم يعطي صورة كاملة مرة في السنة.|two colleagues with a paper and a manager with a score sheet
+To **motivate** my team, I **encourage** them and **support** their ideas.|لتحفيز فريقي أشجّعهم وأدعم أفكارهم.|a manager lighting a lantern and holding a ladder for a colleague
+**Trust** grows when you give people room to try.|الثقة تنمو حين تعطي الناس مجالًا للمحاولة.|a person leaning back into a colleague's open arms
+Too much **workload** and **overtime** lead to **burnout**.|عبء العمل الكبير والساعات الإضافية يؤديان إلى الإرهاق.|a desk buried in folders and a tired person with a low battery icon
+Good **morale** creates **team spirit**.|المعنويات الجيدة تخلق روح الفريق.|a green gauge filled up and a team with stacked hands
+**Leadership** means to listen first and decide second.|القيادة تعني أن تستمع أولًا وتقرّر ثانيًا.|a person at the front of a group listening with a hand to his ear
+A **mentor** gives advice, and a **coach** helps you practise.|المرشد يعطي النصيحة والمدرّب يساعدك على التدرّب.|an older man advising a young person and a coach with a clipboard
+A manager should **empower** people, not control them.|على المدير أن يمكّن الناس لا أن يتحكم بهم.|a person unlocking a cage and a colleague walking forward
+Q
+What does a manager do when he delegates?|He gives a task to someone else.|ماذا يفعل المدير حين يفوّض؟|يعطي مهمة لشخص آخر.|a manager handing a task card to a colleague
+Why is praise important?|It makes people feel valued.|لماذا المدح مهم؟|يجعل الناس يشعرون بالتقدير.|a manager clapping toward a smiling employee
+How often do you give feedback?|Every week, in short meetings.|كم مرة تعطي ملاحظات؟|كل أسبوع في اجتماعات قصيرة.|two colleagues with a paper and a calendar with a weekly mark
+What is an appraisal?|A yearly review of a person's work.|ما هو التقييم؟|مراجعة سنوية لعمل الشخص.|a manager and employee with a score sheet
+What causes burnout?|Too much work and too little rest.|ما سبب الإرهاق؟|عمل كثير وراحة قليلة.|a person at a desk with a low battery icon
+How can a leader improve morale?|By listening and recognising effort.|كيف يرفع القائد المعنويات؟|بالاستماع وتقدير الجهد.|a leader listening and a green gauge rising
+What is the difference between a mentor and a coach?|A mentor advises; a coach trains.|ما الفرق بين المرشد والمدرّب؟|المرشد ينصح والمدرّب يدرّب.|an older man advising and a coach with a whistle
+What does it mean to empower someone?|To give them the power to decide.|ماذا يعني أن تمكّن شخصًا؟|أن تعطيه القدرة على القرار.|a person unlocking a cage and a colleague walking ahead
+T
+The feedback|الملاحظات|the man and Nadia at a table, the man showing a paper kindly
+The workload|عبء العمل|Nadia pointing at a heavy stack of folders while the man listens
+The new task|المهمة الجديدة|the man handing Nadia a task card and she smiles
+L
+Hamza · Manager|Nadia, thank you for coming. Could I give you some feedback on the report?|نادية، شكرًا لحضورك. هل أستطيع أن أعطيك ملاحظات على التقرير؟
+Nadia · Analyst|Of course. I hope it was good.|بالطبع. آمل أنه كان جيدًا.
+Hamza · Manager|It was excellent. You did a great job on the charts, and I want to recognise your effort.|كان ممتازًا. أنجزت عملًا رائعًا في الرسوم وأريد أن أقدّر جهدك.
+Nadia · Analyst|Thank you. That motivates me. But I must tell you something: my workload is too heavy.|شكرًا. هذا يحفّزني. لكن عليّ أن أقول لك شيئًا: عبء عملي ثقيل جدًا.
+Hamza · Manager|I understand. You did a lot of overtime last month. I do not want burnout in my team.|أفهم. عملتِ ساعات إضافية كثيرة الشهر الماضي. لا أريد إرهاقًا في فريقي.
+Nadia · Analyst|It is not only the hours. I do not have enough support from the others.|ليست الساعات وحدها. لا أجد دعمًا كافيًا من الآخرين.
+Hamza · Manager|Then let us delegate some tasks to Salma. She can take the weekly reports.|إذن لنفوّض بعض المهام إلى سلمى. تستطيع أن تتولى التقارير الأسبوعية.
+Nadia · Analyst|That would help a lot. And could I have more responsibility for clients?|هذا سيساعد كثيرًا. وهل يمكن أن أحصل على مسؤولية أكبر عن الزبائن؟
+Hamza · Manager|Yes, I trust you. One thing you could improve is presenting. I can find you a coach.|نعم أنا أثق بك. شيء واحد يمكنك تحسينه هو العرض. أستطيع أن أجد لك مدرّبًا.
+Nadia · Analyst|Thank you. I would like Mr Tazi as a mentor, if he agrees.|شكرًا. أودّ السيد التازي مرشدًا لي إن وافق.
+Hamza · Manager|I will ask him. We also have the yearly appraisal next month.|سأسأله. ولدينا أيضًا التقييم السنوي الشهر القادم.
+Nadia · Analyst|Good. I feel much better. The team spirit here is really important to me.|جيد. أشعر بتحسن كبير. روح الفريق هنا مهمة جدًا بالنسبة لي.
+P
+Managing a team is not only about numbers. It is about people. A good leader trusts his team, and he knows how to delegate. I give each person a clear task and a clear responsibility, and then I give them room to work.|إدارة الفريق ليست عن الأرقام فقط بل عن الناس. القائد الجيد يثق بفريقه ويعرف كيف يفوّض. أعطي كل شخص مهمة واضحة ومسؤولية واضحة ثم أترك له مجالًا للعمل.|the man handing task cards to three team members around a table
+I give feedback every week. I praise what is good and I explain what to improve, and I recognise effort, even a small one. Once a year we have an appraisal, and I try to be a mentor and a coach, not only a boss.|أعطي ملاحظات كل أسبوع. أمدح ما هو جيد وأشرح ما يجب تحسينه وأقدّر الجهد حتى الصغير. مرة في السنة لدينا تقييم وأحاول أن أكون مرشدًا ومدربًا لا مديرًا فقط.|the man giving feedback with a paper to a smiling team member
+I watch the workload, because too much overtime leads to burnout. When morale is high, the team spirit is strong, and people support each other. My goal is to empower people, so that they do not need me for everything. A team that grows is the best result a manager can show at the end of the year. Thank you for listening.|أراقب عبء العمل لأن الساعات الإضافية الكثيرة تؤدي إلى الإرهاق. وحين تكون المعنويات عالية تكون روح الفريق قوية ويدعم الناس بعضهم. هدفي أن أمكّن الناس بحيث لا يحتاجون إليّ في كل شيء. فريق ينمو هو أفضل نتيجة يستطيع المدير أن يعرضها في نهاية السنة. شكرًا على الاستماع.|the man smiling with a team in a circle with stacked hands
+F
+Could I give you some feedback?|هل أستطيع أن أعطيك ملاحظات؟|Could I give you some feedback on the report?|هل أستطيع أن أعطيك ملاحظات على التقرير؟
+You did a great job on…|أنجزت عملًا رائعًا في…|You did a great job on the presentation.|أنجزت عملًا رائعًا في العرض.
+One thing you could improve is…|شيء يمكنك تحسينه هو…|One thing you could improve is the timing.|شيء يمكنك تحسينه هو التوقيت.
+I would suggest…|أقترح…|I would suggest a short practice with a coach.|أقترح تدريبًا قصيرًا مع مدرّب.
+Thank you for your honesty.|شكرًا على صراحتك.|Thank you for your honesty. That helps me.|شكرًا على صراحتك. هذا يساعدني.
+I appreciate your effort.|أقدّر جهدك.|I appreciate your effort this month.|أقدّر جهدك هذا الشهر.
+M
+He gave me a feedback.|He gave me some feedback.|feedback اسم غير معدود فلا نضع a قبله.
+I need your advices.|I need your advice.|advice اسم غير معدود وليس له جمع.
+She gave me a lot of informations.|She gave me a lot of information.|information اسم غير معدود.
+The staffs are happy.|The staff are happy.|staff تُستعمل للجمع بلا s.

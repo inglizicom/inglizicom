@@ -1,0 +1,78 @@
+n=32
+title=Phrasal Verbs at Work 1|الأفعال المركّبة في العمل ١
+situation=Everyday work actions: setting up, checking, solving|أفعال العمل اليومية: التأسيس والتحقق والحل
+convo=Solving a problem with an order|حل مشكلة في طلبية
+V
+set up|يؤسّس / يجهّز|a person arranging a new desk with a laptop and a lamp
+carry out|ينفّذ|a hand carrying a plan sheet toward a building site
+follow up|يتابع|a phone and an email icon connected by a returning arrow
+deal with|يتعامل مع|a person calmly sorting a pile of papers marked urgent
+look into|يتحرّى|a magnifying glass over a folder and a question mark shape
+come up with|يبتكر|a lightbulb appearing over a person's head at a table
+turn down|يرفض|a hand pushing an offer paper gently back
+take on|يتولّى|a person lifting a new box labelled project onto a desk
+draw up|يعدّ ويصيغ|a hand drafting a contract with a pen and a ruler
+find out|يكتشف|a person opening a folder and surprised at what is inside
+hand in|يسلّم|a hand giving a report to a manager's tray
+bring up|يطرح موضوعًا|a person raising a hand with a speech bubble in a meeting
+back up|يحتفظ بنسخة احتياطية|a laptop with an arrow to a second storage box
+work out|يحسب ويتدبّر|a calculator and a pencil with a solved sum
+run out of|ينفد منه|an empty shelf with a single box tipping over
+cut down on|يقلّل من|a pile of coins getting smaller with a scissor icon
+take over|يتولّى المسؤولية|a hand passing a set of keys to another hand
+sort out|يرتّب ويحل|a messy pile of papers turning into a neat stack
+get back to|يعاود الاتصال بـ|a phone with a green returning arrow
+go over|يراجع|two colleagues reading a document line by line
+S
+We want to **set up** a new office and **carry out** the plan this month.|نريد أن نؤسّس مكتبًا جديدًا وننفّذ الخطة هذا الشهر.|a new office with a desk and a plan on the wall
+I will **follow up** the order and **deal with** the delay.|سأتابع الطلبية وأتعامل مع التأخير.|the man on the phone and a delay clock on his desk
+We must **look into** the problem and **come up with** a solution.|علينا أن نتحرّى المشكلة ونبتكر حلًا.|a magnifying glass on a folder and a lightbulb above it
+The client **turned down** our offer, so we cannot **take on** the project.|رفض الزبون عرضنا لذلك لا نستطيع تولّي المشروع.|a hand pushing an offer back and a project box left on a shelf
+Please **draw up** the report and **hand in** the final version before Friday.|من فضلك أعدّ التقرير وسلّم النسخة النهائية قبل الجمعة.|a hand drafting a report and another hand giving it in
+Before the meeting I will **find out** the facts, and then I will **bring up** the subject.|قبل الاجتماع سأكتشف الحقائق ثم أطرح الموضوع.|a person reading a folder and then raising a hand in a meeting
+Always **back up** your files, or you may lose everything.|احتفظ دائمًا بنسخة احتياطية لملفاتك وإلا قد تخسر كل شيء.|a laptop with files and an arrow to a backup box
+We have to **work out** the cost, because we may **run out of** money.|علينا أن نحسب التكلفة لأننا قد ينفد مالنا.|a calculator and a nearly empty coin jar
+We want to **cut down on** costs, and Salma will **take over** the budget.|نريد أن نقلّل التكاليف وسلمى ستتولى الميزانية.|a shrinking pile of coins and keys passing between hands
+Let me **sort out** the papers, then I will **go over** them with you and **get back to** you.|دعني أرتّب الأوراق ثم أراجعها معك وأعاود الاتصال بك.|neat stacks of papers and two colleagues reading them
+Q
+How do you deal with a late delivery?|I call the supplier and follow up.|كيف تتعامل مع توصيلة متأخرة؟|أتصل بالمورّد وأتابع.|a late van and a phone call
+What do you do when you run out of stock?|We order more immediately.|ماذا تفعل حين ينفد المخزون؟|نطلب المزيد فورًا.|an empty shelf and an order paper
+Who takes over when the manager is away?|His assistant does.|من يتولّى المسؤولية حين يغيب المدير؟|مساعده.|keys passing from one hand to another
+How can we cut down on costs?|By using less paper and fewer trips.|كيف نقلّل التكاليف؟|باستعمال ورق أقل ورحلات أقل.|a shrinking pile of coins beside a small stack of paper
+What should you do with important files?|Back them up every week.|ماذا تفعل بالملفات المهمة؟|احتفظ بنسخة احتياطية منها كل أسبوع.|a laptop with an arrow to a backup box
+Why did you turn down the offer?|The price was too low.|لماذا رفضت العرض؟|كان السعر منخفضًا جدًا.|a hand pushing back an offer with a small price tag
+What do you do before a meeting?|I go over my notes and find out the facts.|ماذا تفعل قبل الاجتماع؟|أراجع ملاحظاتي وأكتشف الحقائق.|a person reading notes with a magnifying glass
+Do you get back to clients quickly?|Yes, within one day.|هل تعاود الاتصال بالزبائن بسرعة؟|نعم، خلال يوم واحد.|a phone with a returning arrow and a calendar of one day
+T
+The problem|المشكلة|the man and Nadia looking at a late order on a screen
+The solution|الحل|the man and Nadia with a lightbulb above them, writing on a whiteboard
+The follow-up|المتابعة|the man on the phone with the supplier while Nadia writes notes
+L
+Nadia · Colleague|Hamza, we have a problem. The supplier cannot deliver the chairs on time.|حمزة، عندنا مشكلة. المورّد لا يستطيع تسليم الكراسي في الموعد.
+Hamza · Manager|Let me look into it. Did anyone call him?|دعيني أتحرّى الأمر. هل اتصل به أحد؟
+Nadia · Colleague|Yes, I did. He ran out of wood and he is waiting for a new delivery.|نعم أنا فعلت. نفد خشبه وهو ينتظر توصيلة جديدة.
+Hamza · Manager|We cannot wait. Let us come up with another solution.|لا نستطيع الانتظار. لنبتكر حلًا آخر.
+Nadia · Colleague|We could take on a second supplier. Should I find out the prices?|يمكننا أن نتعاقد مع مورّد ثانٍ. هل أكتشف الأسعار؟
+Hamza · Manager|Yes, please. Work out the cost for one hundred chairs.|نعم من فضلك. احسبي التكلفة لمئة كرسي.
+Nadia · Colleague|Of course. I will also fill in the new supplier form.|بالطبع. وسأملأ نموذج المورّد الجديد أيضًا.
+Hamza · Manager|Good. Hand it in to Salma today, and I will go over everything.|جيد. سلّميه لسلمى اليوم وسأراجع كل شيء.
+Nadia · Colleague|What do we tell the client? He may turn down a later date.|ماذا نقول للزبون؟ قد يرفض تاريخًا متأخرًا.
+Hamza · Manager|I will deal with the client. I will follow up tomorrow morning.|أنا سأتعامل مع الزبون. وسأتابع غدًا صباحًا.
+Nadia · Colleague|And later, we should cut down on delays with a better plan.|وفي ما بعد علينا أن نقلّل التأخيرات بخطة أفضل.
+Hamza · Manager|Agreed. I will bring it up at the next meeting. Let us sort it out together.|متفق. سأطرح الموضوع في الاجتماع القادم. لنحلّها معًا.
+P
+Phrasal verbs are everywhere in the workplace, and they make your English sound natural. Every morning I go over my emails and deal with the urgent ones. Then I follow up the orders from yesterday and fill in the reports I need to hand in.|الأفعال المركّبة موجودة في كل مكان في العمل وتجعل إنجليزيتك طبيعية. كل صباح أراجع رسائلي وأتعامل مع العاجلة منها. ثم أتابع طلبيات الأمس وأملأ التقارير التي أحتاج إلى تسليمها.|the man at his desk going over emails, with a stack of reports to hand in
+When a problem appears, I look into it, find out the facts and come up with a plan. We cannot run out of stock, so we work out the numbers every week. We also back up our files, because we cannot lose our records.|حين تظهر مشكلة أتحرّاها وأكتشف الحقائق وأبتكر خطة. لا نستطيع أن ينفد مخزوننا لذلك نحسب الأرقام كل أسبوع. ونحتفظ أيضًا بنسخة احتياطية من ملفاتنا لأننا لا نستطيع خسارة سجلاتنا.|the man with a magnifying glass, a lightbulb and a backed-up laptop
+Sometimes we turn down an offer, and sometimes we take on a new project. We try to cut down on costs, and when I am away, Nadia takes over. Whatever happens, I get back to my clients quickly. Every day I learn two or three new phrasal verbs, and I use them the same day, because that is how they stay in my memory. Thank you for listening.|أحيانًا نرفض عرضًا وأحيانًا نتولى مشروعًا جديدًا. نحاول أن نقلّل التكاليف وحين أكون غائبًا تتولى نادية المسؤولية. مهما حدث أعاود الاتصال بزبائني بسرعة. كل يوم أتعلم فعلين مركّبين أو ثلاثة وأستعملها في اليوم نفسه لأن هذه هي الطريقة التي تبقى بها في ذاكرتي. شكرًا على الاستماع.|the man handing keys to Nadia and answering a phone with a smile
+F
+Phrasal verb = verb + small word|الفعل المركّب = فعل + كلمة صغيرة|We set up the company in 2015.|أسّسنا الشركة في ٢٠١٥.
+Separable: turn it down|يفصل المفعول بينهما|He turned the offer down. He turned it down.|رفض العرض. رفضه.
+Inseparable: look into it|لا يفصل المفعول|We are looking into the problem. We are looking into it.|نتحرّى المشكلة. نتحرّاها.
+Three-word verbs|أفعال من ثلاث كلمات|We have run out of paper.|نفد منا الورق.
+Formal alternatives|بدائل رسمية|Carry out = perform. Look into = investigate.|ينفّذ = يؤدي. يتحرّى = يحقّق.
+Learn them in sentences|تعلّمها في جمل|Do not memorise only the verb; learn the whole phrase.|لا تحفظ الفعل وحده؛ احفظ العبارة كاملة.
+M
+Please fill the form.|Please fill in the form.|fill وحدها تعني يملأ وعاءً؛ للاستمارة نقول fill in.
+We ran out from paper.|We ran out of paper.|الحرف الصحيح بعد run out هو of.
+He turned off the offer.|He turned down the offer.|turn off تعني يطفئ؛ ورفض العرض turn down.
+Give me a call back later.|I will get back to you later.|للمتابعة الرسمية نقول get back to someone.

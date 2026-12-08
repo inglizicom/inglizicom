@@ -3673,3 +3673,98 @@ sister-in-law|sister-in-law: a young Moroccan woman in a soft pastel headscarf a
 stepmother|stepmother: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) kindly hugging a young boy beside a father, new family at home; no text.
 perfume|perfume: a young Moroccan woman in a soft pastel headscarf and modest long sleeves (a woman, not the man) spraying perfume from a small elegant bottle on her wrist, no text.
 """
+
+# LA KAART lesson words that had no drawing (numbers, family, months, week, question words, prepositions, rooms, frequency); drawn in the dashboard audit of 2026-12-08
+KAART3 = """
+mon|a weekly planner board with seven empty columns, only the first column filled with saffron colour
+tue|a weekly planner board with seven empty columns, only the second column filled with saffron colour
+wed|a weekly planner board with seven empty columns, only the third column filled with saffron colour
+thu|a weekly planner board with seven empty columns, only the fourth column filled with saffron colour
+fri|a weekly planner board with seven empty columns, only the fifth column filled with saffron colour
+sat|a weekly planner board with seven empty columns, only the sixth column filled with saffron colour
+yesterday|a calendar page peeling away to the left with a curved arrow pointing back, the sun setting behind it
+today|a desk calendar with one day circled in saffron and a bright morning sun rising beside it
+january|a snowy Atlas mountain peak above a village, steam rising from a tea glass in front
+february|a grey rain cloud over a branch of white almond blossom
+march|young green shoots and the first spring flowers in a field after rain
+april|a street with a small rain shower, an open umbrella and flowers in pots
+may|a bush full of open pink roses in a garden
+june|a graduation cap and a rolled certificate with a ribbon
+july|a sunny beach with a parasol and a towel
+august|a fierce sun above two slices of watermelon on a plate
+september|a school bag with pencils and a notebook ready for the first day of school
+october|a tree with falling orange leaves on a path
+november|a rainy window with a warm scarf folded on the sill
+december|a cold window at night with warm lights inside and a steaming mug
+one-tooth|a single tooth on the left and a row of several teeth on the right
+one|exactly one orange on a plate
+two|exactly two oranges on a plate
+three|exactly three oranges on a plate
+four|exactly four oranges on a plate
+seven|exactly seven oranges arranged in a neat group
+eight|exactly eight oranges arranged in two neat rows of four
+nine|exactly nine oranges arranged in a neat three by three grid
+eleven|a row of exactly ten navy marbles and, below it, exactly one saffron marble
+twelve|a row of exactly ten navy marbles and, below it, exactly two saffron marbles
+thirteen|a row of exactly ten navy marbles and, below it, exactly three saffron marbles
+fourteen|a row of exactly ten navy marbles and, below it, exactly four saffron marbles
+fifteen|a row of exactly ten navy marbles and, below it, exactly five saffron marbles
+sixteen|a row of exactly ten navy marbles and, below it, exactly six saffron marbles
+seventeen|a row of exactly ten navy marbles and, below it, exactly seven saffron marbles
+eighteen|a row of exactly ten navy marbles and, below it, exactly eight saffron marbles
+nineteen|a row of exactly ten navy marbles and, below it, exactly nine saffron marbles
+twenty|two full rows of exactly ten navy marbles each, twenty marbles in all
+grandmother|an elderly Moroccan woman with white hair under a soft headscarf, knitting in an armchair
+grandparents|an elderly man with a white beard and an elderly woman in a soft headscarf sitting side by side on a sofa
+father|the man carrying a small child on his shoulders, both smiling
+mother|a Moroccan woman in a soft pastel headscarf holding a baby in her arms, smiling
+parents|the man and a Moroccan woman in a soft pastel headscarf standing together, each holding one hand of a small child between them
+brother|two young men with arms over each other's shoulders, laughing
+sister|two young Moroccan women in soft headscarves with arms around each other, laughing
+husband|the man holding a bouquet of flowers, a plain gold wedding ring visible on his hand
+wife|a Moroccan woman in a soft pastel headscarf receiving a bouquet of flowers, a plain gold wedding ring visible on her hand
+son|a young boy with a school bag standing proudly beside the man, his father
+daughter|a young girl with a school bag standing proudly beside a Moroccan woman in a soft headscarf, her mother
+children|three children of different ages playing with a ball together
+grandson|an elderly man with a white beard walking hand in hand with a small boy
+granddaughter|an elderly woman in a soft headscarf walking hand in hand with a small girl
+uncle|a laughing man with a moustache handing a wrapped gift to a small child
+aunt|a Moroccan woman in a soft pastel headscarf handing a wrapped gift to a small child
+cousin|two children of the same age laughing together at a family table with tea and sweets
+nephew-niece|a young man lifting a small boy and a small girl in his arms, all laughing
+what|the man tilting his head, curious, holding a closed gift box
+where|the man at a crossroads holding an open map, with a location pin above it
+when|the man looking at his wristwatch, a big wall clock and a calendar behind him
+who|a person's silhouette seen through a frosted door glass, the man peeking carefully
+why|the man scratching his head, a thought bubble with gears turning above him
+how|the man looking at an open mechanism with gears, hands held out as if asking how it works
+how-old|a birthday cake with exactly five lit candles and a small child about to blow them out
+and|a tea glass and a plate of sweets side by side, joined by a saffron plus sign
+but|a sunny half and a rainy half of one sky split by a straight line, a single umbrella in the middle
+or|a fork in the road with a tea glass on the left path and a coffee cup on the right path
+if|a key beside a padlock with a dashed curved arrow between them, the man holding the key up
+in|a ball inside an open box seen from the front
+with|two friends walking side by side carrying one shopping bag between them
+without|the man walking out of a door into the rain, an umbrella left behind in the stand
+to|a house on the left and a school on the right joined by a curved arrow from the house to the school
+before|a runner not yet at the finish ribbon, the ribbon ahead of him
+after|a runner who has passed the finish ribbon, the ribbon behind him
+between|a red ball standing between two wooden boxes
+at|the man waiting at a bus stop beside the bus stop sign
+on|a book lying on a wooden table
+for|the man handing a wrapped gift to a woman in a soft headscarf who smiles
+from|a delivery man handing a parcel to the man at his door
+by|a wooden bench by the sea, the man sitting on it looking at the waves
+about|the man reading a book with a thought bubble showing a globe
+under|a cat sitting under a wooden table
+living-room|a living room with a sofa, a coffee table, a lamp and a television
+bedroom|a bedroom with a made bed, pillows and a bedside lamp
+kitchen|a kitchen with a cooker, a pot, a fridge and a counter
+bathroom|a bathroom with a bathtub, a sink and a mirror
+balcony|a balcony with a railing, potted plants and a view of the city
+once-a-week|a weekly planner board with seven empty columns, exactly one column marked with a brick red circle
+twice-a-week|a weekly planner board with seven empty columns, exactly two columns marked with brick red circles
+every-day|a weekly planner board with seven columns, every one marked with a brick red circle
+on-mondays|a weekly planner board with seven empty columns, the first column marked with a brick red circle and a looping arrow around it
+snack|a small plate with apple slices and two biscuits next to a small juice box
+"""

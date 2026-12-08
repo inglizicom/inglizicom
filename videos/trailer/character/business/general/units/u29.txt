@@ -1,0 +1,78 @@
+n=29
+title=Different Workplaces|أماكن عمل مختلفة
+situation=Describing where people work and what happens there|وصف أماكن العمل وما يحدث فيها
+convo=A visit to a factory|زيارة إلى مصنع
+V
+cooperative|تعاونية|a small cooperative building with women sorting baskets of goods
+production line|خط إنتاج|a conveyor belt with identical wooden chairs moving along
+studio|استوديو|a bright design studio with a drawing table and a lamp
+distribution centre|مركز توزيع|a large distribution hall with vans loading at several doors
+farm|مزرعة|a farm with a field, a barn and a tractor
+guesthouse|دار ضيافة|a small traditional guesthouse with a courtyard door and a lantern
+insurance office|مكتب تأمين|an office window with a shield sign and a desk
+clinic|عيادة|a small clinic building with a green cross sign
+pharmacy|صيدلية|a pharmacy front with a green cross and shelves of boxes
+construction site|ورش بناء|a building under construction with a crane and a worker in a helmet
+harbour|ميناء|a harbour with a cargo ship and stacked containers
+train station|محطة قطار|a train station platform with a train arriving
+call centre|مركز اتصال|a row of agents with headsets at desks
+laboratory|مختبر|a laboratory bench with flasks and a microscope
+bakery|مخبزة|a bakery counter with bread and a baker in an apron
+supermarket|سوبرماركت|a supermarket aisle with shelves and a trolley
+salon|صالون|a hair salon with a chair and a large mirror
+garage|مرآب لتصليح السيارات|a car garage with a car on a lift and a mechanic
+market stall|بسطة في السوق|a colourful market stall with fruit and a striped awning
+co-working space|مساحة عمل مشتركة|a shared bright office with several freelancers at laptops
+S
+Our **cooperative** has a long **production line**.|تعاونيتنا فيها خط إنتاج طويل.|the man and Mr Tazi walking beside a conveyor belt of chairs
+The designer works in a bright **studio**.|المصمم يعمل في استوديو مضيء.|a designer at a drawing table in a bright studio
+Boxes wait in the **distribution centre** before delivery.|الصناديق تنتظر في مركز التوزيع قبل التوصيل.|a distribution hall with shelves of boxes and a van outside
+On the **farm**, the work starts before sunrise.|في المزرعة يبدأ العمل قبل شروق الشمس.|a farmer walking to a barn at sunrise
+A **guesthouse** and an **insurance office** both serve customers all day.|دار الضيافة ومكتب التأمين كلاهما يخدمان الزبائن طوال اليوم.|a guesthouse host on one side and an insurance clerk on the other
+The nurse works in a **clinic**, and the pharmacist in a **pharmacy**.|الممرضة تعمل في عيادة والصيدلي في صيدلية.|a nurse at a clinic door and a pharmacist behind a counter
+The engineer checks the **construction site** every morning.|المهندس يتفقد ورش البناء كل صباح.|an engineer in a helmet with a plan on a construction site
+Ships arrive at the **harbour**, and trains stop at the **train station**.|السفن تصل إلى الميناء والقطارات تتوقف في محطة القطار.|a ship at a harbour and a train at a station
+Agents answer calls at the **call centre**; scientists test samples in the **laboratory**.|الموظفون يردون على المكالمات في مركز الاتصال والعلماء يفحصون العينات في المختبر.|a headset agent and a scientist with a microscope side by side
+A **bakery**, a **supermarket**, a **salon** and a **garage** serve their neighbourhood, while a **market stall** costs little and a **co-working space** suits a start-up.|المخبزة والسوبرماركت والصالون والمرآب تخدم حيّها، أما البسطة فتكلفتها قليلة ومساحة العمل المشتركة تناسب الشركة الناشئة.|six small shop fronts in a row: bakery, supermarket, salon, garage, stall, shared office
+Q
+Where do you repair a car?|In a garage.|أين تُصلَح السيارة؟|في مرآب لتصليح السيارات.|a car on a lift with a mechanic
+Where is bread made?|In a bakery.|أين يُصنع الخبز؟|في مخبزة.|a baker pulling bread from an oven
+Where do goods wait before delivery?|In a distribution centre.|أين تنتظر البضائع قبل التوصيل؟|في مركز توزيع.|boxes on tall shelves in a large hall
+Where do ships arrive?|At the harbour.|أين تصل السفن؟|في الميناء.|a cargo ship at a harbour
+Where can freelancers work with their laptops?|In a co-working space.|أين يعمل المستقلون بحواسيبهم؟|في مساحة عمل مشتركة.|freelancers with laptops in a bright shared office
+Where do scientists test samples?|In a laboratory.|أين يفحص العلماء العينات؟|في مختبر.|a microscope and flasks on a bench
+Where do you buy medicine?|In a pharmacy.|أين تشتري الدواء؟|في صيدلية.|a pharmacy counter with boxes
+Where do engineers check the work?|On a construction site.|أين يتفقد المهندسون العمل؟|في ورش البناء.|an engineer with a helmet on a construction site
+T
+The factory|المصنع|the man and Mr Tazi in hard hats at the entrance of a factory
+The production line|خط الإنتاج|the man watching chairs move along a conveyor belt with Mr Tazi
+The warehouse|المستودع|the man and Mr Tazi checking boxes in a warehouse
+L
+Hamza · Visitor|Good morning, Mr Tazi. Thank you for showing me your factory.|صباح الخير سيد التازي. شكرًا لأنك تُريني مصنعك.
+Mr Tazi · Factory manager|You are welcome. This is our main production line. It makes two hundred chairs a day.|على الرحب. هذا خط إنتاجنا الرئيسي. ينتج مئتي كرسي في اليوم.
+Hamza · Visitor|That is impressive. How many people work here?|هذا مثير للإعجاب. كم شخصًا يعمل هنا؟
+Mr Tazi · Factory manager|Sixty workers, in two shifts. The first shift starts at six.|ستون عاملًا على دورتين. الدورة الأولى تبدأ في السادسة.
+Hamza · Visitor|And where do you keep the finished chairs?|وأين تحتفظون بالكراسي الجاهزة؟
+Mr Tazi · Factory manager|In the warehouse next door. We load the vans there.|في المستودع المجاور. نحمّل الشاحنات هناك.
+Hamza · Visitor|Do you have a workshop for repairs?|هل لديكم ورشة للإصلاحات؟
+Mr Tazi · Factory manager|Yes, a small one at the back. A carpenter works there full time.|نعم، ورشة صغيرة في الخلف. نجار يعمل فيها بدوام كامل.
+Hamza · Visitor|How do you send the goods to the port?|كيف ترسلون البضائع إلى الميناء؟
+Mr Tazi · Factory manager|By truck. It takes four hours to reach the harbour.|بالشاحنة. تستغرق أربع ساعات للوصول إلى الميناء.
+Hamza · Visitor|Very well organised. I would like to order three hundred chairs.|منظّم جدًا. أودّ أن أطلب ثلاثمئة كرسي.
+Mr Tazi · Factory manager|Excellent. Let us go to the office and prepare the contract.|ممتاز. لنذهب إلى المكتب ونُعدّ العقد.
+P
+I work in different places, and every place has its own rhythm. In the morning I am in my office or in the showroom. At noon I often go to the warehouse to check the boxes, and twice a month I visit a factory to choose the materials.|أعمل في أماكن مختلفة ولكل مكان إيقاعه. في الصباح أكون في مكتبي أو في المعرض. وفي الظهر أذهب غالبًا إلى المستودع لأتفقد الصناديق، ومرتين في الشهر أزور مصنعًا لأختار المواد.|the man moving between an office, a showroom and a warehouse, shown as three small scenes
+My friends work in other places. One is a doctor in a clinic, another is a farmer on a farm, and my cousin works in a bank. A baker starts at four in the morning, and a pilot spends the whole day at the airport. Every job is important.|أصدقائي يعملون في أماكن أخرى. أحدهم طبيب في عيادة وآخر مزارع في مزرعة وابن عمي يعمل في بنك. والخباز يبدأ في الرابعة صباحًا والطيار يقضي يومه كله في المطار. كل مهنة مهمة.|a doctor at a clinic, a farmer in a field, a baker at an oven and a pilot at an airport
+To work well in any place, you need to know its words, its people and its rules. When I visit a new place, I ask questions and I listen carefully. This is how I learn quickly, and this is how I make good business friends. Thank you for listening.|لكي تعمل جيدًا في أي مكان عليك أن تعرف كلماته وناسه وقواعده. حين أزور مكانًا جديدًا أطرح الأسئلة وأستمع جيدًا. هكذا أتعلم بسرعة وهكذا أصنع صداقات عمل جيدة. شكرًا على الاستماع.|the man in a hard hat shaking hands with a manager at a new workplace
+F
+work in / at / on|يعمل في (حسب المكان)|I work in an office, at a bank and on a farm.|أعمل في مكتب وفي بنك وفي مزرعة.
+work for|يعمل لدى|My brother works for a large hotel.|أخي يعمل لدى فندق كبير.
+be in charge of|مسؤول عن|She is in charge of the warehouse.|هي مسؤولة عن المستودع.
+take care of|يعتني بـ|The nurse takes care of the patients.|الممرضة تعتني بالمرضى.
+on site|في الموقع|The engineer is on site every morning.|المهندس في الموقع كل صباح.
+shift work|عمل بالمناوبة|Factory work is often shift work.|العمل في المصانع غالبًا بالمناوبة.
+M
+I work in the bank since 2020.|I have worked at a bank since 2020.|مع since نستعمل المضارع التام ولا نستعمل المضارع البسيط.
+He is a worker in the factory big.|He works in a big factory.|الصفة تأتي قبل الاسم في الإنجليزية.
+I go to my work by bus.|I go to work by bus.|نقول go to work بدون my.
+The factory is near of the port.|The factory is near the port.|near لا تحتاج إلى of بعدها.

@@ -1,0 +1,66 @@
+n=13
+title=Problems and Solutions|المشاكل والحلول
+situation=A customer or a colleague has a problem|زبون أو زميل لديه مشكلة
+convo=A problem with an order|مشكلة في طلبية
+V
+problem|مشكلة|a person scratching their head in front of a broken machine
+solution|حل|a lightbulb above a fixed machine with a green tick
+broken|معطّل|a broken chair with a cracked leg
+damaged|تالف|a parcel box crushed on one side
+wrong|خاطئ|a wrong item with a sage cross and the right one beside it
+missing|ناقص|an open box with one empty space
+late|متأخر|a delivery van with a clock showing a late time
+lost|مفقود|a person looking for a parcel at an empty shelf
+mistake|خطأ|a document with a circled error
+complaint|شكوى|an unhappy customer at a counter pointing at a product
+unhappy|غير راضٍ|a customer frowning with arms folded
+refund|استرجاع المال|a hand giving banknotes back across a counter with a receipt
+replace|يستبدل|a broken product swapped for a new one with a green arrow
+repair|يصلح|a technician repairing a machine with a screwdriver
+apologise|يعتذر|a seller with a slight bow and an open hand
+sorry|آسف|a person with a gentle apologetic expression
+check|يتحقق|a person looking at a clipboard with a magnifying glass
+call back|يعاود الاتصال|a phone with a green arrow curving back
+manager|المدير|Mr Tazi stepping in with a calm gesture
+fix|يعالج|a hand tightening a screw on a machine
+S
+I have a **problem** with my order.|لدي مشكلة في طلبيتي.|a customer showing a damaged parcel to the man at a counter
+The chair is **broken**. The box is **damaged**.|الكرسي معطّل. والصندوق تالف.|a broken chair and a crushed box on a counter
+This is the **wrong** colour. One item is **missing**.|هذا اللون خاطئ. وهناك غرض ناقص.|an open box missing an item and a wrong colour item
+The delivery is **late**. It is **lost**.|التوصيل متأخر. إنه مفقود.|a customer waiting by an empty doorway with a clock
+I want to make a **complaint**.|أريد تقديم شكوى.|a customer at a counter holding a complaint form
+I am very **sorry**. We will **check** now.|أنا آسف جدًا. سنتحقق الآن.|the man apologising and checking a clipboard
+It is our **mistake**. We **apologise**.|إنه خطؤنا. نحن نعتذر.|the man with a slight bow and an open hand
+We can **replace** it, or we can give a **refund**.|نستطيع استبداله أو إرجاع المال.|the man holding a new product and banknotes for the customer
+A technician will **repair** it tomorrow.|سيصلحها تقني غدًا.|a technician repairing a machine
+I will **call back** and ask the **manager**.|سأعاود الاتصال وأسأل المدير.|the man on a phone with Mr Tazi behind him
+Q
+What is the problem?|The chair is broken.|ما المشكلة؟|الكرسي معطّل.|a customer pointing to a broken chair
+Is it damaged?|Yes, the box is damaged.|هل هو تالف؟|نعم، الصندوق تالف.|a crushed box on a counter
+Is anything missing?|Yes, one item is missing.|هل ينقص شيء؟|نعم، ينقص غرض.|an open box with an empty space
+Is it the wrong colour?|Yes, I ordered green.|هل هو اللون الخاطئ؟|نعم، طلبت الأخضر.|two shirts, a wrong one and a green one
+Where is my delivery?|It is late. I am sorry.|أين توصيلي؟|إنه متأخر. أنا آسف.|a customer waiting by an empty doorway
+Can you replace it?|Yes, of course.|هل تستطيعون استبداله؟|نعم، بالطبع.|a broken product swapped for a new one
+Can I have a refund?|Yes, we can give you a refund.|هل أستطيع استرجاع المال؟|نعم، نستطيع إرجاع المال لك.|banknotes being returned across a counter
+Can you repair it?|Yes, a technician will come tomorrow.|هل تستطيع إصلاحه؟|نعم، سيأتي تقني غدًا.|a technician carrying a toolbox
+T
+The problem|المشكلة|a customer showing a broken product to the man at a counter
+Checking|التحقق|the man checking a clipboard and the order
+The solution|الحل|the man giving a new product to the customer, both smiling
+L
+Mr Benani · Customer|Hello. I have a problem with my order.|مرحبًا. لدي مشكلة في طلبيتي.
+Hamza · Seller|I am sorry to hear that. What is the problem?|يؤسفني سماع ذلك. ما المشكلة؟
+Mr Benani · Customer|Two chairs are broken and one box is damaged.|كرسيان معطّلان وصندوق واحد تالف.
+Hamza · Seller|I apologise. It is our mistake. Is anything missing?|أعتذر. إنه خطؤنا. هل ينقص شيء؟
+Mr Benani · Customer|Yes, one table is missing. Also the colour is wrong.|نعم، تنقص طاولة. واللون أيضًا خاطئ.
+Hamza · Seller|Let me check the order. One moment, please.|دعني أتحقق من الطلبية. لحظة، من فضلك.
+Mr Benani · Customer|I want to make a complaint. The delivery is also late.|أريد تقديم شكوى. والتوصيل أيضًا متأخر.
+Hamza · Seller|I understand. We can replace the chairs, or we can give a refund.|أفهم ذلك. نستطيع استبدال الكراسي، أو إرجاع المال.
+Mr Benani · Customer|Please replace them. And send the missing table.|من فضلك استبدلها. وأرسل الطاولة الناقصة.
+Hamza · Seller|Of course. We will deliver tomorrow. A technician will repair the rest.|بالطبع. سنوصّل غدًا. وسيصلح تقني الباقي.
+Mr Benani · Customer|Thank you. I want to speak with the manager too.|شكرًا. أريد التحدث إلى المدير أيضًا.
+Hamza · Seller|Yes, Mr Tazi will call you back this afternoon.|نعم، السيد التازي سيتصل بك بعد الظهر.
+P
+Problems happen at work, and I stay calm. When a customer has a problem, I listen and I say, I am sorry. I ask, What is the problem? Is the product broken, damaged or wrong?|تحدث مشاكل في العمل، وأبقى هادئًا. عندما يكون لدى الزبون مشكلة أستمع وأقول: أنا آسف. وأسأل: ما المشكلة؟ هل المنتج معطّل أو تالف أو خاطئ؟|the man listening calmly to a customer with a damaged parcel
+Then I check the order. If the delivery is late or an item is missing, I apologise. It is our mistake, and I say it clearly.|ثم أتحقق من الطلبية. إن كان التوصيل متأخرًا أو كان هناك غرض ناقص أعتذر. إنه خطؤنا وأقولها بوضوح.|the man checking an order on a clipboard in a warehouse
+I give a solution: we can replace the product, repair it or give a refund. If I cannot decide, I call the manager. A happy customer trusts us. Thank you for listening.|أقدّم حلًّا: نستطيع استبدال المنتج أو إصلاحه أو إرجاع المال. وإن لم أستطع أن أقرر أتصل بالمدير. الزبون السعيد يثق بنا. شكرًا على الاستماع.|the man handing a replacement product to a smiling customer

@@ -1,0 +1,66 @@
+n=21
+title=Job Interview|مقابلة العمل
+situation=Answering simple questions in a job interview|الإجابة عن أسئلة بسيطة في مقابلة عمل
+convo=The interview|المقابلة
+V
+interview|مقابلة|two people sitting across a desk in a calm interview
+interviewer|المحاور|an interviewer with a clipboard and a friendly face
+candidate|المرشح|a candidate sitting upright with a folder
+CV|السيرة الذاتية|a one page CV with plain lines and a small photo square
+job|وظيفة|a job advertisement card with a green tick and plain lines
+position|منصب|a desk nameplate with a plain blank face
+experience|خبرة|a person with a timeline of years behind them
+education|التعليم|a person in a graduation cap holding a certificate
+degree|شهادة|a rolled certificate with a green ribbon
+skills|مهارات|a person with three small icons above their hands
+strengths|نقاط القوة|a green muscle arm icon beside a person
+weakness|نقطة ضعف|a sage icon of a small crack in a stone
+salary|راتب|an envelope with banknotes coming out
+full-time|دوام كامل|a clock face fully coloured in green
+part-time|دوام جزئي|a clock face half coloured in green
+available|متاح|a calendar with a green tick on a start date
+reference|توصية|a letter of recommendation with a green seal
+hire|يوظّف|a handshake with a green tick and a new badge
+apply|يتقدّم|a person handing a CV through a window
+future plans|خطط مستقبلية|a path to a bright horizon with a green flag
+S
+Good morning. This is a job **interview**.|صباح الخير. هذه مقابلة عمل.|an interviewer welcoming a candidate into a room
+Please send your **CV** for the **job**.|من فضلك أرسل سيرتك الذاتية للوظيفة.|a person sending a CV by email
+I **apply** for the **position** of sales manager.|أتقدّم لمنصب مدير المبيعات.|the man handing a CV to an interviewer
+I have five years of **experience** in sales.|لدي خمس سنوات من الخبرة في المبيعات.|the man with a timeline of years behind him
+My **education** is a **degree** in business.|تعليمي شهادة في إدارة الأعمال.|the man holding a rolled degree
+My **skills** are English and computers.|مهاراتي هي الإنجليزية والحاسوب.|the man with small icons of language and computer
+My **strengths** are teamwork and patience.|نقاط قوتي العمل الجماعي والصبر.|the man with a green strong arm icon
+My **weakness** is that I am too careful.|نقطة ضعفي أنني حذر أكثر من اللازم.|the man smiling at a sage crack icon
+I want a **full-time** job. I am **available** in June.|أريد وظيفة بدوام كامل. أنا متاح في جوان.|a full green clock and a calendar with a start date
+We will **hire** the best candidate. Thank you for your **reference**.|سنوظّف أفضل مرشح. شكرًا على التوصية.|a handshake and a reference letter
+Q
+What is your name?|My name is Hamza El Qasraoui.|ما اسمك؟|اسمي حمزة القصراوي.|the man introducing himself to an interviewer
+What position do you apply for?|Sales manager.|لأي منصب تتقدّم؟|مدير مبيعات.|the man handing a CV to an interviewer
+What is your experience?|Five years in sales.|ما هي خبرتك؟|خمس سنوات في المبيعات.|the man with a timeline of years behind him
+What is your education?|I have a degree in business.|ما هو تعليمك؟|لدي شهادة في إدارة الأعمال.|the man holding a rolled degree
+What are your strengths?|Teamwork and patience.|ما هي نقاط قوتك؟|العمل الجماعي والصبر.|the man with a green strong arm icon
+What is your weakness?|I am too careful.|ما هي نقطة ضعفك؟|أنا حذر أكثر من اللازم.|the man smiling at a sage crack icon
+Are you available in June?|Yes, I am available.|هل أنت متاح في جوان؟|نعم، أنا متاح.|a calendar with a green tick in June
+Do you want full-time or part-time?|Full-time, please.|هل تريد دوامًا كاملًا أم جزئيًا؟|دوامًا كاملًا، من فضلك.|a full clock face coloured in green
+T
+Arriving|الوصول|the man arriving at an office door with a folder and a smile
+Answering|الإجابة|the man answering questions in front of an interviewer
+Leaving|المغادرة|the man shaking hands with the interviewer at the end
+L
+Mr Tazi · Interviewer|Good morning. Please sit down. What is your name?|صباح الخير. تفضل بالجلوس. ما اسمك؟
+Hamza · Candidate|Good morning. My name is Hamza El Qasraoui.|صباح الخير. اسمي حمزة القصراوي.
+Mr Tazi · Interviewer|Which position do you apply for?|لأي منصب تتقدّم؟
+Hamza · Candidate|I apply for the position of sales manager.|أتقدّم لمنصب مدير المبيعات.
+Mr Tazi · Interviewer|What is your experience?|ما هي خبرتك؟
+Hamza · Candidate|I have five years of experience in sales. Here is my CV.|لدي خمس سنوات من الخبرة في المبيعات. هذه سيرتي الذاتية.
+Mr Tazi · Interviewer|And your education?|وتعليمك؟
+Hamza · Candidate|I have a degree in business. I speak English and French.|لدي شهادة في إدارة الأعمال. أتحدث الإنجليزية والفرنسية.
+Mr Tazi · Interviewer|What are your strengths?|ما هي نقاط قوتك؟
+Hamza · Candidate|Teamwork and patience. My weakness is that I am too careful.|العمل الجماعي والصبر. ونقطة ضعفي أنني حذر أكثر من اللازم.
+Mr Tazi · Interviewer|Are you available in June? Full-time?|هل أنت متاح في جوان؟ بدوام كامل؟
+Hamza · Candidate|Yes, I am available, and I want a full-time job. Thank you.|نعم، أنا متاح وأريد وظيفة بدوام كامل. شكرًا.
+P
+Good morning. My name is Hamza El Qasraoui, and I apply for the position of sales manager. I have five years of experience in sales, and I have a degree in business.|صباح الخير. اسمي حمزة القصراوي وأتقدّم لمنصب مدير المبيعات. لدي خمس سنوات من الخبرة في المبيعات وشهادة في إدارة الأعمال.|the man sitting upright in front of an interviewer, a CV on the desk
+My skills are English, French and computers. My strengths are teamwork and patience. My weakness is that I am too careful, but I am learning to work faster.|مهاراتي هي الإنجليزية والفرنسية والحاسوب. نقاط قوتي العمل الجماعي والصبر. ونقطة ضعفي أنني حذر أكثر من اللازم، لكنني أتعلم العمل بسرعة أكبر.|the man answering confidently with a small skills icon set beside him
+I want a full-time job, and I am available in June. I can give you my reference. I would love to work in your team. Thank you very much for your time.|أريد وظيفة بدوام كامل وأنا متاح في جوان. أستطيع أن أعطيكم توصية. أحب أن أعمل في فريقكم. شكرًا جزيلًا على وقتكم.|the man shaking hands with the interviewer at the end of the interview

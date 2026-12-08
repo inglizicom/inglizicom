@@ -1,0 +1,78 @@
+n=35
+title=Dealing with Difficult People|التعامل مع الأشخاص الصعبين
+situation=Handling anger, complaints and conflict calmly|التعامل مع الغضب والشكاوى والنزاعات بهدوء
+convo=An angry client|زبون غاضب
+V
+complain|يشتكي|a customer pointing at a damaged box with a frown
+blame|يلوم|a person pointing a finger at another across a desk
+criticise|ينتقد|a manager pointing at a report with a red mark in front of a team
+shout|يصرخ|a person with an open mouth and sound lines at a desk
+argue|يجادل|two people facing each other with raised hands and speech bubbles
+interrupt|يقاطع|a person raising a hand to cut off another who is speaking
+own up|يعترف بالخطأ|a person raising a hand to admit a broken cup on the desk
+calm down|يهدأ|a person breathing slowly with a soft green circle around him
+back down|يتراجع|a person stepping back with an open hand
+give in|يستسلم|a person handing over a flag in surrender
+put up with|يتحمّل|a person carrying a heavy bag on his back with a patient smile
+stand up for|يدافع عن|a person standing tall beside a smaller colleague
+empathise|يتعاطف|two people sitting close, one listening with a hand on the other's shoulder
+conflict|نزاع|two chairs facing away from each other with a crack on the table
+misunderstanding|سوء فهم|two speech bubbles with different shapes meeting in the middle
+firm|حازم|a person holding a clear stop sign hand calmly
+respectful|محترم|a person bowing his head slightly while shaking hands
+boundary|حدود|a clear green line drawn on the floor between two desks
+mediator|وسيط|a person standing between two others with open hands
+escalate|يصعّد|a document moving up a ladder to a director's desk
+S
+Some clients **complain** about everything, and some **blame** others for their own mistakes.|بعض الزبائن يشتكون من كل شيء وبعضهم يلوم غيره على أخطائه.|a client frowning at a box and another pointing a finger at a colleague
+A bad manager will **criticise** in public and **shout** at his team.|المدير السيئ ينتقد أمام الجميع ويصرخ على فريقه.|a manager pointing at a report with the team looking down
+Do not **argue** with an angry client, and do not **interrupt** him.|لا تجادل زبونًا غاضبًا ولا تقاطعه.|two people with raised hands and a third raising a hand to stop
+Always **own up** to the problem and wait for the client to **calm down**.|اعترف دائمًا بالمشكلة وانتظر حتى يهدأ الزبون.|the man admitting a mistake with an open hand and a client taking a breath
+Sometimes it is wise to **back down**, but you should not always **give in**.|أحيانًا من الحكمة أن تتراجع لكن لا ينبغي أن تستسلم دائمًا.|a person stepping back and another refusing to hand over a flag
+You cannot **put up with** rudeness forever; you must **stand up for** yourself politely.|لا تستطيع أن تتحمّل الوقاحة إلى الأبد؛ عليك أن تدافع عن نفسك بأدب.|a person with a heavy bag and a person standing tall beside a colleague
+Try to **empathise**: say, I understand how you feel.|حاول أن تتعاطف: قل إني أفهم شعورك.|two people sitting close, one with a hand on the other's shoulder
+Most **conflicts** start with a **misunderstanding**.|معظم النزاعات تبدأ بسوء فهم.|two speech bubbles with different shapes and two chairs facing away
+Be **firm** but **respectful**, and set a clear **boundary**.|كن حازمًا لكن محترمًا وضع حدًّا واضحًا.|the man with a calm raised hand and a green line on the floor
+If a problem continues, ask a **mediator**, or **escalate** it to the director.|إذا استمرت المشكلة فاطلب وسيطًا أو صعّدها إلى المدير.|a person between two colleagues and a document moving up to a director
+Q
+What should you do first with an angry client?|Listen and let him finish.|ماذا تفعل أولًا مع زبون غاضب؟|استمع واتركه يُنهي كلامه.|a person listening with a hand on chin
+Should you argue with him?|No, you should stay calm.|هل تجادله؟|لا، يجب أن تبقى هادئًا.|a person breathing slowly in a green circle
+What do you say to show empathy?|I understand how you feel.|ماذا تقول لتُظهر تعاطفك؟|أفهم شعورك.|two people sitting close, one comforting the other
+When is it wise to back down?|When the point is small.|متى يكون التراجع حكمة؟|حين تكون النقطة صغيرة.|a person stepping back with an open hand and a small flag
+What is a boundary?|A clear limit to what you accept.|ما هي الحدود؟|حدّ واضح لما تقبله.|a green line drawn on the floor
+Who can help in a conflict?|A mediator.|من يستطيع المساعدة في النزاع؟|وسيط.|a person standing between two others with open hands
+Why do conflicts start?|Often from a misunderstanding.|لماذا تبدأ النزاعات؟|غالبًا من سوء فهم.|two different speech bubbles meeting in the middle
+When do you escalate a problem?|When we cannot solve it ourselves.|متى تصعّد المشكلة؟|حين لا نستطيع حلّها بأنفسنا.|a document moving up a ladder to a director
+T
+The complaint|الشكوى|an angry client at the counter pointing at a damaged box, the man listening
+The apology|الاعتذار|the man bowing slightly and offering a solution while the client calms down
+The solution|الحل|the man and the client shaking hands over a replacement box
+L
+Mr Benani · Client|This is unacceptable! My order arrived broken, and nobody called me!|هذا غير مقبول! وصلت طلبيتي مكسورة ولم يتصل بي أحد!
+Hamza · Manager|Mr Benani, please sit down. I am very sorry for the problem.|سيد بناني تفضّل بالجلوس. أنا آسف جدًا على المشكلة.
+Mr Benani · Client|Sorry is not enough. This is the second time. Your team is careless!|الاعتذار لا يكفي. هذه ثاني مرة. فريقكم مهمل!
+Hamza · Manager|I understand how you feel. You are right to be upset. May I ask what happened?|أفهم شعورك. من حقك أن تكون منزعجًا. هل أستطيع أن أسأل ماذا حدث؟
+Mr Benani · Client|Three chairs were broken, and the driver blamed the road.|ثلاثة كراسٍ كانت مكسورة والسائق لام الطريق.
+Hamza · Manager|Thank you for telling me. Let me see what I can do. First, I will replace the three chairs.|شكرًا لإخباري. دعني أرى ما أستطيع فعله. أولًا سأستبدل الكراسي الثلاثة.
+Mr Benani · Client|And when? I cannot wait another month.|ومتى؟ لا أستطيع أن أنتظر شهرًا آخر.
+Hamza · Manager|On Thursday, I promise. And I will give you a discount of ten percent for the trouble.|يوم الخميس أعدك. وسأعطيك تخفيضًا بعشرة بالمئة تعويضًا عن الإزعاج.
+Mr Benani · Client|Hmm. That is better. But I want a call from you personally.|همم. هذا أفضل. لكنني أريد اتصالًا شخصيًا منك.
+Hamza · Manager|Of course. I will call you on Wednesday. I will also talk to the driver about packing.|بالطبع. سأتصل بك يوم الأربعاء. وسأتحدث مع السائق عن التغليف.
+Mr Benani · Client|Thank you. I was angry, but you listened. I appreciate that.|شكرًا. كنت غاضبًا لكنك استمعت. أقدّر ذلك.
+Hamza · Manager|Thank you for your patience, Mr Benani. We want to keep you as a client.|شكرًا على صبرك سيد بناني. نريد أن نحتفظ بك زبونًا لنا.
+P
+Difficult people are part of every job. When a client complains, I do not argue and I do not interrupt. I let him finish, I apologise for the problem, and I wait for him to calm down. Most conflicts start with a misunderstanding, not with bad intentions.|الأشخاص الصعبون جزء من كل عمل. حين يشتكي زبون لا أجادل ولا أقاطع. أتركه يُنهي كلامه وأعتذر عن المشكلة وأنتظر حتى يهدأ. معظم النزاعات تبدأ بسوء فهم لا بنية سيئة.|the man listening calmly to an angry client at a counter
+Then I empathise. I say, I understand how you feel, and I propose a solution. I try not to blame, and I never shout. I am firm when a client is rude, but I am always respectful, and I set a clear boundary when it is necessary.|ثم أتعاطف. أقول: أفهم شعورك وأقترح حلًا. أحاول ألا ألوم وأنا لا أصرخ أبدًا. أكون حازمًا حين يكون الزبون وقحًا لكنني دائمًا محترم وأضع حدًا واضحًا عند الحاجة.|the man with a calm raised hand offering a replacement box
+Sometimes I back down on a small point, but I do not give in on important things. If a problem continues, I ask a mediator or escalate it. I stand up for my team, and I do not put up with disrespect. Thank you for listening.|أحيانًا أتراجع في نقطة صغيرة لكنني لا أستسلم في الأمور المهمة. وإن استمرت المشكلة أطلب وسيطًا أو أصعّدها. أدافع عن فريقي ولا أتحمّل قلة الاحترام. شكرًا على الاستماع.|the man standing beside two team members as a united group
+F
+I understand how you feel.|أفهم شعورك.|I understand how you feel. Let me help.|أفهم شعورك. دعني أساعدك.
+I am sorry to hear that.|يؤسفني سماع ذلك.|I am sorry to hear that. What happened?|يؤسفني سماع ذلك. ماذا حدث؟
+Let me see what I can do.|دعني أرى ما أستطيع فعله.|Let me see what I can do about the delay.|دعني أرى ما أستطيع فعله بخصوص التأخير.
+I see your point, but…|أفهم وجهة نظرك لكن…|I see your point, but we have a policy.|أفهم وجهة نظرك لكن لدينا سياسة.
+Could we find a solution together?|هل نستطيع إيجاد حل معًا؟|Could we find a solution together? I think we can.|هل نستطيع إيجاد حل معًا؟ أظن ذلك.
+To be honest,…|بصراحة،…|To be honest, we made a mistake.|بصراحة، لقد ارتكبنا خطأ.
+M
+Calm down yourself.|Please calm down.|calm down لا تحتاج إلى yourself.
+He shouted to me.|He shouted at me.|shout at للغضب وshout to لمناداة شخص بعيد.
+I apologize you for the delay.|I apologise to you for the delay.|نقول apologise to someone for something.
+Do not be angry on me.|Do not be angry with me.|نقول angry with someone.

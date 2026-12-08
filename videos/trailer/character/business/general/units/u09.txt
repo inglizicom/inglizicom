@@ -1,0 +1,66 @@
+n=9
+title=Emails and Messages|الرسائل والبريد
+situation=Writing short, clear work emails|كتابة رسائل عمل قصيرة وواضحة
+convo=Writing an email|كتابة رسالة إلكترونية
+V
+email|بريد إلكتروني|a laptop screen showing an open envelope icon
+inbox|صندوق الوارد|a laptop screen with a list of messages and a few unread dots
+send|يرسل|a hand pressing a green send button with an envelope flying away
+receive|يستقبل|an envelope landing on a laptop screen
+reply|يردّ|a mail window with a green curved reply arrow
+forward|يحوّل|a mail window with a green straight arrow to the right
+attach|يرفق|a mail window with a paperclip holding a file
+attachment|مرفق|a paperclip icon next to a small document
+subject|الموضوع|a mail window with a highlighted subject line
+message|رسالة|a plain message window with a few lines of text
+greeting|التحية|the top of a letter with a highlighted greeting line
+signature|التوقيع|a pen signing the bottom of a letter on a plain line
+address|عنوان|a mail window with the address line highlighted
+password|كلمة المرور|a login screen with dots in a password field and a key
+delete|يحذف|a hand dragging a message to a bin
+draft|مسوّدة|a half-written mail with a pen
+copy|نسخة|two overlapping mail windows
+link|رابط|a chain link icon on a web page
+website|موقع إلكتروني|a browser window with a plain page and a small globe
+text message|رسالة نصية|a phone screen with a speech bubble
+S
+I **receive** about thirty **emails** in my **inbox**.|أستقبل نحو ثلاثين بريدًا في صندوق الوارد.|the man at his laptop with many messages in the inbox
+Please **reply** to the **email** today.|من فضلك ردّ على البريد اليوم.|the man pressing reply on a laptop
+I **forward** the **message** to my boss.|أحوّل الرسالة إلى رئيسي.|the man forwarding a message on a laptop with Mr Tazi in the background
+The **subject** is the first line.|الموضوع هو السطر الأول.|a mail window with the subject line highlighted
+I write a **greeting**: Dear Mr Tazi.|أكتب تحية: السيد التازي المحترم.|the man typing a greeting at the top of an email
+Please see the **attachment**.|من فضلك راجع المرفق.|a mail window with a paperclip and an attached file
+I will **attach** the **invoice** and **send** it.|سأرفق الفاتورة وأرسلها.|a hand attaching a file and pressing send
+Best regards, Hamza El Qasraoui. This is my **signature**.|مع أطيب التحيات، حمزة القصراوي. هذا هو توقيعي.|the bottom of an email with a signature line
+This **link** is for our **website**.|هذا الرابط لموقعنا الإلكتروني.|a laptop with a web page and a highlighted link
+Never share your **password**. **Delete** spam.|لا تشارك كلمة المرور أبدًا. احذف الرسائل المزعجة.|the man at a laptop with a password lock and a bin
+Q
+What is your email address?|It is hamza at inglizi dot com.|ما عنوان بريدك الإلكتروني؟|هو hamza at inglizi dot com.|a mail window showing an address line
+Did you receive my email?|Yes, I did.|هل استلمت رسالتي؟|نعم، استلمتها.|the man reading a new email in his inbox
+Can you reply today?|Yes, I can reply this afternoon.|هل تستطيع الرد اليوم؟|نعم، أستطيع الرد بعد الظهر.|the man answering an email, a clock showing afternoon
+What is the subject?|The subject is the new invoice.|ما الموضوع؟|الموضوع هو الفاتورة الجديدة.|a mail window with a subject line about an invoice
+Is there an attachment?|Yes, please see the invoice.|هل هناك مرفق؟|نعم، راجع الفاتورة من فضلك.|a mail with a paperclip and an invoice document
+Can you forward it to Nadia?|Yes, of course.|هل تستطيع تحويلها إلى نادية؟|نعم، بالطبع.|a mail window forwarding to a colleague
+What is the website?|It is inglizi dot com.|ما هو الموقع الإلكتروني؟|إنه inglizi dot com.|a browser window with a website
+Can you send me the link?|Yes, I will send it now.|هل تستطيع أن ترسل لي الرابط؟|نعم، سأرسله الآن.|a hand sending a link on a laptop
+T
+Reading|القراءة|the man reading a new email on his laptop
+Writing|الكتابة|the man typing an email with a subject line
+Sending|الإرسال|the man pressing send on a laptop
+L
+Nadia · Colleague|Hamza, can you write an email to our new client?|حمزة، هل تستطيع كتابة رسالة إلى زبوننا الجديد؟
+Hamza · Colleague|Yes. What is his email address?|نعم. ما عنوان بريده الإلكتروني؟
+Nadia · Colleague|It is client at atlas dot ma.|إنه client at atlas dot ma.
+Hamza · Colleague|OK. What is the subject?|حسنًا. ما الموضوع؟
+Nadia · Colleague|The subject is the price list and the invoice.|الموضوع هو قائمة الأسعار والفاتورة.
+Hamza · Colleague|I write a greeting: Dear Mr Benani.|أكتب تحية: السيد بناني المحترم.
+Nadia · Colleague|Good. Then say thank you for the order.|جيد. ثم قل شكرًا على الطلب.
+Hamza · Colleague|Please find the invoice in the attachment.|تجد الفاتورة في المرفق.
+Nadia · Colleague|Yes, and add the link to our website.|نعم، وأضف رابط موقعنا الإلكتروني.
+Hamza · Colleague|Done. I write my signature: Best regards, Hamza El Qasraoui.|تم. أكتب توقيعي: مع أطيب التحيات، حمزة القصراوي.
+Nadia · Colleague|Read it again, then send it.|اقرأها مرة أخرى ثم أرسلها.
+Hamza · Colleague|Sent! Thank you for your help, Nadia.|أُرسلت! شكرًا على مساعدتك يا نادية.
+P
+Every day I read my emails in the inbox. I reply to the important messages first. I never open a strange link, and I never share my password.|كل يوم أقرأ رسائلي في صندوق الوارد. أرد على الرسائل المهمة أولًا. لا أفتح رابطًا غريبًا أبدًا ولا أشارك كلمة المرور.|the man reading his inbox carefully at his desk
+When I write an email, I use a clear subject. I start with a greeting, for example Dear Mr Benani. Then I write two or three short sentences. I attach the file, and I check it before I send.|عندما أكتب رسالة، أستعمل موضوعًا واضحًا. أبدأ بتحية، مثل السيد بناني المحترم. ثم أكتب جملتين أو ثلاث جمل قصيرة. أرفق الملف وأراجعه قبل أن أرسله.|the man typing an email with a subject line and attachment, checking it
+I finish with my signature: Best regards, Hamza El Qasraoui. I also add the link to our website. A good email is short, clear and polite. Thank you for listening.|أنهي بتوقيعي: مع أطيب التحيات، حمزة القصراوي. وأضيف أيضًا رابط موقعنا. الرسالة الجيدة قصيرة وواضحة ومهذبة. شكرًا على الاستماع.|the man pressing send with a smile, the signature visible on the screen

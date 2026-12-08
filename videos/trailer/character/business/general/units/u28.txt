@@ -1,0 +1,78 @@
+n=28
+title=The Annual Review|المراجعة السنوية
+situation=Presenting the year's results to the company|عرض نتائج السنة أمام الشركة
+convo=Questions after the review|أسئلة بعد المراجعة
+V
+annual review|المراجعة السنوية|a meeting room with a screen showing a calendar of a full year and several charts
+performance|الأداء|a dashboard with a gauge pointing into the green zone and a small bar chart
+revenue|الإيرادات|a stack of coins with an upward green arrow
+growth|نمو|a plant growing taller beside a rising bar chart
+target|هدف مستهدف|a target board with a green arrow in the centre
+exceed|يتجاوز|a bar passing above a dotted target line
+achieve|يحقق|a person at the top of a small hill with a green flag
+achievement|إنجاز|a small golden-green cup on a desk
+forecast|توقعات|a line graph that continues as a dotted line into the future
+expect|يتوقع|a person looking at a dotted upward line with a thoughtful face
+challenge|تحدٍّ|a person facing a steep hill with a green flag at the top
+strategy|استراتيجية|a plan board with arrows and three connected steps
+outlook|آفاق|a person looking through a window at a bright road ahead
+priority|أولوية|a list with the first item marked by a big green star
+invest|يستثمر|a hand putting a coin into a small plant pot
+expand|يتوسع|a small shop growing into a bigger building beside it
+recommend|يوصي|a person giving a document with a thumbs up
+wrap up|يختتم|a closing slide with a green ribbon being tied around a folder
+key point|نقطة رئيسية|a single bullet on a presentation slide circled in green
+next year|السنة القادمة|a calendar page being turned forward with a bright sun
+S
+Welcome to our **annual review**; I will explain our **performance** with three charts.|أهلًا بكم في مراجعتنا السنوية؛ سأشرح أداءنا بثلاثة رسوم بيانية.|the man at a podium with three small charts on a screen
+Our **revenue** is higher than last year, and the **growth** is twelve percent.|إيراداتنا أعلى من السنة الماضية والنمو اثنا عشر بالمئة.|an upward arrow with coins beside a growing bar chart
+We **exceeded** our **target** and we **achieved** our main goal.|تجاوزنا هدفنا وحققنا غايتنا الرئيسية.|a bar above a dotted target line and an arrow in a target
+This is a big **achievement** for the whole team.|هذا إنجاز كبير للفريق كله.|the team smiling around a small cup on a desk
+The **forecast** for **next year** is positive, and we **expect** ten percent more.|التوقعات للسنة القادمة إيجابية ونتوقع عشرة بالمئة أكثر.|a line graph continuing as a dotted upward line
+The main **challenge** is the price of materials.|التحدي الرئيسي هو سعر المواد.|a pile of wood planks with a high price tag and a steep hill
+Our **strategy** is simple: better service and faster delivery.|استراتيجيتنا بسيطة: خدمة أفضل وتوصيل أسرع.|a plan board with a smiling service icon and a delivery van
+The **outlook** is good, but we must choose our **priority**.|الآفاق جيدة لكن علينا أن نختار أولويتنا.|a bright road ahead and a list with one starred item
+We plan to **invest** in a new showroom and to **expand** to two new cities.|نخطط للاستثمار في معرض جديد وللتوسع إلى مدينتين جديدتين.|a small shop and a bigger building with two city pins
+To **wrap up**, I **recommend** this plan; the **key point** is to go step by step.|في الخلاصة أوصي بهذه الخطة؛ والنقطة الرئيسية أن نمضي خطوة خطوة.|a slide with the last point circled and the man giving a thumbs up
+Q
+How was our performance this year?|Very good: revenue grew by twelve percent.|كيف كان أداؤنا هذه السنة؟|جيد جدًا: نمت الإيرادات بنسبة اثني عشر بالمئة.|a dashboard gauge in the green zone and a rising bar
+Did we reach our target?|Yes, we exceeded it.|هل حققنا هدفنا؟|نعم، تجاوزناه.|a bar above a dotted target line
+What is our biggest achievement?|Keeping our clients and winning new ones.|ما هو أكبر إنجاز لنا؟|الحفاظ على زبائننا وكسب زبائن جدد.|a group of people icons with a few new ones joining
+What is the main challenge?|The price of materials.|ما هو التحدي الرئيسي؟|سعر المواد.|wood planks with a high price tag
+What does the forecast say?|Ten percent more next year.|ماذا تقول التوقعات؟|عشرة بالمئة أكثر السنة القادمة.|a line graph continuing as a dotted upward line
+What is our strategy?|Better service and faster delivery.|ما هي استراتيجيتنا؟|خدمة أفضل وتوصيل أسرع.|a smiling service icon and a delivery van
+What will we invest in?|A new showroom.|فيمَ سنستثمر؟|في معرض جديد.|a hand putting a coin into a small showroom model
+What do you recommend?|Step by step, with a careful budget.|ماذا توصي؟|خطوة خطوة وبميزانية مدروسة.|three steps of a staircase with a small budget pie chart
+T
+The results|النتائج|the man presenting a bar chart of the year to the team in a meeting room
+The challenge|التحدي|the man pointing at a rising price line while the team listens
+The plan|الخطة|the man showing a plan board with three steps and Mr Tazi nodding
+L
+Mr Tazi · Director|Thank you, Hamza. Let me ask about the annual review. How was our performance?|شكرًا حمزة. دعني أسأل عن المراجعة السنوية. كيف كان أداؤنا؟
+Hamza · Manager|Very good. Our revenue grew by twelve percent compared with last year.|جيد جدًا. نمت إيراداتنا بنسبة اثني عشر بالمئة مقارنةً بالسنة الماضية.
+Mr Tazi · Director|Did we reach our target?|هل حققنا هدفنا؟
+Hamza · Manager|Yes, we exceeded it. The target was ten percent.|نعم، تجاوزناه. كان الهدف عشرة بالمئة.
+Mr Tazi · Director|What was the biggest challenge?|ما كان أكبر تحدٍّ؟
+Hamza · Manager|The price of materials. It rose sharply in the spring.|سعر المواد. ارتفع بشكل حاد في الربيع.
+Mr Tazi · Director|What does the forecast say for next year?|ماذا تقول التوقعات للسنة القادمة؟
+Hamza · Manager|I expect ten percent more revenue, if the prices stay stable.|أتوقع عشرة بالمئة إيرادات أكثر إن بقيت الأسعار مستقرة.
+Mr Tazi · Director|And your strategy?|وما استراتيجيتك؟
+Hamza · Manager|Better service and faster delivery. Our priority is a new showroom.|خدمة أفضل وتوصيل أسرع. وأولويتنا معرض جديد.
+Mr Tazi · Director|Do you recommend investing now?|هل توصي بالاستثمار الآن؟
+Hamza · Manager|Yes, but step by step, with a careful budget.|نعم، لكن خطوة خطوة وبميزانية مدروسة.
+P
+Good morning, everyone, and welcome to our annual review. This year, our performance was very good. Our revenue grew by twelve percent compared with last year, and by thirty percent compared with two years ago. We exceeded our target of ten percent, and this is a big achievement for the whole team.|صباح الخير جميعًا وأهلًا بكم في مراجعتنا السنوية. هذه السنة كان أداؤنا جيدًا جدًا. نمت إيراداتنا بنسبة اثني عشر بالمئة مقارنةً بالسنة الماضية، وبثلاثين بالمئة مقارنةً بما كان قبل سنتين. تجاوزنا هدفنا البالغ عشرة بالمئة، وهذا إنجاز كبير للفريق كله.|the man at a podium in front of the whole team, a bar chart of three years on the screen
+Of course, we had challenges. The price of materials rose sharply in the spring, and the delivery times were longer than before. In contrast to last year, our costs were stable in the second half. The line graph shows a clear recovery after the winter, and the pie chart shows that tables and chairs still make up the majority of our sales.|بالطبع واجهنا تحديات. ارتفع سعر المواد بشكل حاد في الربيع وكانت مدد التوصيل أطول من قبل. وعلى العكس من السنة الماضية، كانت تكاليفنا مستقرة في النصف الثاني. المخطط الخطي يُظهر تعافيًا واضحًا بعد الشتاء، والمخطط الدائري يُظهر أن الطاولات والكراسي ما زالت تشكّل أغلبية مبيعاتنا.|the man pointing from a line graph with a recovery to a pie chart on the screen
+Looking at next year, the forecast is positive. I expect ten percent more revenue. Our strategy is better service and faster delivery, and our priority is to invest in a new showroom. In conclusion, I recommend that we go step by step. Thank you for your attention, and thank you, team.|بالنظر إلى السنة القادمة، التوقعات إيجابية. أتوقع إيرادات أكثر بعشرة بالمئة. استراتيجيتنا خدمة أفضل وتوصيل أسرع، وأولويتنا الاستثمار في معرض جديد. وفي الخلاصة أوصي بأن نمضي خطوة خطوة. شكرًا على انتباهكم وشكرًا للفريق.|the man smiling with open arms toward the team, a forecast line on the screen behind him
+F
+I would like to start by…|أودّ أن أبدأ بـ…|I would like to start by thanking the team.|أودّ أن أبدأ بشكر الفريق.
+Moving on to…|ننتقل إلى…|Moving on to next year, the forecast is positive.|وبالانتقال إلى السنة القادمة، التوقعات إيجابية.
+If we keep up this pace,…|إن حافظنا على هذه الوتيرة،…|If we keep up this pace, we will double our sales.|إن حافظنا على هذه الوتيرة سنضاعف مبيعاتنا.
+I am pleased to announce that…|يسعدني أن أعلن أن…|I am pleased to announce that we exceeded our target.|يسعدني أن أعلن أننا تجاوزنا هدفنا.
+To sum up,…|لخلاصة القول،…|To sum up, it was a very good year.|لخلاصة القول، كانت سنة جيدة جدًا.
+Does anyone have any questions?|هل لدى أحد أسئلة؟|That is all from me. Does anyone have any questions?|هذا كل ما عندي. هل لدى أحد أسئلة؟
+M
+I want to thanks the team.|I want to thank the team.|بعد want to نستعمل الفعل المجرد.
+We are agree.|We agree.|agree فعل وليست صفة، فلا نضع are قبله.
+The results are depend on the prices.|The results depend on the prices.|depend on فعل، فلا نضع are قبله.
+I will talk you about the plan.|I will talk to you about the plan.|نقول talk to someone about something.

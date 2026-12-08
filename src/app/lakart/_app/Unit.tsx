@@ -229,7 +229,9 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
 
 /** The book's own drawing for a word (public/books/lakaart/pictures), or '' when it has none (the emoji stays). */
 const wordPic = (en: string) => {
-  const k = en.toLowerCase().replace(/^(a|an) /, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  // the same key the printed book uses: accents dropped (café → cafe), "e — egg" is the egg, "write → writing" is write
+  const head = en.normalize('NFD').replace(/[̀-ͯ]/g, '').split('—').pop()!.split('→')[0]
+  const k = head.toLowerCase().trim().replace(/^(a|an) /, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
   return BOOK_PICTURES.has(k) ? `/books/lakaart/pictures/${k}.webp` : ''
 }
 

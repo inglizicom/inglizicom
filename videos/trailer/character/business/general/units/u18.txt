@@ -1,0 +1,66 @@
+n=18
+title=Business Travel|السفر للعمل
+situation=Travelling for work: airport, hotel and taxi|السفر من أجل العمل: المطار والفندق وسيارة الأجرة
+convo=At the airport and the hotel|في المطار وفي الفندق
+V
+airport|مطار|an airport terminal building with a plane behind it
+flight|رحلة جوية|a plane flying over clouds with a green line behind it
+ticket|تذكرة|a plane ticket with a green stripe
+passport|جواز السفر|a passport with a green cover held in a hand
+luggage|الأمتعة|two suitcases on a trolley
+check in|يسجّل الدخول|a traveller at an airport desk handing a passport to an agent
+boarding pass|بطاقة الصعود|a boarding pass with a plain barcode
+gate|البوابة|an airport gate with a green arrow and a waiting area
+departure|المغادرة|a departure board with plain lines and a green tick
+arrival|الوصول|a plane landing on a runway with a calendar
+taxi|سيارة أجرة|a taxi at a curb with a driver and a passenger
+hotel|فندق|a hotel building with a green awning
+reservation|حجز|a hand holding a reservation paper at a hotel desk
+single room|غرفة فردية|a hotel room with one bed
+double room|غرفة مزدوجة|a hotel room with a double bed
+key card|بطاقة المفتاح|a hand with a hotel key card at a door
+breakfast|الفطور|a hotel breakfast table with bread, coffee and juice
+map|خريطة|an open city map with a green route line
+directions|الاتجاهات|a person pointing along a street with an arrow sign
+delay|تأخير|a departure board with a clock and a late sign
+S
+My **flight** leaves from the **airport** at nine.|رحلتي تغادر المطار في التاسعة.|a plane at an airport with a clock showing nine
+Please show your **passport** and **ticket**.|من فضلك أظهر جواز سفرك وتذكرتك.|an airport agent receiving a passport and ticket
+I **check in** my **luggage** at the desk.|أسجّل أمتعتي عند المكتب.|the man checking in two suitcases at the desk
+Here is your **boarding pass**. Go to the **gate**.|هذه بطاقة الصعود. اذهب إلى البوابة.|a boarding pass handed over with a gate sign behind
+The **departure** is at nine. The **arrival** is at noon.|المغادرة في التاسعة. والوصول عند الظهر.|a departure board and an arrival board
+There is a **delay**. The **flight** is one hour late.|هناك تأخير. الرحلة متأخرة ساعة.|a board showing delay and the man looking at his watch
+I take a **taxi** to the **hotel**.|آخذ سيارة أجرة إلى الفندق.|the man getting into a taxi with a suitcase
+I have a **reservation** for a **single room**.|لدي حجز لغرفة فردية.|the man handing a reservation at a hotel desk
+Here is your **key card**. **Breakfast** is at seven.|هذه بطاقة المفتاح. الفطور في السابعة.|a hotel receptionist giving a key card and a breakfast table behind
+Can you show me on the **map**? Give me **directions**.|هل تستطيع أن تريني على الخريطة؟ أعطني الاتجاهات.|the man asking for directions with a city map
+Q
+Where is your flight?|It is at gate five.|أين رحلتك؟|إنها عند البوابة خمسة.|an airport gate sign with a green arrow
+Can I see your passport?|Yes, here it is.|هل أستطيع رؤية جواز سفرك؟|نعم، تفضّل.|a passport handed to an agent
+How many bags do you have?|I have two suitcases.|كم حقيبة لديك؟|لدي حقيبتان.|two suitcases on a trolley
+What time is the departure?|It is at nine.|متى المغادرة؟|في التاسعة.|a departure board with a clock showing nine
+Is the flight late?|Yes, one hour late.|هل الرحلة متأخرة؟|نعم، متأخرة ساعة.|a late sign on a board and a clock
+Do you have a reservation?|Yes, a single room.|هل لديك حجز؟|نعم، غرفة فردية.|a hotel reservation paper at a desk
+What time is breakfast?|From seven to ten.|متى الفطور؟|من السابعة إلى العاشرة.|a breakfast table with a clock showing seven
+How do I get to the hotel?|Take a taxi. It is ten minutes.|كيف أصل إلى الفندق؟|خذ سيارة أجرة. إنه على بعد عشر دقائق.|a taxi at the curb with a clock showing ten minutes
+T
+At the airport|في المطار|the man checking in at an airport desk with luggage
+In the taxi|في سيارة الأجرة|the man in a taxi looking at a city
+At the hotel|في الفندق|the man at the hotel reception receiving a key card
+L
+Agent · Airport|Good morning. Can I see your passport and ticket, please?|صباح الخير. هل أستطيع رؤية جواز سفرك وتذكرتك، من فضلك؟
+Hamza · Traveller|Here you are. I am flying to Paris.|تفضّل. أنا مسافر إلى باريس.
+Agent · Airport|How many bags do you have?|كم حقيبة لديك؟
+Hamza · Traveller|Two suitcases. I want to check them in.|حقيبتان. أريد تسجيلهما.
+Agent · Airport|Here is your boarding pass. Your gate is number five.|هذه بطاقة الصعود. بوابتك رقم خمسة.
+Hamza · Traveller|What time is the departure?|متى المغادرة؟
+Agent · Airport|At nine. Sorry, there is a delay of one hour.|في التاسعة. آسف، هناك تأخير ساعة.
+Hamza · Traveller|No problem. Thank you. Goodbye.|لا مشكلة. شكرًا. إلى اللقاء.
+Receptionist · Hotel|Good evening. Welcome to our hotel.|مساء الخير. أهلًا بك في فندقنا.
+Hamza · Traveller|Good evening. I have a reservation for a single room.|مساء الخير. لدي حجز لغرفة فردية.
+Receptionist · Hotel|Yes, Mr El Qasraoui. Here is your key card. Breakfast is at seven.|نعم، سيد القصراوي. هذه بطاقة المفتاح. الفطور في السابعة.
+Hamza · Traveller|Thank you. Can you show me the way on the map?|شكرًا. هل تستطيع أن تريني الطريق على الخريطة؟
+P
+I travel for work, and I like to be ready. At the airport, I show my passport and my ticket. I check in my luggage, and I get my boarding pass.|أسافر من أجل العمل وأحب أن أكون مستعدًا. في المطار أُظهر جواز سفري وتذكرتي. أسجّل أمتعتي وأحصل على بطاقة الصعود.|the man at the airport check-in desk with his passport and suitcase
+Then I go to the gate. The departure is at nine, and sometimes there is a delay. At the arrival, I take a taxi to the hotel, and I use a map to find the way.|ثم أذهب إلى البوابة. المغادرة في التاسعة، وأحيانًا يكون هناك تأخير. وعند الوصول آخذ سيارة أجرة إلى الفندق وأستعمل الخريطة لأجد الطريق.|the man at the gate then getting into a taxi with a map
+At the hotel, I say, I have a reservation. I take my key card, and I ask about breakfast. I stay polite and calm when I travel. Thank you for listening.|في الفندق أقول: لدي حجز. آخذ بطاقة المفتاح وأسأل عن الفطور. أبقى مهذبًا وهادئًا عندما أسافر. شكرًا على الاستماع.|the man at the hotel desk receiving a key card with a smile

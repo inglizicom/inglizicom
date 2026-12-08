@@ -1,0 +1,78 @@
+n=26
+title=Trends: Rising and Falling|الاتجاهات: الصعود والهبوط
+situation=Describing how numbers change over time|وصف كيف تتغير الأرقام مع الوقت
+convo=Describing a trend|وصف اتجاه
+V
+go up|يصعد|a small bar growing into a taller bar with a green upward arrow
+go down|ينزل|a tall bar shrinking into a shorter bar with a sage downward arrow
+rise|يرتفع|a line on a graph climbing up to the right
+fall|يهبط|a line on a graph sliding down to the right
+remain stable|يبقى مستقرًا|a perfectly flat horizontal line on a graph
+fluctuate|يتذبذب|a zigzag line going up and down on a graph
+peak|يبلغ الذروة|a line graph with its highest point marked with a green dot
+reach|يصل إلى|a line touching a dotted target line on a graph
+recover|يتعافى|a line that falls and then climbs back up
+double|يتضاعف|a small stack of boxes next to a stack twice as high with a green arrow
+trend|اتجاه|a line graph with a straight arrow showing the general direction
+sharply|بشكل حاد|a very steep line going straight up on a graph
+slightly|بشكل طفيف|a line with a very small gentle rise
+steadily|بثبات|a line rising at an even, regular angle with equal steps
+gradually|تدريجيًا|a staircase of small equal steps going up
+significant|ملحوظ|a big bar with a magnifying glass over its height
+decline|تراجع|a line going down slowly in stages
+improve|يتحسن|a weak small plant growing stronger beside an upward line
+level|مستوى|a horizontal line across a graph with a bar reaching it
+overall|بشكل عام|a wide view of a whole graph with a big green arrow over it
+S
+Sales usually **go up** in spring and **go down** in winter.|المبيعات تصعد عادة في الربيع وتنزل في الشتاء.|two bars: a tall one for spring and a short one for winter
+Prices **rise** and **fall**, but our costs **remain stable**.|الأسعار ترتفع وتهبط لكن تكاليفنا تبقى مستقرة.|a rising and falling line above a flat line
+Sales **fluctuate** from month to month, so we look at the **trend**.|المبيعات تتذبذب من شهر إلى آخر لذلك ننظر إلى الاتجاه.|a zigzag line with a straight arrow across it
+In July sales **reach** their **peak**, and then they start to **decline**.|في جويلية تبلغ المبيعات ذروتها ثم تبدأ بالتراجع.|a line graph with a marked highest point and a slow fall
+Last winter sales fell **sharply**, but this spring they began to **recover**.|في الشتاء الماضي هبطت المبيعات بشكل حاد لكنها بدأت تتعافى هذا الربيع.|a graph line falling steeply and then climbing back
+The number of clients will **double** in two years, which is a **significant** change.|عدد الزبائن سيتضاعف في سنتين وهذا تغيّر ملحوظ.|a small stack of people icons beside one twice as large
+Costs went up only **slightly**, but sales are growing **steadily**.|ارتفعت التكاليف قليلًا فقط لكن المبيعات تنمو بثبات.|a gentle line beside a steadily rising line
+Things **improve** **gradually**; we cannot change the **level** in one month.|الأمور تتحسن تدريجيًا؛ لا نستطيع تغيير المستوى في شهر واحد.|a staircase of small steps rising toward a level line
+**Overall**, the trend is positive.|بشكل عام، الاتجاه إيجابي.|a whole graph with a big green upward arrow and a small tick
+The line goes up **sharply** after the new product and stays at a high **level**.|يصعد الخط بشكل حاد بعد المنتج الجديد ويبقى عند مستوى عالٍ.|a graph line with a new product icon at the start of a steep rise
+Q
+What happened to sales last winter?|They fell sharply.|ماذا حدث للمبيعات في الشتاء الماضي؟|هبطت بشكل حاد.|a line graph with a steep fall in the winter part
+What happened in spring?|They started to recover.|ماذا حدث في الربيع؟|بدأت تتعافى.|a line graph that falls and then climbs back
+Did the costs change much?|No, they remained stable.|هل تغيّرت التكاليف كثيرًا؟|لا، بقيت مستقرة.|a flat horizontal line on a graph
+When did sales reach their peak?|In July.|متى بلغت المبيعات ذروتها؟|في جويلية.|a graph with its highest point marked and a calendar page
+Is the number of clients increasing?|Yes, steadily.|هل عدد الزبائن يزداد؟|نعم، بثبات.|a regular upward line with equal steps
+How fast do things improve?|Gradually, month by month.|ما سرعة التحسن؟|تدريجيًا، شهرًا بعد شهر.|a staircase of small equal steps going up
+What is the overall trend?|Positive, with some fluctuation.|ما الاتجاه العام؟|إيجابي مع بعض التذبذب.|a zigzag line with a big green upward arrow over it
+Will the clients double next year?|Not double, but a significant increase.|هل سيتضاعف الزبائن السنة القادمة؟|ليس الضعف لكن زيادة ملحوظة.|a stack of people icons growing taller, not twice as tall
+T
+The fall|الهبوط|the man tracing a falling line on a large graph, Salma looking
+The recovery|التعافي|the man tracing the line as it climbs back, Salma nodding
+The peak|الذروة|the man pointing at the highest point of the graph, both smiling
+L
+Salma · Sales|Hamza, why did the sales fall last winter?|حمزة، لماذا هبطت المبيعات في الشتاء الماضي؟
+Hamza · Manager|They fell sharply because prices rose and the weather was bad.|هبطت بشكل حاد لأن الأسعار ارتفعت وكان الطقس سيئًا.
+Salma · Sales|And what happened in spring?|وماذا حدث في الربيع؟
+Hamza · Manager|They started to recover, and then they increased steadily.|بدأت تتعافى ثم ازدادت بثبات.
+Salma · Sales|When did we reach the peak?|متى بلغنا الذروة؟
+Hamza · Manager|In July. After that, sales declined slightly in August.|في جويلية. بعد ذلك تراجعت المبيعات قليلًا في غشت.
+Salma · Sales|Did the costs change a lot?|هل تغيّرت التكاليف كثيرًا؟
+Hamza · Manager|No, they remained stable all year.|لا، بقيت مستقرة طوال السنة.
+Salma · Sales|So sales fluctuate, but the overall trend is positive?|إذن المبيعات تتذبذب لكن الاتجاه العام إيجابي؟
+Hamza · Manager|Exactly. It is a gradual improvement, not a sudden change.|بالضبط. إنه تحسن تدريجي لا تغيّر مفاجئ.
+Salma · Sales|Can the number of clients double next year?|هل يمكن أن يتضاعف عدد الزبائن السنة القادمة؟
+Hamza · Manager|I do not think so, but a significant increase is possible.|لا أظن ذلك لكن زيادة ملحوظة ممكنة.
+P
+Let me describe the trend of our sales over three years. Two years ago, sales fluctuated a lot from month to month. Last winter they fell sharply, because of the bad weather and the high prices. Then, in spring, they started to recover. That was the turning point of the year, and the whole team felt it.|دعوني أصف اتجاه مبيعاتنا خلال ثلاث سنوات. قبل سنتين كانت المبيعات تتذبذب كثيرًا من شهر إلى آخر. في الشتاء الماضي هبطت بشكل حاد بسبب الطقس السيئ والأسعار المرتفعة. ثم في الربيع بدأت تتعافى. كانت تلك نقطة التحول في السنة وشعر بها الفريق كله.|the man tracing a zigzag and then a steep fall on a large line graph
+Since then, sales have risen steadily. They reached their peak in July, and then they declined slightly in August, as usual. Our costs remained stable all year. This is a significant improvement, because two years ago our costs increased every month.|منذ ذلك الحين ارتفعت المبيعات بثبات. بلغت ذروتها في جويلية ثم تراجعت قليلًا في غشت كالعادة. وبقيت تكاليفنا مستقرة طوال السنة. هذا تحسن ملحوظ لأنه قبل سنتين كانت تكاليفنا تزداد كل شهر.|the man pointing at the highest point of the line graph and a flat cost line
+Overall, the trend is positive. Things improve gradually, not suddenly, and the level is higher every year. I expect the number of clients to double in two years. If we keep this level of service, the trend will continue, and next year we will describe an even better picture. Thank you for listening.|بشكل عام الاتجاه إيجابي. الأمور تتحسن تدريجيًا لا فجأة، والمستوى أعلى كل سنة. أتوقع أن يتضاعف عدد الزبائن خلال سنتين. وإن حافظنا على هذا المستوى من الخدمة فسيستمر الاتجاه، وفي السنة القادمة سنصف صورة أفضل. شكرًا على الاستماع.|the man smiling with his arm along a graph line that rises overall
+F
+a rise / an increase in sales|ارتفاع في المبيعات|There was a rise in sales in July.|كان هناك ارتفاع في المبيعات في جويلية.
+from … to …|من … إلى …|Sales went from ten to twenty thousand.|انتقلت المبيعات من عشرة إلى عشرين ألفًا.
+reach a peak of|يبلغ ذروة|Sales reached a peak of fifty thousand in July.|بلغت المبيعات ذروة خمسين ألفًا في جويلية.
+level off|يستقر بعد الصعود|Sales levelled off in autumn.|استقرت المبيعات في الخريف.
+pick up|ينتعش|Sales picked up in spring.|انتعشت المبيعات في الربيع.
+rise / raise|يرتفع / يرفع|Prices rise; the shop raised its prices.|الأسعار ترتفع؛ والمتجر رفع أسعاره.
+M
+Sales are rised.|Sales rose. / Sales have risen.|rise فعل شاذ: rise، rose، risen، ولا يأتي مبنيًا للمجهول.
+The sales raised.|The sales rose.|raise يحتاج مفعولًا به مثل raise prices، أما rise فلا يحتاج.
+It decreased from 20 until 10.|It decreased from 20 to 10.|نستعمل to بعد from ولا نستعمل until.
+An increase of sales|An increase in sales|نقول increase in ولا نقول increase of.

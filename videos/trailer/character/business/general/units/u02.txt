@@ -1,0 +1,66 @@
+n=2
+title=My Job|عملي
+situation=Saying what I do, where I work and for whom|أقول ما هو عملي وأين أعمل ولصالح من
+convo=What do you do?|ماذا تعمل؟
+V
+job|وظيفة|the man at a desk with a laptop in a calm office
+employee|موظف|a smiling woman in a cream blouse with a staff lanyard at her desk
+boss|رئيس|Mr Tazi at the head of a table pointing to a chart
+owner|صاحب المشروع|a man standing proudly in front of his own small shop holding the door key
+team|فريق|five colleagues standing together smiling, upper bodies
+salesperson|بائع|a salesman showing a product to a client with a smile
+accountant|محاسب|a woman at a desk with a calculator and a ledger
+engineer|مهندس|an engineer in a hard hat reading a blueprint
+driver|سائق|a delivery driver next to a van holding a clipboard
+technician|تقني|a technician with a toolbox repairing a machine panel
+cashier|أمين الصندوق|a cashier at a shop checkout with a till
+mechanic|ميكانيكي|a mechanic in overalls working under a car bonnet with a wrench
+electrician|كهربائي|an electrician at an open fuse box with a screwdriver
+assistant|مساعد|a young woman handing documents to a manager
+supervisor|مشرف|a supervisor with a tablet watching workers in a warehouse
+shop|متجر|a small neat shop front with a green awning and goods in the window
+factory|مصنع|a factory building with chimneys and a loading bay
+workshop|ورشة|a tidy workshop with tools on the wall and a workbench
+office|مكتب|an open-plan office with desks and computers
+salary|راتب|an envelope with banknotes coming out of it, held in a hand
+S
+I have a good **job** in an **office**.|لدي وظيفة جيدة في مكتب.|the man smiling at his desk in an office
+She is an **employee** of a big company.|هي موظفة في شركة كبيرة.|a woman with a staff lanyard walking into a company building
+My **boss** is very kind.|رئيسي لطيف جدًا.|a boss smiling and talking kindly to an employee
+He is the **owner** of this **shop**.|هو صاحب هذا المتجر.|a man behind the counter of his own shop
+We are a small **team** of six people.|نحن فريق صغير من ستة أشخاص.|six colleagues around a table in a small office
+I am a **salesperson**. I sell phones.|أنا بائع. أبيع الهواتف.|a salesperson showing a phone to a customer in a shop
+The **accountant** checks the numbers.|المحاسب يراجع الأرقام.|an accountant checking numbers on a laptop
+The **driver** works for a **factory**.|السائق يعمل لدى مصنع.|a driver loading boxes into a van at a factory gate
+The **mechanic** works in a **workshop**.|الميكانيكي يعمل في ورشة.|a mechanic working on an engine in a workshop
+My **salary** is good, and I like my **job**.|راتبي جيد، وأحب وظيفتي.|the man looking happy holding a salary envelope at his desk
+Q
+What do you do?|I am a salesperson.|ماذا تعمل؟|أنا بائع.|a man being asked a question by a colleague at a coffee break
+Where do you work?|I work in an office.|أين تعمل؟|أعمل في مكتب.|two professionals talking in front of an office building
+Who is your boss?|My boss is Mr Tazi.|من هو رئيسك؟|رئيسي هو السيد التازي.|a woman pointing at Mr Tazi in an office
+Are you an employee?|No, I am the owner.|هل أنت موظف؟|لا، أنا صاحب المشروع.|the man standing in front of his own shop talking to a visitor
+Do you work in a team?|Yes, we are a team of five.|هل تعمل ضمن فريق؟|نعم، نحن فريق من خمسة.|five colleagues smiling together at a meeting table
+What does your company do?|We make furniture.|ماذا تفعل شركتك؟|نصنع الأثاث.|a furniture workshop with a finished wooden table and a worker
+Is your job difficult?|No, it is easy.|هل عملك صعب؟|لا، إنه سهل.|a relaxed worker at a desk smiling, tidy desk
+Do you like your job?|Yes, I like it very much.|هل تحب عملك؟|نعم، أحبه كثيرًا.|a happy employee with thumbs up at a desk
+T
+Meeting a new colleague|لقاء زميل جديد|the man meeting a new colleague in an office corridor
+Talking about work|الحديث عن العمل|two colleagues talking over coffee at a small table in a canteen
+Saying goodbye|الوداع|two colleagues shaking hands at the office entrance
+L
+Hamza · Colleague|Hello, I am Hamza. What is your name?|مرحبًا، أنا حمزة. ما اسمك؟
+Nadia · Colleague|Hi, I am Nadia. Nice to meet you.|مرحبًا، أنا نادية. تشرفت بك.
+Hamza · Colleague|Nice to meet you, Nadia. What do you do?|تشرفت بك يا نادية. ماذا تعملين؟
+Nadia · Colleague|I am an accountant. I work in an office.|أنا محاسبة. أعمل في مكتب.
+Hamza · Colleague|Do you work for a big company?|هل تعملين لدى شركة كبيرة؟
+Nadia · Colleague|No, it is a small company. We are a team of six.|لا، إنها شركة صغيرة. نحن فريق من ستة.
+Hamza · Colleague|Who is your boss?|من هو رئيسك؟
+Nadia · Colleague|My boss is Mr Tazi. He is the owner.|رئيسي هو السيد التازي. هو صاحب الشركة.
+Hamza · Colleague|And you? What do you do?|وأنت؟ ماذا تعمل؟
+Nadia · Colleague|Hamza, you are a salesperson, right?|حمزة، أنت بائع، أليس كذلك؟
+Hamza · Colleague|Yes, I sell phones in a shop. I like my job.|نعم، أبيع الهواتف في متجر. أحب عملي.
+Nadia · Colleague|That is great. Good luck, Hamza!|رائع. بالتوفيق يا حمزة!
+P
+Hello, everyone. My name is Hamza El Qasraoui. I have a good job. I am a salesperson in a shop, and I sell phones. The shop is in Casablanca, and the owner is Mr Tazi.|مرحبًا بالجميع. اسمي حمزة القصراوي. لدي وظيفة جيدة. أنا بائع في متجر، وأبيع الهواتف. المتجر في الدار البيضاء، وصاحبه هو السيد التازي.|the man standing and speaking to a small group, a shop behind him
+I work in a team of five. Salma is the cashier, Nadia is the accountant, and Mr Tazi is my boss. We are a friendly team, and we help each other every day.|أعمل ضمن فريق من خمسة. سلمى أمينة الصندوق، ونادية المحاسبة، والسيد التازي رئيسي. نحن فريق ودود، ونساعد بعضنا كل يوم.|the man in a shop with Salma at the till, Nadia with papers and Mr Tazi nearby
+I like my job. My salary is good, and I learn new things every day. What do you do? Where do you work? Thank you for listening.|أحب عملي. راتبي جيد، وأتعلم أشياء جديدة كل يوم. ماذا تعمل أنت؟ وأين تعمل؟ شكرًا على الاستماع.|the man smiling at the viewer with open hands in his shop

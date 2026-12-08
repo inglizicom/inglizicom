@@ -1,0 +1,66 @@
+n=5
+title=People and Skills|الناس والمهارات
+situation=Talking about colleagues, the boss and what people can do|الحديث عن الزملاء والرئيس وما يستطيع كل شخص فعله
+convo=Who can do it?|من يستطيع فعل ذلك؟
+V
+skill|مهارة|a person with a glowing green star above their hands while using a tool
+experience|خبرة|a veteran worker teaching a younger colleague at a desk
+training|تدريب|a trainer at a flipchart teaching a small group
+speak English|يتحدث الإنجليزية|the man speaking with a small speech bubble containing only a plain wavy line
+use a computer|يستخدم الحاسوب|a woman typing on a laptop with confidence
+drive a car|يقود سيارة|a man driving a small company van, seen through the window
+write a report|يكتب تقريرًا|a person writing a report with a pen on a pad
+lead a team|يقود فريقًا|a leader standing at the front of a team pointing forward
+solve a problem|يحل مشكلة|a person connecting two puzzle pieces with a lightbulb above
+work fast|يعمل بسرعة|a person typing very quickly with a small motion mark
+work carefully|يعمل بعناية|a person checking a small detail with a magnifying glass
+organized|منظّم|a perfectly tidy desk with labelled files
+friendly|ودود|a smiling person welcoming a colleague with open arms
+helpful|متعاون|a person carrying a box together with a colleague
+polite|مهذّب|a person holding a door open for a colleague
+honest|صادق|a person handing back a lost wallet to a colleague
+patient|صبور|a person calmly waiting beside an hourglass
+creative|مبدع|a person drawing a colourful idea on a whiteboard
+good at|بارع في|a person holding a certificate and smiling with a green tick
+learn|يتعلم|a person reading a book at a desk with a notebook
+S
+She has a lot of **experience** in sales.|لديها خبرة كبيرة في المبيعات.|a woman with experience presenting sales figures to colleagues
+I can **speak English** and French.|أستطيع التحدث بالإنجليزية والفرنسية.|the man speaking to two visitors at a reception
+Nadia can **use a computer** very well.|تستطيع نادية استخدام الحاسوب جيدًا.|Nadia working at a computer confidently
+My colleague can **drive a car**, but I cannot.|زميلي يستطيع قيادة سيارة، أما أنا فلا.|a colleague driving a van while the man waits
+Mr Tazi can **lead a team**.|السيد التازي يستطيع قيادة فريق.|Mr Tazi leading a team meeting
+He can **solve a problem** quickly.|يستطيع حل المشكلة بسرعة.|a man solving a problem on a whiteboard with a team
+Our team is **friendly** and **helpful**.|فريقنا ودود ومتعاون.|colleagues helping each other in an office
+Salma is **polite**, **honest** and **patient**.|سلمى مهذبة وصادقة وصبورة.|Salma politely helping a visitor at reception
+I am **good at** writing reports.|أنا بارع في كتابة التقارير.|the man writing a report at his desk with a green tick
+I want to **learn** and finish my **training**.|أريد أن أتعلم وأنهي تدريبي.|the man in a training room taking notes
+Q
+Can you speak English?|Yes, I can.|هل تستطيع التحدث بالإنجليزية؟|نعم، أستطيع.|the man talking with an international visitor
+Can you use a computer?|Yes, very well.|هل تستطيع استخدام الحاسوب؟|نعم، جيدًا جدًا.|a person typing quickly on a laptop
+Can you drive?|No, I cannot.|هل تستطيع القيادة؟|لا، لا أستطيع.|the man next to a car shaking his head with a smile
+What are you good at?|I am good at sales.|ما الذي تتقنه؟|أنا بارع في المبيعات.|the man selling to a happy client
+Who can lead the team?|Mr Tazi can.|من يستطيع قيادة الفريق؟|السيد التازي يستطيع.|Mr Tazi in front of a team
+Is she organized?|Yes, she is very organized.|هل هي منظمة؟|نعم، هي منظمة جدًا.|a woman at a perfectly tidy desk
+Do you have experience?|Yes, I have five years of experience.|هل لديك خبرة؟|نعم، لدي خمس سنوات من الخبرة.|the man showing a CV to an interviewer
+Do you want training?|Yes, I want to learn more.|هل تريد تدريبًا؟|نعم، أريد أن أتعلم أكثر.|the man in a training session raising his hand
+T
+A new colleague|زميلة جديدة|Nadia arriving at the office and meeting the team
+Who can do it?|من يستطيع ذلك؟|a team looking at a task list on a whiteboard
+A good team|فريق جيد|the team celebrating together with smiles
+L
+Mr Tazi · Boss|We need a person for the new client. Who can speak English?|نحتاج شخصًا للزبون الجديد. من يتحدث الإنجليزية؟
+Nadia · Colleague|Hamza can speak English very well.|حمزة يتحدث الإنجليزية جيدًا.
+Hamza · Colleague|Yes, I can. I also have experience with clients.|نعم، أستطيع. ولدي أيضًا خبرة مع الزبائن.
+Mr Tazi · Boss|Good. Can someone write the report?|جيد. هل يستطيع أحد كتابة التقرير؟
+Nadia · Colleague|I can. I am good at reports, and I am organized.|أستطيع. أنا بارعة في التقارير ومنظمة.
+Mr Tazi · Boss|Can anyone drive to the factory?|هل يستطيع أحد الذهاب بالسيارة إلى المصنع؟
+Hamza · Colleague|I cannot drive, but Salma can.|لا أستطيع القيادة، لكن سلمى تستطيع.
+Salma · Receptionist|Yes, I can drive. I am free in the afternoon.|نعم، أستطيع القيادة. أنا متفرغة بعد الظهر.
+Mr Tazi · Boss|Excellent. You are a friendly and helpful team.|ممتاز. أنتم فريق ودود ومتعاون.
+Nadia · Colleague|Thank you, Mr Tazi. We want to learn more.|شكرًا يا سيد التازي. نريد أن نتعلم أكثر.
+Mr Tazi · Boss|Good. Next month we have training for everyone.|جيد. الشهر القادم لدينا تدريب للجميع.
+Hamza · Colleague|Great. I want to learn and improve.|رائع. أريد أن أتعلم وأتحسن.
+P
+I work in a good team. Nadia is organized and honest, and she is good at reports. Salma is polite and patient, and she can drive. Mr Tazi can lead a team very well.|أعمل ضمن فريق جيد. نادية منظمة وصادقة وبارعة في التقارير. سلمى مهذبة وصبورة وتستطيع القيادة. والسيد التازي يستطيع قيادة الفريق جيدًا.|the man standing with his team of Salma, Nadia and Mr Tazi in the office, smiling
+What can I do? I can speak English, and I can use a computer. I cannot drive, but I am good at sales, and I can solve problems quickly.|ماذا أستطيع أن أفعل؟ أستطيع التحدث بالإنجليزية واستخدام الحاسوب. لا أستطيع القيادة، لكني بارع في المبيعات وأستطيع حل المشكلات بسرعة.|the man at his desk with a laptop, a speech mark and a green star above
+I have experience, and I want to learn more. Next month we have training. I am helpful and friendly, and I love my team. Thank you for listening.|لدي خبرة، وأريد أن أتعلم أكثر. الشهر القادم لدينا تدريب. أنا متعاون وودود وأحب فريقي. شكرًا على الاستماع.|the man in a training room smiling and holding a notebook

@@ -1,0 +1,66 @@
+n=3
+title=My Workplace|مكان عملي
+situation=Describing an office, a shop or a workshop and what is in it|وصف المكتب أو المتجر أو الورشة وما فيها
+convo=A tour of the office|جولة في المكتب
+V
+desk|مكتب (طاولة)|a tidy office desk with a lamp and a notebook
+chair|كرسي|a green office chair
+computer|حاسوب|a desktop computer with a screen and a keyboard
+printer|طابعة|an office printer with paper coming out
+phone|هاتف|an office desk telephone
+shelf|رف|a wall shelf with files and books
+cabinet|خزانة|a grey metal filing cabinet with open drawer of files
+door|باب|an office glass door half open
+window|نافذة|a large office window with a city view
+lift|مصعد|an open lift with a plain interior
+stairs|درج|a clean staircase in a modern building
+corridor|ممر|a long bright office corridor with doors
+kitchen|مطبخ|a small staff kitchen with a kettle and cups
+toilet|دورة المياه|a clean washroom door with a plain blank sign
+car park|موقف السيارات|a car park with a few cars and a barrier
+warehouse|مخزن|a warehouse with shelves full of boxes
+meeting room|قاعة الاجتماعات|a meeting room with an oval table
+floor|طابق|a building seen from the side with one floor highlighted in green
+next to|بجانب|a desk next to a printer, a green arrow between them
+between|بين|a plant standing between a window and a cabinet
+S
+There is a **desk** and a **chair** in my office.|يوجد مكتب وكرسي في مكتبي.|an office with one desk and one chair
+There is a **computer** on the **desk**.|يوجد حاسوب على المكتب.|a computer on a desk
+The **printer** is **next to** the **door**.|الطابعة بجانب الباب.|a printer standing next to a door
+There are many files on the **shelf**.|توجد ملفات كثيرة على الرف.|a shelf full of files
+The **cabinet** is **between** the **window** and the **door**.|الخزانة بين النافذة والباب.|a cabinet between a window and a door
+The **kitchen** is on the first **floor**.|المطبخ في الطابق الأول.|a staff kitchen on the first floor of a building
+Take the **lift** or the **stairs**.|استخدم المصعد أو الدرج.|a lift and a staircase side by side
+The **meeting room** is at the end of the **corridor**.|قاعة الاجتماعات في نهاية الممر.|a person walking down a corridor toward a meeting room
+The **warehouse** is behind the building.|المخزن خلف المبنى.|a warehouse behind an office building
+There is a **car park** and a **toilet** downstairs.|يوجد موقف سيارات ودورة مياه في الأسفل.|a car park and a toilet sign at the ground floor
+Q
+Is there a printer in the office?|Yes, there is.|هل توجد طابعة في المكتب؟|نعم، توجد.|a printer in a small office, a person pointing at it
+Where is the kitchen?|It is on the first floor.|أين المطبخ؟|إنه في الطابق الأول.|a person pointing up a staircase toward the first floor
+Where is the meeting room?|It is at the end of the corridor.|أين قاعة الاجتماعات؟|إنها في نهاية الممر.|a person pointing down a corridor
+Is there a lift?|Yes, it is next to the stairs.|هل يوجد مصعد؟|نعم، بجانب الدرج.|a lift next to a staircase
+How many desks are there?|There are ten desks.|كم مكتبًا يوجد؟|يوجد عشرة مكاتب.|an office with ten desks in two rows
+Is there a car park?|Yes, behind the building.|هل يوجد موقف سيارات؟|نعم، خلف المبنى.|a car park behind an office building
+Where is the toilet?|It is on the left.|أين دورة المياه؟|إنها على اليسار.|a person pointing left in a corridor
+Where are the files?|They are in the cabinet.|أين الملفات؟|إنها في الخزانة.|a person opening a filing cabinet drawer
+T
+The entrance|المدخل|Salma at the reception desk pointing to a corridor
+The office|المكتب|an open-plan office with desks, computers and a printer
+The meeting room|قاعة الاجتماعات|a meeting room with an oval table and a whiteboard
+L
+Nadia · Colleague|Welcome to our office, Hamza. Let me show you around.|أهلًا بك في مكتبنا يا حمزة. دعني أريك المكان.
+Hamza · New employee|Thank you, Nadia. Is this the reception?|شكرًا يا نادية. هل هذا هو الاستقبال؟
+Nadia · Colleague|Yes. Salma is at reception. Your desk is on the first floor.|نعم. سلمى في الاستقبال. مكتبك في الطابق الأول.
+Hamza · New employee|Is there a lift?|هل يوجد مصعد؟
+Nadia · Colleague|Yes, there is a lift next to the stairs.|نعم، يوجد مصعد بجانب الدرج.
+Hamza · New employee|Great. Where is the meeting room?|رائع. أين قاعة الاجتماعات؟
+Nadia · Colleague|It is at the end of the corridor, between the kitchen and the printer.|إنها في نهاية الممر، بين المطبخ والطابعة.
+Hamza · New employee|And this is my desk?|وهذا هو مكتبي؟
+Nadia · Colleague|Yes. There is a computer and a phone on the desk.|نعم. يوجد حاسوب وهاتف على المكتب.
+Hamza · New employee|Is there a car park?|هل يوجد موقف سيارات؟
+Nadia · Colleague|Yes, behind the building. The warehouse is there too.|نعم، خلف المبنى. والمخزن هناك أيضًا.
+Hamza · New employee|Thank you very much. I like the office!|شكرًا جزيلًا. يعجبني المكتب!
+P
+This is my workplace. It is a small, bright office on the first floor. There is a lift next to the stairs, and there is a car park behind the building.|هذا مكان عملي. إنه مكتب صغير ومضيء في الطابق الأول. يوجد مصعد بجانب الدرج، ويوجد موقف سيارات خلف المبنى.|the man standing at the office entrance and presenting the office with an open hand
+There are ten desks, and my desk is by the window. There is a computer and a phone on it. The printer is next to the door, and the files are in the cabinet.|يوجد عشرة مكاتب، ومكتبي بجانب النافذة. عليه حاسوب وهاتف. الطابعة بجانب الباب، والملفات في الخزانة.|the man at his desk by the window with a computer and phone, printer and cabinet in the background
+We have a kitchen and a meeting room at the end of the corridor. I like my workplace because it is clean and quiet. Thank you for listening.|لدينا مطبخ وقاعة اجتماعات في نهاية الممر. يعجبني مكان عملي لأنه نظيف وهادئ. شكرًا على الاستماع.|the man smiling in a corridor with the meeting room door behind him

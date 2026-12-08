@@ -1,0 +1,66 @@
+n=14
+title=Office Day to Day|العمل اليومي
+situation=Asking colleagues for help and making small plans|طلب المساعدة من الزملاء ووضع خطط صغيرة
+convo=Can you help me?|هل تستطيع مساعدتي؟
+V
+favour|معروف|a colleague handing a pen to another with a smile
+borrow|يستعير|a hand taking a stapler from a colleague's desk
+lend|يُعير|a hand giving a calculator to a colleague
+share|يتشارك|two colleagues sharing a plate of snacks and a desk
+print|يطبع|a colleague taking pages from a printer
+scan|يمسح ضوئيًا|a colleague scanning a document on a flatbed scanner
+copy|ينسخ|a colleague using a photocopier
+fill in|يملأ|a person filling in a form with a pen
+sign|يوقّع|a hand signing a document with a pen
+file|ملف|a neat green folder with papers
+folder|مجلد|a desktop screen with a green folder icon
+update|يحدّث|a laptop with a circular green arrow
+plan|خطة|a notebook with a simple timeline and a pen
+suggest|يقترح|a colleague raising a hand with a lightbulb
+agree|يوافق|two colleagues nodding with a thumbs up
+stapler|دباسة|a green stapler on a desk
+pen|قلم|a fine pen resting on a notebook
+notebook|دفتر|a closed green notebook with a pen
+deadline|موعد نهائي|a calendar with a date circled and a small clock
+tomorrow|غدًا|a calendar with a green arrow to the next day
+S
+Can you do me a **favour**?|هل تستطيع أن تقدّم لي معروفًا؟|a colleague asking another for help at a desk
+Can I **borrow** your pen? I will **lend** you mine.|هل أستطيع استعارة قلمك؟ سأعيرك قلمي.|two colleagues exchanging pens
+Can you **print** and **copy** this document?|هل تستطيع طباعة هذا المستند ونسخه؟|a colleague at a printer and a copier
+Please **scan** it and send it to me.|من فضلك امسحه ضوئيًا وأرسله لي.|a colleague scanning a document
+Please **fill in** the form and **sign** here.|من فضلك املأ الاستمارة ووقّع هنا.|a person filling in a form and signing
+I will check the **file** in the **folder**.|سأراجع الملف في المجلد.|the man checking a file in a folder
+Can you **update** the list today?|هل تستطيع تحديث القائمة اليوم؟|a colleague updating a list on a laptop
+Let us **share** the work. I **suggest** a **plan**.|لنتقاسم العمل. أقترح خطة.|two colleagues planning together at a whiteboard
+The **deadline** is tomorrow.|الموعد النهائي غدًا.|a calendar with tomorrow circled and a clock
+I **agree**. Thank you for your help!|أوافق. شكرًا على مساعدتك!|two colleagues smiling and shaking hands
+Q
+Can you do me a favour?|Yes, of course.|هل تستطيع أن تقدّم لي معروفًا؟|نعم، بالطبع.|a colleague asking another for help at a desk
+Can I borrow your pen?|Sure, here you are.|هل أستطيع استعارة قلمك؟|بالتأكيد، تفضّل.|a hand taking a pen from a colleague
+Can you print this for me?|Yes, I will print it now.|هل تستطيع طباعة هذا لي؟|نعم، سأطبعه الآن.|a colleague holding pages from a printer
+Can you scan and send it?|Yes, in five minutes.|هل تستطيع مسحه وإرساله؟|نعم، في خمس دقائق.|a colleague scanning a document
+Did you fill in the form?|Yes, and I signed it.|هل ملأت الاستمارة؟|نعم، ووقّعتها.|a signed form on a desk
+Where is the file?|It is in the green folder.|أين الملف؟|إنه في المجلد الأخضر.|a hand taking a file from a green folder
+What is the deadline?|It is tomorrow.|ما هو الموعد النهائي؟|إنه غدًا.|a calendar showing tomorrow circled
+What do you suggest?|I suggest a meeting next week.|ماذا تقترح؟|أقترح اجتماعًا الأسبوع القادم.|a colleague with a lightbulb pointing to next week on a calendar
+T
+Asking for help|طلب المساعدة|Nadia asking the man for help at his desk
+Doing the task|إنجاز المهمة|the man and Nadia printing and scanning documents
+Making a plan|وضع خطة|the man and Nadia writing a plan on a whiteboard
+L
+Nadia · Colleague|Hamza, can you do me a favour?|حمزة، هل تستطيع أن تقدّم لي معروفًا؟
+Hamza · Colleague|Of course. What do you need?|بالطبع. ماذا تحتاجين؟
+Nadia · Colleague|Can you print this document and copy it?|هل تستطيع طباعة هذا المستند ونسخه؟
+Hamza · Colleague|Yes. How many copies do you want?|نعم. كم نسخة تريدين؟
+Nadia · Colleague|Five, please. Then scan it and send it to Mr Tazi.|خمسًا، من فضلك. ثم امسحه ضوئيًا وأرسله إلى السيد التازي.
+Hamza · Colleague|OK. Can I borrow your pen to sign here?|حسنًا. هل أستطيع استعارة قلمك لأوقّع هنا؟
+Nadia · Colleague|Sure. Please fill in the form too.|بالتأكيد. من فضلك املأ الاستمارة أيضًا.
+Hamza · Colleague|Done. The file is in the green folder.|تم. الملف في المجلد الأخضر.
+Nadia · Colleague|Thank you. What is the deadline?|شكرًا. ما هو الموعد النهائي؟
+Hamza · Colleague|The deadline is tomorrow. I suggest a short plan.|الموعد النهائي غدًا. وأقترح خطة قصيرة.
+Nadia · Colleague|I agree. Let us share the work.|أوافق. لنتقاسم العمل.
+Hamza · Colleague|Good. I will update the list tonight.|جيد. سأحدّث القائمة الليلة.
+P
+Good colleagues help each other. In my office, I ask, Can you do me a favour? Can I borrow your pen? And I always say, Thank you. I lend my things and I share my work.|الزملاء الجيدون يساعدون بعضهم. في مكتبي أسأل: هل تستطيع أن تقدّم لي معروفًا؟ هل أستطيع استعارة قلمك؟ وأقول دائمًا: شكرًا. أعير أشيائي وأتقاسم عملي.|the man helping a colleague carry papers in the office
+Every day we print, copy and scan documents. We fill in forms and sign them. We keep the files in a folder, and we update the lists. This is our routine.|كل يوم نطبع المستندات وننسخها ونمسحها ضوئيًا. نملأ الاستمارات ونوقّعها. نحفظ الملفات في مجلد ونحدّث القوائم. هذا هو روتيننا.|the man at the printer and scanner with colleagues, files in his hand
+We also make small plans. The deadline is tomorrow, so I suggest ideas, and my colleagues agree or suggest another plan. We share the work, and we finish on time. Thank you for listening.|ونضع أيضًا خططًا صغيرة. الموعد النهائي غدًا، فأقترح أفكارًا ويوافق زملائي أو يقترحون خطة أخرى. نتقاسم العمل وننتهي في الوقت. شكرًا على الاستماع.|the man planning on a whiteboard with Nadia and Salma, all smiling

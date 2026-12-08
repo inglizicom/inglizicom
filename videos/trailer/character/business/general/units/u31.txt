@@ -1,0 +1,78 @@
+n=31
+title=Describing Work and People: Adjectives|وصف العمل والناس: الصفات
+situation=Describing products, services, results and ways of working|وصف المنتجات والخدمات والنتائج وطرق العمل
+convo=Choosing a supplier|اختيار مورّد
+V
+reliable|يُعتمد عليه|a person handing over a package exactly on time beside a clock
+efficient|فعّال|a smooth machine moving boxes quickly with a green tick
+flexible|مرن|a bendable green ruler curved without breaking
+competitive|منافس|two runners side by side at a track with a green ribbon
+profitable|مربح|a coin stack with a green upward arrow and a happy shop
+affordable|بسعر معقول|a price tag with a friendly thumbs up beside a small coin
+reasonable|معقول|a balanced scale with a small coin on each side
+overpriced|مبالغ في سعره|a small plain chair with a huge price tag and a surprised face
+budget-friendly|اقتصادي|a simple good chair with a small price tag and a smiling shopper
+high-quality|عالي الجودة|a polished chair with a gold-green star seal
+durable|متين|a solid chair holding a heavy stack of books
+modern|حديث|a sleek simple office chair beside a laptop
+traditional|تقليدي|a carved wooden chair with a rug and a tea tray
+practical|عملي|a desk with many useful drawers and a lamp
+convenient|مريح وسهل|a shop door that opens to a close parking spot
+professional|محترف|a person in a blazer shaking hands confidently
+innovative|مبتكر|a person with a lightbulb above a sketch of a new product
+successful|ناجح|a person on a podium with a green flag
+disappointing|مخيّب للآمال|a person looking at a poor chart with a heavy sigh
+satisfied|راضٍ|a customer smiling with a thumbs up and a package
+S
+We need a **reliable** supplier and an **efficient** delivery service.|نحتاج إلى مورّد يُعتمد عليه وخدمة توصيل فعّالة.|a van arriving on time beside a clock and a smooth belt of boxes
+A **flexible** company changes quickly when the client changes his mind.|الشركة المرنة تتغيّر بسرعة عندما يغيّر الزبون رأيه.|a bendable green ruler and a client waving a new plan
+Our prices are **competitive**, so the business is **profitable**.|أسعارنا منافسة لذلك العمل مربح.|two price tags racing and a stack of coins with an upward arrow
+The chair is **affordable**, but it is **high-quality** and **durable**.|الكرسي بسعر معقول لكنه عالي الجودة ومتين.|a chair with a small price tag, a quality seal and a heavy weight on it
+That table is **overpriced**; this one is **budget-friendly**, and the price is **reasonable**.|تلك الطاولة مبالغ في سعرها وهذه اقتصادية وسعرها معقول.|three tables with a huge, a small and a balanced price tag
+Do you prefer a **modern** design or a **traditional** one?|هل تفضّل تصميمًا حديثًا أم تقليديًا؟|a sleek modern chair beside a carved traditional chair
+The drawers make this desk **practical**, and the parking makes our shop **convenient**.|الأدراج تجعل هذا المكتب عمليًا والموقف يجعل متجرنا مريحًا.|a desk with drawers and a shop with a close parking spot
+She is **professional** and **innovative**: she always has new ideas.|هي محترفة ومبتكرة: دائمًا عندها أفكار جديدة.|a woman in a blazer with a lightbulb above her head
+Our **successful** year was a surprise; last year was **disappointing**.|سنتنا الناجحة كانت مفاجأة؛ أما السنة الماضية فكانت مخيّبة للآمال.|a podium figure and a person sighing at a low chart
+A **satisfied** customer comes back, and tells his friends.|الزبون الراضي يعود ويخبر أصدقاءه.|a smiling customer leading two friends into the shop
+Q
+What makes a supplier reliable?|He delivers on time, every time.|ما الذي يجعل المورّد جديرًا بالثقة؟|يسلّم في الموعد في كل مرة.|a package arriving exactly at a clock hour
+What is an affordable price?|A price that most clients can pay.|ما هو السعر المعقول للجميع؟|سعر يستطيع معظم الزبائن دفعه.|a small price tag and a smiling client with coins
+Is this chair durable?|Yes, it can last ten years.|هل هذا الكرسي متين؟|نعم، يدوم عشر سنوات.|a solid chair with a calendar of ten pages
+Do you like modern or traditional furniture?|Modern, because it is practical.|هل تفضّل الأثاث الحديث أم التقليدي؟|الحديث لأنه عملي.|a sleek chair and a carved chair side by side
+Is your shop convenient for clients?|Yes, it has free parking.|هل متجركم مريح للزبائن؟|نعم، فيه موقف مجاني.|a shop front with a free parking spot sign
+What is a flexible employee?|Someone who adapts quickly.|من هو الموظف المرن؟|من يتكيّف بسرعة.|a bendable ruler curving around an obstacle
+Was last year successful?|No, it was rather disappointing.|هل كانت السنة الماضية ناجحة؟|لا، كانت مخيّبة للآمال.|a low bar chart and a person sighing
+How do you know a client is satisfied?|He comes back and recommends us.|كيف تعرف أن الزبون راضٍ؟|يعود ويوصي بنا.|a smiling client leading two friends in
+T
+The offer|العرض|the man comparing two suppliers' offers on a table with Nadia
+The samples|العيّنات|the man and Nadia testing two chairs, one modern and one traditional
+The choice|الاختيار|the man and Nadia shaking hands with a supplier over a contract
+L
+Nadia · Buyer|Hamza, which supplier do we choose for the new chairs?|حمزة، أي مورّد نختار للكراسي الجديدة؟
+Hamza · Manager|Let us compare. The first one is cheap, but is he reliable?|لنقارن. الأول رخيص لكن هل يُعتمد عليه؟
+Nadia · Buyer|Not really. Two of his deliveries were late last year. It was disappointing.|ليس تمامًا. تأخرت توصيلتان له السنة الماضية. كان ذلك مخيّبًا للآمال.
+Hamza · Manager|And the second one?|والثاني؟
+Nadia · Buyer|More expensive, but the quality is high and the chairs are very durable.|أغلى لكن الجودة عالية والكراسي متينة جدًا.
+Hamza · Manager|Is his price still reasonable?|هل سعره لا يزال معقولًا؟
+Nadia · Buyer|Yes. He is also flexible: he can change the order at short notice.|نعم. وهو مرن أيضًا: يستطيع تغيير الطلبية في وقت قصير.
+Hamza · Manager|Good. Are the designs modern or traditional?|جيد. هل التصاميم حديثة أم تقليدية؟
+Nadia · Buyer|Both. Our clients like the modern ones, because they are practical.|كلاهما. زبائننا يحبون الحديثة لأنها عملية.
+Hamza · Manager|Is his company professional? Other clients are satisfied?|هل شركته محترفة؟ وهل الزبائن الآخرون راضون؟
+Nadia · Buyer|Very. He is successful, and his prices are competitive.|جدًا. هو ناجح وأسعاره منافسة.
+Hamza · Manager|Then let us choose him. A reliable partner is worth a little more money.|إذن لنختره. الشريك الذي يُعتمد عليه يستحق مالًا أكثر قليلًا.
+P
+In business, the right adjective can make a big difference. When I choose a supplier, I look for a reliable and professional partner. A cheap price is not enough if the delivery is late. I prefer a reasonable price, high quality and a flexible attitude.|في العمل قد تصنع الصفة المناسبة فرقًا كبيرًا. حين أختار مورّدًا أبحث عن شريك يُعتمد عليه ومحترف. السعر الرخيص لا يكفي إذا تأخر التسليم. أفضّل سعرًا معقولًا وجودة عالية وموقفًا مرنًا.|the man comparing two suppliers' offers at his desk with a clock and a price tag
+When I describe our products, I use clear and honest words. Our chairs are modern, practical and durable. Some customers like traditional designs, so we have those too. We want every customer to be satisfied, because a satisfied customer comes back and tells his friends.|حين أصف منتجاتنا أستعمل كلمات واضحة وصادقة. كراسينا حديثة وعملية ومتينة. بعض الزبائن يحبون التصاميم التقليدية لذلك لدينا منها أيضًا. نريد أن يكون كل زبون راضيًا لأن الزبون الراضي يعود ويخبر أصدقاءه.|the man showing a modern chair and a traditional chair to a smiling customer
+Last year was disappointing, but this year is successful. We are more competitive and more efficient, and our business is profitable again. I am creative when I look for new ideas, and I am patient when I wait for results. A few good adjectives are enough to describe a product, a person or a result clearly and honestly. Thank you for listening.|كانت السنة الماضية مخيّبة للآمال لكن هذه السنة ناجحة. نحن أكثر قدرة على المنافسة وأكثر فعالية وعملنا مربح من جديد. أنا مبدع حين أبحث عن أفكار جديدة وصبور حين أنتظر النتائج. بضع صفات جيدة تكفي لوصف منتج أو شخص أو نتيجة بوضوح وصدق. شكرًا على الاستماع.|the man smiling beside a rising bar chart and a small podium
+F
+quite / rather / very / extremely|درجة الصفة|The service was quite good, but the price was extremely high.|كانت الخدمة جيدة نوعًا ما لكن السعر مرتفع جدًا.
+too / enough|زيادة / كفاية|This chair is too expensive; it is not cheap enough for us.|هذا الكرسي غالٍ جدًا؛ وليس رخيصًا بما يكفي لنا.
+more … than / the most …|صيغة المقارنة والتفضيل|This is the most reliable supplier in the region.|هذا أكثر مورّد يُعتمد عليه في المنطقة.
+adjective + noun|الصفة قبل الاسم|We sell a modern wooden chair.|نبيع كرسيًا خشبيًا حديثًا.
+-ed / -ing adjectives|صفات تنتهي بـ ed و ing|The result was disappointing, so we were disappointed.|كانت النتيجة مخيّبة فكنا مخيّبي الأمل.
+a good / bad reputation|سمعة جيدة / سيئة|The company has a very good reputation.|الشركة لها سمعة جيدة جدًا.
+M
+He is a manager very professional.|He is a very professional manager.|الصفة تسبق الاسم وكلمة very تسبق الصفة.
+The chairs are more cheaper.|The chairs are cheaper.|cheaper صيغة مقارنة جاهزة فلا نضيف more.
+I am boring in this meeting.|I am bored in this meeting.|ed للشعور و ing للشيء الذي يسبب الشعور.
+It is enough expensive.|It is expensive enough. / It is quite expensive.|enough تأتي بعد الصفة.

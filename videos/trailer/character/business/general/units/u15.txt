@@ -1,0 +1,66 @@
+n=15
+title=Instructions and Procedures|التعليمات والإجراءات
+situation=Explaining how something is done, step by step|شرح كيفية القيام بشيء، خطوة بخطوة
+convo=How do I do it?|كيف أفعل ذلك؟
+V
+first|أولًا|a green number one sign above a step on a path
+then|ثم|a green arrow pointing to the next step on a path
+next|بعد ذلك|a green arrow to a second step on a path
+finally|أخيرًا|a green flag at the end of a path of steps
+step|خطوة|a stair with a green footprint
+instruction|تعليمة|a card with a numbered list of plain lines
+procedure|إجراء|a flow of three boxes joined by arrows
+turn on|يشغّل|a hand pressing a green power button
+turn off|يطفئ|a hand pressing a power button with a sage tint
+press|يضغط|a finger pressing a button on a machine
+open|يفتح|a hand opening a laptop lid
+close|يغلق|a hand closing a folder
+click|ينقر|a hand using a computer mouse
+type|يكتب|hands typing on a keyboard
+save|يحفظ|a floppy disk icon on a laptop screen
+insert|يُدخل|a card being inserted into a reader
+remove|ينزع|a card being taken out of a reader
+wait a moment|ينتظر لحظة|a person waiting with a small hourglass beside a machine
+careful|حذر|a person carefully carrying a tray with both hands
+safety|السلامة|a safety helmet and gloves on a table
+S
+**First**, **turn on** the computer.|أولًا، شغّل الحاسوب.|a hand pressing the power button of a computer
+**Then**, **open** the program and **click** the icon.|ثم افتح البرنامج وانقر على الأيقونة.|a person opening a program and clicking an icon
+**Next**, **type** the name and **press** enter.|بعد ذلك اكتب الاسم واضغط على الإدخال.|hands typing on a keyboard and pressing enter
+**Finally**, **save** the file and **close** it.|أخيرًا احفظ الملف وأغلقه.|a laptop screen with a save icon
+Follow the **instruction** step by **step**.|اتبع التعليمة خطوة بخطوة.|a person following a numbered instruction card
+This is the **procedure** for a new client.|هذا هو الإجراء للزبون الجديد.|a flow of three boxes with arrows on a whiteboard
+**Insert** the card and **wait a moment**.|أدخل البطاقة وانتظر لحظة.|a card inserted into a machine and a waiting person
+**Remove** the card and **turn off** the machine.|انزع البطاقة وأطفئ الجهاز.|a card being removed and a machine turned off
+Be **careful**. **Safety** is important.|كن حذرًا. السلامة مهمة.|a worker wearing a helmet and gloves, carefully carrying a tray
+Do you understand? Please **repeat** the steps.|هل فهمت؟ من فضلك كرّر الخطوات.|the man explaining and a colleague repeating
+Q
+How do I start?|First, turn on the computer.|كيف أبدأ؟|أولًا، شغّل الحاسوب.|a hand pressing the power button
+What do I do next?|Open the program and click the icon.|ماذا أفعل بعد ذلك؟|افتح البرنامج وانقر على الأيقونة.|a person opening a program on a computer
+How do I save the file?|Click save, then close it.|كيف أحفظ الملف؟|انقر على حفظ ثم أغلقه.|a save icon on a laptop screen
+What is the first step?|Insert the card.|ما هي الخطوة الأولى؟|أدخل البطاقة.|a card being inserted into a reader
+Do I wait?|Yes, wait a moment.|هل أنتظر؟|نعم، انتظر لحظة.|a person waiting beside an hourglass
+How do I turn off the machine?|Press the red button.|كيف أطفئ الجهاز؟|اضغط على الزر الأحمر.|a finger pressing a button on a machine
+Is it dangerous?|Be careful and follow the safety rules.|هل هو خطير؟|كن حذرًا واتبع قواعد السلامة.|a worker with a helmet and gloves beside a machine
+Do you understand?|Yes, I understand. Thank you.|هل فهمت؟|نعم، فهمت. شكرًا.|a colleague smiling and nodding
+T
+Step one|الخطوة الأولى|the man showing a colleague how to turn on a machine
+Step two|الخطوة الثانية|the colleague clicking and typing on the computer
+The last step|الخطوة الأخيرة|the colleague saving the file and smiling
+L
+Nadia · New colleague|Hamza, how do I use the new system?|حمزة، كيف أستعمل النظام الجديد؟
+Hamza · Colleague|It is easy. First, turn on the computer.|إنه سهل. أولًا، شغّلي الحاسوب.
+Nadia · New colleague|OK. What do I do next?|حسنًا. ماذا أفعل بعد ذلك؟
+Hamza · Colleague|Then open the program and click the icon.|ثم افتحي البرنامج وانقري على الأيقونة.
+Nadia · New colleague|And then?|ثم ماذا؟
+Hamza · Colleague|Next, type the name of the client and press enter.|بعد ذلك اكتبي اسم الزبون واضغطي على الإدخال.
+Nadia · New colleague|What is the last step?|ما هي الخطوة الأخيرة؟
+Hamza · Colleague|Finally, save the file and close it.|أخيرًا احفظي الملف وأغلقيه.
+Nadia · New colleague|Do I wait for anything?|هل أنتظر شيئًا؟
+Hamza · Colleague|Yes, wait a moment. Be careful and do not turn off the computer.|نعم، انتظري لحظة. كوني حذرة ولا تطفئي الحاسوب.
+Nadia · New colleague|I understand. First, then, next, finally. Right?|فهمت. أولًا، ثم، بعد ذلك، أخيرًا. أليس كذلك؟
+Hamza · Colleague|Perfect! You are a fast learner.|ممتاز! أنت سريعة التعلم.
+P
+Good instructions are clear and short. I explain a procedure in steps. I say first, then, next and finally. This way, my colleagues understand every step and make fewer mistakes.|التعليمات الجيدة واضحة وقصيرة. أشرح الإجراء بخطوات. أقول أولًا، ثم، بعد ذلك، وأخيرًا. بهذه الطريقة يفهم زملائي كل خطوة ويرتكبون أخطاء أقل.|the man explaining steps to colleagues with fingers counting one, two, three
+For example: First, turn on the computer. Then open the program and click the icon. Next, type the name and press enter. Finally, save the file and close it.|مثلًا: أولًا، شغّل الحاسوب. ثم افتح البرنامج وانقر على الأيقونة. بعد ذلك اكتب الاسم واضغط على الإدخال. أخيرًا احفظ الملف وأغلقه.|the man demonstrating at a computer with a numbered step list on a card
+At the end, I ask, Do you understand? I ask my colleague to repeat the steps. Safety is important, so I say, Be careful. Thank you for listening.|في النهاية أسأل: هل فهمت؟ وأطلب من زميلي أن يكرر الخطوات. السلامة مهمة، لذلك أقول: كن حذرًا. شكرًا على الاستماع.|the man and a colleague wearing safety helmets beside a machine, the colleague repeating

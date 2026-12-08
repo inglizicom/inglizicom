@@ -1,0 +1,78 @@
+n=33
+title=Phrasal Verbs at Work 2|الأفعال المركّبة في العمل ٢
+situation=Meetings, calls, delays and teamwork|الاجتماعات والمكالمات والتأخيرات والعمل الجماعي
+convo=A delayed project|مشروع متأخر
+V
+call off|يلغي|a calendar block removed with a hand waving stop
+fall behind|يتأخر عن الجدول|a runner falling back from the group on a track
+catch up|يلحق بالركب|a runner speeding up to reach the group
+get through|يتمكن من الاتصال|a phone line connecting with a green tick after three crossed attempts
+put through|يحوّل المكالمة|a phone line with an arrow to another desk
+drop by|يمرّ للزيارة|a person at an open office door with a small bag
+show up|يحضر|a person arriving at a meeting room door on time
+set off|ينطلق|a van leaving a building with a trail of dust
+pull out|ينسحب|a person walking away from a table with an extended hand behind
+break down|يتعطل|a stopped van with open bonnet and steam
+log in|يدخل إلى النظام|a laptop screen with a username box and a key
+shut down|يغلق|a laptop with a power symbol and a closed lid
+write down|يدوّن|a hand writing a note in a notebook
+speed up|يسرّع|a van with speed lines and an upward arrow
+slow down|يبطئ|a van with a falling arrow and a calm road
+keep up|يواكب|two runners at the same pace with a thin line between them
+move on|ينتقل إلى الموضوع التالي|a person turning a page of a notebook to the next one
+step down|يتنحى|a person stepping down from a podium with a calm face
+hand over|يسلّم المهام|a hand passing a folder to another hand
+pay back|يسدّد|a hand giving coins back with a receipt
+S
+The manager **called off** the meeting, so we **fell behind** with the plan.|ألغى المدير الاجتماع لذلك تأخرنا عن الخطة.|an empty meeting room and a delayed schedule
+We must **catch up** this week, and we have to **speed up**.|علينا أن نلحق بالركب هذا الأسبوع وأن نسرّع.|a runner reaching the group and a van with speed lines
+I finally **got through**! Please **put** me **through** to the manager.|أخيرًا تمكنت من الاتصال! من فضلك حوّلني إلى المدير.|a phone line passing from one desk to another
+The clients will **drop by** at ten; please make sure everyone **shows up**.|سيمرّ الزبائن في العاشرة؛ تأكدوا من حضور الجميع.|clients at the office door and colleagues arriving in time
+Our van **set off** early, but it **broke down** on the motorway.|انطلقت شاحنتنا مبكرًا لكنها تعطلت على الطريق السريع.|a van leaving at sunrise and then stopped with steam
+You can **log in** with your password, and **shut down** the system at night.|تستطيع الدخول بكلمة مرورك وتغلق النظام ليلًا.|a laptop login screen and a laptop with a power symbol
+Please **write down** the main points, then we can **move on**.|من فضلك دوّن النقاط الرئيسية ثم ننتقل.|a hand writing in a notebook and a page turning
+At this speed we cannot **keep up**, so we must **slow down** the project and plan again.|بهذه السرعة لا نستطيع المواكبة لذلك علينا أن نبطئ المشروع ونخطط من جديد.|two runners at different paces and a calm road ahead
+One partner **pulled out**, and the director will **step down** next year.|انسحب أحد الشركاء وسيتنحى المدير السنة القادمة.|a person walking away from a table and another stepping down from a podium
+I will **hand over** the files to Nadia, and we will **pay back** the loan in June.|سأسلّم الملفات لنادية وسنسدّد القرض في جوان.|a folder passing between hands and coins returned with a receipt
+Q
+What do you say when you want someone to wait?|Hold on, please.|ماذا تقول حين تريد من أحدهم أن ينتظر؟|لحظة من فضلك.|a hand raised with a phone and a small clock
+What do you do when a meeting is cancelled?|We call it off and plan a new date.|ماذا تفعل حين يُلغى اجتماع؟|نلغيه ونخطط لتاريخ جديد.|a calendar block removed
+What happens when a van breaks down?|We send another one.|ماذا يحدث حين تتعطل شاحنة؟|نرسل أخرى.|a stopped van and a second van approaching
+How do you catch up after a delay?|By working a little faster.|كيف تلحق بالركب بعد تأخير؟|بالعمل بسرعة أكبر قليلًا.|a runner speeding up toward the group
+What do you do before you move on to the next topic?|I write down the decisions.|ماذا تفعل قبل أن تنتقل إلى الموضوع التالي؟|أدوّن القرارات.|a hand writing in a notebook
+Who will hand over the files?|Nadia will.|من سيسلّم الملفات؟|نادية.|a folder passing from one hand to another
+When will you pay back the loan?|In June.|متى ستسدّد القرض؟|في جوان.|coins returned with a receipt and a calendar page
+Why did the partner pull out?|He had another project.|لماذا انسحب الشريك؟|كان لديه مشروع آخر.|a person leaving a table toward another project box
+T
+The delay|التأخير|the man looking at a delayed schedule on a screen, Salma beside him
+The call|المكالمة|Salma answering a phone and passing the line to the man
+The new plan|الخطة الجديدة|the man and Salma writing a new schedule on a whiteboard
+L
+Salma · Assistant|Hamza, the client called. He wants to know why we are behind schedule.|حمزة، اتصل الزبون. يريد أن يعرف لماذا تأخرنا عن الجدول.
+Hamza · Manager|Hold on. Put him through to my office, please.|لحظة. حوّليه إلى مكتبي من فضلك.
+Salma · Assistant|He cannot hold on. He will drop by at four o'clock.|لا يستطيع الانتظار. سيمرّ في الرابعة.
+Hamza · Manager|All right. Why did we fall behind? Write down the reasons.|حسنًا. لماذا تأخرنا؟ دوّني الأسباب.
+Salma · Assistant|The delivery van broke down, and the meeting on Monday was called off.|تعطلت شاحنة التوصيل وأُلغي اجتماع الإثنين.
+Hamza · Manager|We have to catch up. Can the team speed up this week?|علينا أن نلحق بالركب. هل يستطيع الفريق أن يسرّع هذا الأسبوع؟
+Salma · Assistant|They can, but they cannot keep up forever. We should not slow down the quality.|يستطيعون لكن لا يمكنهم المواكبة إلى الأبد. ولا ينبغي أن نبطئ الجودة.
+Hamza · Manager|Agreed. Let us move on to the second point: one of our partners has pulled out of the project.|متفق. لننتقل إلى النقطة الثانية: سحب أحد الشركاء مشاركته من المشروع.
+Salma · Assistant|Then someone must take his files. Who will hand them over?|إذن يجب أن يأخذ أحدهم ملفاته. من سيسلّمها؟
+Hamza · Manager|I will ask him. Please log in to the system and show me the schedule.|سأطلب منه. سجّلي الدخول إلى النظام وأريني الجدول.
+Salma · Assistant|Done. The client will show up at four. Should I prepare a new plan?|تم. سيحضر الزبون في الرابعة. هل أعدّ خطة جديدة؟
+Hamza · Manager|Yes. We will show him that we can recover and pay back his trust.|نعم. سنُريه أننا نستطيع التعافي وأن نردّ ثقته.
+P
+Work is never perfect. Sometimes a van breaks down, a partner pulls out or a meeting is called off, and we fall behind. When this happens, I do not panic. I write down the problems, and I make a plan to catch up.|العمل ليس مثاليًا أبدًا. أحيانًا تتعطل شاحنة أو ينسحب شريك أو يُلغى اجتماع فنتأخر. حين يحدث هذا لا أرتبك. أدوّن المشاكل وأضع خطة للحاق بالركب.|the man calmly writing a list of problems next to a stopped van and a calendar
+I speed up when we are late, but I also slow down when quality is in danger. A team cannot keep up forever at full speed. When a client drops by, I put him through to the right person, and I never ask him to hold on for too long.|أسرّع حين نتأخر لكنني أبطئ أيضًا حين تكون الجودة في خطر. الفريق لا يستطيع المواكبة بأقصى سرعة إلى الأبد. وحين يمرّ زبون أحوّله إلى الشخص المناسب ولا أطلب منه أن ينتظر طويلًا.|the man handing a client over to a colleague at the office door
+When I step down one day, I will hand over my files with a smile, and I will pay back everything I owe, in money and in respect. First we log in, then we work, then we shut down and go home to our families. Thank you for listening.|حين أتنحى يومًا ما سأسلّم ملفاتي بابتسامة وسأردّ كل ما عليّ من مال واحترام. أولًا ندخل إلى النظام ثم نعمل ثم نغلق ونعود إلى أسرنا. شكرًا على الاستماع.|the man shaking hands with a successor and handing him a folder
+F
+call back / call off / call on|اختلاف المعنى بالحرف|I will call you back. They called the meeting off.|سأعاود الاتصال بك. ألغوا الاجتماع.
+catch up with + someone|يلحق بـ + شخص|I will catch up with you at the meeting.|سألحق بك في الاجتماع.
+keep up with + noun|يواكب|We cannot keep up with the demand.|لا نستطيع مواكبة الطلب.
+move on to + noun|ينتقل إلى|Let us move on to the next item.|لننتقل إلى البند التالي.
+hand over to + person|يسلّم إلى|I handed the keys over to Nadia.|سلّمت المفاتيح إلى نادية.
+step down as + job|يتنحى من منصب|He stepped down as director last year.|تنحّى من منصب المدير السنة الماضية.
+M
+The meeting was cancelled off.|The meeting was called off.|نقول called off أو cancelled، ولا نجمع الاثنين.
+He showed up to the meeting late.|He showed up late for the meeting.|نقول show up for a meeting.
+Please wait on, I will put you through.|Please hold on, I will put you through.|في الهاتف نقول hold on لا wait on.
+We cannot catch up the plan.|We cannot catch up with the plan.|catch up يحتاج with قبل المفعول.

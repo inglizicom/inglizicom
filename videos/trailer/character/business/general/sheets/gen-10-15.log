@@ -1,0 +1,133 @@
+u10: 4 sheets, 0 singles, 44 pictures
+ok u10-1.png
+ok u10-2.png
+ok u10-3.png
+ok u10-4.png
+u10: 44 pictures
+u11: 4 sheets, 0 singles, 44 pictures
+ok u11-2.png
+ok u11-1.png
+ok u11-4.png
+ok u11-3.png
+u11: 44 pictures
+u12: 4 sheets, 0 singles, 44 pictures
+ok u12-4.png
+ok u12-1.png
+ok u12-2.png
+ok u12-3.png
+u12: 44 pictures
+u13: 4 sheets, 0 singles, 44 pictures
+FAIL u13-3.png 429 {
+  "error": {
+    "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+    "type": "insufficient_quota",
+    "param": null,
+    "code": "credit_balance_exhausted"
+  }
+}
+FAIL u13-1.png 429 {
+  "error": {
+    "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+    "type": "insufficient_quota",
+    "param": null,
+    "code": "credit_balance_exhausted"
+  }
+}
+FAIL u13-2.png 429 {
+  "error": {
+    "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+    "type": "insufficient_quota",
+    "param": null,
+    "code": "credit_balance_exhausted"
+  }
+}
+FAIL u13-4.png 429 {
+  "error": {
+    "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+    "type": "insufficient_quota",
+    "param": null,
+    "code": "credit_balance_exhausted"
+  }
+}
+missing u13-1.png
+missing u13-2.png
+missing u13-3.png
+missing u13-4.png
+u13: 0 pictures
+u14: 4 sheets, 0 singles, 44 pictures
+FAIL u14-3.png 429 {
+  "error": {
+    "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+    "type": "insufficient_quota",
+    "param": null,
+    "code": "credit_balance_exhausted"
+  }
+}
+FAIL u14-2.png 429 {
+  "error": {
+    "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+    "type": "insufficient_quota",
+    "param": null,
+    "code": "credit_balance_exhausted"
+  }
+}
+FAIL u14-4.png 429 {
+  "error": {
+    "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+    "type": "insufficient_quota",
+    "param": null,
+    "code": "credit_balance_exhausted"
+  }
+}
+FAIL u14-1.png 429 {
+  "error": {
+    "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+    "type": "insufficient_quota",
+    "param": null,
+    "code": "credit_balance_exhausted"
+  }
+}
+missing u14-1.png
+missing u14-2.png
+missing u14-3.png
+missing u14-4.png
+u14: 0 pictures
+u15: 4 sheets, 0 singles, 44 pictures
+FAIL u15-4.png 429 {
+  "error": {
+    "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+    "type": "insufficient_quota",
+    "param": null,
+    "code": "credit_balance_exhausted"
+  }
+}
+FAIL u15-3.png 429 {
+  "error": {
+    "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+    "type": "insufficient_quota",
+    "param": null,
+    "code": "credit_balance_exhausted"
+  }
+}
+FAIL u15-2.png 429 {
+  "error": {
+    "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+    "type": "insufficient_quota",
+    "param": null,
+    "code": "credit_balance_exhausted"
+  }
+}
+FAIL u15-1.png 429 {
+  "error": {
+    "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+    "type": "insufficient_quota",
+    "param": null,
+    "code": "credit_balance_exhausted"
+  }
+}
+missing u15-1.png
+missing u15-2.png
+missing u15-3.png
+missing u15-4.png
+u15: 0 pictures
+ALLDONE 10 11 12 13 14 15

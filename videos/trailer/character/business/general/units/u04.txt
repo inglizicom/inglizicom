@@ -1,0 +1,66 @@
+n=4
+title=A Day at Work|يوم في العمل
+situation=Talking about my daily routine and my duties|الحديث عن روتيني اليومي ومهامي
+convo=My working day|يوم عملي
+V
+arrive|يصل|the man arriving at the office building entrance in the morning with a briefcase
+start work|يبدأ العمل|the man sitting down at his desk and turning on his computer
+check emails|يراجع الرسائل|the man reading emails on a laptop with a cup of coffee
+answer the phone|يرد على الهاتف|the man answering a desk phone with a headset
+attend a meeting|يحضر اجتماعًا|people around a meeting table, the man listening
+write a report|يكتب تقريرًا|the man typing a report on a laptop with papers beside him
+make a call|يجري مكالمة|the man making a call on a mobile phone, standing near a window
+meet a client|يلتقي بزبون|the man shaking hands with a client in the office
+take a break|يأخذ استراحة|the man holding a cup of tea in a staff kitchen
+have lunch|يتناول الغداء|the man eating lunch at a table with a colleague
+copy documents|ينسخ المستندات|the man at a photocopier copying papers
+send a package|يرسل طردًا|the man packing a parcel with tape at a desk
+finish work|ينهي العمل|the man switching off his computer and picking up his jacket
+leave the office|يغادر المكتب|the man walking out of the office building at the end of the day
+morning|الصباح|a sunrise over a city with an office building, soft light
+afternoon|بعد الظهر|bright afternoon sun over an office window
+evening|المساء|a calm evening sky over a city with warm light
+always|دائمًا|a calendar week with every day ticked in green
+usually|عادةً|a calendar week with five days ticked in green
+never|أبدًا|a calendar week with every day crossed in sage green
+S
+I **arrive** at the office at eight in the **morning**.|أصل إلى المكتب في الثامنة صباحًا.|the man arriving at an office in the morning
+I always **check** my **emails** first.|أراجع رسائلي دائمًا أولًا.|the man reading emails at his desk
+I **answer the phone** and **make calls** all day.|أرد على الهاتف وأجري مكالمات طوال اليوم.|the man on the phone at a busy desk
+We **attend a meeting** every Monday.|نحضر اجتماعًا كل يوم اثنين.|colleagues around a meeting table
+I **write a report** in the afternoon.|أكتب تقريرًا بعد الظهر.|the man writing a report in the afternoon light
+I usually **meet a client** on Tuesday.|أنا عادةً ألتقي بزبون يوم الثلاثاء.|the man welcoming a client in his office
+I **take a break** at eleven.|آخذ استراحة في الحادية عشرة.|the man holding a cup in the kitchen
+I **have lunch** with my colleagues.|أتناول الغداء مع زملائي.|colleagues having lunch together at a table
+I **copy documents** and **send a package**.|أنسخ المستندات وأرسل طردًا.|the man at a copier with a parcel beside him
+I **finish work** at six. I never work at night.|أنهي العمل في السادسة. لا أعمل ليلًا أبدًا.|the man leaving the office at evening
+Q
+What time do you arrive at the office?|I arrive at eight.|متى تصل إلى المكتب؟|أصل في الثامنة.|the man at the office door with a wall clock showing eight
+What do you do first?|I check my emails.|ماذا تفعل أولًا؟|أراجع رسائلي.|the man reading emails with morning light
+Do you attend a meeting every day?|No, only on Monday.|هل تحضر اجتماعًا كل يوم؟|لا، يوم الاثنين فقط.|a meeting with a calendar showing Monday
+When do you take a break?|I take a break at eleven.|متى تأخذ استراحة؟|آخذ استراحة في الحادية عشرة.|the man with a cup and a wall clock showing eleven
+Where do you have lunch?|I have lunch in the kitchen.|أين تتناول الغداء؟|أتناول الغداء في المطبخ.|colleagues eating lunch in a staff kitchen
+Do you usually meet clients?|Yes, I meet clients on Tuesday.|هل تلتقي بالزبائن عادةً؟|نعم، ألتقي بهم يوم الثلاثاء.|the man meeting a client with a calendar showing Tuesday
+What time do you finish work?|I finish at six.|متى تنهي العمل؟|أنهي في السادسة.|a wall clock showing six and the man putting on his jacket
+Do you work at night?|No, I never work at night.|هل تعمل ليلًا؟|لا، لا أعمل ليلًا أبدًا.|a dark evening window with the office empty and lights off
+T
+The morning|الصباح|the man arriving and checking emails in a bright morning office
+The afternoon|بعد الظهر|the man in a meeting then writing a report in afternoon light
+The evening|المساء|the man leaving the office building in the evening
+L
+Nadia · Colleague|Hamza, what time do you arrive at the office?|حمزة، متى تصل إلى المكتب؟
+Hamza · Colleague|I usually arrive at eight in the morning.|عادةً أصل في الثامنة صباحًا.
+Nadia · Colleague|What do you do first?|ماذا تفعل أولًا؟
+Hamza · Colleague|I always check my emails. Then I answer the phone.|أراجع رسائلي دائمًا. ثم أرد على الهاتف.
+Nadia · Colleague|Do you have meetings every day?|هل لديك اجتماعات كل يوم؟
+Hamza · Colleague|No, only on Monday. On Tuesday I usually meet clients.|لا، يوم الاثنين فقط. وفي الثلاثاء ألتقي بالزبائن عادةً.
+Nadia · Colleague|When do you take a break?|متى تأخذ استراحة؟
+Hamza · Colleague|At eleven. I have a cup of tea in the kitchen.|في الحادية عشرة. أشرب كوب شاي في المطبخ.
+Nadia · Colleague|And lunch?|والغداء؟
+Hamza · Colleague|I have lunch at one with my colleagues.|أتناول الغداء في الواحدة مع زملائي.
+Nadia · Colleague|What do you do in the afternoon?|ماذا تفعل بعد الظهر؟
+Hamza · Colleague|I write reports. I finish work at six, and I never work at night.|أكتب التقارير. أنهي العمل في السادسة ولا أعمل ليلًا أبدًا.
+P
+This is my working day. I arrive at the office at eight in the morning. I always check my emails first, and then I answer the phone and make calls.|هذا هو يوم عملي. أصل إلى المكتب في الثامنة صباحًا. أراجع رسائلي دائمًا أولًا، ثم أرد على الهاتف وأجري المكالمات.|the man at his desk in the morning with a laptop, phone and coffee
+On Monday we attend a meeting. On Tuesday I usually meet a client. I take a break at eleven, and I have lunch with my colleagues at one.|يوم الاثنين نحضر اجتماعًا. ويوم الثلاثاء ألتقي عادةً بزبون. آخذ استراحة في الحادية عشرة، وأتناول الغداء مع زملائي في الواحدة.|the man with colleagues in a meeting and then at lunch together
+In the afternoon I write reports. I finish work at six and I leave the office. I never work at night because my family is important. Thank you for listening.|بعد الظهر أكتب التقارير. أنهي العمل في السادسة وأغادر المكتب. لا أعمل ليلًا أبدًا لأن عائلتي مهمة. شكرًا على الاستماع.|the man leaving the office at sunset, smiling, briefcase in hand

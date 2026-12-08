@@ -1,0 +1,66 @@
+n=17
+title=Projects and Deadlines|المشاريع والمواعيد النهائية
+situation=Reporting what is done, what is late and what comes next|إعداد تقرير عمّا أُنجز وما تأخر وما سيأتي
+convo=A project update|تحديث عن مشروع
+V
+project|مشروع|a table with a blueprint, a laptop and a small model building
+task|مهمة|a task card on a board with a checkbox
+goal|هدف|a target with a green arrow in the centre
+plan|خطة|a notebook with a simple timeline
+schedule|جدول زمني|a wall chart with bars across weeks
+deadline|موعد نهائي|a calendar with a date circled and a small clock
+start|يبدأ|a green flag at the start line of a path
+finish|ينهي|a person crossing a finish line with a green ribbon
+done|منجز|a task card with a green tick
+not done|غير منجز|a task card without a tick
+in progress|قيد التنفيذ|a progress bar half filled with green
+late|متأخر|a calendar page passed with a clock showing late
+delay|تأخير|a clock with a sage arrow pushing the time forward
+on time|في الوقت المحدد|a clock and a green tick at the exact time
+progress|تقدّم|a bar chart growing upward in green steps
+report|تقرير|a person presenting a short report with papers
+update|تحديث|a laptop with a circular green arrow
+team leader|قائد الفريق|a leader standing at the front of a team with a tablet
+budget|ميزانية|a pie chart on a paper with a pen
+result|نتيجة|a chart with a highlighted final bar and a green tick
+S
+This **project** has five **tasks**.|هذا المشروع فيه خمس مهام.|a board with five task cards
+Our **goal** is to finish in June.|هدفنا أن ننهي في جوان.|a target with a green arrow and a calendar showing June
+Here is the **schedule** and the **deadline**.|هذا هو الجدول الزمني والموعد النهائي.|a wall chart with weekly bars and a circled date
+We **start** on Monday and **finish** on Friday.|نبدأ يوم الاثنين وننهي يوم الجمعة.|a calendar showing Monday start and Friday finish
+Three tasks are **done**. One is **in progress**.|ثلاث مهام منجزة وواحدة قيد التنفيذ.|a board with three ticked task cards and one half-filled
+One task is **late** because of a **delay**.|مهمة واحدة متأخرة بسبب تأخير.|a late task card with a delay clock
+We are **on time**. The **progress** is good.|نحن في الوقت المحدد. والتقدّم جيد.|a growing progress chart with a green tick
+I will write a **report** and send an **update**.|سأكتب تقريرًا وأرسل تحديثًا.|the man writing a report at his desk
+The **team leader** checks the **budget**.|قائد الفريق يراجع الميزانية.|the team leader reviewing a budget pie chart
+The **result** is very good.|النتيجة جيدة جدًا.|a chart with a highlighted final bar and the team smiling
+Q
+What is the goal?|We want to finish in June.|ما هو الهدف؟|نريد أن ننهي في جوان.|a target with a green arrow and a calendar
+When do we start?|We start on Monday.|متى نبدأ؟|نبدأ يوم الاثنين.|a calendar with Monday circled and a green flag
+What is the deadline?|The deadline is Friday.|ما هو الموعد النهائي؟|الموعد النهائي يوم الجمعة.|a calendar with Friday circled
+Is the task done?|Yes, it is done.|هل المهمة منجزة؟|نعم، منجزة.|a task card with a green tick
+What is in progress?|The report is in progress.|ما الذي قيد التنفيذ؟|التقرير قيد التنفيذ.|a half filled progress bar next to a report
+Are we late?|Yes, there is a small delay.|هل نحن متأخرون؟|نعم، هناك تأخير بسيط.|a clock with a sage arrow showing delay
+Are we on time?|Yes, we are on time.|هل نحن في الوقت المحدد؟|نعم، نحن في الوقت المحدد.|a clock with a green tick
+What is the result?|The result is very good.|ما هي النتيجة؟|النتيجة جيدة جدًا.|a chart with a highlighted final bar
+T
+Reporting|التقرير|the man presenting a project report to Mr Tazi
+The delay|التأخير|a task board with one late task and the team looking at it
+The result|النتيجة|the team smiling at a good result chart
+L
+Mr Tazi · Team leader|Hamza, what is the progress on the project?|حمزة، ما هو تقدّم المشروع؟
+Hamza · Colleague|Three tasks are done. One task is in progress.|ثلاث مهام منجزة. ومهمة واحدة قيد التنفيذ.
+Mr Tazi · Team leader|Which task is in progress?|أي مهمة قيد التنفيذ؟
+Hamza · Colleague|The report. It is half done.|التقرير. إنه منجز إلى النصف.
+Mr Tazi · Team leader|Is there a delay?|هل هناك تأخير؟
+Hamza · Colleague|Yes, one task is late. There is a delay with the supplier.|نعم، مهمة واحدة متأخرة. هناك تأخير من المورّد.
+Mr Tazi · Team leader|What is the new date?|ما هو التاريخ الجديد؟
+Hamza · Colleague|We finish on Friday. The deadline is still next week.|ننهي يوم الجمعة. والموعد النهائي ما زال الأسبوع القادم.
+Mr Tazi · Team leader|So we are on time. And the budget?|إذًا نحن في الوقت المحدد. والميزانية؟
+Hamza · Colleague|The budget is OK. We have forty thousand dirhams left.|الميزانية جيدة. بقي لدينا أربعون ألف درهم.
+Mr Tazi · Team leader|Good. Please send me an update every Monday.|جيد. أرسل لي تحديثًا كل يوم اثنين من فضلك.
+Hamza · Colleague|Yes, I will. The result will be very good.|نعم، سأفعل. النتيجة ستكون جيدة جدًا.
+P
+I work on projects, and every project has a goal, a plan and a deadline. I use a schedule. We start a project on Monday, and we finish before the deadline.|أعمل على مشاريع، ولكل مشروع هدف وخطة وموعد نهائي. أستعمل جدولًا زمنيًا. نبدأ المشروع يوم الاثنين وننهي قبل الموعد النهائي.|the man at a wall schedule pointing at the weeks
+Every week I write a short report. I say what is done, what is in progress and what is late. If there is a delay, I say it clearly and I give a new date.|كل أسبوع أكتب تقريرًا قصيرًا. أقول ما هو منجز وما هو قيد التنفيذ وما هو متأخر. وإن كان هناك تأخير أقوله بوضوح وأعطي تاريخًا جديدًا.|the man presenting a short report with ticked and late tasks on a board
+I also check the budget with the team leader. When we are on time, the progress is good and the result is good. Thank you for listening.|وأراجع الميزانية أيضًا مع قائد الفريق. حين نكون في الوقت المحدد يكون التقدّم جيدًا وتكون النتيجة جيدة. شكرًا على الاستماع.|the man and the team leader smiling at a good progress chart

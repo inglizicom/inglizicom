@@ -1,0 +1,66 @@
+n=20
+title=My Company's Story|قصة شركتي
+situation=Saying how a company started and how it grew|الحديث عن كيف بدأت الشركة وكيف نمت
+convo=The story of Atlas Trading|قصة أطلس للتجارة
+V
+history|تاريخ|an old photo album open on a table with a small plant
+founder|مؤسس|a man standing in front of his first small shop, proud
+start|يبدأ|a green flag at the start line of a path
+open|يفتح|a person turning an OPEN sign, shown as a green plain sign without letters
+year|سنة|a calendar showing a whole year with a green circle
+ago|منذ|a clock with a green arrow turning backwards
+first|الأول|a green number-one medal
+second|الثاني|a sage number-two medal
+grow|ينمو|a small plant growing into a bigger plant beside a bar chart
+employee|موظف|a smiling employee with a lanyard
+branch|فرع|a small second shop building next to the first one
+city|مدينة|a skyline of a city with an office building
+country|بلد|a simple map of a country with a green pin
+export|يصدّر|a container ship carrying boxes
+customer|زبون|a smiling customer holding a shopping bag
+success|نجاح|a trophy with a green ribbon
+award|جائزة|a glass award on a stand
+change|يتغير|a small shop turning into a larger one with a green arrow
+today|اليوم|a calendar page for today with a green circle
+future|المستقبل|a path leading toward a bright horizon with a green flag
+S
+Atlas Trading has a long **history**.|لأطلس للتجارة تاريخ طويل.|an old photo album with pictures of a first shop
+The **founder** **started** the company in 2010.|بدأ المؤسس الشركة في عام 2010.|the founder in front of his first small shop
+He **opened** the first shop in Casablanca.|فتح المتجر الأول في الدار البيضاء.|the founder turning the sign on the door of a shop
+Ten **years** **ago**, we had three **employees**.|قبل عشر سنوات كان لدينا ثلاثة موظفين.|three employees in a small office
+The company **grew** every **year**.|نمت الشركة كل سنة.|a bar chart growing with a small plant
+In 2015 we opened a **branch** in another **city**.|في عام 2015 فتحنا فرعًا في مدينة أخرى.|two shops, one in a city skyline
+We began to **export** to a new **country**.|بدأنا نصدّر إلى بلد جديد.|a container ship with boxes and a map pin
+Our **customers** liked our products.|أحب زبائننا منتجاتنا.|happy customers carrying bags
+We won an **award**. It was a big **success**.|فزنا بجائزة. كان نجاحًا كبيرًا.|the team holding a glass award
+**Today** we have fifty employees. The **future** is bright.|اليوم لدينا خمسون موظفًا. والمستقبل مشرق.|a big office building and a path to a bright horizon
+Q
+When did the company start?|It started in 2010.|متى بدأت الشركة؟|بدأت في عام 2010.|a calendar with the year circled and an old shop
+Who was the founder?|Mr Tazi was the founder.|من كان المؤسس؟|كان السيد التازي هو المؤسس.|Mr Tazi in front of his first shop
+Where did he open the first shop?|He opened it in Casablanca.|أين فتح المتجر الأول؟|فتحه في الدار البيضاء.|a city skyline with a shop and a green pin
+How many employees did you have?|We had three employees.|كم موظفًا كان لديكم؟|كان لدينا ثلاثة موظفين.|three employees standing in a small office
+When did you open a branch?|We opened a branch in 2015.|متى فتحتم فرعًا؟|فتحنا فرعًا في عام 2015.|a second shop and a calendar
+Did you export?|Yes, we exported to Spain.|هل صدّرتم؟|نعم، صدّرنا إلى إسبانيا.|a container ship with boxes
+Did you win an award?|Yes, we won an award in 2019.|هل فزتم بجائزة؟|نعم، فزنا بجائزة في عام 2019.|a team holding a glass award
+How many employees do you have today?|We have fifty today.|كم موظفًا لديكم اليوم؟|لدينا خمسون اليوم.|a larger office with many employees
+T
+The beginning|البداية|Mr Tazi opening his first small shop with one helper
+The growth|النمو|a second branch opening with a bigger team
+Today|اليوم|a big modern office and a smiling team
+L
+Hamza · Visitor|Mr Tazi, tell me about the history of the company.|سيد التازي، حدثني عن تاريخ الشركة.
+Mr Tazi · Founder|Of course. I started Atlas Trading in 2010.|بالطبع. بدأت أطلس للتجارة في عام 2010.
+Hamza · Visitor|Where did you open the first shop?|أين فتحت المتجر الأول؟
+Mr Tazi · Founder|In Casablanca. We had three employees at the beginning.|في الدار البيضاء. كان لدينا ثلاثة موظفين في البداية.
+Hamza · Visitor|Did the company grow quickly?|هل نمت الشركة بسرعة؟
+Mr Tazi · Founder|Yes. In 2015 we opened a branch in another city.|نعم. في عام 2015 فتحنا فرعًا في مدينة أخرى.
+Hamza · Visitor|Did you export?|هل صدّرتم؟
+Mr Tazi · Founder|Yes, we exported to Spain, and the customers liked our products.|نعم، صدّرنا إلى إسبانيا وأحب الزبائن منتجاتنا.
+Hamza · Visitor|Did you win an award?|هل فزتم بجائزة؟
+Mr Tazi · Founder|Yes, in 2019. It was a big success for the team.|نعم، في عام 2019. كان نجاحًا كبيرًا للفريق.
+Hamza · Visitor|And how many employees do you have today?|وكم موظفًا لديكم اليوم؟
+Mr Tazi · Founder|Fifty today. The future looks very bright.|خمسون اليوم. والمستقبل يبدو مشرقًا جدًا.
+P
+Let me tell you the story of our company. The founder, Mr Tazi, started Atlas Trading in 2010. He opened a small shop in Casablanca, and he had three employees.|دعوني أحكي لكم قصة شركتنا. بدأ المؤسس، السيد التازي، أطلس للتجارة في عام 2010. فتح متجرًا صغيرًا في الدار البيضاء وكان لديه ثلاثة موظفين.|the man standing next to an old photo of the first small shop and presenting
+The company grew every year. In 2015 we opened a branch in another city, and later we began to export to Spain. Our customers liked our products, and they came back.|نمت الشركة كل سنة. في عام 2015 فتحنا فرعًا في مدينة أخرى، وبعد ذلك بدأنا نصدّر إلى إسبانيا. أحب زبائننا منتجاتنا وعادوا إلينا.|the man pointing at a growth chart and a map with a branch and a ship
+In 2019 we won an award. Today we have fifty employees, and I am proud to work here. The future is bright. Thank you for listening.|في عام 2019 فزنا بجائزة. اليوم لدينا خمسون موظفًا وأنا فخور بالعمل هنا. المستقبل مشرق. شكرًا على الاستماع.|the man smiling next to a glass award and the whole team behind him

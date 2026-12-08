@@ -1,0 +1,78 @@
+n=34
+title=Personalities at Work|الشخصيات في العمل
+situation=Describing colleagues, clients and bosses|وصف الزملاء والزبائن والمديرين
+convo=Describing a new colleague|وصف زميل جديد
+V
+tolerant|متسامح|a person smiling calmly while a colleague's papers fall on his desk
+impatient|قليل الصبر|a person tapping a foot and looking at his watch
+stubborn|عنيد|a person with crossed arms refusing to move beside a signpost
+easygoing|سهل التعامل|a relaxed smiling person leaning back in a chair with open hands
+ambitious|طموح|a person climbing a staircase toward a green flag
+shy|خجول|a person half hidden behind a folder, looking down
+talkative|ثرثار|a person with several speech bubbles floating around his head
+arrogant|متكبر|a person with his nose in the air standing on a small box
+organised|منظّم|a neat desk with labelled folders and a planner
+lazy|كسول|a person asleep at a desk with papers piling up
+hard-working|مجتهد|a person at a desk late with a lamp and a stack of finished work
+sincere|صادق ومخلص|a person with a hand on chest speaking openly to a colleague
+courteous|لبق|a person bowing slightly while opening a door for a guest
+rude|وقح|a person turning his back on a colleague who offers a hand
+moody|متقلب المزاج|a face split into a sunny half and a stormy half
+generous|كريم|a person giving a gift box with a smile
+selfish|أناني|a person hugging all the biscuits on a plate
+confident|واثق|a person standing tall giving a presentation with a calm smile
+calm|هادئ|a person at a desk with a still cup of tea during a busy day
+curious|فضولي ومحب للمعرفة|a person looking through a magnifying glass at a small plant
+S
+Our director is **tolerant**, but one client is very **impatient**.|مديرنا متسامح لكن أحد الزبائن قليل الصبر.|Mr Tazi calmly listening and a client tapping his foot
+A **stubborn** colleague never changes his mind, while an **easygoing** one accepts new ideas.|الزميل العنيد لا يغيّر رأيه أبدًا بينما الزميل السهل التعامل يقبل الأفكار الجديدة.|one colleague with crossed arms and one smiling with open hands
+An **ambitious** employee wants to grow, and a **shy** one needs encouragement.|الموظف الطموح يريد أن ينمو والخجول يحتاج إلى تشجيع.|a person climbing stairs and another half hidden behind a folder
+A **talkative** person speaks a lot, and an **arrogant** person thinks he is better than everyone.|الثرثار يتكلم كثيرًا والمتكبر يظن أنه أفضل من الجميع.|a person with many speech bubbles and a person standing on a box
+An **organised** person plans the week; a **lazy** person always waits.|الشخص المنظّم يخطط للأسبوع والكسول ينتظر دائمًا.|a neat planner on a desk and a person asleep over papers
+He is **hard-working** and **sincere**, so everyone trusts him.|هو مجتهد وصادق ومخلص لذلك يثق به الجميع.|a man at a lamp-lit desk and speaking openly with a hand on chest
+A **courteous** client says please, and a **rude** one shouts.|الزبون اللبق يقول من فضلك والوقح يصرخ.|a smiling client at a counter and a shouting client
+A **moody** boss is difficult, because nobody knows how he feels today.|المدير المتقلب المزاج صعب لأن لا أحد يعرف كيف يشعر اليوم.|a boss with a face half sunny and half stormy and colleagues unsure
+She is **generous** with her time and never **selfish**.|هي كريمة بوقتها ولا تكون أنانية أبدًا.|a woman sharing a plate of biscuits and helping a colleague
+Stay **calm** and **confident**, and be **curious** about other people.|ابقَ هادئًا وواثقًا وكن فضوليًا تجاه الآخرين.|a calm person with a cup of tea and another looking at a plant with a magnifying glass
+Q
+Who speaks a lot?|A talkative person.|من الذي يتكلم كثيرًا؟|الشخص الثرثار.|a person with many speech bubbles
+Who thinks he is better than others?|An arrogant person.|من يظن أنه أفضل من الآخرين؟|الشخص المتكبر.|a person standing on a small box with his nose up
+How do you describe a person who works a lot?|Hard-working.|كيف تصف شخصًا يعمل كثيرًا؟|مجتهد.|a person at a lamp-lit desk with a stack of finished work
+Who is easy to work with?|An easygoing colleague.|من يسهل العمل معه؟|الزميل السهل التعامل.|a relaxed smiling colleague with open hands
+Who plans everything carefully?|An organised person.|من يخطط لكل شيء بعناية؟|الشخص المنظّم.|a neat desk with a planner
+What is a moody person?|Someone whose feelings change quickly.|من هو متقلب المزاج؟|من تتغير مشاعره بسرعة.|a face half sunny and half stormy
+Why do people trust an honest colleague?|He always tells the truth.|لماذا يثق الناس بالزميل الصادق؟|لأنه يقول الحقيقة دائمًا.|a person handing back extra change
+What does a shy person need?|A little encouragement.|ماذا يحتاج الخجول؟|قليلًا من التشجيع.|a hand gently encouraging a shy person from behind a folder
+T
+The new colleague|الزميل الجديد|the man and Nadia seeing a new colleague at the door of the office
+Meeting the team|لقاء الفريق|the man introducing the new colleague to a smiling team
+Different personalities|شخصيات مختلفة|a small group of colleagues with different postures: one shy, one talkative, one calm
+L
+Nadia · Colleague|Hamza, I hear we have a new colleague. What is he like?|حمزة، سمعت أن لدينا زميلًا جديدًا. كيف هو؟
+Hamza · Manager|He is very organised and hard-working, but a little shy.|هو منظّم جدًا ومجتهد لكنه خجول قليلًا.
+Nadia · Colleague|Shy? Then he will not be like Salma. She is quite talkative!|خجول؟ إذن لن يكون مثل سلمى. هي ثرثارة إلى حد ما!
+Hamza · Manager|That is true, but she is also generous and polite. Everybody likes her.|هذا صحيح لكنها أيضًا كريمة ومهذّبة. الجميع يحبها.
+Nadia · Colleague|And what about our new client? I heard he is rather impatient.|وماذا عن زبوننا الجديد؟ سمعت أنه قليل الصبر.
+Hamza · Manager|Yes, and a bit stubborn too. But he is honest, and he pays on time.|نعم وعنيد قليلًا أيضًا. لكنه صادق ويدفع في الموعد.
+Nadia · Colleague|Then we need to stay calm and be patient with him.|إذن علينا أن نبقى هادئين وصبورين معه.
+Hamza · Manager|Exactly. Remember that people are different, and difficult behaviour has a reason.|بالضبط. تذكّري أن الناس مختلفون وأن للسلوك الصعب سببًا.
+Nadia · Colleague|What about the old supplier? He was arrogant and rude to me.|وماذا عن المورّد القديم؟ كان متكبرًا ووقحًا معي.
+Hamza · Manager|I know. That is why we are changing him. We want people who are easygoing and respectful.|أعرف. لهذا نغيّره. نريد أناسًا سهلي التعامل ومحترمين.
+Nadia · Colleague|And you, Hamza? How do you describe yourself?|وأنت يا حمزة؟ كيف تصف نفسك؟
+Hamza · Manager|Ambitious and curious, I hope, but sometimes a little moody before my first coffee!|طموح وفضولي آمل، لكن أحيانًا متقلب المزاج قليلًا قبل قهوتي الأولى!
+P
+Every team is a mix of different personalities. In my company, one colleague is organised and hard-working, another is easygoing and generous, and a third is shy but very honest. If we understand each other, the team becomes strong.|كل فريق هو خليط من الشخصيات المختلفة. في شركتي زميل منظّم ومجتهد وآخر سهل التعامل وكريم وثالث خجول لكنه صادق جدًا. إذا فهمنا بعضنا يصبح الفريق قويًا.|the man in the middle of a small team of very different colleagues, all smiling
+Of course, there are difficult personalities too. Some people are stubborn, impatient or moody, and some clients are arrogant or rude. I try to stay calm, I stay polite, and I stay curious about the reason. Many people are difficult because they are tired or worried.|وبالطبع هناك شخصيات صعبة أيضًا. بعض الناس عنيدون أو قليلو الصبر أو متقلبو المزاج وبعض الزبائن متكبرون أو وقحون. أحاول أن أبقى هادئًا ومهذبًا وفضوليًا لمعرفة السبب. كثيرون يكونون صعبين لأنهم متعبون أو قلقون.|the man listening calmly to a frustrated colleague with a cup of tea between them
+I am ambitious, but I am not selfish. I like to be patient with people and confident with decisions. A good colleague is honest, polite and generous, and a good boss is all of this and more. When I describe a person, I try to say one good thing first, because people remember how we speak about them. Thank you for listening.|أنا طموح لكنني لست أنانيًا. أحب أن أكون صبورًا مع الناس وواثقًا في القرارات. الزميل الجيد صادق ومهذّب وكريم والمدير الجيد كل ذلك وأكثر. حين أصف شخصًا أحاول أن أقول شيئًا جيدًا أولًا لأن الناس يتذكرون كيف نتحدث عنهم. شكرًا على الاستماع.|the man smiling confidently beside a team photo on the wall
+F
+tend to|يميل إلى|He tends to talk a lot in meetings.|يميل إلى الكلام كثيرًا في الاجتماعات.
+the kind of person who…|من النوع الذي…|She is the kind of person who always helps.|هي من النوع الذي يساعد دائمًا.
+come across as|يبدو أنه|He comes across as shy, but he is confident.|يبدو خجولًا لكنه واثق.
+get on well with|ينسجم مع|I get on well with all my colleagues.|أنسجم مع جميع زملائي.
+a bit / rather / quite|قليلًا / نوعًا ما|He is a bit shy, but quite organised.|هو خجول قليلًا لكنه منظّم نوعًا ما.
+…, but at the same time,…|لكن في الوقت نفسه|She is strict, but at the same time she is fair.|هي صارمة لكنها في الوقت نفسه عادلة.
+M
+He don't talk much.|He doesn't talk much.|مع he و she و it نستعمل doesn't.
+She is very sympathetic.|She is very kind. / She is very nice.|sympathetic تعني متعاطفًا ولا تعني لطيفًا.
+He is boring person.|He is a boring person.|نحتاج إلى a قبل الاسم المفرد.
+I get along him well.|I get on well with him.|نقول get on well with someone.

@@ -1,0 +1,66 @@
+n=7
+title=Time and Appointments|الوقت والمواعيد
+situation=Making, changing and cancelling an appointment|أخذ موعد وتغييره وإلغاؤه
+convo=Making an appointment|أخذ موعد
+V
+clock|ساعة|a round wall clock showing three o'clock
+hour|ساعة (60 دقيقة)|a sand hourglass beside a clock
+minute|دقيقة|a stopwatch with a green hand
+half past|والنصف|a clock showing half past with a green highlight on the half
+quarter|والربع|a clock showing a quarter past with a green quarter highlighted
+o'clock|تمامًا (الساعة)|a clock showing exactly five o'clock
+Monday|الاثنين|a calendar page with Monday circled in green
+Friday|الجمعة|a calendar page with Friday circled in green
+weekend|عطلة نهاية الأسبوع|a calendar with Saturday and Sunday coloured in green
+date|تاريخ|a calendar page with one date circled
+tomorrow|غدًا|a calendar with a green arrow pointing to the next day
+next week|الأسبوع القادم|a calendar with the next row of days highlighted in green
+free|متفرغ|an empty diary page with a tick in green
+busy|مشغول|a diary page full of crossed entries
+appointment|موعد|the man writing an appointment in a diary
+confirm|يؤكد|a hand putting a green tick on a calendar entry
+cancel|يلغي|a hand putting a cross on a calendar entry
+postpone|يؤجّل|a calendar entry with a green arrow moving it to a later day
+late|متأخر|the man running with a watch showing a late time
+on time|في الوقت المحدد|the man arriving calmly at a door with a watch showing exact time
+S
+It is half **past** nine. The **meeting** starts at ten **o'clock**.|الساعة التاسعة والنصف. يبدأ الاجتماع في العاشرة تمامًا.|a clock showing half past nine and a meeting room door
+I am **free** on **Monday**, but I am **busy** on **Friday**.|أنا متفرغ يوم الاثنين، لكنني مشغول يوم الجمعة.|a diary with Monday free and Friday full
+I want to make an **appointment** for **tomorrow**.|أريد أخذ موعد لغدٍ.|the man on the phone writing an appointment in a diary
+The **date** is the fifteenth.|التاريخ هو الخامس عشر.|a calendar page with the fifteenth circled
+Can we meet **next week**?|هل نستطيع اللقاء الأسبوع القادم؟|two people looking at a calendar next to each other
+I **confirm** the appointment for **Monday**.|أؤكد الموعد ليوم الاثنين.|the man ticking a calendar entry for Monday
+Sorry, I must **cancel** our appointment.|آسف، يجب أن ألغي موعدنا.|the man on a phone crossing out an appointment in a diary
+Can we **postpone** it to the **weekend**?|هل نستطيع تأجيله إلى نهاية الأسبوع؟|a calendar with an appointment moved to the weekend
+Please be **on time**. Do not be **late**.|من فضلك كن في الوقت المحدد. لا تتأخر.|a man arriving at an office on time with a watch
+The **quarter** hour is on the clock.|ربع الساعة على الساعة.|a clock showing a quarter past
+Q
+What time is it?|It is a quarter past ten.|كم الساعة؟|الساعة العاشرة والربع.|the man looking at a wall clock showing a quarter past ten
+What time is the meeting?|It is at half past two.|متى الاجتماع؟|في الثانية والنصف.|a meeting invitation on a screen and a clock showing half past two
+Are you free tomorrow?|Yes, I am free in the morning.|هل أنت متفرغ غدًا؟|نعم، أنا متفرغ صباحًا.|a diary with tomorrow open in the morning
+Are you busy on Friday?|Yes, I am busy all day.|هل أنت مشغول يوم الجمعة؟|نعم، أنا مشغول طوال اليوم.|a diary with Friday full
+Can we make an appointment?|Yes, how about Monday?|هل نستطيع أخذ موعد؟|نعم، ما رأيك يوم الاثنين؟|two people agreeing on a day in a diary
+What is the date today?|It is the twelfth of May.|ما تاريخ اليوم؟|إنه الثاني عشر من ماي.|a calendar with the twelfth circled in green
+Can you confirm the time?|Yes, ten o'clock on Monday.|هل تستطيع تأكيد الوقت؟|نعم، العاشرة يوم الاثنين.|a hand ticking a ten o'clock entry on Monday
+Can we postpone the appointment?|Yes, let us meet next week.|هل نستطيع تأجيل الموعد؟|نعم، لنلتقِ الأسبوع القادم.|a calendar with an entry moved to next week
+T
+Calling|الاتصال|the man on the phone with a diary open on a desk
+Choosing a time|اختيار الوقت|two people choosing a time in a diary together
+Confirming|التأكيد|the man ticking the agreed time in his diary
+L
+Salma · Receptionist|Good morning, Atlas Trading. How can I help you?|صباح الخير، أطلس للتجارة. كيف أساعدك؟
+Hamza · Client|Good morning. I would like to make an appointment with Mr Tazi.|صباح الخير. أريد أخذ موعد مع السيد التازي.
+Salma · Receptionist|Of course. Are you free tomorrow?|بالطبع. هل أنت متفرغ غدًا؟
+Hamza · Client|Sorry, I am busy tomorrow. What about Monday?|آسف، أنا مشغول غدًا. ماذا عن يوم الاثنين؟
+Salma · Receptionist|Monday is fine. Is ten o'clock OK?|الاثنين مناسب. هل الساعة العاشرة مناسبة؟
+Hamza · Client|Ten o'clock is perfect.|العاشرة ممتازة.
+Salma · Receptionist|Good. Let me confirm: Monday at ten o'clock.|جيد. دعني أؤكد: يوم الاثنين في العاشرة.
+Hamza · Client|Yes, that is correct. Thank you.|نعم، هذا صحيح. شكرًا.
+Salma · Receptionist|Please be on time. Mr Tazi has a meeting at half past ten.|من فضلك كن في الوقت المحدد. لدى السيد التازي اجتماع في العاشرة والنصف.
+Hamza · Client|I will be there at a quarter to ten.|سأكون هناك في العاشرة إلا ربعًا.
+Salma · Receptionist|Perfect. If there is a problem, please call us.|ممتاز. إن كانت هناك مشكلة، اتصل بنا من فضلك.
+Hamza · Client|I will. Thank you. Goodbye.|سأفعل. شكرًا. إلى اللقاء.
+P
+Time is very important at work. I always check the clock, and I try to be on time. I am free on Monday and Tuesday, but I am busy on Friday.|الوقت مهم جدًا في العمل. أنظر إلى الساعة دائمًا، وأحاول أن أكون في الوقت المحدد. أنا متفرغ يوم الاثنين والثلاثاء، لكنني مشغول يوم الجمعة.|the man looking at a wall clock then writing in a diary
+When I make an appointment, I write the day, the date and the time. For example: Monday, the fifteenth, at ten o'clock. Then I confirm the appointment with my client.|عندما آخذ موعدًا، أكتب اليوم والتاريخ والوقت. مثلًا: الاثنين، الخامس عشر، في العاشرة. ثم أؤكد الموعد مع زبوني.|the man writing day, date and time in a diary, a client smiling
+Sometimes I must cancel or postpone an appointment. I always say sorry and suggest a new time, for example next week. Thank you for listening.|أحيانًا يجب أن ألغي موعدًا أو أؤجله. أقول دائمًا آسف وأقترح وقتًا جديدًا، مثلًا الأسبوع القادم. شكرًا على الاستماع.|the man on the phone apologising with a diary and a calendar

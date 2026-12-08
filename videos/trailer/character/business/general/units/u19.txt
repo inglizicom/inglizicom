@@ -1,0 +1,66 @@
+n=19
+title=Small Talk and Socialising|الحديث الودّي والمناسبات
+situation=Talking with a visitor, at lunch or at an event|الحديث مع زائر أو على الغداء أو في مناسبة
+convo=Lunch with a client|غداء مع زبون
+V
+small talk|حديث ودّي|two colleagues chatting and smiling with a coffee
+weather|الطقس|a sun with a small cloud and a simple thermometer
+weekend|عطلة نهاية الأسبوع|a calendar with Saturday and Sunday coloured in green
+family|عائلة|a family of four standing together, adults and two children
+hobby|هواية|a person reading a book with a small football beside
+lunch|غداء|two people eating lunch at a restaurant table
+restaurant|مطعم|a bright restaurant front with a green awning
+menu|قائمة الطعام|a hand holding a menu with plain lines
+order|يطلب|a waiter writing an order while two people sit at a table
+waiter|نادل|a waiter in a green apron carrying a tray
+tea|شاي|a glass of mint tea on a silver tray
+coffee|قهوة|a cup of coffee with a spoon
+water|ماء|a glass bottle of water and a glass
+bill|الحساب|a waiter placing a bill on a table
+invite|يدعو|a hand giving an invitation card
+accept|يقبل|a person smiling and nodding with a tick
+refuse|يرفض|a person politely raising a hand to decline
+event|مناسبة|a small business event with people standing and chatting
+thank|يشكر|a person smiling and pressing a hand to their chest
+enjoy|يستمتع|two people smiling and raising their glasses of tea
+S
+Nice **weather** today! Did you have a good **weekend**?|الطقس جميل اليوم! هل قضيت عطلة نهاية أسبوع جيدة؟|two colleagues chatting by an office window with sunshine
+This is my **family**. My **hobby** is reading.|هذه عائلتي. هوايتي القراءة.|the man holding a family photo and a book
+Let us have **lunch** at the **restaurant**.|لنتناول الغداء في المطعم.|two business people walking to a restaurant
+The **waiter** brings the **menu**.|النادل يحضر قائمة الطعام.|a waiter handing a menu to two guests
+I would like to **order** **tea**, please.|أريد أن أطلب شايًا، من فضلك.|the man ordering from a waiter, a glass of tea on the table
+Would you like **coffee** or **water**?|هل تريد قهوة أم ماءً؟|a waiter offering coffee and water to a guest
+Can we have the **bill**, please?|هل نستطيع الحصول على الحساب، من فضلك؟|a waiter bringing the bill to a table
+I would like to **invite** you to our **event**.|أريد أن أدعوك إلى مناسبتنا.|the man handing an invitation card to a client
+Yes, I **accept**. Sorry, I must **refuse**.|نعم، أقبل. آسف، يجب أن أرفض.|two cards, one with a tick and one with a polite no
+I **enjoy** it. **Thank** you very much!|أستمتع بها. شكرًا جزيلًا!|two people enjoying tea and thanking each other
+Q
+How are you today?|I am fine, thank you.|كيف حالك اليوم؟|أنا بخير، شكرًا.|two colleagues greeting each other with smiles
+How is the weather?|It is sunny and warm.|كيف الطقس؟|مشمس ودافئ.|a sun with a thermometer
+Do you have a family?|Yes, I have two children.|هل لديك عائلة؟|نعم، لدي طفلان.|a family of four
+What is your hobby?|I like reading.|ما هوايتك؟|أحب القراءة.|a person reading a book with a cup of tea
+What would you like to order?|Tea, please.|ماذا تريد أن تطلب؟|شايًا، من فضلك.|a waiter taking an order at a table
+Coffee or tea?|Tea, please.|قهوة أم شاي؟|شاي، من فضلك.|a tray with tea and coffee
+Can I invite you to lunch?|Yes, with pleasure.|هل أستطيع دعوتك إلى الغداء؟|نعم، بكل سرور.|a handshake across a table over lunch
+Can you come to the event?|Sorry, I cannot.|هل تستطيع الحضور إلى المناسبة؟|آسف، لا أستطيع.|a person politely declining with a hand raised
+T
+Small talk|حديث ودّي|the man chatting with a client in a restaurant entrance
+Ordering|الطلب|the man and the client ordering from a waiter
+The bill|الحساب|the man paying the bill while the client smiles
+L
+Hamza · Host|Good afternoon, Mr Benani. Nice weather today!|مساء الخير سيد بناني. الطقس جميل اليوم!
+Mr Benani · Client|Yes, it is sunny and warm. Did you have a good weekend?|نعم، مشمس ودافئ. هل قضيت عطلة نهاية أسبوع جيدة؟
+Hamza · Host|Yes, thank you. I was with my family. And you?|نعم، شكرًا. كنت مع عائلتي. وأنت؟
+Mr Benani · Client|Very good. My hobby is football, so I watched a match.|جيد جدًا. هوايتي كرة القدم، فشاهدت مباراة.
+Hamza · Host|Let us have lunch. The restaurant is near.|لنتناول الغداء. المطعم قريب.
+Waiter · Restaurant|Welcome. Here is the menu. What would you like to drink?|أهلًا بكم. هذه قائمة الطعام. ماذا تريدون أن تشربوا؟
+Hamza · Host|Tea for me, please. Mr Benani, tea or coffee?|شاي لي، من فضلك. سيد بناني، شاي أم قهوة؟
+Mr Benani · Client|Coffee, please. And a bottle of water.|قهوة، من فضلك. وقارورة ماء.
+Hamza · Host|I would like to invite you to our event next week.|أريد أن أدعوك إلى مناسبتنا الأسبوع القادم.
+Mr Benani · Client|Thank you for the invitation. I accept with pleasure.|شكرًا على الدعوة. أقبلها بكل سرور.
+Hamza · Host|Excellent. Can we have the bill, please?|ممتاز. هل نستطيع الحصول على الحساب، من فضلك؟
+Mr Benani · Client|Thank you very much. I enjoyed the lunch!|شكرًا جزيلًا. استمتعت بالغداء!
+P
+Small talk is important in business. I start with a simple question: How are you today? Nice weather, isn't it? I ask about the weekend, and I talk about my family and my hobby.|الحديث الودّي مهم في العمل. أبدأ بسؤال بسيط: كيف حالك اليوم؟ الطقس جميل، أليس كذلك؟ أسأل عن عطلة نهاية الأسبوع وأتحدث عن عائلتي وهوايتي.|the man chatting with a client in a bright lobby
+Sometimes I invite a client to lunch. At the restaurant, I order tea or coffee, and I ask, What would you like? At the end, I ask for the bill and I say thank you.|أحيانًا أدعو زبونًا إلى الغداء. في المطعم أطلب الشاي أو القهوة وأسأل: ماذا تريد؟ وفي النهاية أطلب الحساب وأقول شكرًا.|the man and a client at a restaurant table with a waiter
+I also invite people to our events. If I receive an invitation, I accept politely, or I say, Sorry, I cannot. I enjoy meeting people. Thank you for listening.|وأدعو الناس أيضًا إلى مناسباتنا. وإن تلقيت دعوة أقبلها بلطف أو أقول: آسف، لا أستطيع. أستمتع بلقاء الناس. شكرًا على الاستماع.|the man handing an invitation card to a smiling client

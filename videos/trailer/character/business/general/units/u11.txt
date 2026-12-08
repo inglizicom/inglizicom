@@ -1,0 +1,66 @@
+n=11
+title=Products and Services|المنتجات والخدمات
+situation=Describing what my business sells and does|وصف ما يبيعه عملي وما يقدمه
+convo=Our products|منتجاتنا
+V
+product|منتج|a neat product box on a plain table with a green ribbon
+service|خدمة|a technician helping a customer with a laptop
+brand|علامة تجارية|a plain shopping bag with a blank logo circle
+quality|جودة|a product with a green quality seal and a star
+new|جديد|a product box with a green starburst, no text
+old|قديم|an old worn machine in a corner
+big|كبير|a large box next to a small one, the large one highlighted in green
+small|صغير|a small box next to a large one, the small one highlighted in green
+light|خفيف|a person lifting a light box with one finger
+heavy|ثقيل|a person carrying a heavy box with effort
+strong|قوي|a strong metal chair holding a heavy weight
+fast|سريع|a delivery van with speed lines
+slow|بطيء|a slow cart on a road with a sage clock
+made of|مصنوع من|a table with three small samples of wood, plastic and metal
+wood|خشب|a wooden plank with wood grain
+plastic|بلاستيك|a plastic chair in muted green
+metal|معدن|a metal toolbox with a silver shine
+glass|زجاج|a clear glass bottle on a table
+guarantee|ضمان|a document with a green seal and a ribbon
+showroom|صالة العرض|a bright showroom with a few pieces of furniture
+S
+We sell many **products** and **services**.|نبيع منتجات وخدمات كثيرة.|the man presenting a table of products in a showroom
+This **brand** has good **quality**.|هذه العلامة التجارية ذات جودة جيدة.|a shopping bag and a product with a quality seal
+This is a **new** model. That one is **old**.|هذا موديل جديد. وذلك قديم.|a new product beside an old one
+The table is **big**, and the chair is **small**.|الطاولة كبيرة، والكرسي صغير.|a big table and a small chair in a showroom
+This laptop is **light**. That box is **heavy**.|هذا الحاسوب خفيف. وذلك الصندوق ثقيل.|a person lifting a light laptop and another carrying a heavy box
+The chair is **strong** and **made of** **metal**.|الكرسي قوي ومصنوع من المعدن.|a metal chair holding a heavy weight
+This table is **made of** **wood**.|هذه الطاولة مصنوعة من الخشب.|a wooden table in a showroom
+The bottle is **glass**, and the box is **plastic**.|القارورة من الزجاج، والصندوق من البلاستيك.|a glass bottle and a plastic box on a table
+Our delivery **service** is **fast**.|خدمة التوصيل لدينا سريعة.|a delivery van with speed lines at a warehouse gate
+All products have a **guarantee**.|لكل المنتجات ضمان.|a product with a guarantee document and seal
+Q
+What do you sell?|We sell office furniture.|ماذا تبيعون؟|نبيع أثاث المكاتب.|a showroom with desks and chairs, the man presenting
+What is it made of?|It is made of wood.|مما هو مصنوع؟|إنه مصنوع من الخشب.|a customer touching a wooden table
+Is it strong?|Yes, it is very strong.|هل هو قوي؟|نعم، قوي جدًا.|a strong metal chair holding a weight
+Is it heavy?|No, it is light.|هل هو ثقيل؟|لا، إنه خفيف.|a person lifting a light box easily
+Is this the new model?|Yes, it is new this year.|هل هذا هو الموديل الجديد؟|نعم، هو جديد هذه السنة.|a new product on a display stand
+Is it big or small?|It is small.|هل هو كبير أم صغير؟|إنه صغير.|a small product held in one hand
+Does it have a guarantee?|Yes, two years.|هل له ضمان؟|نعم، سنتان.|a guarantee document with a seal and a ribbon
+How fast is the service?|Delivery in two days.|ما سرعة الخدمة؟|التوصيل في يومين.|a delivery van beside a calendar with two days
+T
+In the showroom|في صالة العرض|the man in a showroom with tables and chairs
+Looking at a product|النظر إلى منتج|a customer touching a product while the man explains
+Talking about the guarantee|الحديث عن الضمان|the man handing a guarantee document to a customer
+L
+Nadia · Customer|Good morning. What do you sell?|صباح الخير. ماذا تبيعون؟
+Hamza · Seller|We sell office furniture and we offer a delivery service.|نبيع أثاث المكاتب ونقدّم خدمة توصيل.
+Nadia · Customer|I like this table. What is it made of?|تعجبني هذه الطاولة. مما هي مصنوعة؟
+Hamza · Seller|It is made of wood. It is strong and good quality.|إنها مصنوعة من الخشب. قوية وذات جودة جيدة.
+Nadia · Customer|Is it heavy?|هل هي ثقيلة؟
+Hamza · Seller|Yes, a little. This metal one is light.|نعم، قليلًا. هذه المعدنية خفيفة.
+Nadia · Customer|Is this the new model?|هل هذا هو الموديل الجديد؟
+Hamza · Seller|Yes, it is new this year. The old model is over there.|نعم، هو جديد هذه السنة. والموديل القديم هناك.
+Nadia · Customer|Do you have a bigger one?|هل لديكم أكبر منها؟
+Hamza · Seller|Yes, we have a big one and a small one.|نعم، لدينا كبيرة وصغيرة.
+Nadia · Customer|Is there a guarantee?|هل هناك ضمان؟
+Hamza · Seller|Yes, a guarantee of two years. Delivery is fast too.|نعم، ضمان لمدة سنتين. والتوصيل سريع أيضًا.
+P
+Welcome to our company. We sell office furniture: tables, chairs and cabinets. We also offer services: fast delivery and a guarantee of two years.|أهلًا بكم في شركتنا. نبيع أثاث المكاتب: طاولات وكراسي وخزائن. ونقدّم أيضًا خدمات: توصيل سريع وضمانًا لمدة سنتين.|the man presenting a showroom of office furniture with an open hand
+Our products are good quality. This table is made of wood, and it is strong and big. This chair is made of metal, and it is light and small.|منتجاتنا ذات جودة جيدة. هذه الطاولة مصنوعة من الخشب، وهي قوية وكبيرة. وهذا الكرسي مصنوع من المعدن، وهو خفيف وصغير.|the man next to a wooden table and a metal chair, touching them
+We have a new model this year, and the old model is cheap. Our delivery service is fast, and we deliver in two days. Every product has a guarantee of two years, so you can buy with confidence. Please visit our showroom. Thank you for listening.|لدينا موديل جديد هذه السنة، والموديل القديم رخيص. خدمة التوصيل لدينا سريعة، ونوصّل في يومين. لكل منتج ضمان لمدة سنتين، فتستطيعون الشراء بثقة. تفضلوا بزيارة صالة العرض. شكرًا على الاستماع.|the man holding a guarantee document, a new and an old model behind him

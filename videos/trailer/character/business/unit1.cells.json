@@ -1,0 +1,72 @@
+{
+ "unit1-1.png": [
+  "v-hello",
+  "v-goodbye",
+  "v-handshake",
+  "v-introduce",
+  "v-name",
+  "v-surname",
+  "v-business-card",
+  "v-colleague",
+  "v-manager",
+  "v-client",
+  "v-company",
+  "v-reception"
+ ],
+ "unit1-2.png": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "s1",
+  "s2",
+  "s3",
+  "s4"
+ ],
+ "unit1-3.png": [
+  "s5",
+  "s6",
+  "s7",
+  "s8",
+  "s9",
+  "s10",
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "q5",
+  "q6"
+ ],
+ "unit1-4.png": [
+  "q7",
+  "q8",
+  "t1",
+  "t2",
+  "t3",
+  "p1",
+  "p2",
+  "p3",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "unit1-5.png": [
+  "v-visitor",
+  "v-appointment",
+  "v-phone-number",
+  "v-email-address",
+  "v-meeting-room",
+  "v-name-badge",
+  "v-spell",
+  "v-welcome",
+  "",
+  "",
+  "",
+  ""
+ ]
+}

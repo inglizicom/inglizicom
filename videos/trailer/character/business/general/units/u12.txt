@@ -1,0 +1,66 @@
+n=12
+title=Buying and Selling|البيع والشراء
+situation=Selling something and answering questions about the price|بيع منتج والإجابة عن أسئلة الثمن
+convo=Taking an order|تسجيل طلبية
+V
+order|طلبية|a clipboard with an order form and a pen
+quantity|الكمية|a stack of boxes with a plain number tag
+offer|عرض|a gift-wrapped product with a ribbon and a tag
+special price|سعر خاص|a price tag with a green star
+quote|عرض أسعار|a document with a price table and a signature line
+sample|عيّنة|a small product sample on a plain white table
+catalogue|كتالوج|an open catalogue with pictures of products
+stock|المخزون|shelves with boxes in a warehouse
+in stock|متوفر|a shelf full of boxes with a green tick
+out of stock|غير متوفر|an empty shelf with a sage cross
+deliver|يوصّل|a delivery person handing a box to a customer at the door
+delivery|التوصيل|a van with a calendar showing two days
+parcel|طرد|a taped parcel with a plain address label
+buy|يشتري|a customer carrying a bag of purchases
+sell|يبيع|a seller handing a product to a customer across a counter
+deposit|عربون|a hand giving a few banknotes into another hand with a small receipt
+pay later|يدفع لاحقًا|a calendar with a coin and an arrow to a later date
+contract|عقد|a signed contract with a pen
+deal|صفقة|two hands shaking over a signed document
+customer|زبون|a customer looking through a catalogue at a desk
+S
+I want to place an **order** for fifty chairs.|أريد تقديم طلبية لخمسين كرسيًا.|the man writing an order form at a desk
+What **quantity** do you need?|ما الكمية التي تحتاجها؟|a stack of boxes with a quantity note
+We have a **special price** this week.|لدينا سعر خاص هذا الأسبوع.|a shop sign with a green star and a product
+This is our **catalogue**. Here is a free **sample**.|هذا هو الكتالوج. وهذه عيّنة مجانية.|a catalogue and a small product sample on a counter
+The chairs are **in stock**.|الكراسي متوفرة.|a warehouse shelf with chairs in stock
+The tables are **out of stock** until Monday.|الطاولات غير متوفرة حتى يوم الاثنين.|an empty shelf with a sage cross and a calendar showing Monday
+We can **deliver** the **parcel** in two days.|نستطيع توصيل الطرد في يومين.|a delivery van arriving at a house with a parcel
+I will send you a **quote** today.|سأرسل لك عرض أسعار اليوم.|the man sending a quote document from a laptop
+Please pay a **deposit**. You can **pay later**.|من فضلك ادفع عربونًا. وتستطيع الدفع لاحقًا.|a customer handing a deposit to a seller with a receipt
+Let us sign the **contract**. We have a **deal**!|لنوقّع العقد. لدينا صفقة!|two business people shaking hands over a contract
+Q
+What would you like to order?|Fifty chairs, please.|ماذا تريد أن تطلب؟|خمسين كرسيًا، من فضلك.|a customer pointing at chairs in a catalogue
+What quantity?|Fifty.|ما الكمية؟|خمسون.|a pile of boxes with a number tag
+Are they in stock?|Yes, they are in stock.|هل هي متوفرة؟|نعم، هي متوفرة.|a shelf of chairs with a green tick
+Is there a special price?|Yes, ten percent less.|هل هناك سعر خاص؟|نعم، أقل بعشرة بالمئة.|a price tag with a green star and a percent sign
+Can you deliver the parcel?|Yes, in two days.|هل تستطيعون توصيل الطرد؟|نعم، في يومين.|a delivery van with a calendar showing two days
+Can I have a quote?|Yes, I will send it today.|هل أستطيع الحصول على عرض أسعار؟|نعم، سأرسله اليوم.|a quote document on a desk
+Do I pay a deposit?|Yes, thirty percent.|هل أدفع عربونًا؟|نعم، ثلاثين بالمئة.|a hand giving a deposit with a receipt
+Can I pay later?|Yes, in thirty days.|هل أستطيع الدفع لاحقًا؟|نعم، بعد ثلاثين يومًا.|a calendar with a coin and an arrow to a later date
+T
+Choosing|الاختيار|a customer looking through a catalogue with the man beside him
+The offer|العرض|the man writing a quote with a special price tag on his desk
+The deal|الصفقة|the man and a client shaking hands over a signed contract
+L
+Hamza · Seller|Good afternoon. How can I help you?|مساء الخير. كيف أساعدك؟
+Mr Benani · Customer|I want to place an order for office chairs.|أريد تقديم طلبية لكراسي مكتب.
+Hamza · Seller|Of course. Here is our catalogue. What quantity do you need?|بالطبع. هذا هو الكتالوج. ما الكمية التي تحتاجها؟
+Mr Benani · Customer|Fifty chairs. Are they in stock?|خمسون كرسيًا. هل هي متوفرة؟
+Hamza · Seller|Yes, they are in stock. We have a special price this week.|نعم، متوفرة. لدينا سعر خاص هذا الأسبوع.
+Mr Benani · Customer|What is the special price?|ما هو السعر الخاص؟
+Hamza · Seller|It is ten percent less. I will send you a quote today.|أقل بعشرة بالمئة. سأرسل لك عرض أسعار اليوم.
+Mr Benani · Customer|Can you deliver to Rabat?|هل تستطيعون التوصيل إلى الرباط؟
+Hamza · Seller|Yes, delivery takes two days.|نعم، التوصيل يستغرق يومين.
+Mr Benani · Customer|Do I pay a deposit?|هل أدفع عربونًا؟
+Hamza · Seller|Yes, thirty percent. You can pay the rest later.|نعم، ثلاثين بالمئة. وتستطيع دفع الباقي لاحقًا.
+Mr Benani · Customer|Good. Let us sign the contract. We have a deal!|جيد. لنوقّع العقد. لدينا صفقة!
+P
+I sell office furniture, and I love a good deal. When a customer wants to buy, I show the catalogue and a sample. I ask, What quantity do you need?|أبيع أثاث المكاتب وأحب الصفقة الجيدة. عندما يريد زبون أن يشتري أريه الكتالوج وعيّنة. وأسأل: ما الكمية التي تحتاجها؟|the man showing a catalogue and a sample to a customer
+I check the stock. If the product is in stock, I give the price, and sometimes a special price. I write a quote and I ask where to deliver the order.|أتحقق من المخزون. إن كان المنتج متوفرًا أعطي الثمن، وأحيانًا سعرًا خاصًا. أكتب عرض أسعار وأسأل أين نوصّل الطلبية.|the man checking stock in a warehouse with a tablet
+The customer pays a deposit, and he can pay the rest later. We sign the contract and shake hands. Then we deliver the order in two days. Thank you for listening.|يدفع الزبون عربونًا ويستطيع دفع الباقي لاحقًا. نوقّع العقد ونتصافح. ثم نوصّل الطلبية في يومين. شكرًا على الاستماع.|the man shaking hands with a client over a signed contract

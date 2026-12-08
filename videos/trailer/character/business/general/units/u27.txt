@@ -1,0 +1,78 @@
+n=27
+title=Pie Charts and Market Share|المخططات الدائرية وحصة السوق
+situation=Explaining how a whole is divided into parts|شرح كيف ينقسم الكل إلى أجزاء
+convo=Explaining a pie chart|شرح مخطط دائري
+V
+market share|حصة السوق|a pie chart with one green slice highlighted next to a small shop front
+proportion|نسبة|a bar split into a green part and a cream part with a bracket
+slice|شريحة|a single green slice lifted out of a pie chart
+segment|جزء|a circle with one segment shaded sage green
+whole|الكل|a complete green circle with a bracket around it
+majority|الأغلبية|a crowd of small people icons with most of them green
+minority|الأقلية|a crowd of small people icons with only a few of them green
+a quarter|ربع|a circle with one quarter shaded green
+a third|ثلث|a circle with one third shaded green
+three quarters|ثلاثة أرباع|a circle with three quarters shaded green
+account for|يشكّل|a pie slice with an arrow pointing to a small box of products
+make up|يتألف من|several small pieces fitting together into a full pie chart
+the largest|الأكبر|a pie chart with the biggest slice highlighted
+the smallest|الأصغر|a pie chart with the smallest slice highlighted
+rank|يحتل مرتبة|a podium with three steps and a green figure on the second step
+competitor|منافس|two shop fronts facing each other across a street
+sector|قطاع|a map-like block with a group of small shops inside a green outline
+divide|يقسّم|a circle being cut into slices by a knife line
+approximately|حوالي|a wavy equals sign between a bar and a rounded number tag
+remaining|المتبقي|a pie chart with the used part pale and the remaining part green
+S
+Our **market share** is eighteen percent.|حصتنا في السوق ثمانية عشر بالمئة.|a pie chart with one highlighted slice and a shop icon
+The pie is **divided** into five **segments**, and each **slice** is a product.|الدائرة مقسّمة إلى خمسة أجزاء وكل شريحة منتج.|a pie chart with five slices each linked to a small furniture icon
+The **whole** pie is our total sales this year.|الدائرة كاملة هي مبيعاتنا الإجمالية هذه السنة.|a full green circle with a coin icon in the middle
+Tables and chairs **make up** the **majority** of our sales.|الطاولات والكراسي تشكّل أغلبية مبيعاتنا.|a pie chart with the biggest slices showing a table and a chair
+Cabinets **account for** a **quarter**.|الخزائن تشكّل ربعًا.|a pie chart with a quarter slice and a cabinet icon
+**A third** of our sales are online, and the **remaining** two thirds are in the showroom.|ثلث مبيعاتنا عبر الإنترنت والثلثان المتبقيان في المعرض.|a pie chart with one third and two thirds, a laptop and a showroom icon
+A large **proportion** of clients, **three quarters**, come back every year.|نسبة كبيرة من الزبائن، ثلاثة أرباع، يعودون كل سنة.|a circle with three quarters shaded and small people icons returning
+We **rank** second in our **sector**, after one big **competitor**.|نحتل المرتبة الثانية في قطاعنا بعد منافس كبير.|a podium with a green figure on the second step and a big shop on the first
+This is **the largest** slice, and that is **the smallest**.|هذه أكبر شريحة وتلك أصغرها.|a pie chart with the biggest and smallest slices pointed at by the man
+**Approximately** forty percent of our clients are in Casablanca.|حوالي أربعين بالمئة من زبائننا في الدار البيضاء.|a pie chart with a big slice and a city skyline icon
+Q
+What is our market share?|About eighteen percent.|ما هي حصتنا في السوق؟|حوالي ثمانية عشر بالمئة.|a pie chart with one slice highlighted next to a shop front
+How many slices has the pie?|Five.|كم شريحة في الدائرة؟|خمس.|a pie chart with five slices clearly separated
+What makes up the majority?|Tables and chairs.|ما الذي يشكّل الأغلبية؟|الطاولات والكراسي.|a pie chart with the two biggest slices highlighted and a table and a chair
+Which slice is the smallest?|Services, only five percent.|أي شريحة هي الأصغر؟|الخدمات، خمسة بالمئة فقط.|a pie chart with a tiny highlighted slice and a service icon
+How much of our sales are online?|A third.|كم من مبيعاتنا عبر الإنترنت؟|الثلث.|a circle with one third shaded and a laptop
+Who is our largest competitor?|A big company in Casablanca.|من هو أكبر منافس لنا؟|شركة كبيرة في الدار البيضاء.|a large shop front next to a small shop front
+How do we rank in our sector?|Second.|ما مرتبتنا في قطاعنا؟|الثانية.|a podium with a green figure on the second step
+What proportion of clients come back?|Three quarters.|ما نسبة الزبائن الذين يعودون؟|ثلاثة أرباع.|a circle with three quarters shaded green and small people icons
+T
+The pie|الدائرة|the man standing beside a big pie chart with five slices, Nadia watching
+The slices|الشرائح|the man pointing at the largest slice while Nadia takes notes
+The share|الحصة|the man tapping the highlighted market share slice and Nadia nodding
+L
+Nadia · Analyst|What does this pie chart show?|ماذا يُظهر هذا المخطط الدائري؟
+Hamza · Presenter|It shows how our sales are divided between five product lines.|يُظهر كيف تنقسم مبيعاتنا بين خمسة خطوط منتجات.
+Nadia · Analyst|Which slice is the largest?|أي شريحة هي الأكبر؟
+Hamza · Presenter|Tables and chairs. Together they make up approximately sixty percent.|الطاولات والكراسي. معًا تشكّل حوالي ستين بالمئة.
+Nadia · Analyst|And the smallest slice?|وأصغر شريحة؟
+Hamza · Presenter|Services. They account for only five percent.|الخدمات. تشكّل خمسة بالمئة فقط.
+Nadia · Analyst|What is our market share in the sector?|ما حصتنا في السوق في هذا القطاع؟
+Hamza · Presenter|Eighteen percent. We rank second.|ثمانية عشر بالمئة. نحتل المرتبة الثانية.
+Nadia · Analyst|And who is the largest competitor?|ومن هو أكبر منافس؟
+Hamza · Presenter|A big company in Casablanca. Its share is much bigger.|شركة كبيرة في الدار البيضاء. حصتها أكبر بكثير.
+Nadia · Analyst|What proportion of our clients come back?|ما نسبة زبائننا الذين يعودون؟
+Hamza · Presenter|Three quarters. That is a very high proportion for our sector.|ثلاثة أرباع. وهي نسبة عالية جدًا في قطاعنا.
+P
+This pie chart shows how our sales are divided. The whole pie is our total sales this year. It has five slices, and each slice is one product line. Tables and chairs together make up the majority, approximately sixty percent.|هذا المخطط الدائري يُظهر كيف تنقسم مبيعاتنا. الدائرة كاملة هي مبيعاتنا الإجمالية هذه السنة. فيها خمس شرائح وكل شريحة خط منتجات. الطاولات والكراسي معًا تشكّل الأغلبية، حوالي ستين بالمئة.|the man beside a big pie chart with five slices, one hand sweeping across it
+Cabinets account for a quarter, accessories for ten percent, and services are the smallest slice, only five percent. A third of our sales are online, and the remaining two thirds are in the showroom. Three quarters of our clients come back every year, which is a very high proportion.|الخزائن تشكّل ربعًا والإكسسوارات عشرة بالمئة والخدمات أصغر شريحة، خمسة بالمئة فقط. ثلث مبيعاتنا عبر الإنترنت والثلثان المتبقيان في المعرض. ثلاثة أرباع زبائننا يعودون كل سنة، وهي نسبة عالية جدًا.|the man pointing at the smallest slice of the pie chart while smiling
+In our sector we rank second, with a market share of eighteen percent. The largest competitor has a much bigger share, but the gap is getting smaller. A pie chart is the best way to show the parts of a whole, because every slice tells a different story. Thank you for listening.|في قطاعنا نحتل المرتبة الثانية بحصة سوقية ثمانية عشر بالمئة. أكبر منافس له حصة أكبر بكثير لكن الفجوة تصغر. المخطط الدائري أفضل طريقة لإظهار أجزاء الكل لأن لكل شريحة قصة مختلفة. شكرًا على الاستماع.|the man next to a podium chart showing second place and a pie chart
+F
+percent of …|بالمئة من …|Sixty percent of our sales are in the showroom.|ستون بالمئة من مبيعاتنا في المعرض.
+the vast majority of|الغالبية الساحقة|The vast majority of our clients are satisfied.|الغالبية الساحقة من زبائننا راضون.
+one in four|واحد من كل أربعة|One in four clients comes from abroad.|واحد من كل أربعة زبائن يأتي من الخارج.
+roughly / around|تقريبًا|Roughly a third of our sales are online.|تقريبًا ثلث مبيعاتنا عبر الإنترنت.
+followed by|يليه|Chairs come first, followed by tables.|الكراسي أولًا يليها الطاولات.
+the rest / the remainder|الباقي|The rest is spent on delivery.|الباقي يُصرف على التوصيل.
+M
+The majority of clients is happy.|The majority of clients are happy.|بعد majority of مع اسم جمع يأتي الفعل جمعًا.
+The 60% from sales.|Sixty percent of sales.|نقول percent of ولا نقول from.
+We are in the second rank.|We rank second. / We are second.|لا نقول in the second rank.
+A quarter from the clients|A quarter of the clients|نقول a quarter of.

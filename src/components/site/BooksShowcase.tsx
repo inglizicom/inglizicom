@@ -131,6 +131,11 @@ function LevelPanel({ level }: { level: BookLevel }) {
               <BookOpen size={18} /> تصفّح الكتاب من الداخل
             </button>
           </div>
+          {level.id === 'lakaart' && (
+            <Link href="/lakaart" className="mt-4 ml-5 inline-flex items-center gap-1.5 text-[14px] font-extrabold text-[#0E1240] underline underline-offset-4">
+              كل التفاصيل عن LA KAART <ArrowLeft size={15} />
+            </Link>
+          )}
           <Link href={`/${level.id === 'lakaart' ? 'lakart' : level.id}`} className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-extrabold text-[#A3262A] underline underline-offset-4">
             عندك الكتاب؟ افتح نسخته التفاعلية <ArrowLeft size={15} />
           </Link>

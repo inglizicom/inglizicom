@@ -1,0 +1,66 @@
+n=22
+title=Short Presentation|عرض قصير
+situation=Giving a short presentation with a few slides|تقديم عرض قصير بعدد قليل من الشرائح
+convo=A short presentation|عرض قصير
+V
+presentation|عرض تقديمي|the man standing in front of a screen with a slide
+slide|شريحة|a single slide on a screen with a simple chart
+audience|الجمهور|a row of people seated, seen from behind, looking at a screen
+speaker|المتحدث|the man standing at the front holding a clicker
+introduction|المقدمة|a slide with a large number one and a welcoming hand
+topic|الموضوع|a slide with one big highlighted heading line
+chart|مخطط|a bar chart on a slide in green
+graph|رسم بياني|a line graph going up in green
+figure|رقم|a large plain number on a slide with a circle
+increase|ارتفاع|a green arrow pointing up beside a bar chart
+decrease|انخفاض|a sage arrow pointing down beside a bar chart
+percent|نسبة مئوية|a pie chart with a highlighted slice and a percent sign
+point|نقطة|a slide with three bullet points, plain lines
+example|مثال|a slide with a small product picture and a green tick
+summary|ملخص|a slide with a short list and a check mark
+conclusion|الخاتمة|a slide with a green flag at the end
+question|سؤال|a person in the audience raising a hand
+pointer|مؤشر|a laser pointer dot on a chart
+clicker|جهاز التحكم|a slide clicker held in a hand
+thank you|شكرًا|the man bowing slightly with a smile, audience applauding
+S
+Good morning. My **presentation** has five **slides**.|صباح الخير. عرضي التقديمي فيه خمس شرائح.|the man at a screen introducing a presentation with five slides
+Welcome, **audience**. I am the **speaker** today.|أهلًا بالجمهور. أنا المتحدث اليوم.|the man standing in front of an audience
+My **topic** is our sales this year.|موضوعي هو مبيعاتنا هذه السنة.|a slide with a heading and the man pointing
+Look at this **chart** and this **graph**.|انظروا إلى هذا المخطط وهذا الرسم البياني.|a chart and a graph on a screen
+This **figure** shows an **increase** of twenty **percent**.|يُظهر هذا الرقم ارتفاعًا بنسبة عشرين بالمئة.|a big number and a green arrow up
+There is a **decrease** in costs.|هناك انخفاض في التكاليف.|a sage arrow pointing down beside a bar chart
+My first **point** is quality. Here is an **example**.|نقطتي الأولى هي الجودة. وهذا مثال.|the man showing a slide with an example
+Let me use the **pointer** and the **clicker**.|دعوني أستعمل المؤشر وجهاز التحكم.|the man with a clicker and a laser dot
+In **summary**, sales are good. This is the **conclusion**.|باختصار، المبيعات جيدة. هذه هي الخاتمة.|a summary slide on a screen
+**Thank you**. Do you have a **question**?|شكرًا. هل لديكم سؤال؟|the man bowing slightly and a person raising a hand
+Q
+What is your topic?|Our sales this year.|ما موضوعك؟|مبيعاتنا هذه السنة.|a slide with a heading
+How many slides do you have?|I have five slides.|كم شريحة لديك؟|لدي خمس شرائح.|a row of five slides
+What does the chart show?|It shows an increase of twenty percent.|ماذا يُظهر المخطط؟|يُظهر ارتفاعًا بنسبة عشرين بالمئة.|a bar chart with a green arrow up
+Is there a decrease?|Yes, in costs.|هل هناك انخفاض؟|نعم، في التكاليف.|a sage arrow pointing down
+What is your first point?|The quality of our products.|ما هي نقطتك الأولى؟|جودة منتجاتنا.|a slide with three bullet points
+Can you give an example?|Yes, this table.|هل تستطيع إعطاء مثال؟|نعم، هذه الطاولة.|a slide with a table product
+What is the conclusion?|Sales are good this year.|ما هي الخاتمة؟|المبيعات جيدة هذه السنة.|a conclusion slide with a green flag
+Do you have a question?|Yes, I have one question.|هل لديك سؤال؟|نعم، لدي سؤال واحد.|a person raising a hand in the audience
+T
+The introduction|المقدمة|the man welcoming the audience in front of a screen
+The chart|المخطط|the man pointing at a chart with the laser pointer
+The end|الختام|the man bowing slightly while the audience applauds
+L
+Hamza · Speaker|Good morning, everyone. Thank you for coming.|صباح الخير للجميع. شكرًا على حضوركم.
+Hamza · Speaker|My presentation has three slides. My topic is our sales this year.|عرضي فيه ثلاث شرائح. موضوعي هو مبيعاتنا هذه السنة.
+Hamza · Speaker|Look at the first slide. This chart shows our sales by month.|انظروا إلى الشريحة الأولى. يُظهر هذا المخطط مبيعاتنا حسب الشهر.
+Nadia · Audience|Is that an increase?|هل هذا ارتفاع؟
+Hamza · Speaker|Yes. There is an increase of twenty percent.|نعم. هناك ارتفاع بنسبة عشرين بالمئة.
+Hamza · Speaker|On the second slide, the graph shows our costs. There is a decrease.|في الشريحة الثانية يُظهر الرسم البياني تكاليفنا. هناك انخفاض.
+Hamza · Speaker|My first point is quality. Here is an example: this table.|نقطتي الأولى هي الجودة. وهذا مثال: هذه الطاولة.|
+Mr Tazi · Audience|Can you give another example?|هل تستطيع إعطاء مثال آخر؟
+Hamza · Speaker|Yes, of course. This chair is also a good example.|نعم، بالطبع. هذا الكرسي أيضًا مثال جيد.
+Hamza · Speaker|In summary, sales are good, and costs are lower.|باختصار، المبيعات جيدة والتكاليف أقل.
+Hamza · Speaker|That is my conclusion. Thank you. Do you have any questions?|هذه هي خاتمتي. شكرًا لكم. هل لديكم أسئلة؟
+Nadia · Audience|Yes, I have one question about next year.|نعم، لدي سؤال عن السنة القادمة.
+P
+Good morning, everyone. My name is Hamza El Qasraoui. Today my presentation has three slides, and my topic is our sales this year. Please look at the first slide.|صباح الخير للجميع. اسمي حمزة القصراوي. عرضي اليوم فيه ثلاث شرائح وموضوعه مبيعاتنا هذه السنة. انظروا من فضلكم إلى الشريحة الأولى.|the man standing at the front of a meeting room beginning his presentation
+This chart shows an increase of twenty percent. The graph shows a decrease in costs. My first point is quality, and this table is a good example. I use the pointer to show you the numbers.|يُظهر هذا المخطط ارتفاعًا بنسبة عشرين بالمئة. ويُظهر الرسم البياني انخفاضًا في التكاليف. نقطتي الأولى هي الجودة، وهذه الطاولة مثال جيد. أستعمل المؤشر لأريكم الأرقام.|the man pointing at a chart with a laser pointer, a green arrow up on the slide
+In summary, our sales are good and our costs are lower. That is my conclusion. Thank you very much for your attention. Do you have any questions?|باختصار، مبيعاتنا جيدة وتكاليفنا أقل. هذه هي خاتمتي. شكرًا جزيلًا على انتباهكم. هل لديكم أسئلة؟|the man bowing slightly with a smile while the audience claps

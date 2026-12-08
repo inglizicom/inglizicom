@@ -1,0 +1,78 @@
+n=24
+title=Reading Charts and Graphs|قراءة الرسوم البيانية
+situation=Explaining a chart to a colleague|شرح رسم بياني لزميل
+convo=Explaining a chart|شرح رسم بياني
+V
+visual aid|وسيلة إيضاح|a presenter's easel with a large coloured poster of simple shapes
+statistics|إحصاءات|a page of small columns of dots and bars, plain, with a magnifying glass
+bar chart|مخطط أعمدة|a bar chart with five green bars of different heights
+line graph|مخطط خطي|a line graph with a green line that rises and falls
+pie chart|مخطط دائري|a pie chart with four green and cream slices
+table|جدول|a simple table with rows and columns, plain lines, no numbers
+axis|محور|two perpendicular axes with small tick marks
+label|تسمية|a small tag pointing at one bar of a chart
+title|عنوان|a chart with a plain band at the top highlighted as its title
+legend|مفتاح الرسم|a small box with coloured squares next to plain lines
+data|بيانات|a laptop showing a cloud of small dots and a folder
+value|قيمة|a bar of a chart with a small tag showing its size, plain
+source|مصدر|a report page with a small footnote line highlighted
+horizontal|أفقي|a long horizontal arrow across the bottom of a chart
+vertical|عمودي|a tall vertical arrow along the side of a chart
+highlight|يُبرز|a highlighter pen marking one bar of a bar chart
+point out|يشير إلى|a hand with a pointer touching one bar of a chart
+represent|يمثّل|a coloured square joined by a line to a slice of a pie chart
+according to|وفقًا لـ|a report cover with a pointing finger below a small book icon
+overview|نظرة عامة|a wide screen showing several small charts together
+S
+Let me give you an **overview**, then I will explain each **visual aid**.|دعوني أعطيكم نظرة عامة ثم أشرح كل وسيلة إيضاح.|the man in front of a screen with three small charts, one hand open
+The **title** says what the **statistics** are about.|العنوان يقول عن ماذا تتحدث الإحصاءات.|a chart with a highlighted title band and a pointing hand
+The **horizontal axis** shows the months and the **vertical axis** shows the sales.|المحور الأفقي يُظهر الأشهر والمحور العمودي يُظهر المبيعات.|a chart with a horizontal arrow and a vertical arrow
+Read the **label** and the **legend** before you look at the **values**.|اقرأ التسمية ومفتاح الرسم قبل أن تنظر إلى القيم.|a person reading a legend box beside a chart
+This **bar chart** compares three products.|هذا المخطط العمودي يقارن بين ثلاثة منتجات.|a bar chart with three groups of green bars
+The **line graph** shows how our sales changed during the year.|المخطط الخطي يُظهر كيف تغيّرت مبيعاتنا خلال السنة.|a line graph with a green line across twelve points
+The **pie chart** **represents** our total sales: each colour is one product.|المخطط الدائري يمثّل مبيعاتنا الإجمالية: كل لون منتج واحد.|a pie chart with each slice linked to a small product icon
+I would like to **highlight** the green bar, because it is the highest.|أودّ أن أُبرز العمود الأخضر لأنه الأعلى.|a highlighter on the tallest green bar
+Let me **point out** one important number in the **table**.|دعوني أشير إلى رقم مهم في الجدول.|a hand pointing at one cell of a table
+**According to** the **source**, the **data** is from our own sales records.|وفقًا للمصدر، البيانات من سجلات مبيعاتنا.|a footnote line on a chart linked to a folder of records
+Q
+What does this chart show?|It shows our sales over three years.|ماذا يُظهر هذا الرسم البياني؟|يُظهر مبيعاتنا خلال ثلاث سنوات.|a chart on a wall with a question mark shape
+What is on the horizontal axis?|The months of the year.|ماذا على المحور الأفقي؟|أشهر السنة.|a horizontal arrow under a chart with twelve small ticks
+What is on the vertical axis?|The sales, in thousands of dirhams.|ماذا على المحور العمودي؟|المبيعات بآلاف الدراهم.|a vertical arrow beside a chart with coin marks
+What does each colour represent?|Each colour represents a product.|ماذا يمثّل كل لون؟|كل لون يمثّل منتجًا.|a legend box with coloured squares and small furniture icons
+Which bar is the highest?|The green bar, in December.|أي عمود هو الأعلى؟|العمود الأخضر في دجنبر.|the tallest green bar highlighted among shorter bars
+Where does the data come from?|From our own sales records.|من أين تأتي البيانات؟|من سجلات مبيعاتنا.|a footnote line linked to a folder of records
+Which chart is best for a trend?|A line graph.|أي رسم هو الأفضل لإظهار الاتجاه؟|المخطط الخطي.|a line graph with a green line going up
+Which chart is best for the parts of a whole?|A pie chart.|أي رسم هو الأفضل لإظهار أجزاء الكل؟|المخطط الدائري.|a pie chart with slices pulled slightly apart
+T
+The chart|الرسم البياني|the man standing beside a big screen showing a bar chart, Nadia watching
+The axes|المحوران|the man pointing at the horizontal axis of a chart while Nadia takes notes
+The source|المصدر|the man pointing at a footnote under a chart and Nadia nodding
+L
+Nadia · Analyst|Hamza, can you explain this chart to me?|حمزة، هل تستطيع أن تشرح لي هذا الرسم البياني؟
+Hamza · Presenter|Of course. First, look at the title. It says: Sales by month.|بالطبع. أولًا انظري إلى العنوان. يقول: المبيعات حسب الشهر.
+Nadia · Analyst|What does the horizontal axis show?|ماذا يُظهر المحور الأفقي؟
+Hamza · Presenter|The months. The vertical axis shows the sales in thousands of dirhams.|الأشهر. والمحور العمودي يُظهر المبيعات بآلاف الدراهم.
+Nadia · Analyst|And what does each colour represent?|وماذا يمثّل كل لون؟
+Hamza · Presenter|Look at the legend. Dark green is chairs, and light green is tables.|انظري إلى مفتاح الرسم. الأخضر الداكن للكراسي والأخضر الفاتح للطاولات.
+Nadia · Analyst|Which bar is the highest?|أي عمود هو الأعلى؟
+Hamza · Presenter|The one for December. I would like to point out that figure.|عمود دجنبر. أودّ أن أشير إلى هذا الرقم.
+Nadia · Analyst|Where does the data come from?|من أين تأتي البيانات؟
+Hamza · Presenter|According to the source at the bottom, it comes from our sales records.|وفقًا للمصدر في الأسفل، تأتي من سجلات مبيعاتنا.
+Nadia · Analyst|Is a line graph better for this data?|هل المخطط الخطي أفضل لهذه البيانات؟
+Hamza · Presenter|For a trend, yes. For a comparison, a bar chart is clearer.|للاتجاه نعم. وللمقارنة يكون مخطط الأعمدة أوضح.
+P
+Good morning, everyone. Today I will explain our sales with three charts. Let me start with an overview: first a bar chart, then a line graph, and finally a pie chart. Please look at the title first, because it tells you what the chart is about.|صباح الخير جميعًا. اليوم سأشرح مبيعاتنا بثلاثة رسوم بيانية. دعوني أبدأ بنظرة عامة: أولًا مخطط أعمدة، ثم مخطط خطي، وأخيرًا مخطط دائري. انظروا إلى العنوان أولًا لأنه يخبركم عن ماذا يتحدث الرسم.|the man in front of a large screen with three small charts, welcoming the room
+On this bar chart, the horizontal axis shows the months and the vertical axis shows the sales. Each bar represents one month. I would like to highlight the green bar: it is the highest one. According to the source at the bottom, the data comes from our own sales records, so the figures are reliable.|في هذا المخطط العمودي يُظهر المحور الأفقي الأشهر ويُظهر المحور العمودي المبيعات. كل عمود يمثّل شهرًا. أودّ أن أُبرز العمود الأخضر: إنه الأعلى. وفقًا للمصدر في الأسفل، البيانات من سجلات مبيعاتنا، لذلك الأرقام موثوقة.|the man pointing at the tallest green bar on a large bar chart
+The line graph is better when we want to see a trend, because the line goes up or down over time. The pie chart shows how a whole is divided into parts. When you read a chart, always check the title, the axes and the legend. Thank you for listening.|المخطط الخطي أفضل حين نريد رؤية الاتجاه لأن الخط يصعد أو ينزل مع الوقت. والمخطط الدائري يُظهر كيف ينقسم الكل إلى أجزاء. حين تقرأ رسمًا بيانيًا تحقق دائمًا من العنوان والمحورين ومفتاح الرسم. شكرًا على الاستماع.|the man next to a line graph and a pie chart, hand open toward the audience
+F
+The chart shows that…|يُظهر الرسم أن…|The chart shows that sales went up in May.|يُظهر الرسم أن المبيعات ارتفعت في ماي.
+As you can see,…|كما ترون،…|As you can see, December is the highest month.|كما ترون، دجنبر هو أعلى شهر.
+Let me turn to…|دعوني أنتقل إلى…|Let me turn to the next chart.|دعوني أنتقل إلى الرسم التالي.
+… is made up of…|يتكوّن من…|The pie is made up of five parts.|الدائرة تتكوّن من خمسة أجزاء.
+break down|يفصّل ويقسّم|Let me break down the figures by product.|دعوني أفصّل الأرقام حسب المنتج.
+zoom in on|يركّز على|Let us zoom in on the summer months.|لنركّز على أشهر الصيف.
+M
+I will explain you the chart.|I will explain the chart to you.|نقول explain something to someone ولا نقول explain you.
+Let us discuss about the results.|Let us discuss the results.|الفعل discuss متعدٍّ مباشرة، لا نضع about بعده.
+The sales are increased.|The sales increased.|الفعل increase هنا لازم، فلا نستعمله مبنيًا للمجهول.
+The most highest bar|The highest bar|لا نجمع most مع صيغة التفضيل التي تنتهي بـ est.

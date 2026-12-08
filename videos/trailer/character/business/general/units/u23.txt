@@ -1,0 +1,66 @@
+n=23
+title=Negotiating Simply|التفاوض البسيط
+situation=Reaching an agreement on price and delivery|الوصول إلى اتفاق على السعر والتسليم
+convo=Making a deal|إبرام صفقة
+V
+negotiate|يتفاوض|two business people across a table discussing with papers between them
+offer|عرض|a hand giving a proposal paper across a table
+price|ثمن|a product with a plain price tag
+discount|تخفيض|a price tag with a percent sign and a scissors
+best price|أفضل سعر|a price tag with a green star
+too expensive|غالٍ جدًا|a large price tag with an upward arrow and a surprised person
+fair|عادل|a balanced scale with equal weights
+condition|شرط|a document with a highlighted line and a pen
+terms|الشروط|a document with several highlighted lines
+payment terms|شروط الدفع|a document with a calendar and coins
+delivery date|تاريخ التسليم|a calendar with a van and a circled date
+quantity|الكمية|a stack of boxes with a number tag
+compromise|حل وسط|two hands meeting in the middle with a green line
+agree|يوافق|two people nodding with a thumbs up
+refuse|يرفض|a person politely shaking their head with a hand out
+think about it|يفكّر في الأمر|a person with a thought bubble and a clock
+counter offer|عرض مضاد|a second proposal paper returning across a table
+contract|عقد|a signed contract with a pen
+sign|يوقّع|a hand signing a contract
+deal|صفقة|two hands shaking over a signed document
+S
+We want to **negotiate** the **price**.|نريد أن نتفاوض على السعر.|two business people discussing a price tag with papers on the table
+This is our **offer** for the order.|هذا هو عرضنا للطلبية.|a hand giving an offer paper across a table
+It is **too expensive**. Can you give a **discount**?|إنه غالٍ جدًا. هل تستطيع إعطاء تخفيض؟|a client looking surprised at a price tag and asking for a discount
+Our **best price** is a **fair** price.|أفضل سعر لدينا سعر عادل.|a green star price tag and a balanced scale
+We have one **condition**: payment in thirty days.|لدينا شرط واحد: الدفع في ثلاثين يومًا.|a document with a highlighted line and a calendar
+Let us read the **terms** and the **payment terms**.|لنقرأ الشروط وشروط الدفع.|two people reading a document together
+Delivery of this **quantity** is on the **delivery date**.|تسليم هذه الكمية في تاريخ التسليم.|a van, stacked boxes and a circled date
+I **refuse** this price, but I **agree** with the date.|أرفض هذا السعر لكنني أوافق على التاريخ.|a person shaking their head at a price and nodding at a calendar
+I will **think about it** and make a **counter offer**.|سأفكر في الأمر وأقدّم عرضًا مضادًا.|a person with a thought bubble writing a counter offer
+Let us find a **compromise**, **sign** the **contract** and make a **deal**.|لنجد حلًا وسطًا ونوقّع العقد ونُبرم الصفقة.|two people meeting in the middle with a signed contract
+Q
+What is your offer?|Two hundred dirhams per chair.|ما هو عرضك؟|مئتا درهم للكرسي.|a hand giving an offer paper
+Is that your best price?|Yes, it is a fair price.|هل هذا أفضل سعر لديك؟|نعم، إنه سعر عادل.|a green star price tag and a scale
+Can you give a discount?|Yes, ten percent.|هل تستطيع إعطاء تخفيض؟|نعم، عشرة بالمئة.|a price tag with a percent sign
+What are the payment terms?|Payment in thirty days.|ما هي شروط الدفع؟|الدفع في ثلاثين يومًا.|a document with a calendar and coins
+What is the delivery date?|The fifteenth of June.|ما هو تاريخ التسليم؟|الخامس عشر من جوان.|a calendar with a circled date and a van
+What quantity do you want?|One hundred chairs.|ما الكمية التي تريدها؟|مئة كرسي.|a stack of boxes with a number tag
+Do you accept?|I need to think about it.|هل تقبل؟|أحتاج أن أفكر في الأمر.|a person with a thought bubble and a clock
+Can we compromise?|Yes, let us meet in the middle.|هل نستطيع التوصل إلى حل وسط؟|نعم، لنلتقِ في المنتصف.|two hands meeting in the middle
+T
+The offer|العرض|the man giving an offer paper to a client across a table
+Discussing|التفاوض|the man and the client discussing with a price tag between them
+The deal|الصفقة|the man and the client shaking hands over a signed contract
+L
+Hamza · Seller|Thank you for coming, Mr Benani. This is our offer.|شكرًا لحضورك سيد بناني. هذا هو عرضنا.
+Mr Benani · Buyer|Thank you. Two hundred dirhams per chair is too expensive.|شكرًا. مئتا درهم للكرسي غالٍ جدًا.
+Hamza · Seller|It is a fair price for this quality.|إنه سعر عادل لهذه الجودة.
+Mr Benani · Buyer|What is your best price for one hundred chairs?|ما هو أفضل سعر لديك لمئة كرسي؟
+Hamza · Seller|For one hundred chairs, I can give a discount of ten percent.|لمئة كرسي أستطيع إعطاء تخفيض عشرة بالمئة.
+Mr Benani · Buyer|Can you give twelve percent? I will pay in thirty days.|هل تستطيع إعطاء اثني عشر بالمئة؟ سأدفع في ثلاثين يومًا.|
+Hamza · Seller|Let us compromise: eleven percent, and payment in thirty days.|لنصل إلى حل وسط: أحد عشر بالمئة، والدفع في ثلاثين يومًا.
+Mr Benani · Buyer|I need to think about it. What is the delivery date?|أحتاج أن أفكر في الأمر. ما هو تاريخ التسليم؟
+Hamza · Seller|The fifteenth of June. That is our condition.|الخامس عشر من جوان. هذا هو شرطنا.
+Mr Benani · Buyer|OK. I agree with the date. I accept your offer.|حسنًا. أوافق على التاريخ. أقبل عرضك.
+Hamza · Seller|Excellent. Let us read the terms and sign the contract.|ممتاز. لنقرأ الشروط ونوقّع العقد.
+Mr Benani · Buyer|Thank you. We have a deal!|شكرًا. لدينا صفقة!
+P
+Negotiating is a conversation, not a fight. I start with my offer, and I give the price. If the client says, It is too expensive, I explain that it is a fair price for good quality.|التفاوض حوار لا معركة. أبدأ بعرضي وأعطي السعر. إن قال الزبون: إنه غالٍ جدًا، أشرح أنه سعر عادل لجودة جيدة.|the man giving an offer across a table to a client, both calm
+I can give a discount for a big quantity. I always say my conditions: the payment terms and the delivery date. If the client needs to think about it, I say, Of course, take your time.|أستطيع إعطاء تخفيض لكمية كبيرة. وأذكر دائمًا شروطي: شروط الدفع وتاريخ التسليم. وإن احتاج الزبون إلى التفكير أقول: بالطبع، خذ وقتك.|the man pointing at the terms on a document while the client thinks
+When we agree, we find a compromise. Then we read the terms, we sign the contract and we make a deal. A good deal is good for both people. Thank you for listening.|حين نتفق نصل إلى حل وسط. ثم نقرأ الشروط ونوقّع العقد ونُبرم الصفقة. الصفقة الجيدة جيدة للطرفين. شكرًا على الاستماع.|the man and the client shaking hands over a signed contract

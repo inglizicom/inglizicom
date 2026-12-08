@@ -1,0 +1,66 @@
+n=10
+title=Helping Customers|خدمة الزبائن
+situation=Welcoming a customer and finding out what they need|استقبال الزبون ومعرفة ما يحتاجه
+convo=Can I help you?|هل أستطيع مساعدتك؟
+V
+customer|زبون|a woman walking into a shop with a shopping bag
+shop assistant|بائع في المتجر|a smiling shop assistant in a green apron behind a counter
+counter|طاولة البيع|a shop counter with a till and a small bell
+welcome|أهلًا بك|the man at a shop door with an open hand welcoming a customer
+help|مساعدة|a shop assistant helping a customer to choose a product
+need|يحتاج|a customer pointing to a product on a shelf
+look for|يبحث عن|a customer looking along shelves with a hand to the forehead
+show|يُري|a shop assistant showing a product to a customer
+size|المقاس|a tape measure beside a shirt on a table
+colour|اللون|three small shirts in different muted colours
+try|يجرّب|a customer trying a jacket in front of a mirror
+fit|يناسب|a customer smiling in a jacket that fits well
+choose|يختار|a customer holding two products and choosing one
+queue|طابور|four people waiting in a line at a counter
+wait|ينتظر|a customer waiting at a counter with a clock
+sorry|آسف|a shop assistant with a gentle apologetic gesture
+please|من فضلك|a shop assistant handing a bag politely with both hands
+thank you|شكرًا|a customer smiling and thanking a shop assistant
+directions|الاتجاهات|a shop assistant pointing a customer toward a door with an arrow sign
+open and closed|مفتوح ومغلق|a door with an open side in green and a closed side in sage, plain signs without letters
+S
+Good morning. **Welcome** to our shop.|صباح الخير. أهلًا بك في متجرنا.|the man welcoming a customer at the door of a shop
+Can I **help** you? What do you **need**?|هل أستطيع مساعدتك؟ ماذا تحتاج؟|a shop assistant helping a customer who points to a shelf
+I am **looking for** a blue jacket.|أبحث عن سترة زرقاء.|a customer searching shelves for a jacket
+I will **show** you this one.|سأريك هذه.|the shop assistant showing a jacket to a customer
+What **size** do you want? What **colour**?|ما المقاس الذي تريده؟ وما اللون؟|a shop assistant holding two jackets in different colours
+Please **try** it. Does it **fit**?|جرّبها من فضلك. هل تناسبك؟|a customer trying a jacket and smiling
+You can **choose** one of these.|تستطيع أن تختار واحدة من هذه.|a customer choosing between two jackets on a table
+Please **wait** in the **queue** at the **counter**.|من فضلك انتظر في الطابور عند الصندوق.|a queue of customers at a counter
+**Sorry** to keep you waiting. **Thank you** for your patience.|آسف على الانتظار. شكرًا على صبرك.|a shop assistant apologising to a customer at the counter
+We are **open** until six. Here are the **directions**.|نحن مفتوحون حتى السادسة. هذه هي الاتجاهات.|a shop assistant pointing a customer to the left with an open sign on the door
+Q
+Can I help you?|Yes, please. I am looking for a bag.|هل أستطيع مساعدتك؟|نعم، من فضلك. أبحث عن حقيبة.|a customer asking a shop assistant, pointing to a bag on a shelf
+What are you looking for?|I need a blue shirt.|عمّ تبحث؟|أحتاج قميصًا أزرق.|a customer pointing toward a blue shirt
+What size do you want?|Medium, please.|ما المقاس الذي تريده؟|متوسط، من فضلك.|a shop assistant holding a tape measure beside a shirt
+What colour do you like?|I like green.|ما اللون الذي تحبه؟|أحب الأخضر.|three shirts in muted colours with the green one chosen
+Can I try it?|Yes, the fitting room is over there.|هل أستطيع تجربته؟|نعم، غرفة القياس هناك.|a shop assistant pointing to a fitting room door
+Does it fit?|Yes, it fits well. Thank you.|هل يناسبك؟|نعم، يناسبني جيدًا. شكرًا.|a customer smiling in a jacket in front of a mirror
+Is the shop open on Sunday?|No, we are closed on Sunday.|هل المتجر مفتوح يوم الأحد؟|لا، نحن مغلقون يوم الأحد.|a shop door with a closed sign
+Where is the bank?|It is on the left.|أين البنك؟|إنه على اليسار.|a shop assistant pointing left with a direction arrow
+T
+Welcome|الترحيب|the man welcoming a customer into the shop
+Choosing|الاختيار|the man showing two jackets to a customer
+Paying|الدفع|the customer at the counter with a till and a bag
+L
+Hamza · Shop assistant|Good morning. Welcome to our shop. Can I help you?|صباح الخير. أهلًا بك في متجرنا. هل أستطيع مساعدتك؟
+Nadia · Customer|Yes, please. I am looking for a jacket.|نعم، من فضلك. أبحث عن سترة.
+Hamza · Shop assistant|What size do you need?|ما المقاس الذي تحتاجينه؟
+Nadia · Customer|Medium. I like green or blue.|متوسط. أحب الأخضر أو الأزرق.
+Hamza · Shop assistant|Here is a green one. Please try it.|هذه خضراء. جرّبيها من فضلك.
+Nadia · Customer|Can I use the fitting room?|هل أستطيع استعمال غرفة القياس؟
+Hamza · Shop assistant|Of course. It is over there on the left.|بالطبع. إنها هناك على اليسار.
+Nadia · Customer|It fits very well. I like the colour.|تناسبني جدًا. يعجبني اللون.
+Hamza · Shop assistant|Good choice. Please wait at the counter.|اختيار جيد. انتظري عند الصندوق من فضلك.
+Nadia · Customer|Is there a queue?|هل هناك طابور؟
+Hamza · Shop assistant|Only one person. Sorry to keep you waiting.|شخص واحد فقط. آسف على الانتظار.
+Nadia · Customer|No problem. Thank you for your help.|لا مشكلة. شكرًا على مساعدتك.
+P
+I work in a shop, and I love helping customers. When a customer comes in, I smile and say, Welcome. Can I help you? Then I ask, What do you need? What are you looking for?|أعمل في متجر وأحب مساعدة الزبائن. عندما يدخل زبون أبتسم وأقول: أهلًا بك. هل أستطيع مساعدتك؟ ثم أسأل: ماذا تحتاج؟ عمّ تبحث؟|the man at the shop door welcoming a customer with a smile
+I show the products. I ask about the size and the colour. The customer can try the product and choose. I say, Does it fit? Is it OK?|أُري المنتجات. أسأل عن المقاس واللون. يستطيع الزبون أن يجرّب المنتج ويختار. أقول: هل يناسبك؟ هل هو مناسب؟|the man showing a jacket to a customer who tries it in front of a mirror
+At the counter, there is sometimes a queue. I say, Sorry to keep you waiting. Then I say, Thank you, and have a nice day. A happy customer comes back. Thank you for listening.|عند الصندوق يكون هناك أحيانًا طابور. أقول: آسف على الانتظار. ثم أقول: شكرًا، وأتمنى لك يومًا سعيدًا. الزبون السعيد يعود مرة أخرى. شكرًا على الاستماع.|the man at the counter handing a bag to a smiling customer
