@@ -15,6 +15,7 @@ import { GamesPanel } from '../../viiza/_app/Games'
 import type { KUnitVocab } from '@/data/lakart-vocab-app'
 import { fromJson } from '../../piirmi/_app/serial'
 import { L } from './theme'
+import { Studio } from './Studio'
 import { kaartUrl } from '@/data/level1-book-pages'
 
 /**
@@ -90,7 +91,9 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
   const { progress, markSeen, markDone, setBest } = useProgress('lakart')
   const { slow, setSlow, stop } = useAudio()
   const fs = useFullscreen()
-  const zoom = useStageZoom(fs.on)
+  const stageZoom = useStageZoom(fs.on)
+  const [uz, setUz] = useState(1)
+  const zoom = +(stageZoom * (fs.on ? uz : 1)).toFixed(3)
   const at = Math.max(0, tabs.findIndex(s => s[0] === sec))
   const seen = progress.seen[u.n] ?? []
   const strip = useRef<HTMLDivElement>(null)
@@ -155,7 +158,7 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
       {book && <PagedBook badge={u.label.toUpperCase()} pages={bookPages} known={known} start={0} onExit={closeBook}
         prev={prev && { href: `/lakart/${prev.slug}#book`, label: prev.label }} next={next && { href: `/lakart/${next.slug}#book`, label: next.label }} />}
       <div className="min-h-screen" style={{ background: L.paper, color: V.ink, fontFamily: EN, zoom }}>
-        <header className="sticky top-0 z-30 shadow-[0_2px_16px_rgba(0,0,0,0.18)]" style={{ background: L.blue }}>
+        <header hidden={fs.on} className="sticky top-0 z-30 shadow-[0_2px_16px_rgba(0,0,0,0.18)]" style={{ background: L.blue }}>
           <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-2.5 gap-y-1.5 sm:flex-nowrap px-3 py-2.5 sm:px-5" dir="ltr">
             <Link href="/lakart" className="flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] font-bold text-white/90 hover:bg-white/10"><ChevronLeft size={16} /> Units</Link>
             <span className="shrink-0 rounded-lg px-2 py-1 text-[12px] font-extrabold" style={{ background: V.saff, color: V.navy }}>{u.label.toUpperCase()}</span>
@@ -188,7 +191,7 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
           </div>
         </header>
 
-        <div style={{ background: `linear-gradient(90deg, ${L.blueD}, ${L.blue})` }}>
+        <div hidden={fs.on} style={{ background: `linear-gradient(90deg, ${L.blueD}, ${L.blue})` }}>
           <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-4 sm:px-6" dir="ltr">
             <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl" style={{ background: V.saff }}><Ico name={icon} size={22} color={V.navy} stroke={2.3} /></span>
             <div className="min-w-0 flex-1 leading-tight">
@@ -199,7 +202,7 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
           </div>
         </div>
 
-        <main className="mx-auto max-w-5xl px-3 pb-28 pt-5 sm:px-6">
+        <main className={`mx-auto max-w-5xl px-3 sm:px-6 ${fs.on ? 'pb-24 pt-6' : 'pb-28 pt-5'}`}>
           {sample && !fs.on && <Ar className="mb-4 rounded-xl px-4 py-2.5 text-[13.5px] font-bold" style={{ background: V.saffS, color: V.saffD }}>هذا الدرس عيّنة مجانية. ادخل رمزك في الصفحة الرئيسية لتفتح الكتاب كاملًا.</Ar>}
           {sec === 'words' && <Words c={c} vocab={vocab} />}
           {sec === 'expressions' && <Expressions c={c} />}
@@ -209,7 +212,7 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
           {sec === 'games' && <GamesPanel id={u.n} best={progress.best} onScore={(k, v) => setBest(`${u.n}:${k}`, v)} cueLabel="THEY ASK" replyLabel="YOU ANSWER" pairs={pairs} words={words} />}
         </main>
 
-        <nav className="fixed inset-x-0 bottom-0 z-30 border-t bg-white/95 backdrop-blur" style={{ borderColor: V.line, zoom }}>
+        <nav hidden={fs.on} className="fixed inset-x-0 bottom-0 z-30 border-t bg-white/95 backdrop-blur" style={{ borderColor: V.line, zoom }}>
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6" dir="ltr">
             {at > 0
               ? <button onClick={() => go(tabs[at - 1][0])} className="flex min-w-0 items-center gap-1.5 rounded-xl px-3 py-2 text-[13px] font-extrabold" style={{ color: L.blue }}><ArrowLeft size={16} /> <span className="truncate">{tabs[at - 1][2]}</span></button>
@@ -221,6 +224,9 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
           </div>
         </nav>
       </div>
+      {fs.on && <Studio zoom={uz} setZoom={setUz} onExit={fs.toggle}
+        onPrev={at > 0 ? () => go(tabs[at - 1][0]) : null} onNext={at < tabs.length - 1 ? () => go(tabs[at + 1][0]) : null}
+        prevLabel={at > 0 ? tabs[at - 1][2] : undefined} nextLabel={at < tabs.length - 1 ? tabs[at + 1][2] : undefined} />}
     </>
   )
 }
