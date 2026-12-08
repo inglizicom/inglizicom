@@ -3,9 +3,11 @@
 // Desktop\LESSONS-EXPORT. Needs FFmpeg on PATH (winget install Gyan.FFmpeg).
 //   node tools/lesson-editor/edit.mjs            watch Downloads
 //   node tools/lesson-editor/edit.mjs file.webm  edit one file
+// Captions: the edited voice is transcribed with OpenAI Whisper (key OPENAI_API_KEY from .env.local; the audio of the
+// lesson is sent to OpenAI) and burned in; an .srt is saved too. Skip with --no-captions.
 // Optional files in tools/lesson-editor/assets: intro.mp4, outro.mp4, logo.png (corner logo).
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync, renameSync, statSync, writeFileSync, unlinkSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync, unlinkSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { homedir } from 'node:os'
 import { fileURLToPath } from 'node:url'
@@ -37,7 +39,37 @@ function keepSpans(file, total) {
   return spans.length ? spans : [[0, total]]
 }
 
-function edit(file) {
+
+const NO_CAPTIONS = process.argv.includes('--no-captions')
+const key = () => {
+  if (process.env.OPENAI_API_KEY) return process.env.OPENAI_API_KEY
+  try { return readFileSync(join(HERE, '..', '..', '.env.local'), 'utf8').match(/^OPENAI_API_KEY=(.+)$/m)?.[1].trim().replace(/^["']|["']$/g, '') } catch { return '' }
+}
+const stamp = t => { const ms = Math.round(t * 1000), p = (n, w = 2) => String(n).padStart(w, '0'); return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)},${p(ms % 1000, 3)}` }
+/** Whisper on the already-edited video: its timestamps are the final timeline, so no mapping is needed. */
+async function captions(video, srt) {
+  const k = key(); if (!k) { console.log('  no OPENAI_API_KEY: captions skipped'); return false }
+  const mp3 = video.replace(/\.mp4$/, '.tmp.mp3')
+  run('ffmpeg', ['-y', '-loglevel', 'error', '-i', video, '-vn', '-ac', '1', '-ar', '16000', '-b:a', '48k', mp3])
+  const fd = new FormData()
+  fd.append('file', new Blob([readFileSync(mp3)]), 'audio.mp3'); fd.append('model', 'whisper-1'); fd.append('response_format', 'verbose_json')
+  const r = await fetch('https://api.openai.com/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: `Bearer ${k}` }, body: fd })
+  unlinkSync(mp3)
+  if (!r.ok) { console.log('  captions failed:', (await r.text()).slice(0, 200)); return false }
+  const segs = (await r.json()).segments ?? []
+  const lines = []
+  segs.forEach((g, i) => {
+    const text = g.text.trim(); if (!text) return
+    // long segments are split in readable chunks of ~7 words, timed in proportion
+    const words = text.split(/\s+/), n = Math.ceil(words.length / 7), per = (g.end - g.start) / n
+    for (let j = 0; j < n; j++) lines.push([g.start + j * per, g.start + (j + 1) * per, words.slice(j * 7, j * 7 + 7).join(' ')])
+  })
+  writeFileSync(srt, lines.map((l, i) => `${i + 1}\n${stamp(l[0])} --> ${stamp(l[1])}\n${l[2]}\n`).join('\n'), 'utf8')
+  console.log(`  captions: ${lines.length} lines`)
+  return lines.length > 0
+}
+
+async function edit(file) {
   const name = basename(file).replace(/\.\w+$/, '')
   const total = duration(file)
   if (!(total > 1)) return console.log('  skipped (empty recording):', file)
@@ -58,6 +90,17 @@ function edit(file) {
   const r = run('ffmpeg', args)
   if (r.status !== 0) return console.log('  FAILED:', r.stderr.slice(-400))
 
+  // captions burned into the edited clip, .srt kept beside the export
+  const srt = join(OUT, `${name}.srt`)
+  if (!NO_CAPTIONS && await captions(main, srt)) {
+    const cap = main.replace('.main.mp4', '.cap.mp4')
+    const esc = srt.replaceAll('\\', '/').replace(':', '\\:')
+    const c = run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', main, '-vf',
+      `subtitles='${esc}':force_style='FontName=Segoe UI,FontSize=22,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H80401A0E,BorderStyle=3,Outline=3,MarginV=40'`,
+      '-c:v', 'libx264', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', cap])
+    if (c.status === 0) { unlinkSync(main); renameSync(cap, main) } else console.log('  burn-in failed, exporting without:', c.stderr.slice(-300))
+  }
+
   // intro / outro, when present
   const clips = [A('intro.mp4'), main, A('outro.mp4')].filter(existsSync)
   const final = join(OUT, `${name}.mp4`)
@@ -74,16 +117,16 @@ function edit(file) {
   console.log('  ✔ exported:', final)
 }
 
-const arg = process.argv[2]
-if (arg) { console.log('Editing', arg); edit(arg) }
+const arg = process.argv.slice(2).find(a => !a.startsWith('--'))
+if (arg) { console.log('Editing', arg); await edit(arg) }
 else {
   console.log(`Watching ${DL} for lakaart-lesson-*.webm … (Ctrl+C to stop)\nExports go to ${OUT}`)
   const busy = new Set(), sizes = new Map()
-  setInterval(() => {
+  setInterval(async () => {
     for (const f of readdirSync(DL).filter(x => /^lakaart-lesson-.*\.webm$/.test(x))) {
       const p = join(DL, f), s = statSync(p).size
       if (busy.has(p) || sizes.get(p) !== s) { sizes.set(p, s); continue }   // wait until the download stops growing
-      busy.add(p); console.log('New recording:', f); try { edit(p) } catch (e) { console.log('  error', e.message) } busy.delete(p)
+      busy.add(p); console.log('New recording:', f); try { await edit(p) } catch (e) { console.log('  error', e.message) } busy.delete(p)
     }
   }, 3000)
 }
