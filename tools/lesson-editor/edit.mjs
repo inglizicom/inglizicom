@@ -75,8 +75,8 @@ async function captions(video, srt) {
   return lines.length > 0
 }
 
-async function edit(file) {
-  const name = basename(file).replace(/\.\w+$/, '')
+async function edit(file, opts = {}) {
+  const name = opts.name ?? basename(file).replace(/\.\w+$/, '')
   const total = duration(file)
   if (!(total > 1)) return console.log('  skipped (empty recording):', file)
   const spans = keepSpans(file, total)
@@ -88,7 +88,7 @@ async function edit(file) {
     `[0:v]trim=${a}:${b},setpts=PTS-STARTPTS,fps=30[v${i}];[0:a]atrim=${a}:${b},asetpts=PTS-STARTPTS[a${i}]`)
   const join_ = spans.map((_, i) => `[v${i}][a${i}]`).join('') + `concat=n=${spans.length}:v=1:a=1[cv][ca]`
   const fit = `[cv]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0xFBF6EC${logo ? '[b];[1:v]scale=150:-1[lg];[b][lg]overlay=W-w-30:30' : ''}[vout]`
-  const audio = `[ca]highpass=f=70,afftdn=nf=-28,loudnorm=I=-16:TP=-1.5:LRA=11[aout]`
+  const audio = '[ca]anull[aout]'   // the voice is left exactly as recorded: no noise reduction, gate or loudness change (they spoiled it)
   const main = join(OUT, `${name}.main.mp4`)
   const args = ['-y', '-hide_banner', '-loglevel', 'error', '-i', file, ...(logo ? ['-i', A('logo.png')] : []),
     '-filter_complex', [...parts, join_, fit, audio].join(';'), '-map', '[vout]', '-map', '[aout]',
@@ -119,12 +119,28 @@ async function edit(file) {
     if (c.status !== 0) return console.log('  intro/outro FAILED:', c.stderr.slice(-400))
     unlinkSync(main)
   }
-  renameSync(file, join(RAW, basename(file)))
+  if (!opts.keep) renameSync(file, join(RAW, basename(file)))   // recordings from the watched folder go to raw; files you point at stay where they are
   console.log('  ✔ exported:', final)
 }
 
 const arg = process.argv.slice(2).find(a => !a.startsWith('--'))
-if (arg) { console.log('Editing', arg); await edit(arg) }
+const cutsArg = process.argv.find(a => a.startsWith('--cuts='))
+if (arg) {
+  console.log('Editing', arg)
+  // --cuts=461,726 (seconds in the original) splits the recording into parts, each edited on its own: name-part1, name-part2 ...
+  const cuts = cutsArg ? cutsArg.slice(7).split(',').map(Number).filter(n => n > 0).sort((a, b) => a - b) : []
+  if (!cuts.length) await edit(arg, { keep: true })
+  else {
+    const total = duration(arg), edges = [0, ...cuts, total], base = basename(arg).replace(/\.\w+$/, '')
+    for (let i = 0; i < edges.length - 1; i++) {
+      const part = join(OUT, `${base}.tmp-part${i + 1}.mp4`)
+      console.log(`Part ${i + 1}: ${edges[i].toFixed(0)}s → ${edges[i + 1].toFixed(0)}s`)
+      const r = run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-ss', String(edges[i]), '-to', String(edges[i + 1]), '-i', arg, '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '17', '-c:a', 'aac', '-b:a', '192k', part])
+      if (r.status !== 0) { console.log('  cut failed', r.stderr.slice(-300)); continue }
+      await edit(part, { keep: true, name: `${base}-part${i + 1}` }); unlinkSync(part)
+    }
+  }
+}
 else {
   console.log(`Watching ${DL} for lakaart-lesson-*.webm … (Ctrl+C to stop)\nExports go to ${OUT}`)
   const busy = new Set(), sizes = new Map()
