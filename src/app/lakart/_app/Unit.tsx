@@ -108,7 +108,8 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
       else if (tabs.some(s => s[0] === h)) setSec(h as Section)
     }
     fromHash()
-    if (!window.location.hash) { try { if (localStorage.getItem('lakart.mode') === 'book') setBook(true) } catch {} }
+    // The book's own pages are the default: same content, same order, same numbering as the paper book. The tabs are the practice view.
+    if (!window.location.hash) { try { if (localStorage.getItem('lakart.mode') !== 'app') setBook(true) } catch { setBook(true) } }
     window.addEventListener('hashchange', fromHash)
     return () => window.removeEventListener('hashchange', fromHash)
   }, [tabs])
