@@ -29,7 +29,7 @@ import { kaartUrl } from '@/data/level1-book-pages'
  * pages, the same ones as the paper book.
  */
 
-type Section = 'words' | 'expressions' | 'talk' | 'reading' | 'practice' | 'games'
+type Section = 'words' | 'expressions' | 'talk' | 'reading' | 'practice' | 'games' | 'extras'
 const SECTIONS: [Section, string, string, string][] = [
   ['words', 'BookA', 'Vocabulary', 'المفردات'],
   ['expressions', 'MessageCircle', 'Expressions', 'العبارات'],
@@ -37,6 +37,8 @@ const SECTIONS: [Section, string, string, string][] = [
   ['reading', 'BookOpenText', 'Reading', 'القراءة'],
   ['practice', 'PenLine', 'Exercises', 'التمارين'],
   ['games', 'Gamepad2', 'Games', 'الألعاب'],
+  // The vocabulary book's extra words live apart, so the first tabs follow the student's book exactly.
+  ['extras', 'Sparkles', 'More words', 'كلمات إضافية'],
 ]
 
 const ARABIC = /[؀-ۿ]/
@@ -85,7 +87,8 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
     reading: c.readings.length > 0,
     practice: c.practice.length > 0,
     games: pairs.length >= 3 && words.length >= 3,
-  }[k])), [c, pairs, words])
+    extras: !!vocab && vocab.groups.some(g => g.words.length > 0),
+  }[k])), [c, pairs, words, vocab])
   const [sec, setSec] = useState<Section>(tabs[0][0])
   const [book, setBook] = useState(false)
   const { progress, markSeen, markDone, setBest } = useProgress('lakart')
@@ -204,7 +207,8 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
 
         <main className={`mx-auto max-w-5xl px-3 sm:px-6 ${fs.on ? 'pb-24 pt-6' : 'pb-28 pt-5'}`}>
           {sample && !fs.on && <Ar className="mb-4 rounded-xl px-4 py-2.5 text-[13.5px] font-bold" style={{ background: V.saffS, color: V.saffD }}>هذا الدرس عيّنة مجانية. ادخل رمزك في الصفحة الرئيسية لتفتح الكتاب كاملًا.</Ar>}
-          {sec === 'words' && <Words c={c} vocab={vocab} />}
+          {sec === 'words' && <Words c={c} vocab={null} />}
+          {sec === 'extras' && vocab && <Words c={{ ...c, words: [] }} vocab={vocab} />}
           {sec === 'expressions' && <Expressions c={c} />}
           {sec === 'talk' && <div className="space-y-6">{c.talks.map((t, i) => <TalkCard key={i} talk={t} no={i + 1} />)}</div>}
           {sec === 'reading' && <Reading c={c} />}
@@ -254,7 +258,7 @@ function Words({ c, vocab }: { c: UnitContent; vocab: KUnitVocab | null }) {
         <Pill on={mode === 'cards'} onClick={() => setMode('cards')}><Ico name="Layers" size={14} /> Flashcards · {deck.length}</Pill>
         <Ar as="span" className="ml-auto text-[12.5px] font-semibold" style={{ color: V.grey }}>اضغط أي كلمة لتسمعها</Ar>
       </div>
-      {mode === 'cards' ? <Flashcards deck={deck} /> : (
+      {mode === 'cards' ? <Flashcards deck={deck} /> : c.words.length > 0 && (
         <Card>
           <Head icon="BookA" en="Vocabulary" ar="المفردات" color={L.blue} />
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" dir="ltr">
