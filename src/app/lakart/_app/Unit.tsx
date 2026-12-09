@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronLeft, Eye, EyeOff, Gauge, Maximize, Mic, Minimize, Pause, Play, X } from 'lucide-react'
-import type { Exercise, LakartUnit, PracticeSet, Talk, UnitContent } from '@/data/lakart-app'
+import type { BookSection, Exercise, LakartUnit, PracticeSet, Talk, UnitContent } from '@/data/lakart-app'
 import { walk, type Page } from '@/data/level1-book-pages'
 import type { Block } from '@/data/level1-book'
 import { autoPic, DEFAULT_INFO, DividerPage, KAART_LOOK, KAART_PALETTE, kaartTone, LessonPage, readingPicture, talkPicture } from '@/app/admin/level1-book/_blocks'
@@ -29,8 +29,9 @@ import { kaartUrl } from '@/data/level1-book-pages'
  * pages, the same ones as the paper book.
  */
 
-type Section = 'words' | 'expressions' | 'talk' | 'reading' | 'practice' | 'games' | 'extras'
-const SECTIONS: [Section, string, string, string][] = [
+/** 'b0', 'b1'… are the book's own sections, in the book's order; the rest are the practice tabs. */
+type Section = string
+const SECTIONS: [string, string, string, string][] = [
   ['words', 'BookA', 'Vocabulary', 'المفردات'],
   ['expressions', 'MessageCircle', 'Expressions', 'العبارات'],
   ['talk', 'MessagesSquare', 'Conversation', 'المحادثة'],
@@ -80,15 +81,17 @@ const BOOK_INFO = { ...DEFAULT_INFO, ...KAART_LOOK }
 function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, exNos, vocab }: Props) {
   const pairs = useMemo(() => pairsOf(c), [c])
   const words = useMemo(() => gameWords(c), [c])
-  const tabs = useMemo(() => SECTIONS.filter(([k]) => ({
-    words: c.words.length > 0,
-    expressions: c.exchanges.length + c.sentences.length > 0,
-    talk: c.talks.length > 0,
-    reading: c.readings.length > 0,
-    practice: c.practice.length > 0,
-    games: pairs.length >= 3 && words.length >= 3,
-    extras: !!vocab && vocab.groups.some(g => g.words.length > 0),
-  }[k])), [c, pairs, words, vocab])
+  const tabs = useMemo((): [Section, string, string, string][] => {
+    const ok: Record<string, boolean> = {
+      words: c.words.length > 0, expressions: c.exchanges.length + c.sentences.length > 0, talk: c.talks.length > 0, reading: c.readings.length > 0,
+      practice: c.practice.length > 0, games: pairs.length >= 3 && words.length >= 3, extras: !!vocab && vocab.groups.some(g => g.words.length > 0),
+    }
+    // The book's sections lead, under the book's own names; then the exercises, the games and the vocabulary book's extras.
+    const book: [Section, string, string, string][] = c.sections.length
+      ? c.sections.map((x, i) => [`b${i}`, x.talks.length ? 'MessagesSquare' : x.readings.length ? 'BookOpenText' : x.exchanges.length ? 'MessageCircle' : 'BookA', x.title, x.ar])
+      : SECTIONS.filter(([k]) => ['words', 'expressions', 'talk', 'reading'].includes(k) && ok[k])
+    return [...book, ...SECTIONS.filter(([k]) => ['practice', 'games', 'extras'].includes(k) && ok[k])]
+  }, [c, pairs, words, vocab])
   const [sec, setSec] = useState<Section>(tabs[0][0])
   const [book, setBook] = useState(false)
   const { progress, markSeen, markDone, setBest } = useProgress('lakart')
@@ -109,7 +112,7 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
     }
     fromHash()
     // The book's own pages are the default: same content, same order, same numbering as the paper book. The tabs are the practice view.
-    if (!window.location.hash) { try { if (localStorage.getItem('lakart.mode') !== 'app') setBook(true) } catch { setBook(true) } }
+    if (!window.location.hash) { try { if (localStorage.getItem('lakart.mode') === 'book') setBook(true) } catch {} }
     window.addEventListener('hashchange', fromHash)
     return () => window.removeEventListener('hashchange', fromHash)
   }, [tabs])
@@ -208,6 +211,7 @@ function Player({ unit: u, content: c, prev, next, sample, pagesJson, talkNos, e
 
         <main className={`mx-auto max-w-5xl px-3 sm:px-6 ${fs.on ? 'pb-24 pt-6' : 'pb-28 pt-5'}`}>
           {sample && !fs.on && <Ar className="mb-4 rounded-xl px-4 py-2.5 text-[13.5px] font-bold" style={{ background: V.saffS, color: V.saffD }}>هذا الدرس عيّنة مجانية. ادخل رمزك في الصفحة الرئيسية لتفتح الكتاب كاملًا.</Ar>}
+          {/^b\d+$/.test(sec) && c.sections[+sec.slice(1)] && <BoardSection s={c.sections[+sec.slice(1)]} />}
           {sec === 'words' && <Words c={c} vocab={null} />}
           {sec === 'extras' && vocab && <Words c={{ ...c, words: [] }} vocab={vocab} />}
           {sec === 'expressions' && <Expressions c={c} />}
@@ -329,6 +333,67 @@ function Words({ c, vocab }: { c: UnitContent; vocab: KUnitVocab | null }) {
           </Card>
         </>
       )}
+    </div>
+  )
+}
+
+/* ── The book's own sections: every word, sentence and exchange on its own card, in the book's order ── */
+
+function BoardSection({ s }: { s: BookSection }) {
+  return (
+    <div className="space-y-4">
+      {s.words.length > 0 && (
+        <Card>
+          <Head icon="BookA" en={s.title} ar={s.ar || 'من الكتاب'} color={L.blue} />
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" dir="ltr">
+            {s.words.map(w => (
+              <div key={w.en} className="flex flex-col items-center rounded-2xl p-4 text-center" style={{ border: `1px solid ${V.line}` }}>
+                {wordPic(w.en) ? <img src={wordPic(w.en)} alt="" loading="lazy" className="mb-2 aspect-square w-full max-w-[150px] object-cover" style={{ border: `2px solid ${V.navy}` }} />
+                  : w.icon && <span className="mb-1.5 text-[44px] leading-none">{w.icon}</span>}
+                <Say text={w.en} className="text-[19px] font-extrabold" style={{ color: L.blue }} />
+                <Ar className="text-[15px] font-bold" style={{ color: V.grey }}>{w.ar}</Ar>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+      {s.lines.length > 0 && (
+        <Card>
+          <Head icon="MessageCircle" en={s.words.length ? 'Sentences' : s.title} ar={s.words.length ? 'جمل' : s.ar || 'من الكتاب'} color={L.blue} />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" dir="ltr">
+            {s.lines.map(l => (
+              <div key={l.en} className="rounded-2xl p-3.5" style={{ border: `1px solid ${V.line}` }}>
+                <Say text={l.en} className="text-[17px] font-extrabold" style={{ color: L.blue }} />
+                {l.ar && <Ar className="text-left text-[13.5px] font-semibold" style={{ color: V.grey }}>{l.ar}</Ar>}
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+      {s.exchanges.length > 0 && (
+        <Card>
+          <Head icon="HelpCircle" en={s.words.length || s.lines.length ? 'Questions and answers' : s.title} ar={s.words.length || s.lines.length ? 'أسئلة وأجوبة' : s.ar || 'من الكتاب'} color={L.blue} />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" dir="ltr">
+            {s.exchanges.map(e => (
+              <div key={e.q + e.a} className="rounded-2xl p-3.5" style={{ border: `1px solid ${V.line}` }}>
+                <Say text={e.q} className="text-[17px] font-extrabold" style={{ color: L.blue }} />
+                {e.qAr && <Ar className="text-left text-[13px] font-semibold" style={{ color: V.grey }}>{e.qAr}</Ar>}
+                <Say text={e.a} className="mt-2 text-[17px] font-bold" />
+                {e.aAr && <Ar className="text-left text-[13px] font-semibold" style={{ color: V.grey }}>{e.aAr}</Ar>}
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+      {s.talks.map((t, i) => <TalkCard key={i} talk={t} no={i + 1} />)}
+      {s.readings.map((r, i) => (
+        <Card key={i}>
+          <Head icon="BookOpenText" en={r.title || s.title} ar="القراءة" color={L.blue} />
+          <div className="space-y-3" dir="ltr">
+            {r.body.flatMap(sentences).map((x, j) => <div key={j} className="rounded-2xl p-3.5" style={{ border: `1px solid ${V.line}` }}><Say text={x} className="text-[18px] font-bold" /></div>)}
+          </div>
+        </Card>
+      ))}
     </div>
   )
 }

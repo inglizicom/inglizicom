@@ -39,7 +39,15 @@ export interface Reading { title: string; body: string[] }
 /** One printed page's practice: the lesson's own, a review or a test, with the text it asks about. */
 export interface PracticeSet { from: string; passage?: Reading; exercises: { no: number; block: Exercise }[]; about: string[] }
 
+/** One section of the printed book (a title bar and what follows it, up to the next bar): the interactive board shows these in the book's order, under the book's names. */
+export interface BookSection {
+  title: string; ar: string
+  words: Word[]; lines: { en: string; ar: string }[]; exchanges: Exchange[]; talks: Talk[]; readings: Reading[]
+}
+
 export interface UnitContent {
+  /** The book's sections, in the book's order. */
+  sections: BookSection[]
   words: Word[]
   exchanges: Exchange[]
   sentences: { en: string; ar: string }[]
@@ -69,21 +77,36 @@ export function unitContent(n: number): UnitContent {
   const words: Word[] = [], exchanges: Exchange[] = [], sentences: UnitContent['sentences'] = []
   const talks: Talk[] = [], readings: Reading[] = [], practice: PracticeSet[] = []
   const seenWords = new Set<string>(), seenSentences = new Set<string>(), seenExchanges = new Set<string>()
+  const sections: BookSection[] = []
+  let cur = null as BookSection | null
+  const local = new Set<string>()
+  const startSection = (raw: string) => {
+    const parts = speakable(raw).split(/\s[-–]\s/)
+    const [t0, ...rest] = raw.split(/\s[-–]\s/)
+    cur = { title: english(t0) || speakable(t0) || t0, ar: rest.join(' - ') || parts.slice(1).join(' - '), words: [], lines: [], exchanges: [], talks: [], readings: [] }
+    sections.push(cur); local.clear()
+  }
+  const once = (k: string) => { if (local.has(k)) return false; local.add(k); return true }
 
   const addSentence = (s: string, ar = '') => {
     const en = english(s)
+    if (en && !s.includes('___') && cur && once('s:' + en)) cur.lines.push({ en, ar: ar || arabicOf(s) })
     if (en && !s.includes('___') && !seenSentences.has(en)) { seenSentences.add(en); sentences.push({ en, ar: ar || arabicOf(s) }) }
   }
   const addWord = (en0: string, ar: string, icon = '') => {
     const en = english(en0)
     if (!en) return
     if (isSentence(en)) { addSentence(en0, AR.test(ar) ? ar : ''); return }
-    if (!ar || seenWords.has(en)) return
+    if (!ar) return
+    if (cur && once('w:' + en)) cur.words.push({ icon: icon || emojiOf(en0), en, ar })
+    if (seenWords.has(en)) return
     seenWords.add(en); words.push({ icon: icon || emojiOf(en0), en, ar })
   }
   const addExchange = (q0: string, a0: string, qAr = '', aAr = '') => {
     const q = english(q0), a = english(a0)
-    if (!q || !a || q0.includes('___') || a0.includes('___') || seenExchanges.has(`${q}|${a}`)) return
+    if (!q || !a || q0.includes('___') || a0.includes('___')) return
+    if (cur && once(`e:${q}|${a}`)) cur.exchanges.push({ q, a, qAr, aAr })
+    if (seenExchanges.has(`${q}|${a}`)) return
     seenExchanges.add(`${q}|${a}`); exchanges.push({ q, a, qAr, aAr })
   }
 
@@ -93,18 +116,19 @@ export function unitContent(n: number): UnitContent {
     const kind = page.key.startsWith('review-') || page.unit === 109 ? 'review' : page.key.startsWith('test-') ? 'test' : page.key.startsWith('speaking-') ? 'speaking' : 'lesson'
     const set: PracticeSet = { from: kind === 'lesson' ? 'Practice' : kind === 'review' ? 'Review' : 'Test', exercises: [], about: [] }
     let heading = ''
+    if (kind === 'lesson' && !cur) startSection('Start')
     for (const b of walk(page.lesson.blocks)) {
       switch (b.t) {
-        case 'bar': heading = speakable(b.title); break
+        case 'bar': heading = speakable(b.title); if (kind === 'lesson') startSection(b.title); break
         case 'sub': heading = speakable(b.text); break
         case 'exercise': set.exercises.push({ no: exNo.get(b)!, block: b }); break
         case 'answers': set.about.push(...b.items); break
-        case 'talk': talks.push({ title: speakable(b.title ?? b.full ?? '') || 'Conversation', lines: b.lines.map(lineOf) }); break
-        case 'script': talks.push({ title: heading || 'Conversation', lines: b.lines.map(lineOf) }); break
+        case 'talk': { const t = { title: speakable(b.title ?? b.full ?? '') || 'Conversation', lines: b.lines.map(lineOf) }; talks.push(t); if (kind === 'lesson' && cur) cur.talks.push(t); break }
+        case 'script': { const t = { title: heading || 'Conversation', lines: b.lines.map(lineOf) }; talks.push(t); if (kind === 'lesson' && cur) cur.talks.push(t); break }
         case 'text': {
           const reading = { title: speakable(b.label) || b.label, body: b.body.split('\n').map(p => p.trim()).filter(Boolean) }
           // A review's or a test's text stays with its questions; a lesson's own text is a reading.
-          if (kind === 'lesson') readings.push(reading)
+          if (kind === 'lesson') { readings.push(reading); if (cur) cur.readings.push(reading) }
           else set.passage = reading
           break
         }
@@ -147,5 +171,5 @@ export function unitContent(n: number): UnitContent {
   const clips: Record<string, string> = {}
   if (n <= 19) for (const s of bookSections(n)) for (const c of s.clips) clips[c.en] ??= clipBase(c)
 
-  return { words, exchanges, sentences, talks, readings, practice, clips }
+  return { sections: sections.filter(x => x.words.length + x.lines.length + x.exchanges.length + x.talks.length + x.readings.length > 0), words, exchanges, sentences, talks, readings, practice, clips }
 }
