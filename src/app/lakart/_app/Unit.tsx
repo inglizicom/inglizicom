@@ -342,6 +342,7 @@ function Words({ c, vocab }: { c: UnitContent; vocab: KUnitVocab | null }) {
 function BoardSection({ s }: { s: BookSection }) {
   return (
     <div className="space-y-4">
+      {s.words.length === 0 && s.lines.length === 0 && s.exchanges.length === 0 && s.talks.length === 0 && s.readings.length === 0 && <Head icon="BookA" en={s.title} ar={s.ar || 'من الكتاب'} color={L.blue} />}
       {s.words.length > 0 && (
         <Card>
           <Head icon="BookA" en={s.title} ar={s.ar || 'من الكتاب'} color={L.blue} />
@@ -385,6 +386,7 @@ function BoardSection({ s }: { s: BookSection }) {
           </div>
         </Card>
       )}
+      {s.notes.map((n, i) => <Ar key={i} className="rounded-xl px-4 py-3 text-[14.5px] font-bold" style={{ background: V.saffS, color: V.saffD }}>{n}</Ar>)}
       {s.talks.map((t, i) => <TalkCard key={i} talk={t} no={i + 1} />)}
       {s.readings.map((r, i) => (
         <Card key={i}>

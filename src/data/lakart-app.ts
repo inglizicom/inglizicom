@@ -43,6 +43,8 @@ export interface PracticeSet { from: string; passage?: Reading; exercises: { no:
 export interface BookSection {
   title: string; ar: string
   words: Word[]; lines: { en: string; ar: string }[]; exchanges: Exchange[]; talks: Talk[]; readings: Reading[]
+  /** The book's tip boxes of the section (Arabic). */
+  notes: string[]
 }
 
 export interface UnitContent {
@@ -83,7 +85,7 @@ export function unitContent(n: number): UnitContent {
   const startSection = (raw: string) => {
     const parts = speakable(raw).split(/\s[-–]\s/)
     const [t0, ...rest] = raw.split(/\s[-–]\s/)
-    cur = { title: english(t0) || speakable(t0) || t0, ar: rest.join(' - ') || parts.slice(1).join(' - '), words: [], lines: [], exchanges: [], talks: [], readings: [] }
+    cur = { title: english(t0) || speakable(t0) || t0, ar: rest.join(' - ') || parts.slice(1).join(' - '), words: [], lines: [], exchanges: [], talks: [], readings: [], notes: [] }
     sections.push(cur); local.clear()
   }
   const once = (k: string) => { if (local.has(k)) return false; local.add(k); return true }
@@ -93,11 +95,11 @@ export function unitContent(n: number): UnitContent {
     if (en && !s.includes('___') && cur && once('s:' + en)) cur.lines.push({ en, ar: ar || arabicOf(s) })
     if (en && !s.includes('___') && !seenSentences.has(en)) { seenSentences.add(en); sentences.push({ en, ar: ar || arabicOf(s) }) }
   }
-  const addWord = (en0: string, ar: string, icon = '') => {
+  const addWord = (en0: string, ar: string, icon = '', noAr = false) => {
     const en = english(en0)
     if (!en) return
     if (isSentence(en)) { addSentence(en0, AR.test(ar) ? ar : ''); return }
-    if (!ar) return
+    if (!ar && !noAr) return
     if (cur && once('w:' + en)) cur.words.push({ icon: icon || emojiOf(en0), en, ar })
     if (seenWords.has(en)) return
     seenWords.add(en); words.push({ icon: icon || emojiOf(en0), en, ar })
@@ -119,6 +121,7 @@ export function unitContent(n: number): UnitContent {
     if (kind === 'lesson' && !cur) startSection('Start')
     for (const b of walk(page.lesson.blocks)) {
       switch (b.t) {
+        case 'callout': if (kind === 'lesson' && cur) cur.notes.push(b.text); break
         case 'bar': heading = speakable(b.title); if (kind === 'lesson') startSection(b.title); break
         case 'sub': heading = speakable(b.text); break
         case 'exercise': set.exercises.push({ no: exNo.get(b)!, block: b }); break
@@ -156,9 +159,11 @@ export function unitContent(n: number): UnitContent {
             const under = next && next.cells.every(c => !/[A-Za-z؀-ۿ]/.test(c)) ? b.rows[i + 2] : next
             const paired = !!under && under.cells.length === r.cells.length && under.cells.every(c => AR.test(c) && !/[A-Za-z]/.test(c))
             r.cells.forEach((c, k) => {
-              if (c.includes('–')) return // sounds spelled out: "c – a – t"
+              const pic = /\p{Extended_Pictographic}/u.test(c)
+              if (c.includes('–') && !pic) return // sounds spelled out: "c – a – t"
               if (paired) addWord(c, under.cells[k])
               else if (arabicOf(c)) addWord(c, arabicOf(c))
+              else if (pic && /[A-Za-z]/.test(c)) addWord(c.replace(/\s[–-]\s/g, ''), '', '', true) // a picture word the book gives without Arabic
             })
           })
           break
@@ -171,5 +176,5 @@ export function unitContent(n: number): UnitContent {
   const clips: Record<string, string> = {}
   if (n <= 19) for (const s of bookSections(n)) for (const c of s.clips) clips[c.en] ??= clipBase(c)
 
-  return { sections: sections.filter(x => x.words.length + x.lines.length + x.exchanges.length + x.talks.length + x.readings.length > 0), words, exchanges, sentences, talks, readings, practice, clips }
+  return { sections: sections.filter(x => x.words.length + x.lines.length + x.exchanges.length + x.talks.length + x.readings.length + x.notes.length > 0), words, exchanges, sentences, talks, readings, practice, clips }
 }
