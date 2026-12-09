@@ -239,7 +239,13 @@ export function useProgress(product: 'viiza' | 'piirmi' | 'lakart' | 'mossafir' 
   }), [save])
   const markDone = useCallback((n: number) => save(p => (p.done.includes(n) ? p : { ...p, done: [...p.done, n] })), [save])
   const setBest = useCallback((key: string, score: number) => save(p => ((p.best[key] ?? -1) >= score ? p : { ...p, best: { ...p.best, [key]: score } })), [save])
-  return { progress: p, markSeen, markDone, setBest }
+  /** Start again from scratch: this device and, when signed in, the account. */
+  const reset = useCallback(async () => {
+    clearTimeout(timer.current)
+    try { await fetch(`${api}&reset=1`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: '{}' }) } catch {}
+    setP(EMPTY); writeLocal(EMPTY)
+  }, [api, writeLocal])
+  return { progress: p, markSeen, markDone, setBest, reset }
 }
 
 /* ── Small UI ───────────────────────────────────────────────────────── */

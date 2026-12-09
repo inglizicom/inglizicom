@@ -23,7 +23,7 @@ type LakartUnit = BaseUnit & { pic?: string }
 export function LakartHome({ units, parts, access, free, locked }: { units: LakartUnit[]; parts: [number, number][]; access: { name: string; until: string } | null; free: number[]; locked?: number }) {
   useFonts()
   const router = useRouter()
-  const { progress } = useProgress('lakart')
+  const { progress, reset } = useProgress('lakart')
   const fs = useFullscreen()
   const zoom = useStageZoom(fs.on)
   const open = (n: number) => !!access || free.includes(n)
@@ -67,6 +67,8 @@ export function LakartHome({ units, parts, access, free, locked }: { units: Laka
             <Ar as="span" className="hidden text-[12px] font-bold text-white/75 sm:inline">· الإنجليزية من الصفر</Ar>
           </div>
           <div className="flex items-center gap-2">
+            <button onClick={() => { if (window.confirm('Reset all watching and exercise history and start from scratch?')) reset() }} title="Reset my progress"
+              className="flex items-center gap-1.5 rounded-full border border-white/30 px-2.5 py-1.5 text-[12px] font-bold text-white hover:bg-white/10">Reset</button>
             {fs.can && (
               <button onClick={fs.toggle} title={fs.on ? 'Exit full screen' : 'Full screen'} className="flex items-center gap-1.5 rounded-full border border-white/30 px-2.5 py-1.5 text-[12px] font-bold text-white hover:bg-white/10">
                 {fs.on ? <Minimize size={14} /> : <Maximize size={14} />}<span className="hidden md:inline">{fs.on ? 'Exit' : 'Full screen'}</span>

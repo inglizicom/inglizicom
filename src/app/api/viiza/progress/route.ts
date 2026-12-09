@@ -36,6 +36,12 @@ export async function PUT(req: Request) {
   const product = productOf(req)
   const sid = await student(product)
   if (!sid) return NextResponse.json({ ok: false }, { status: 401 })
+  // ?reset=1: the student starts again from scratch (progress is otherwise only ever united, never lowered).
+  if (new URL(req.url).searchParams.get('reset') === '1') {
+    const empty = mergeProgress(null, {})
+    const { error: e0 } = await admin().from(PROGRESS_TABLE[product]).upsert({ student_id: sid, data: empty, updated_at: new Date().toISOString() })
+    return NextResponse.json({ ok: !e0, data: empty }, { status: e0 ? 500 : 200 })
+  }
   let body: unknown = null
   try { body = await req.json() } catch {}
   if (JSON.stringify(body ?? {}).length > 100_000) return NextResponse.json({ ok: false }, { status: 413 })
