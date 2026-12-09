@@ -23,6 +23,7 @@ import { KM_FPS, KM_FRAMES, KaartMethod } from "./lakaart/KaartMethod";
 import { PAIN_FPS, PAIN_FRAMES, PainStory } from "./lakaart/PainStory";
 import { KNOW_FPS, KNOW_FRAMES, KnowStory } from "./lakaart/KnowStory";
 import { BrandIntro, INTRO_FPS, INTRO_FRAMES } from "./lakaart/BrandIntro";
+import { KaartPromo, PiirmiPromo, PROMO_FPS, PROMO_FRAMES } from "./lakaart/Promo";
 import { H as FH, W as FW } from "./lakaart/kit";
 
 export const Root: React.FC = () => (
@@ -39,6 +40,8 @@ export const Root: React.FC = () => (
     <Composition id="Challenge" component={Challenge} durationInFrames={challengeFrames()} fps={CH_FPS} width={1920} height={1080} defaultProps={{ look: "navy" as const }} />
     <Composition id="KaartMethod" component={KaartMethod} durationInFrames={KM_FRAMES} fps={KM_FPS} width={1080} height={1080} />
     <Composition id="PainStory" component={PainStory} durationInFrames={PAIN_FRAMES} fps={PAIN_FPS} width={FW} height={FH} />
+    <Composition id="KaartPromo" component={KaartPromo} durationInFrames={PROMO_FRAMES} fps={PROMO_FPS} width={1080} height={1920} />
+    <Composition id="PiirmiPromo" component={PiirmiPromo} durationInFrames={PROMO_FRAMES} fps={PROMO_FPS} width={1080} height={1920} />
     <Composition id="BrandIntro" component={BrandIntro} durationInFrames={INTRO_FRAMES} fps={INTRO_FPS} width={1920} height={1080} />
     <Composition id="KnowStory" component={KnowStory} durationInFrames={KNOW_FRAMES} fps={KNOW_FPS} width={FW} height={FH} />
     <Composition id="HomeLoop" component={HomeLoop} durationInFrames={HOME_FRAMES} fps={HOME_FPS} width={1080} height={1080} />
