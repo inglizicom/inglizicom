@@ -6,7 +6,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Flame, Gamepad2, Headphones, Layers, Lock, Mic, Timer, Trophy, Video } from 'lucide-react'
+import { Flame, Gamepad2, Headphones, Layers, Lock, MessageCircle, Mic, Timer, Trophy, Video } from 'lucide-react'
 import { DAYS, TOTAL, WEEKS } from '@/data/shortcut/days'
 import { CONTENT } from '@/data/shortcut/content'
 import { isDayDone, nextDay, starsOf, summary, unlockedDay, useStore } from './store'
@@ -29,7 +29,8 @@ export function Dashboard() {
     { ok: s.gamesPlayed >= 20, t: '20 لعبة', i: '🎮' }, { ok: s.done >= 30, t: 'أنهيت التحدي', i: '🏆' },
   ]
   const skills = [
-    { ar: 'الاستماع', v: s.listenScore, Icon: Headphones, c: C.sky }, { ar: 'التحدّث', v: s.speakScore, Icon: Mic, c: C.red }, { ar: 'الألعاب', v: s.playScore, Icon: Gamepad2, c: C.saff },
+    { ar: 'المفردات', v: s.vocabScore, Icon: Layers, c: C.sky }, { ar: 'فهم العبارات', v: Math.round((s.listenScore + s.playScore) / (s.listenScore && s.playScore ? 2 : 1)), Icon: Headphones, c: C.saff },
+    { ar: 'الحوار', v: s.clozeScore, Icon: MessageCircle, c: C.sky }, { ar: 'التحدّث', v: s.speakScore, Icon: Mic, c: C.red },
   ]
 
   return (
@@ -83,7 +84,7 @@ export function Dashboard() {
             <p className="text-[16px] font-extrabold">نشاط آخر 7 أيام</p>
             <div className="mt-4 flex h-28 items-end gap-2">
               {s.week.map((w, i) => (
-                <div key={i} className="flex flex-1 flex-col items-center gap-1">
+                <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
                   <motion.div className="w-full rounded-t-sm" style={{ background: w.n ? C.saff : '#0E1240' + '18' }} initial={{ height: 0 }} animate={{ height: `${Math.max(6, (w.n / max) * 100)}%` }} transition={{ delay: i * 0.05, duration: 0.6 }} />
                   <span className="text-[10px] font-bold opacity-60" style={BRICO}>{w.label}</span>
                 </div>

@@ -24,6 +24,11 @@ export interface DayStat {
   talk?: VideoMeta                    // the conversation video
   speech?: VideoMeta                  // the speech video (20 s on day 1 … 60 s on day 30)
   games: Partial<Record<GameId, number>>
+  vtest?: number                      // best score of the automatic word test, 0–100
+  talkListens?: number                // full plays of the conversation before the fill-in
+  cloze?: number                      // best score of the fill-in conversation
+  speechListens?: number              // full plays of the written speech
+  hint?: boolean                      // the speech was filmed with the full text showing
   doneAt?: string
 }
 export interface LogEntry { t: number; day: number; kind: 'listen' | 'speak' | 'game' | 'word' | 'video'; score: number }
@@ -37,15 +42,34 @@ function read(): Store {
   try { return { ...empty(), ...(JSON.parse(localStorage.getItem(KEY) || 'null') ?? {}) } } catch { return empty() }
 }
 
-/** Rules of a day: the five expressions heard and three spoken, the eight words seen, both videos made, two games played. */
-export const stepsDone = (d: DayStat | undefined) => ({
-  expr: (d?.heard.length ?? 0) >= 5 && Object.keys(d?.said ?? {}).length >= 3,
-  words: (d?.words?.length ?? 0) >= 8,
-  talk: !!d?.talk,
-  speech: !!d?.speech,
-  play: Object.keys(d?.games ?? {}).length >= 2,
-})
-export const isDayDone = (d: DayStat | undefined) => Object.values(stepsDone(d)).every(Boolean)
+/** Pass marks. The camera opens only after the word test, the expression tests and the conversation fill-in are passed. */
+export const PASS = { vtest: 75, hear: 80, other: 60, cloze: 70, talkListens: 2, speechListens: 1 }
+
+/** The nine phases of a day, in order; each opens when the one before it is done. */
+export const PHASES = ['words', 'vtest', 'expr', 'etest', 'talkListen', 'cloze', 'talkRec', 'speechListen', 'speechRec'] as const
+export type Phase = typeof PHASES[number]
+
+export const phaseDone = (d: DayStat | undefined): Record<Phase, boolean> => {
+  const g = d?.games ?? {}
+  const etest = (g.hear ?? 0) >= PASS.hear && g.order !== undefined && g.missing !== undefined && ((g.order ?? 0) + (g.missing ?? 0)) / 2 >= PASS.other
+  return {
+    words: (d?.words?.length ?? 0) >= 8,
+    vtest: (d?.vtest ?? 0) >= PASS.vtest,
+    expr: (d?.heard.length ?? 0) >= 5,
+    etest,
+    talkListen: (d?.talkListens ?? 0) >= PASS.talkListens,
+    cloze: (d?.cloze ?? 0) >= PASS.cloze,
+    talkRec: !!d?.talk,
+    speechListen: (d?.speechListens ?? 0) >= PASS.speechListens,
+    speechRec: !!d?.speech,
+  }
+}
+/** The four chapters (shown on the dashboard and the map). */
+export const stepsDone = (d: DayStat | undefined) => {
+  const p = phaseDone(d)
+  return { words: p.words && p.vtest, expr: p.expr && p.etest, talk: p.talkListen && p.cloze && p.talkRec, speech: p.speechListen && p.speechRec }
+}
+export const isDayDone = (d: DayStat | undefined) => Object.values(phaseDone(d)).every(Boolean)
 
 const avg = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : 0)
 export const speakAvg = (d?: DayStat) => avg(Object.values(d?.said ?? {}))
@@ -53,7 +77,7 @@ export const gameAvg = (d?: DayStat) => avg(Object.values(d?.games ?? {}) as num
 /** 0–3 stars from the day's average of speaking and games. */
 export const starsOf = (d?: DayStat) => {
   if (!isDayDone(d)) return 0
-  const a = avg([speakAvg(d), gameAvg(d)].filter(Boolean))
+  const a = avg([speakAvg(d), gameAvg(d), d?.vtest ?? 0, d?.cloze ?? 0].filter(Boolean))
   return a >= 85 ? 3 : a >= 65 ? 2 : 1
 }
 
@@ -77,9 +101,13 @@ export function useStore() {
   const played = (day: number, g: GameId, score: number) => update(day, 'game', score, d => { d.games = { ...d.games, [g]: Math.max(score, d.games[g] ?? 0) } })
   const seen = (day: number, i: number) => update(day, 'word', 100, d => { if (!(d.words ?? []).includes(i)) d.words = [...(d.words ?? []), i] })
   const video = (day: number, kind: 'talk' | 'speech', meta: VideoMeta) => update(day, 'video', meta.secs, d => { d[kind] = meta })
+  const vtested = (day: number, score: number) => update(day, 'game', score, d => { d.vtest = Math.max(score, d.vtest ?? 0) })
+  const clozed = (day: number, score: number) => update(day, 'game', score, d => { d.cloze = Math.max(score, d.cloze ?? 0) })
+  const listened = (day: number, kind: 'talk' | 'speech') => update(day, 'listen', 100, d => { if (kind === 'talk') d.talkListens = (d.talkListens ?? 0) + 1; else d.speechListens = (d.speechListens ?? 0) + 1 })
+  const hinted = (day: number) => update(day, 'video', 0, d => { d.hint = true })
   const reset = () => { try { localStorage.removeItem(KEY) } catch {}; setStore(empty()) }
 
-  return { store, ready, heard, said, played, seen, video, reset }
+  return { store, ready, heard, said, played, seen, video, vtested, clozed, listened, hinted, reset }
 }
 
 /** The day the student should do now: the first one not finished. */
@@ -94,6 +122,8 @@ export function summary(s: Store) {
   const games = all.flatMap(d => Object.values(d?.games ?? {}) as number[])
   const heardN = all.reduce((n, d) => n + (d?.heard.length ?? 0), 0)
   const listenScore = avg(all.map(d => d?.games.hear).filter((x): x is number => x !== undefined))
+  const vocabScore = avg(all.map(d => d?.vtest).filter((x): x is number => x !== undefined))
+  const clozeScore = avg(all.map(d => d?.cloze).filter((x): x is number => x !== undefined))
   const speakScore = avg(spoken)
   const playScore = avg(all.flatMap(d => (['order', 'pairs', 'missing'] as GameId[]).map(g => d?.games[g])).filter((x): x is number => x !== undefined))
   const stars = all.reduce((n, d) => n + starsOf(d), 0)
@@ -114,5 +144,5 @@ export function summary(s: Store) {
   const secsSpoken = all.reduce((n, d) => n + (d?.talk?.secs ?? 0) + (d?.speech?.secs ?? 0), 0)
   const wordsLearned = all.reduce((n, d) => n + (d?.words?.length ?? 0), 0)
   const wordsSaid = all.reduce((n, d) => n + (d?.talk?.words ?? 0) + (d?.speech?.words ?? 0), 0)
-  return { talkVideos, speechVideos, videos: talkVideos + speechVideos, secsSpoken, wordsLearned, wordsSaid, done, heardN, sentencesSpoken: spoken.length, gamesPlayed: games.length, listenScore, speakScore, playScore, stars, xp, streak, week, level: Math.floor(xp / 250) + 1 }
+  return { vocabScore, clozeScore, talkVideos, speechVideos, videos: talkVideos + speechVideos, secsSpoken, wordsLearned, wordsSaid, done, heardN, sentencesSpoken: spoken.length, gamesPlayed: games.length, listenScore, speakScore, playScore, stars, xp, streak, week, level: Math.floor(xp / 250) + 1 }
 }

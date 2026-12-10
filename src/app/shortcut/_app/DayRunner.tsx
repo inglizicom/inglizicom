@@ -1,65 +1,86 @@
 'use client'
 
-/* One day of English Shortcut, five steps in a fixed order: Expressions (listen, then say each one), Words (eight
-   picture cards), Conversation (a six-line talk, filmed), Speech (a video that grows from 20 s on day 1 to 60 s on
-   day 30) and Games. A day is finished when all five are, and the next day opens. */
+/* One day of English Shortcut as a nine-phase lesson, each phase opening only when the one before it is passed:
+   1 Words · 2 Word test · 3 Expressions (listen, say) · 4 Expression tests · 5 Conversation (listen twice or three
+   times) · 6 The same conversation with blanks · 7 Film the conversation (camera or voice only) · 8 Speech (listen)
+   · 9 Film the speech, as a challenge (only the first words of each sentence show). The camera is therefore the last
+   thing the student meets: it opens only for someone who has mastered the day. */
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, BookOpen, Check, Gamepad2, Headphones, Layers, Lock, MessageCircle, Mic, Play, Square, Timer, Video, Volume2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Eye, Lock, Pause, Play, Video, Volume2 } from 'lucide-react'
 import { dayOf, TOTAL, WEEKS } from '@/data/shortcut/days'
 import { contentOf } from '@/data/shortcut/content'
 import { speechOf } from '@/data/shortcut/speeches'
-import { GAMES, isDayDone, starsOf, stepsDone, unlockedDay, useStore, type GameId } from './store'
+import { isDayDone, PASS, PHASES, phaseDone, starsOf, useStore, unlockedDay, type Phase } from './store'
 import { similarity, speak, stopSpeaking, useRecorder } from './speech'
-import { HearPick, Missing, Order, Pairs } from './Games'
+import { Cloze, ExprTests, VocabTest } from './Tests'
+import { IntroScene, WinScene } from './scenes'
 import { VideoRec } from './VideoRec'
+import { sfx } from './sfx'
 import { BRICO, Btn, C, Card, Ring, Stage } from './ui'
+import { Mic, Square } from 'lucide-react'
 
-type Step = 'expr' | 'words' | 'talk' | 'speech' | 'play'
-const STEPS: { id: Step; ar: string; Icon: typeof Mic }[] = [
-  { id: 'expr', ar: 'عبارات', Icon: Headphones }, { id: 'words', ar: 'كلمات', Icon: Layers },
-  { id: 'talk', ar: 'حوار', Icon: MessageCircle }, { id: 'speech', ar: 'خطاب', Icon: Timer }, { id: 'play', ar: 'ألعاب', Icon: Gamepad2 },
+const LABEL: Record<Phase, { ar: string; sub: string; cam?: boolean }> = {
+  words: { ar: 'تعلّم الكلمات', sub: 'اقلب كل بطاقة واستمع' },
+  vtest: { ar: 'اختبار الكلمات', sub: `تحتاج ${PASS.vtest}% لتنتقل` },
+  expr: { ar: 'عبارات اليوم', sub: 'استمع ثم انطق' },
+  etest: { ar: 'اختبارات العبارات', sub: 'ثلاثة اختبارات متتابعة' },
+  talkListen: { ar: 'استمع للحوار', sub: `${PASS.talkListens} مرات على الأقل، والأفضل 3` },
+  cloze: { ar: 'أكمل الحوار', sub: 'الحوار نفسه وفيه كلمات ناقصة' },
+  talkRec: { ar: 'صوّر الحوار', sub: 'بالكاميرا أو بالصوت فقط', cam: true },
+  speechListen: { ar: 'استمع للخطاب', sub: 'مرة أو مرتين' },
+  speechRec: { ar: 'صوّر الخطاب', sub: 'تحدٍّ: النص يختفي تدريجيًا', cam: true },
+}
+const CHAPTERS: { ar: string; phases: Phase[] }[] = [
+  { ar: 'الكلمات', phases: ['words', 'vtest'] }, { ar: 'العبارات', phases: ['expr', 'etest'] },
+  { ar: 'الحوار', phases: ['talkListen', 'cloze', 'talkRec'] }, { ar: 'الخطاب', phases: ['speechListen', 'speechRec'] },
 ]
-const POSE: Record<Step | 'done', string> = { expr: 'listen', words: 'talk', talk: 'talk', speech: 'record', play: 'talk', done: 'cheer' }
+const POSE: Record<Phase | 'done', string> = { words: 'talk', vtest: 'listen', expr: 'listen', etest: 'listen', talkListen: 'talk', cloze: 'talk', talkRec: 'record', speechListen: 'talk', speechRec: 'record', done: 'cheer' }
 
 export function DayRunner({ n }: { n: number }) {
   const day = dayOf(n)
-  const { store, ready, heard, said, played, seen, video } = useStore()
-  const [step, setStep] = useState<Step>('expr')
+  const S = useStore()
+  const { store, ready } = S
+  const [phase, setPhase] = useState<Phase>('words')
+  const [booted, setBooted] = useState(false)
   useEffect(() => () => stopSpeaking(), [])
-  // ?step=words opens that step (handy for review and screenshots)
-  useEffect(() => { const q = new URLSearchParams(window.location.search).get('step'); if (STEPS.some(x => x.id === q)) setStep(q as Step) }, [])
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [step])
-  if (!day) return null
-  const c = contentOf(n)
   const st = store.days[n]
-  const done = stepsDone(st)
+  const done = phaseDone(st)
   const finished = isDayDone(st)
   const locked = ready && !unlockedDay(store, n)
-  const go = (s: Step) => { stopSpeaking(); setStep(s) }
-  const nextStep = () => { const i = STEPS.findIndex(x => x.id === step); if (i < STEPS.length - 1) go(STEPS[i + 1].id) }
-  const doneCount = Object.values(done).filter(Boolean).length
+  const idx = PHASES.indexOf(phase)
+  const firstOpen = PHASES.findIndex(p => !done[p])
+  const reachable = (i: number) => i <= (firstOpen === -1 ? PHASES.length - 1 : firstOpen)
+
+  // open at the first unfinished phase (or ?step=<phase> for review)
+  useEffect(() => {
+    if (!ready || booted) return
+    const q = new URLSearchParams(window.location.search).get('step')
+    setPhase((PHASES as readonly string[]).includes(q || '') ? (q as Phase) : PHASES[Math.max(0, firstOpen === -1 ? PHASES.length - 1 : firstOpen)])
+    setBooted(true)
+  }, [ready, booted, firstOpen])
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [phase])
+  if (!day) return null
+  const c = contentOf(n)
+  const go = (p: Phase) => { stopSpeaking(); setPhase(p) }
+  const next = () => { const i = idx + 1; if (i < PHASES.length && reachable(i)) { sfx.tap(); go(PHASES[i]) } }
+  const canNext = done[phase] && idx < PHASES.length - 1
+  const chapterOf = CHAPTERS.findIndex(ch => ch.phases.includes(phase))
+  const doneCount = PHASES.filter(p => done[p]).length
 
   return (
     <Stage>
-      <div className="mx-auto max-w-xl px-4 pb-28 pt-4">
+      <div className="mx-auto max-w-xl px-4 pb-36 pt-4">
         <div className="flex items-center justify-between">
           <Link href="/shortcut" className="flex items-center gap-1 text-[14px] font-bold text-white/80 no-underline"><ArrowRight size={18} /> لوحتي</Link>
-          <span className="text-[13px] font-extrabold tracking-widest" style={{ ...BRICO, color: C.saff }}>DAY {n} / {TOTAL}</span>
+          <span className="text-[13px] font-extrabold tracking-widest" style={{ ...BRICO, color: C.saff }}><bdi>DAY {n} / {TOTAL}</bdi> · {WEEKS[day.week]}{day.review ? ' · REVIEW' : ''}</span>
         </div>
 
-        {/* hero: the day's own drawing, in full colour */}
-        <div className="relative mt-3 overflow-hidden rounded-sm border-2 border-white/25" style={{ boxShadow: `8px 8px 0 ${C.saff}` }}>
-          <img src={`/home/art/${day.art}.jpg`} alt="" className="h-44 w-full object-cover" />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(14,18,64,.96) 8%, rgba(14,18,64,.35) 70%, rgba(14,18,64,.1))' }} />
-          <span className="absolute right-3 top-3 rounded-sm px-3 py-1 text-[12px] font-extrabold" style={{ background: C.saff, color: C.navy }}>الأسبوع {day.week + 1} · {WEEKS[day.week]}{day.review ? ' · مراجعة' : ''}</span>
-          <img src={`/shortcut/${POSE[finished ? 'done' : step]}.png`} alt="" className="absolute -bottom-3 left-1 h-36 w-36 object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,.5)]" />
-          <div className="absolute inset-x-0 bottom-0 px-4 pb-3 pr-4" style={{ paddingLeft: 150 }}>
-            <h1 className="text-[25px] font-extrabold leading-snug" style={{ color: '#fff' }}>{day.ar}</h1>
-            <p className="text-[17px] font-bold" dir="ltr" style={{ ...BRICO, color: C.saff, textAlign: 'right' }}>{day.title}</p>
-          </div>
+        {/* the day's opening, a Remotion scene */}
+        <div className="mt-3 overflow-hidden rounded-sm border-2 border-white/25" style={{ boxShadow: `8px 8px 0 ${C.saff}` }}>
+          <IntroScene title={day.title} ar={day.ar} scene={c.scene} chips={c.words.slice(0, 3).map(w => w.en)} pose={`/shortcut/${POSE[finished ? 'done' : phase]}.png`} />
         </div>
 
         {locked ? (
@@ -70,54 +91,94 @@ export function DayRunner({ n }: { n: number }) {
           </Card>
         ) : (
           <>
-            {/* stepper */}
-            <div className="relative mt-6">
-              <div className="absolute inset-x-8 top-6 h-1 rounded-full bg-white/15"><motion.div className="h-full rounded-full" style={{ background: C.saff }} animate={{ width: `${(doneCount / 5) * 100}%` }} /></div>
-              <div className="relative grid grid-cols-5">
-                {STEPS.map(({ id, ar, Icon }) => {
-                  const ok = done[id], on = step === id
+            {/* the path: nine phases in four chapters */}
+            <div className="mt-5">
+              <div className="mb-2 flex gap-1.5">
+                {CHAPTERS.map((ch, ci) => (
+                  <div key={ch.ar} className="text-center text-[11px] font-extrabold" style={{ flex: ch.phases.length, color: ci === chapterOf ? C.saff : 'rgba(255,255,255,.55)' }}>{ch.ar}</div>
+                ))}
+              </div>
+              <div className="flex gap-1.5">
+                {PHASES.map((p, i) => {
+                  const ok = done[p], on = p === phase, open = reachable(i)
                   return (
-                    <button key={id} type="button" onClick={() => go(id)} className="flex flex-col items-center gap-1.5">
-                      <motion.span animate={{ scale: on ? 1.12 : 1 }} className="flex h-12 w-12 items-center justify-center rounded-full border-2" style={{ background: ok ? C.ok : on ? C.saff : C.navy2, borderColor: on ? '#fff' : 'rgba(255,255,255,.3)', color: on && !ok ? C.navy : '#fff', boxShadow: on ? `0 0 0 5px ${C.saff}44` : 'none' }}>
-                        {ok ? <Check size={22} strokeWidth={3} /> : <Icon size={21} />}
-                      </motion.span>
-                      <span className="text-[12px] font-extrabold" style={{ opacity: on ? 1 : 0.7 }}>{ar}</span>
+                    <button key={p} type="button" disabled={!open} onClick={() => go(p)} aria-label={LABEL[p].ar} className="relative flex h-11 flex-1 items-center justify-center rounded-sm text-[13px] font-extrabold transition disabled:cursor-not-allowed" style={{ background: ok ? C.ok : on ? C.saff : 'rgba(255,255,255,.12)', color: on && !ok ? C.navy : '#fff', boxShadow: on ? `0 0 0 3px ${C.saff}55` : 'none', opacity: open ? 1 : 0.55, marginInlineEnd: [1, 3, 6].includes(i) ? 6 : 0 }}>
+                      {ok ? <Check size={18} strokeWidth={3} /> : !open ? <Lock size={14} /> : LABEL[p].cam ? <Video size={17} /> : i + 1}
                     </button>
                   )
                 })}
               </div>
+              <motion.div key={phase} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-4 flex items-baseline justify-between gap-3">
+                <h2 className="text-[24px] font-extrabold" style={{ color: '#fff' }}>{LABEL[phase].cam && '🎬 '}{LABEL[phase].ar}</h2>
+                <span className="text-[12px] font-bold text-white/70">{idx + 1}/9 · {LABEL[phase].sub}</span>
+              </motion.div>
             </div>
 
             <AnimatePresence initial={false}>
-              <motion.div key={step} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="mt-6">
-                {step === 'expr' && <Expressions n={n} st={st} onHeard={i => heard(n, i)} onSaid={(i, s) => said(n, i, s)} next={nextStep} />}
-                {step === 'words' && <Words n={n} seen={st?.words ?? []} onSeen={i => seen(n, i)} next={nextStep} />}
-                {step === 'talk' && <Talk n={n} saved={st?.talk} onSaved={m => video(n, 'talk', m)} next={nextStep} />}
-                {step === 'speech' && <Speech n={n} saved={st?.speech} onSaved={m => video(n, 'speech', m)} next={nextStep} />}
-                {step === 'play' && <PlayStep n={n} games={st?.games ?? {}} onPlayed={(g, s) => played(n, g, s)} />}
+              <motion.div key={phase} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="mt-4">
+                {phase === 'words' && <Words n={n} seen={st?.words ?? []} onSeen={i => S.seen(n, i)} next={next} />}
+                {phase === 'vtest' && <Gate pass={done.vtest} score={st?.vtest} what="اختبار الكلمات" next={next}><VocabTest words={c.words} pass={PASS.vtest} onDone={s => { S.vtested(n, s); if (s >= PASS.vtest) { sfx.win(); next() } }} /></Gate>}
+                {phase === 'expr' && <Expressions n={n} st={st} onHeard={i => S.heard(n, i)} onSaid={(i, s) => S.said(n, i, s)} next={next} />}
+                {phase === 'etest' && <Gate pass={done.etest} score={st?.games.hear} what="اختبارات العبارات" next={next}><ExprTests sentences={day.sentences} scores={st?.games ?? {}} onScore={(g, s) => S.played(n, g, s)} onPass={next} /></Gate>}
+                {phase === 'talkListen' && <TalkListen n={n} listens={st?.talkListens ?? 0} onListened={() => S.listened(n, 'talk')} />}
+                {phase === 'cloze' && <Gate pass={done.cloze} score={st?.cloze} what="إكمال الحوار" next={next}><Cloze lines={c.talk} pass={PASS.cloze} onDone={s => { S.clozed(n, s); next() }} /></Gate>}
+                {phase === 'talkRec' && <TalkRec n={n} saved={st?.talk} onSaved={m => S.video(n, 'talk', m)} />}
+                {phase === 'speechListen' && <SpeechListen n={n} listens={st?.speechListens ?? 0} onListened={() => S.listened(n, 'speech')} />}
+                {phase === 'speechRec' && <SpeechRec n={n} saved={st?.speech} onSaved={m => S.video(n, 'speech', m)} onHint={() => S.hinted(n)} />}
               </motion.div>
             </AnimatePresence>
+
+            {finished && (
+              <div className="mt-6 overflow-hidden rounded-sm" style={{ boxShadow: `8px 8px 0 ${C.ok}` }}>
+                <WinScene headline={`أنهيت اليوم ${n}!`} sub={`${st?.talk?.secs ?? 0}ث حوار · ${st?.speech?.secs ?? 0}ث خطاب · ${c.words.length} كلمات`} stars={starsOf(st)} height={360} />
+                <div className="p-4 text-center" style={{ background: C.paper }}><Btn href={n < TOTAL ? `/shortcut/${n + 1}` : '/shortcut'}>{n < TOTAL ? `اليوم ${n + 1} ←` : 'لوحتي'}</Btn></div>
+              </div>
+            )}
 
             <Card className="mt-6 p-5" shadow={C.red}>
               <p className="text-[13px] font-extrabold" style={{ color: C.red }}>مهمة اليوم في الحياة الحقيقية</p>
               <p className="mt-1 text-[17px] font-bold leading-relaxed">{day.task}</p>
             </Card>
-
-            {finished && (
-              <motion.div initial={{ scale: 0.85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', damping: 11 }} className="mt-6">
-                <Card className="p-6 text-center" shadow={C.ok}>
-                  <p className="text-[40px]">{'⭐'.repeat(starsOf(st)) || '⭐'}</p>
-                  <p className="text-[24px] font-extrabold">أنهيت اليوم {n}! 🎉</p>
-                  <p className="mt-1 text-[14px] font-bold opacity-70">{st?.talk?.secs ?? 0}ث حوار · {st?.speech?.secs ?? 0}ث خطاب · {c.words.length} كلمات</p>
-                  <Btn href={n < TOTAL ? `/shortcut/${n + 1}` : '/shortcut'} className="mt-4">{n < TOTAL ? `اليوم ${n + 1} ←` : 'لوحتي'}</Btn>
-                </Card>
-              </motion.div>
-            )}
           </>
         )}
       </div>
+
+      {/* the one big button that moves the lesson on */}
+      {!locked && ready && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t-4 px-4 py-3" style={{ background: C.navy, borderColor: C.saff }}>
+          <div className="mx-auto flex max-w-xl items-center gap-3">
+            <button type="button" onClick={() => idx > 0 && go(PHASES[idx - 1])} disabled={idx === 0} className="flex h-14 w-14 items-center justify-center rounded-sm disabled:opacity-30" style={{ background: 'rgba(255,255,255,.12)' }} aria-label="Back"><ArrowRight size={22} /></button>
+            <div className="min-w-0 flex-1">
+              <div className="h-2 overflow-hidden rounded-full bg-white/15"><motion.div className="h-full rounded-full" style={{ background: C.saff }} animate={{ width: `${(doneCount / 9) * 100}%` }} /></div>
+              <p className="mt-1 text-[11px] font-bold text-white/70">{doneCount}/9 خطوات مكتملة</p>
+            </div>
+            <button type="button" onClick={next} disabled={!canNext} className="flex h-14 items-center gap-2 rounded-sm px-7 text-[17px] font-extrabold transition disabled:opacity-35" style={{ background: C.saff, color: C.navy, boxShadow: canNext ? '0 5px 0 #8A6400' : 'none' }}>
+              {canNext ? 'التالي' : <><Lock size={16} /> أكمل الخطوة</>}<ArrowLeft size={20} />
+            </button>
+          </div>
+        </div>
+      )}
     </Stage>
   )
+}
+
+/** Shows a passed test as a card (with a retake), or the test itself. */
+function Gate({ pass, score, what, next, children }: { pass: boolean; score?: number; what: string; next: () => void; children: React.ReactNode }) {
+  const [retake, setRetake] = useState(false)
+  if (pass && !retake) {
+    return (
+      <Card className="p-7 text-center" shadow={C.ok}>
+        <p className="text-[44px]">🏆</p>
+        <p className="text-[19px] font-extrabold">اجتزت {what}</p>
+        {score !== undefined && <p className="mt-1 text-[40px] font-extrabold leading-none" style={{ ...BRICO, color: C.ok }}>{score}%</p>}
+        <div className="mt-5 flex justify-center gap-3">
+          <Btn tone="ghost" onClick={() => setRetake(true)} className="!text-[#0E1240] !shadow-[inset_0_0_0_2px_#0E1240]">أعد</Btn>
+          <Btn onClick={next}>التالي ←</Btn>
+        </div>
+      </Card>
+    )
+  }
+  return <>{children}</>
 }
 
 /** Expressions: listen to the five, then say them. */
@@ -126,8 +187,8 @@ function Expressions({ n, st, onHeard, onSaid, next }: { n: number; st: ReturnTy
   return (
     <div>
       <div className="mb-4 grid grid-cols-2 gap-2">
-        {([['listen', '١ · استمع'], ['speak', '٢ · انطق']] as const).map(([id, t]) => (
-          <button key={id} type="button" onClick={() => setPhase(id)} className="rounded-sm py-2 text-[14px] font-extrabold" style={{ background: phase === id ? '#fff' : 'rgba(255,255,255,.12)', color: phase === id ? C.navy : '#fff' }}>{t}</button>
+        {([['listen', '١ · استمع'], ['speak', '٢ · انطق (اختياري)']] as const).map(([id, t]) => (
+          <button key={id} type="button" onClick={() => setPhase(id)} className="rounded-sm py-2.5 text-[14px] font-extrabold" style={{ background: phase === id ? '#fff' : 'rgba(255,255,255,.12)', color: phase === id ? C.navy : '#fff' }}>{t}</button>
         ))}
       </div>
       {phase === 'listen'
@@ -179,74 +240,113 @@ function useMe() {
   return [me, save] as const
 }
 
-/** Conversation: the scene drawn for it, then the chat in big type, heard in two voices, then filmed. */
-function Talk({ n, saved, onSaved, next }: { n: number; saved?: ReturnType<typeof useStore>['store']['days'][number]['talk']; onSaved: (m: NonNullable<typeof saved>) => void; next: () => void }) {
+
+/** The chat, in big bubbles. `on` lights the line being read; tapping a bubble reads it. */
+function Chat({ n, on, role, onTap }: { n: number; on: number | null; role?: 'A' | 'B'; onTap?: (k: number) => void }) {
+  const lines = contentOf(n).talk
+  return (
+    <div className="space-y-4 rounded-sm p-4 sm:p-5" style={{ background: C.paper, boxShadow: `8px 8px 0 ${C.saff}`, color: C.navy }}>
+      {lines.map((l, k) => (
+        <div key={k} className={`flex items-end gap-3 ${l.who === 'A' ? '' : 'flex-row-reverse'}`}>
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[20px] font-extrabold" style={{ background: l.who === 'A' ? C.navy : C.red, color: '#fff', ...BRICO }}>{l.who}</span>
+          <motion.div animate={{ scale: on === k ? 1.03 : 1 }} onClick={() => onTap?.(k)} className="max-w-[82%] cursor-pointer rounded-3xl px-5 py-3.5" style={{ background: on === k ? '#FFE9A0' : l.who === 'A' ? '#fff' : '#F6DEDE', border: `2.5px solid ${role && l.who === role ? C.saff : 'rgba(14,18,64,.12)'}`, boxShadow: '0 3px 0 rgba(14,18,64,.1)' }}>
+            <p className="text-[22px] font-extrabold leading-snug" dir="ltr" style={BRICO}>{l.en}</p>
+            <p className="mt-1 text-[15px] font-bold opacity-65">{l.ar}</p>
+          </motion.div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** A row of dots: how many full listens are done, and how many are needed. */
+function Dots({ n, need, best }: { n: number; need: number; best: number }) {
+  return (
+    <div className="flex items-center justify-center gap-2">
+      {Array.from({ length: best }, (_, i) => <span key={i} className="flex h-9 w-9 items-center justify-center rounded-full text-[15px] font-extrabold" style={{ background: i < n ? C.saff : 'rgba(255,255,255,.15)', color: i < n ? C.navy : '#fff', outline: i === need - 1 ? `2px dashed ${C.saff}` : 'none', outlineOffset: 2 }}>{i < n ? <Check size={18} strokeWidth={3} /> : i + 1}</span>)}
+      <span className="mr-2 text-[13px] font-bold text-white/85">{n >= need ? 'يمكنك المتابعة (الأفضل أن تزيد)' : `استمع ${need - n} مرة أخرى على الأقل`}</span>
+    </div>
+  )
+}
+
+/** Conversation, listening: the scene, the chat, and a counter of full listens. */
+function TalkListen({ n, listens, onListened }: { n: number; listens: number; onListened: () => void }) {
   const c = contentOf(n)
-  const lines = c.talk
   const [on, setOn] = useState<number | null>(null)
-  const [role, setRole] = useState<'A' | 'B'>('A')
-  const [me] = useMe()
-  const play = async () => { for (let k = 0; k < lines.length; k++) { setOn(k); await speak(lines[k].en, 0.85, lines[k].who === 'A' ? 1 : 1.3) } setOn(null) }
+  const [playing, setPlaying] = useState(false)
+  const play = async () => {
+    setPlaying(true); let ok = true
+    for (let k = 0; k < c.talk.length; k++) {
+      setOn(k)
+      if (!(window as any).__stopTalk) await speak(c.talk[k].en, 0.85, c.talk[k].who === 'A' ? 1 : 1.3); else { ok = false; break }
+    }
+    (window as any).__stopTalk = false; setOn(null); setPlaying(false)
+    if (ok) { sfx.ok(); onListened() }
+  }
+  const stop = () => { (window as any).__stopTalk = true; stopSpeaking() }
   return (
     <div className="space-y-5">
       <div className="overflow-hidden rounded-sm border-2 border-white/30" style={{ boxShadow: `8px 8px 0 ${C.sky}` }}>
         <img src={c.scene} alt="" className="block w-full" style={{ aspectRatio: '3 / 1', objectFit: 'cover' }} />
         <div className="flex items-center justify-between gap-3 px-4 py-3" style={{ background: C.navy2 }}>
-          <p className="text-[19px] font-extrabold">الحوار</p>
-          <button type="button" onClick={on === null ? play : () => { stopSpeaking(); setOn(null) }} className="flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-extrabold" style={{ background: C.saff, color: C.navy, boxShadow: '0 4px 0 #8A6400' }}>
-            {on === null ? <><Play size={18} /> اسمع الحوار</> : <><Square size={16} /> إيقاف</>}
+          <p className="text-[17px] font-extrabold">الحوار الكامل</p>
+          <button type="button" onClick={playing ? stop : play} className="flex items-center gap-2 rounded-full px-6 py-3 text-[16px] font-extrabold" style={{ background: C.saff, color: C.navy, boxShadow: '0 4px 0 #8A6400' }}>
+            {playing ? <><Pause size={18} /> إيقاف</> : <><Play size={18} /> استمع</>}
           </button>
         </div>
       </div>
-
-      <div className="space-y-4 rounded-sm p-4 sm:p-5" style={{ background: C.paper, boxShadow: `8px 8px 0 ${C.saff}`, color: C.navy }}>
-        {lines.map((l, k) => (
-          <div key={k} className={`flex items-end gap-3 ${l.who === 'A' ? '' : 'flex-row-reverse'}`}>
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[20px] font-extrabold" style={{ background: l.who === 'A' ? C.navy : C.red, color: '#fff', ...BRICO }}>{l.who}</span>
-            <motion.div animate={{ scale: on === k ? 1.03 : 1 }} onClick={() => speak(l.en, 0.85, l.who === 'A' ? 1 : 1.3)} className="max-w-[82%] cursor-pointer rounded-3xl px-5 py-3.5" style={{ background: on === k ? '#FFE9A0' : l.who === 'A' ? '#fff' : '#F6DEDE', border: `2.5px solid ${l.who === role ? C.saff : 'rgba(14,18,64,.12)'}`, boxShadow: '0 3px 0 rgba(14,18,64,.1)' }}>
-              <p className="text-[22px] font-extrabold leading-snug" dir="ltr" style={BRICO}>{l.en.replace(/Sara|Omar/g, m => (me.name && m === 'Sara' ? me.name : m))}</p>
-              <p className="mt-1 text-[15px] font-bold opacity-65">{l.ar}</p>
-            </motion.div>
-          </div>
-        ))}
-      </div>
-
-      <p className="text-center text-[15px] font-bold leading-relaxed text-white/90">صوّر نفسك تقول الحوار كاملًا: بدورين، أو مع صديق. دورك الأساسي <button type="button" onClick={() => setRole(role === 'A' ? 'B' : 'A')} className="mx-1 rounded-sm px-3 py-0.5 font-extrabold" style={{ background: C.saff, color: C.navy }}>{role}</button> (اضغط للتبديل)</p>
-      <VideoRec id={`d${n}-talk`} target={30} label="فيديو الحوار" saved={saved} onSaved={onSaved} />
-      {saved && <div className="text-center"><Btn onClick={next}>التالي: الخطاب ←</Btn></div>}
+      <Dots n={listens} need={PASS.talkListens} best={3} />
+      <Chat n={n} on={on} onTap={k => speak(c.talk[k].en, 0.85, c.talk[k].who === 'A' ? 1 : 1.3)} />
     </div>
   )
 }
 
-/** Speech: already written. The student types their name and city, listens, then reads it to the camera. */
-function Speech({ n, saved, onSaved, next }: { n: number; saved?: ReturnType<typeof useStore>['store']['days'][number]['speech']; onSaved: (m: NonNullable<typeof saved>) => void; next: () => void }) {
+/** Conversation, filming: the chat stays above the camera. The camera is the last thing, and it is earned. */
+function TalkRec({ n, saved, onSaved }: { n: number; saved?: ReturnType<typeof useStore>['store']['days'][number]['talk']; onSaved: (m: NonNullable<typeof saved>) => void }) {
+  const [role, setRole] = useState<'A' | 'B'>('A')
+  return (
+    <div className="space-y-5">
+      <div className="overflow-hidden rounded-sm"><WinScene headline="الكاميرا جاهزة!" sub="أتقنت الكلمات والعبارات والحوار" stars={0} height={240} /></div>
+      <Chat n={n} on={null} role={role} />
+      <p className="text-center text-[15px] font-bold leading-relaxed text-white/90">صوّر الحوار كاملًا: بدورين، أو مع صديق. دورك الأساسي <button type="button" onClick={() => setRole(role === 'A' ? 'B' : 'A')} className="mx-1 rounded-sm px-3 py-0.5 font-extrabold" style={{ background: C.saff, color: C.navy }}>{role}</button></p>
+      <VideoRec id={`d${n}-talk`} target={30} label="فيديو الحوار" saved={saved} onSaved={onSaved} />
+    </div>
+  )
+}
+
+function Fields() { return null }
+
+/** Speech, listening: name and city fill it in, then it is heard once or twice. */
+function SpeechListen({ n, listens, onListened }: { n: number; listens: number; onListened: () => void }) {
   const c = contentOf(n)
   const [me, setMe] = useMe()
   const text = speechOf(n, me.name.trim(), me.city.trim())
   const [on, setOn] = useState<number | null>(null)
-  const play = async () => { for (let k = 0; k < text.length; k++) { setOn(k); await speak(text[k].en, 0.9) } setOn(null) }
+  const [playing, setPlaying] = useState(false)
+  const play = async () => {
+    setPlaying(true); let ok = true
+    for (let k = 0; k < text.length; k++) { setOn(k); if (!(window as any).__stopSp) await speak(text[k].en, 0.9); else { ok = false; break } }
+    (window as any).__stopSp = false; setOn(null); setPlaying(false)
+    if (ok) { sfx.ok(); onListened() }
+  }
   const field = 'w-full rounded-sm border-2 px-4 py-3 text-[18px] font-extrabold outline-none'
   return (
     <div className="space-y-5">
       <div className="overflow-hidden rounded-sm" style={{ boxShadow: `8px 8px 0 ${C.red}` }}>
         <div className="flex items-center justify-between px-5 py-3.5" style={{ background: C.navy2 }}>
-          <div>
-            <p className="text-[13px] font-bold opacity-80">خطاب اليوم</p>
-            <p className="text-[24px] font-extrabold leading-tight" dir="ltr" style={BRICO}>{c.speech.topic}</p>
-          </div>
+          <div><p className="text-[13px] font-bold opacity-80">خطاب اليوم</p><p className="text-[24px] font-extrabold leading-tight" dir="ltr" style={BRICO}>{c.speech.topic}</p></div>
           <span className="rounded-full px-4 py-2 text-[19px] font-extrabold" style={{ background: C.saff, color: C.navy, ...BRICO }}>{c.seconds}s</span>
         </div>
         <div className="p-4" style={{ background: C.paper, color: C.navy }}>
-          <p className="text-[14px] font-extrabold" style={{ color: C.red }}>١ · اكتب اسمك ومدينتك ليصير الخطاب لك</p>
+          <p className="text-[14px] font-extrabold" style={{ color: C.red }}>اكتب اسمك ومدينتك ليصير الخطاب لك</p>
           <div className="mt-2 grid grid-cols-2 gap-3">
             <input value={me.name} onChange={e => setMe({ ...me, name: e.target.value })} placeholder="Name" dir="ltr" className={field} style={{ ...BRICO, borderColor: me.name ? C.saff : 'rgba(14,18,64,.2)', background: '#fff' }} />
             <input value={me.city} onChange={e => setMe({ ...me, city: e.target.value })} placeholder="City" dir="ltr" className={field} style={{ ...BRICO, borderColor: me.city ? C.saff : 'rgba(14,18,64,.2)', background: '#fff' }} />
           </div>
-
           <div className="mt-5 flex items-center justify-between">
-            <p className="text-[14px] font-extrabold" style={{ color: C.red }}>٢ · اسمع الخطاب</p>
-            <button type="button" onClick={on === null ? play : () => { stopSpeaking(); setOn(null) }} className="flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-extrabold" style={{ background: C.navy, color: C.saff }}>
-              {on === null ? <><Play size={17} /> اسمعه كاملًا</> : <><Square size={15} /> إيقاف</>}
+            <p className="text-[14px] font-extrabold" style={{ color: C.red }}>استمع مرة أو مرتين</p>
+            <button type="button" onClick={playing ? () => { (window as any).__stopSp = true; stopSpeaking() } : play} className="flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-extrabold" style={{ background: C.navy, color: C.saff }}>
+              {playing ? <><Square size={15} /> إيقاف</> : <><Play size={17} /> استمع</>}
             </button>
           </div>
           <div className="mt-3 space-y-2.5">
@@ -257,11 +357,28 @@ function Speech({ n, saved, onSaved, next }: { n: number; saved?: ReturnType<typ
               </button>
             ))}
           </div>
-          <p className="mt-4 text-[14px] font-extrabold" style={{ color: C.red }}>٣ · اقرأه أمام الكاميرا في {c.seconds} ثانية (النص يمرّ أمامك)</p>
         </div>
       </div>
-      <VideoRec id={`d${n}-speech`} target={c.seconds} label={`اقرأ الخطاب ${c.seconds} ثانية`} saved={saved} onSaved={onSaved} script={text.map(l => l.en)} />
-      {saved && <div className="text-center"><Btn onClick={next}>التالي: الألعاب ←</Btn></div>}
+      <Dots n={listens} need={PASS.speechListens} best={2} />
+    </div>
+  )
+}
+
+/** Speech, filming: a challenge. Only the first words of each sentence show; the rest comes from memory. */
+function SpeechRec({ n, saved, onSaved, onHint }: { n: number; saved?: ReturnType<typeof useStore>['store']['days'][number]['speech']; onSaved: (m: NonNullable<typeof saved>) => void; onHint: () => void }) {
+  const c = contentOf(n)
+  const [me] = useMe()
+  const text = speechOf(n, me.name.trim(), me.city.trim())
+  const [full, setFull] = useState(false)
+  const cue = (s: string) => s.split(' ').slice(0, 3).join(' ') + ' …'
+  return (
+    <div className="space-y-5">
+      <Card className="p-5" shadow={C.red}>
+        <p className="text-[13px] font-extrabold" style={{ color: C.red }}>تحدّي الخطاب</p>
+        <p className="mt-1 text-[17px] font-bold leading-relaxed">يظهر أمامك أول 3 كلمات من كل جملة فقط. قل الباقي من ذاكرتك، وأضف في النهاية جملة من عندك. المدة {c.seconds} ثانية.</p>
+        <button type="button" onClick={() => { setFull(f => !f); if (!full) onHint() }} className="mt-3 flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-extrabold" style={{ background: full ? C.saff : '#EFE6D2' }}><Eye size={15} /> {full ? 'النص الكامل ظاهر (مساعدة)' : 'أحتاج مساعدة: أظهر النص كاملًا'}</button>
+      </Card>
+      <VideoRec key={String(full)} id={`d${n}-speech`} target={c.seconds} label={`قل الخطاب ${c.seconds} ثانية`} saved={saved} onSaved={onSaved} script={text.map(l => full ? l.en : cue(l.en))} />
     </div>
   )
 }
@@ -344,25 +461,3 @@ function Speak({ n, said, onSaid, next }: { n: number; said: Record<number, numb
   )
 }
 
-function PlayStep({ n, games, onPlayed }: { n: number; games: Partial<Record<GameId, number>>; onPlayed: (g: GameId, s: number) => void }) {
-  const day = dayOf(n)
-  const [g, setG] = useState<GameId | null>(null)
-  if (g) {
-    const P = { sentences: day.sentences, onDone: (s: number) => { onPlayed(g, s); setG(null) } }
-    return <div>{g === 'hear' ? <HearPick {...P} /> : g === 'order' ? <Order {...P} /> : g === 'pairs' ? <Pairs {...P} /> : <Missing {...P} />}<button type="button" onClick={() => setG(null)} className="mx-auto mt-4 block text-[13px] font-bold text-white/70 underline">رجوع للألعاب</button></div>
-  }
-  return (
-    <div className="grid grid-cols-2 gap-3">
-      {GAMES.map(x => (
-        <button key={x.id} type="button" onClick={() => setG(x.id)} className="text-right">
-          <Card className="h-full p-4" shadow={games[x.id] !== undefined ? C.ok : C.saff}>
-            <p className="text-[17px] font-extrabold">{x.ar}</p>
-            <p className="text-[13px] font-bold opacity-60" style={BRICO}>{x.en}</p>
-            <p className="mt-3 text-[26px] font-extrabold" style={BRICO}>{games[x.id] !== undefined ? `${games[x.id]}%` : '—'}</p>
-          </Card>
-        </button>
-      ))}
-      <p className="col-span-2 text-center text-[13px] font-bold text-white/70">العب لعبتين على الأقل لتنهي اليوم</p>
-    </div>
-  )
-}
