@@ -12,7 +12,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Check, Eye, Lock, Pause, Play, Video, Volume2 } from 'lucide-react'
 import { dayOf, TOTAL, WEEKS } from '@/data/shortcut/days'
 import { contentOf } from '@/data/shortcut/content'
-import { speechOf } from '@/data/shortcut/speeches'
+import { speechOf, speechTopic } from '@/data/shortcut/speeches'
 import { isDayDone, PASS, PHASES, phaseDone, starsOf, useStore, unlockedDay, type Phase } from './store'
 import { similarity, speak, stopSpeaking, useRecorder } from './speech'
 import { Cloze, ExprTests, VocabTest } from './Tests'
@@ -30,12 +30,12 @@ const LABEL: Record<Phase, { ar: string; sub: string; cam?: boolean }> = {
   talkListen: { ar: 'استمع للحوار', sub: `${PASS.talkListens} مرات على الأقل، والأفضل 3` },
   cloze: { ar: 'أكمل الحوار', sub: 'الحوار نفسه وفيه كلمات ناقصة' },
   talkRec: { ar: 'صوّر الحوار', sub: 'بالكاميرا أو بالصوت فقط', cam: true },
-  speechListen: { ar: 'استمع للخطاب', sub: 'مرة أو مرتين' },
-  speechRec: { ar: 'صوّر الخطاب', sub: 'تحدٍّ: النص يختفي تدريجيًا', cam: true },
+  speechListen: { ar: 'استمع: خطاب «عنّي»', sub: 'نفس القصة تكبر كل يوم' },
+  speechRec: { ar: 'صوّر: تحدّث عن نفسك', sub: 'تحدٍّ: النص يختفي تدريجيًا', cam: true },
 }
 const CHAPTERS: { ar: string; phases: Phase[] }[] = [
   { ar: 'الكلمات', phases: ['words', 'vtest'] }, { ar: 'العبارات', phases: ['expr', 'etest'] },
-  { ar: 'الحوار', phases: ['talkListen', 'cloze', 'talkRec'] }, { ar: 'الخطاب', phases: ['speechListen', 'speechRec'] },
+  { ar: 'الحوار', phases: ['talkListen', 'cloze', 'talkRec'] }, { ar: 'عنّي', phases: ['speechListen', 'speechRec'] },
 ]
 const POSE: Record<Phase | 'done', string> = { words: 'talk', vtest: 'listen', expr: 'listen', etest: 'listen', talkListen: 'talk', cloze: 'talk', talkRec: 'record', speechListen: 'talk', speechRec: 'record', done: 'cheer' }
 
@@ -330,7 +330,7 @@ function SpeechListen({ n, listens, onListened }: { n: number; listens: number; 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between px-5 py-3.5" style={{ background: C.navy, borderRadius: 3, borderBottom: `6px solid ${C.red}` }}>
-        <div className="text-white"><p className="text-[11px] font-extrabold uppercase tracking-[0.14em]" style={{ ...BRICO, color: C.saff }}>Today&apos;s speech</p><p className="mt-0.5 text-[22px] font-extrabold leading-tight" dir="ltr" style={BRICO}>{c.speech.topic}</p></div>
+        <div className="text-white"><p className="text-[11px] font-extrabold uppercase tracking-[0.14em]" style={{ ...BRICO, color: C.saff }}>Today&apos;s speech</p><p className="mt-0.5 text-[22px] font-extrabold leading-tight" dir="ltr" style={BRICO}>{speechTopic(dayOf(n)!.week)[0]}</p></div>
         <span className="px-3.5 py-1.5 text-[19px] font-extrabold" style={{ background: C.saff, color: C.navy, borderRadius: 3, ...BRICO }}>{c.seconds}s</span>
       </div>
       <Card className="p-4" shadow={C.saff}>
