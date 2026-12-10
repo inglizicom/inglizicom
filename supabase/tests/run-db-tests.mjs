@@ -2457,3 +2457,41 @@ describe('A0 quizzes rewritten (074)', () => {
     await rejects(as(ctx.db, 'anon', () => q(ctx.db, `select * from lms_quiz_backup`)), /permission denied/)
   })
 })
+
+
+// ════════════════════════════════════════════════════════════
+describe('English Shortcut buyers (075)', () => {
+  let ctx
+  before(async () => { ctx = await setup() })
+
+  it('gives every buyer their own token and one row per phone number', async () => {
+    const a = await one(ctx.db, `insert into shortcut_buyers (full_name, phone) values ('Hind Amrani', '+212 6 12 34 56 78') returning token, phone_key, status, paid_at`)
+    assert.match(a.token, /^[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}$/)
+    assert.equal(a.phone_key, '612345678')
+    assert.equal(a.status, 'paid')
+    assert.ok(a.paid_at, 'paying stamps the date')
+    const b = await one(ctx.db, `insert into shortcut_buyers (full_name, phone, status) values ('Omar B', '0700000001', 'lead') returning token, paid_at`)
+    assert.notEqual(a.token, b.token)
+    assert.equal(b.paid_at, null)
+    await rejects(q(ctx.db, `insert into shortcut_buyers (full_name, phone) values ('Twin', '0612345678')`), /duplicate|unique/)
+    await rejects(q(ctx.db, `insert into shortcut_buyers (full_name, phone) values ('Short', '12345')`), /check/)
+    await rejects(q(ctx.db, `insert into shortcut_buyers (full_name, phone, status) values ('X Y', '0611111111', 'vip')`), /check/)
+  })
+
+  it('is closed to the public and to teachers; staff manage, only a founder deletes', async () => {
+    await rejects(as(ctx.db, 'anon', () => q(ctx.db, `select * from shortcut_buyers`)), /permission denied/)
+    await rejects(as(ctx.db, 'anon', () => q(ctx.db, `select * from shortcut_events`)), /permission denied/)
+    const id = (await one(ctx.db, `select id from shortcut_buyers where phone_key = '612345678'`)).id
+    await q(ctx.db, `insert into shortcut_events (buyer_id, kind) values ($1, 'unlock')`, [id])
+    assert.equal((await as(ctx.db, ctx.teacherA, () => q(ctx.db, `select id from shortcut_buyers`))).length, 0)
+    assert.equal((await as(ctx.db, ctx.teacherA, () => q(ctx.db, `select id from shortcut_events`))).length, 0)
+    await as(ctx.db, ctx.assistant, () => q(ctx.db, `insert into shortcut_buyers (full_name, phone, source) values ('Sara K', '0622222222', 'instagram')`))
+    await as(ctx.db, ctx.assistant, () => q(ctx.db, `update shortcut_buyers set status = 'refunded' where phone_key = '622222222'`))
+    assert.equal((await as(ctx.db, ctx.assistant, () => q(ctx.db, `select id from shortcut_events`))).length, 1)
+    await rejects(as(ctx.db, ctx.assistant, () => q(ctx.db, `insert into shortcut_events (buyer_id, kind) values ($1, 'open')`, [id])), /permission denied|row-level/)
+    await as(ctx.db, ctx.assistant, () => q(ctx.db, `delete from shortcut_buyers`))
+    assert.equal((await q(ctx.db, `select id from shortcut_buyers`)).length, 3)
+    await as(ctx.db, ctx.founder, () => q(ctx.db, `delete from shortcut_buyers where id = $1`, [id]))
+    assert.equal((await q(ctx.db, `select id from shortcut_events`)).length, 0, 'the timeline goes with the buyer')
+  })
+})

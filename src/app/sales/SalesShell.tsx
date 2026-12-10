@@ -70,6 +70,7 @@ function useRouteTitle(): { title: string; crumb: string[] } {
     ['/submissions', 'تصحيح المحادثات'],
     ['/bac-results', 'نتائج حقيبة الباك'],
     ['/challenge-videos', 'فيديوهات التحدي'],
+    ['/shortcut', 'تحدي Shortcut'],
     ['/announcements', 'الإعلانات'],
     ['/gamification', 'المكافآت والتحديات'],
     ['/payments', 'المدفوعات'],

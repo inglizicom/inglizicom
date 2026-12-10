@@ -1,7 +1,8 @@
 'use client'
 
 /* The lock screen of English Shortcut. Whoever has the link sees only this: the app opens with the phone number the
-   buyer gave the academy and the code the academy made for it (lib/shortcut-access.ts). Same identity as the app:
+   buyer gave the academy and their own token from the CRM (shortcut_buyers, 075), or an older code made from the
+   number (lib/shortcut-access.ts). Same identity as the app:
    navy ground, a paper sheet with a saffron header band, the teacher at the door. */
 
 import { useState } from 'react'
@@ -11,7 +12,7 @@ import { ArrowLeft, KeyRound, Loader2, Lock, MessageCircle, Phone, ShieldCheck }
 import { LAKAART_WHATSAPP } from '@/data/lakaart-offer'
 import { BRICO, C, KUFI } from './ui'
 
-const ask = `https://wa.me/${LAKAART_WHATSAPP}?text=${encodeURIComponent('السلام عليكم، أريد English Shortcut (تحدّي 30 يومًا) وأحتاج رمز الدخول.')}`
+const ask = `https://wa.me/${LAKAART_WHATSAPP}?text=${encodeURIComponent('السلام عليكم، أريد English Shortcut (تحدّي 30 يومًا) وأحتاج التوكن الخاص بي.')}`
 const WHY: [string, string][] = [['30', 'يومًا'], ['150', 'جملة حقيقية'], ['60', 'ثانية تتكلّمها في النهاية']]
 
 export function LockScreen() {
@@ -33,7 +34,7 @@ export function LockScreen() {
       const r = await fetch('/api/shortcut/unlock', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phone, code }) })
       const j = await r.json().catch(() => ({}))
       if (j.ok) { router.refresh(); return }
-      setErr(j.reason === 'slow' ? 'محاولات كثيرة. انتظر عشر دقائق ثم أعد المحاولة.' : 'الرقم أو الرمز غير صحيح. تأكد أن الرقم هو الذي أعطيتنا إياه.')
+      setErr(j.reason === 'slow' ? 'محاولات كثيرة. انتظر عشر دقائق ثم أعد المحاولة.' : j.reason === 'closed' ? 'هذا الحساب غير مفعّل بعد. تواصل مع الأكاديمية عبر واتساب.' : 'الرقم أو التوكن غير صحيح. تأكد أن الرقم هو الذي أعطيتنا إياه.')
     } catch { setErr('تعذّر الاتصال. تحقق من الإنترنت وأعد المحاولة.') }
     setBusy(false)
   }
@@ -67,7 +68,7 @@ export function LockScreen() {
               </div>
             </div>
             <div>
-              <label className="flex items-center gap-1.5 text-[12px] font-extrabold" style={{ color: C.red }}><KeyRound size={13} /> رمز الدخول (من الأكاديمية)</label>
+              <label className="flex items-center gap-1.5 text-[12px] font-extrabold" style={{ color: C.red }}><KeyRound size={13} /> التوكن الخاص بك (من الأكاديمية)</label>
               <div className="mt-1.5 border-b-2 px-1" style={{ borderColor: C.navy }} dir="ltr">
                 <input value={code} onChange={e => setCode(fmtCode(e.target.value))} autoCapitalize="characters" autoComplete="off" spellCheck={false} placeholder="XXXX-XXXX" className={field + ' tracking-[0.3em]'} style={BRICO} />
               </div>
@@ -88,9 +89,9 @@ export function LockScreen() {
         </div>
 
         <a href={ask} target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-2 py-3 text-[14px] font-extrabold text-white no-underline" style={{ border: '2px solid rgba(255,255,255,.35)', borderRadius: 3 }}>
-          <MessageCircle size={17} /> ليس لديك رمز؟ اطلبه عبر واتساب
+          <MessageCircle size={17} /> ليس لديك توكن؟ اطلبه عبر واتساب
         </a>
-        <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] font-bold text-white/55"><ShieldCheck size={13} /> تقدّمك وتسجيلاتك تبقى على جهازك</p>
+        <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] font-bold text-white/55"><ShieldCheck size={13} /> تسجيلاتك تبقى على جهازك، والأكاديمية ترى تقدّمك لتتابعك</p>
       </motion.div>
     </div>
   )

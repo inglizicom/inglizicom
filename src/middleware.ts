@@ -38,6 +38,7 @@ const ADMIN_ROUTES: Record<string, string> = {
   '/notifications': '/sales/notifications',   // 062
   '/channels':      '/sales/channels',        // 063
   '/challenge-videos': '/sales/challenge-videos',   // 073
+  '/shortcut':    '/sales/shortcut',            // 075
   '/books':       '/admin/books',
   '/games':       '/admin/games',
   '/vocab-book':  '/admin/vocab-book',

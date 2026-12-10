@@ -25,6 +25,7 @@ const FOUNDER_PAGES = [
   '/sales/submissions',
   '/sales/bac-results',
   '/sales/challenge-videos',
+  '/sales/shortcut',
   '/sales/announcements',
   '/sales/gamification',
   '/sales/verify',

@@ -3,7 +3,9 @@
 /* Everything the student does in English Shortcut, kept on this device (`shortcut.v1`): per day, what was listened
    to, the best score of each sentence spoken, the best score of each game, and when the day was finished. The
    dashboard is computed from this alone, so it works offline and needs no account while we test the water. Each
-   finished action is also appended to `log` (last 400) for the streak and the activity chart. */
+   finished action is also appended to `log` (last 400) for the streak and the activity chart. A small snapshot of
+   it (no recordings) is also sent to the academy (/api/shortcut/progress, migration 075): on opening, and a few
+   seconds after each action, so staff can follow the challenge in the CRM. */
 
 import { useCallback, useEffect, useState } from 'react'
 import { DAYS, TOTAL } from '@/data/shortcut/days'
@@ -81,10 +83,30 @@ export const starsOf = (d?: DayStat) => {
   return a >= 85 ? 3 : a >= 65 ? 2 : 1
 }
 
+/* ── Sent to the academy ── */
+function snapshot(s: Store) {
+  const days: Record<number, object> = {}
+  for (const [k, d] of Object.entries(s.days)) {
+    const p = phaseDone(d)
+    days[+k] = { done: isDayDone(d), stars: starsOf(d), phases: Object.values(p).filter(Boolean).length, vtest: d.vtest, cloze: d.cloze, speak: speakAvg(d) || undefined, talk: !!d.talk, speech: !!d.speech, doneAt: d.doneAt }
+  }
+  const m = summary(s)
+  return { days, summary: { xp: m.xp, level: m.level, streak: m.streak, speakScore: m.speakScore, listenScore: m.listenScore, vocabScore: m.vocabScore, videos: m.videos, secsSpoken: m.secsSpoken, wordsLearned: m.wordsLearned } }
+}
+let syncTimer: ReturnType<typeof setTimeout> | undefined
+function sync(open = false) {
+  clearTimeout(syncTimer)
+  const send = () => { try { fetch('/api/shortcut/progress', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ open, ...snapshot(read()) }), keepalive: true }).catch(() => {}) } catch {} }
+  if (open) send(); else syncTimer = setTimeout(send, 4000)
+}
+
 export function useStore() {
   const [store, setStore] = useState<Store>(empty)
   const [ready, setReady] = useState(false)
-  useEffect(() => { setStore(read()); setReady(true) }, [])
+  useEffect(() => {
+    setStore(read()); setReady(true)
+    try { if (!sessionStorage.getItem('shortcut.opened')) { sessionStorage.setItem('shortcut.opened', '1'); sync(true) } } catch {}
+  }, [])
 
   const update = useCallback((day: number, kind: LogEntry['kind'], score: number, fn: (d: DayStat) => void) => {
     const cur = read()
@@ -94,6 +116,7 @@ export function useStore() {
     const next: Store = { ...cur, days: { ...cur.days, [day]: d }, log: [...cur.log, { t: Date.now(), day, kind, score }].slice(-400) }
     try { localStorage.setItem(KEY, JSON.stringify(next)) } catch {}
     setStore(next)
+    sync()
   }, [])
 
   const heard = (day: number, i: number) => update(day, 'listen', 100, d => { if (!d.heard.includes(i)) d.heard = [...d.heard, i] })
