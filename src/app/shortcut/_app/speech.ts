@@ -7,14 +7,14 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-export function speak(text: string, rate = 0.9): Promise<void> {
+export function speak(text: string, rate = 0.9, pitch = 1): Promise<void> {
   return new Promise(res => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return res()
     window.speechSynthesis.cancel()
     const u = new SpeechSynthesisUtterance(text)
     const v = window.speechSynthesis.getVoices().filter(x => x.lang.startsWith('en'))
     u.voice = v.find(x => /Google US|Samantha|Aria|Jenny|en-US/i.test(x.name + x.lang)) ?? v[0] ?? null
-    u.lang = 'en-US'; u.rate = rate
+    u.lang = 'en-US'; u.rate = rate; u.pitch = pitch
     u.onend = () => res(); u.onerror = () => res()
     window.speechSynthesis.speak(u)
   })

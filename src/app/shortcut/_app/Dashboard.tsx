@@ -6,8 +6,9 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Flame, Gamepad2, Headphones, Lock, Mic, Star, Trophy } from 'lucide-react'
+import { Flame, Gamepad2, Headphones, Layers, Lock, Mic, Timer, Trophy, Video } from 'lucide-react'
 import { DAYS, TOTAL, WEEKS } from '@/data/shortcut/days'
+import { CONTENT } from '@/data/shortcut/content'
 import { isDayDone, nextDay, starsOf, summary, unlockedDay, useStore } from './store'
 import { BRICO, Btn, C, Card, Ring, Stage } from './ui'
 
@@ -50,10 +51,11 @@ export function Dashboard() {
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
           {[
-            { v: s.streak, l: 'أيام متتالية', Icon: Flame, c: C.red }, { v: s.sentencesSpoken, l: 'جملة نطقتها', Icon: Mic, c: C.sky },
-            { v: s.gamesPlayed, l: 'لعبة لعبتها', Icon: Gamepad2, c: C.saff }, { v: s.stars, l: 'نجمة', Icon: Star, c: C.saff },
+            { v: s.streak, l: 'أيام متتالية', Icon: Flame, c: C.red }, { v: s.videos, l: 'فيديو أرسلته', Icon: Video, c: C.sky },
+            { v: s.secsSpoken, l: 'ثانية تكلّمت', Icon: Timer, c: C.saff }, { v: s.sentencesSpoken, l: 'جملة نطقتها', Icon: Mic, c: C.red },
+            { v: s.wordsLearned, l: 'كلمة تعلّمتها', Icon: Layers, c: C.sky }, { v: s.gamesPlayed, l: 'لعبة لعبتها', Icon: Gamepad2, c: C.saff },
           ].map(({ v, l, Icon, c }, i) => (
             <motion.div key={l} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: i * 0.07 }}>
               <Card className="p-4" shadow={c}>
@@ -89,6 +91,18 @@ export function Dashboard() {
             </div>
           </Card>
         </div>
+
+
+        <Card className="mt-5 p-5" shadow={C.red}>
+          <div className="flex items-center justify-between"><p className="text-[16px] font-extrabold">منحنى الكلام: 20 ← 60 ثانية</p><span className="text-[12px] font-bold opacity-60">{s.wordsSaid} كلمة قلتها</span></div>
+          <div className="mt-4 flex h-24 items-end gap-[3px]">
+            {CONTENT.map((c, i) => {
+              const got = store.days[i + 1]?.speech
+              return <motion.div key={i} className="flex-1 rounded-t-sm" style={{ background: got ? C.saff : '#0E1240' + '22', outline: i + 1 === next && ready ? `2px solid ${C.red}` : 'none' }} initial={{ height: 0 }} animate={{ height: `${(c.seconds / 60) * 100}%` }} transition={{ delay: i * 0.02 }} title={`اليوم ${i + 1}: ${c.seconds} ثانية`} />
+            })}
+          </div>
+          <div className="mt-1 flex justify-between text-[11px] font-bold opacity-60" style={BRICO}><span>Day 1 · 20s</span><span>Day 30 · 60s</span></div>
+        </Card>
 
         <Card className="mt-5 p-5" shadow={C.saff}>
           <p className="text-[16px] font-extrabold">خريطة الأيام الثلاثين</p>

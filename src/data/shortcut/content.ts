@@ -1,0 +1,122 @@
+/**
+ * What a Shortcut day adds to its five sentences (days.ts): eight WORDS with a picture, a six-line CONVERSATION
+ * (two speakers, A and B; the student takes one role and films it) and a SPEECH topic with three cue words. The
+ * speech grows from 20 seconds on day 1 to 60 on day 30 (speechSeconds). Rows: words "en|ar|emoji", talk lines
+ * "en|ar" (A speaks first, then B, and so on), speech "topic|arabic topic|cue; cue; cue".
+ */
+
+export interface Word { en: string; ar: string; pic: string }
+export interface Line { who: 'A' | 'B'; en: string; ar: string }
+export interface DayContent { words: Word[]; talk: Line[]; speech: { topic: string; ar: string; cues: string[] }; seconds: number }
+
+/** 20 seconds on day 1, 60 on day 30, in steps of five. */
+export const speechSeconds = (day: number) => Math.round((20 + ((day - 1) * 40) / 29) / 5) * 5
+
+type R = [string[], string[], string]
+const D: R[] = [
+  [['hello|مرحبًا|👋', 'name|اسم|🏷️', 'friend|صديق|🧑‍🤝‍🧑', 'morning|صباح|🌅', 'night|ليل|🌙', 'thanks|شكرًا|🙏', 'fine|بخير|😊', 'tomorrow|غدًا|📅'],
+   ['Hello! What’s your name?|مرحبًا! ما اسمك؟', 'My name is Sara. And you?|اسمي سارة. وأنت؟', 'I’m Omar. Nice to meet you.|أنا عمر. تشرفت بمعرفتك.', 'Nice to meet you too. How are you?|وأنا أيضًا. كيف حالك؟', 'I’m fine, thanks. And you?|أنا بخير شكرًا. وأنت؟', 'Fine. See you tomorrow!|بخير. أراك غدًا!'],
+   'Introduce yourself|قدّم نفسك|my name; how I am; nice to meet you'],
+  [['country|بلد|🌍', 'city|مدينة|🏙️', 'Morocco|المغرب|🇲🇦', 'live|أسكن|🏠', 'speak|أتكلّم|🗣️', 'Arabic|العربية|🔤', 'French|الفرنسية|🥖', 'learn|أتعلّم|📚'],
+   ['Where are you from?|من أين أنت؟', 'I’m from Morocco. And you?|أنا من المغرب. وأنت؟', 'I’m from Spain, but I live in Casablanca.|أنا من إسبانيا لكنني أسكن في الدار البيضاء.', 'Do you speak Arabic?|هل تتكلّم العربية؟', 'A little. I’m learning it.|قليلًا. أنا أتعلّمها.', 'That’s great! Good luck.|هذا رائع! بالتوفيق.'],
+   'Where I’m from|من أين أنا|my country; my city; languages I speak'],
+  [['number|رقم|🔢', 'phone|هاتف|📱', 'old|عمره/كبير|🎂', 'year|سنة|📆', 'one|واحد|1️⃣', 'ten|عشرة|🔟', 'twenty|عشرون|2️⃣', 'repeat|يعيد|🔁'],
+   ['What’s your phone number?|ما رقم هاتفك؟', 'It’s zero six, one two, three four.|رقمي صفر ستة، اثنا عشر، أربعة وثلاثون.', 'Can you repeat that, please?|هل يمكن أن تعيد ذلك من فضلك؟', 'Zero six, one two, three four.|صفر ستة، اثنا عشر، أربعة وثلاثون.', 'How old are you?|كم عمرك؟', 'I’m twenty-five years old.|عمري خمسة وعشرون عامًا.'],
+   'My age and my number|عمري ورقمي|my age; my phone number; my birthday'],
+  [['mother|أم|👩', 'father|أب|👨', 'brother|أخ|👦', 'sister|أخت|👧', 'family|عائلة|👨‍👩‍👧', 'baby|طفل|👶', 'love|أحب|❤️', 'together|معًا|🤝'],
+   ['Who is this in the photo?|من هذا في الصورة؟', 'This is my mother. She is a teacher.|هذه أمي. هي معلمة.', 'And who is this?|ومن هذا؟', 'That’s my brother. He is ten.|هذا أخي. عمره عشر سنوات.', 'You have a nice family!|عائلتك جميلة!', 'Thank you. I love them.|شكرًا. أحبهم.'],
+   'My family|عائلتي|who is in my family; their jobs; what I love'],
+  [['job|عمل|💼', 'student|طالب|🎓', 'teacher|معلم|👩‍🏫', 'shop|محل|🏪', 'office|مكتب|🏢', 'boss|مدير|🧑‍💼', 'start|أبدأ|▶️', 'finish|أنتهي|🏁'],
+   ['What do you do?|ماذا تعمل؟', 'I’m a student. I study at university.|أنا طالب. أدرس في الجامعة.', 'What do you study?|ماذا تدرس؟', 'I study business. And you?|أدرس التجارة. وأنت؟', 'I work in a shop. I start at nine.|أعمل في محل. أبدأ في التاسعة.', 'Nice! Do you like your job?|رائع! هل تحب عملك؟'],
+   'My work or study|عملي أو دراستي|what I do; where; when I start'],
+  [['review|مراجعة|🔄', 'again|مرة أخرى|🔁', 'sister|أخت|👧', 'city|مدينة|🏙️', 'student|طالب|🎓', 'phone|هاتف|📱', 'goodbye|إلى اللقاء|👋', 'thank you|شكرًا|🙏'],
+   ['Hi! I’m Omar. Nice to meet you.|مرحبًا! أنا عمر. تشرفت بمعرفتك.', 'Nice to meet you, Omar. I’m Sara.|تشرفت بمعرفتك عمر. أنا سارة.', 'Where are you from, Sara?|من أين أنت سارة؟', 'I’m from Rabat. I’m a student.|أنا من الرباط. أنا طالبة.', 'Great. Can I have your number?|رائع. هل لي برقمك؟', 'Sure! Thank you. Goodbye!|طبعًا! شكرًا. إلى اللقاء!'],
+   'Introduce yourself fully|قدّم نفسك كاملًا|name and city; age and family; work or study'],
+  [['time|وقت|⏰', 'clock|ساعة|🕒', 'hour|ساعة زمنية|⌛', 'half|نصف|➗', 'early|باكرًا|🌄', 'late|متأخر|🐢', 'lunch|غداء|🍽️', 'sleep|أنام|😴'],
+   ['Excuse me, what time is it?|عفوًا، كم الساعة؟', 'It’s half past eight.|الساعة الثامنة والنصف.', 'Oh no, I’m late for work!|يا إلهي، أنا متأخر عن العمل!', 'What time do you start?|متى تبدأ؟', 'At nine. I wake up at seven.|في التاسعة. أستيقظ في السابعة.', 'Good luck! Have a nice day.|بالتوفيق! نهارك سعيد.'],
+   'My day|يومي|when I wake up; when I have lunch; when I sleep'],
+  [['coffee|قهوة|☕', 'tea|شاي|🍵', 'milk|حليب|🥛', 'sugar|سكر|🍬', 'water|ماء|💧', 'cake|كعكة|🍰', 'bill|حساب|🧾', 'menu|قائمة|📋'],
+   ['Good morning. What would you like?|صباح الخير. ماذا تريد؟', 'Can I have a coffee, please?|هل لي بقهوة من فضلك؟', 'With milk or without?|بالحليب أم بدونه؟', 'With milk, no sugar. And a cake.|بالحليب بدون سكر. وكعكة.', 'That’s thirty dirhams.|هذا ثلاثون درهمًا.', 'Here you are. Thank you!|تفضّل. شكرًا!'],
+   'At the café|في المقهى|what I order; how I like it; how much|'],
+  [['table|طاولة|🪑', 'chicken|دجاج|🍗', 'fish|سمك|🐟', 'salad|سلطة|🥗', 'bread|خبز|🍞', 'delicious|لذيذ|😋', 'hungry|جائع|🤤', 'order|أطلب|📝'],
+   ['A table for two, please.|طاولة لشخصين من فضلك.', 'Sure. Here is the menu.|طبعًا. هذه القائمة.', 'I’d like the chicken tagine.|أريد طاجين الدجاج.', 'And for you, madam?|وأنتِ سيدتي؟', 'The fish and a salad, please.|السمك وسلطة من فضلك.', 'It was delicious. The bill, please.|كان لذيذًا. الحساب من فضلك.'],
+   'My favourite meal|وجبتي المفضلة|what I eat; where; why I like it'],
+  [['price|ثمن|🏷️', 'cheap|رخيص|👍', 'expensive|غالٍ|💸', 'dirham|درهم|💰', 'buy|أشتري|🛒', 'sell|أبيع|🤝', 'size|مقاس|📏', 'colour|لون|🎨'],
+   ['How much is this bag?|بكم هذه الحقيبة؟', 'It’s two hundred dirhams.|مئتا درهم.', 'That’s too expensive.|هذا غالٍ جدًا.', 'For you, one hundred and fifty.|لك بمئة وخمسين.', 'Can you make it one hundred?|هل تجعلها مئة؟', 'OK, one hundred and twenty. Deal?|حسنًا، مئة وعشرون. اتفقنا؟'],
+   'Shopping|التسوّق|what I want to buy; the price; my decision'],
+  [['market|سوق|🧺', 'shirt|قميص|👕', 'shoes|حذاء|👟', 'big|كبير|⬆️', 'small|صغير|⬇️', 'cash|نقدًا|💵', 'card|بطاقة|💳', 'bag|كيس|🛍️'],
+   ['Hello. Can I help you?|مرحبًا. هل أساعدك؟', 'I’m just looking, thanks.|أنا أتفرّج فقط شكرًا.', 'Do you have this shirt in a bigger size?|هل عندك هذا القميص بمقاس أكبر؟', 'Yes. Do you want to try it on?|نعم. هل تريد تجربته؟', 'Yes, please. I’ll take it.|نعم من فضلك. سآخذه.', 'Cash or card?|نقدًا أم بالبطاقة؟'],
+   'A day at the market|يوم في السوق|where I go; what I buy; what I like there'],
+  [['shopping|تسوّق|🛍️', 'give|أعطي|🎁', 'take|آخذ|✋', 'want|أريد|🙋', 'look|أنظر|👀', 'pay|أدفع|💳', 'change|الباقي|🪙', 'receipt|وصل|🧾'],
+   ['Good morning. Can I see this, please?|صباح الخير. هل أرى هذا من فضلك؟', 'Of course. It’s eighty dirhams.|طبعًا. ثمنه ثمانون درهمًا.', 'That’s expensive. Can you make it cheaper?|هذا غالٍ. هل تخفّض الثمن؟', 'Seventy, and that’s my last price.|سبعون وهذا آخر ثمن.', 'OK, I’ll take it. Here you are.|حسنًا سآخذه. تفضّل.', 'Thank you. Have a nice day!|شكرًا. نهارك سعيد!'],
+   'Tell a shopping story|احكِ قصة تسوّق|what I bought; how I bargained; the final price'],
+  [['street|شارع|🛣️', 'corner|زاوية|↪️', 'left|يسار|⬅️', 'right|يمين|➡️', 'straight|مباشرة|⬆️', 'near|قريب|📍', 'far|بعيد|🛤️', 'station|محطة|🚉'],
+   ['Excuse me, where is the station?|عفوًا، أين المحطة؟', 'Go straight, then turn left.|امشِ مباشرة ثم انعطف يسارًا.', 'Is it far from here?|هل هي بعيدة من هنا؟', 'No, it’s five minutes on foot.|لا، خمس دقائق مشيًا.', 'Is it next to the bank?|هل هي بجانب البنك؟', 'Yes, you can’t miss it. Thank you!|نعم لن تخطئها. شكرًا!'],
+   'Giving directions|إعطاء الاتجاهات|where I start; turn left or right; where it is'],
+  [['taxi|طاكسي|🚕', 'driver|سائق|🧑‍✈️', 'airport|مطار|✈️', 'meter|عدّاد|⏱️', 'stop|توقف|🛑', 'fast|سريع|⚡', 'slow|بطيء|🐌', 'minutes|دقائق|🕑'],
+   ['To the airport, please.|إلى المطار من فضلك.', 'Sure. Get in.|طبعًا. اركب.', 'How long will it take?|كم سيستغرق من الوقت؟', 'About thirty minutes.|حوالي ثلاثين دقيقة.', 'Please turn on the meter.|من فضلك شغّل العدّاد.', 'Please stop here. How much is it?|من فضلك توقف هنا. كم الأجرة؟'],
+   'A taxi ride|رحلة طاكسي|where I go; how long; how much I pay'],
+  [['train|قطار|🚆', 'bus|حافلة|🚌', 'ticket|تذكرة|🎫', 'platform|رصيف|🛤️', 'seat|مقعد|💺', 'leave|يغادر|🚪', 'arrive|يصل|🏁', 'delay|تأخير|⏳'],
+   ['One ticket to Marrakech, please.|تذكرة إلى مراكش من فضلك.', 'Single or return?|ذهاب أم ذهاب وإياب؟', 'Return, please. What time does it leave?|ذهاب وإياب. متى يغادر؟', 'At ten past nine, platform three.|التاسعة وعشر دقائق، الرصيف الثالث.', 'Excuse me, is this seat free?|عفوًا، هل هذا المقعد فارغ؟', 'Yes. The train is late today.|نعم. القطار متأخر اليوم.'],
+   'A trip by train|رحلة بالقطار|where I go; what time; how I feel'],
+  [['pharmacy|صيدلية|💊', 'headache|صداع|🤕', 'cold|زكام|🤧', 'cough|سعال|😷', 'medicine|دواء|💉', 'pain|ألم|😣', 'twice|مرتين|✌️', 'safe|آمن|✅'],
+   ['Hello. How can I help you?|مرحبًا. كيف أساعدك؟', 'I have a headache and a cold.|عندي صداع وزكام.', 'Take this medicine twice a day.|خذ هذا الدواء مرتين في اليوم.', 'Before or after meals?|قبل الأكل أم بعده؟', 'After meals. Drink a lot of water.|بعد الأكل. اشرب ماءً كثيرًا.', 'Thank you. How much is it?|شكرًا. كم الثمن؟'],
+   'At the pharmacy|في الصيدلية|what hurts; what I need; how I take it'],
+  [['doctor|طبيب|🩺', 'fever|حمّى|🌡️', 'stomach|معدة|🫃', 'sick|مريض|🤒', 'allergy|حساسية|🤧', 'rest|راحة|🛌', 'healthy|صحي|🥦', 'hospital|مستشفى|🏥'],
+   ['Good morning, doctor. I don’t feel well.|صباح الخير دكتور. لا أشعر أنني بخير.', 'What’s the problem?|ما المشكلة؟', 'My stomach hurts and I have a fever.|بطني يؤلمني وعندي حمّى.', 'Since when?|منذ متى؟', 'Since yesterday.|منذ أمس.', 'You need rest. Take this and come back.|تحتاج راحة. خذ هذا وعد إليّ.'],
+   'I’m not well|لست بخير|what hurts; since when; what I do|'],
+  [['lost|تائه|🧭', 'help|مساعدة|🆘', 'problem|مشكلة|⚠️', 'please|من فضلك|🙏', 'sorry|آسف|😔', 'understand|أفهم|💡', 'slowly|ببطء|🐢', 'quickly|بسرعة|🏃'],
+   ['Excuse me, I’m lost. Can you help me?|عفوًا أنا تائه. هل يمكنك مساعدتي؟', 'Of course. Where do you want to go?|طبعًا. أين تريد الذهاب؟', 'To the pharmacy. Is it near?|إلى الصيدلية. هل هي قريبة؟', 'Yes. Turn right, then go straight.|نعم. انعطف يمينًا ثم امشِ مباشرة.', 'Sorry, can you speak slowly?|آسف هل يمكنك أن تتكلم ببطء؟', 'Of course. Turn right. Then straight.|طبعًا. يمينًا. ثم مباشرة.'],
+   'I need help|أحتاج مساعدة|my problem; who I ask; what they say'],
+  [['call|اتصال|📞', 'message|رسالة|💬', 'hear|أسمع|👂', 'later|لاحقًا|🕰️', 'busy|مشغول|📵', 'battery|بطارية|🔋', 'signal|شبكة|📶', 'send|أرسل|📤'],
+   ['Hello, who’s calling?|مرحبًا من المتصل؟', 'Hi, it’s Sam. Can I speak to Nora?|مرحبًا أنا سام. هل أتحدث إلى نورة؟', 'Sorry, I can’t hear you well.|آسف لا أسمعك جيدًا.', 'Can you call me back later?|هل يمكنك الاتصال بي لاحقًا؟', 'Sure. I’ll send you a message.|طبعًا. سأرسل لك رسالة.', 'Thank you. Talk to you later!|شكرًا. نتكلم لاحقًا!'],
+   'A phone call|مكالمة هاتفية|who I call; why; what we decide'],
+  [['weekend|عطلة الأسبوع|🎉', 'free|متفرغ|🆓', 'meet|نلتقي|🤝', 'plan|خطة|🗓️', 'cinema|سينما|🎬', 'park|حديقة|🌳', 'late|متأخر|⏰', 'idea|فكرة|💡'],
+   ['Hi! Are you free on Saturday?|مرحبًا! هل أنت متفرغ يوم السبت؟', 'Yes, I am. What’s the plan?|نعم أنا كذلك. ما الخطة؟', 'Let’s go to the cinema.|لنذهب إلى السينما.', 'Great idea! Where shall we meet?|فكرة رائعة! أين نلتقي؟', 'At six, in front of the café.|في السادسة أمام المقهى.', 'Perfect. See you there!|ممتاز. نلتقي هناك!'],
+   'My weekend plan|خطتي لعطلة الأسبوع|where I go; with who; what time'],
+  [['like|أحب|👍', 'hate|أكره|👎', 'football|كرة القدم|⚽', 'music|موسيقى|🎵', 'spicy|حار|🌶️', 'favourite|مفضل|⭐', 'movie|فيلم|🍿', 'hobby|هواية|🎨'],
+   ['What do you like to do?|ماذا تحب أن تفعل؟', 'I like football. And you?|أحب كرة القدم. وأنت؟', 'I love music. I play the guitar.|أحب الموسيقى. أعزف الغيتار.', 'What’s your favourite food?|ما طعامك المفضل؟', 'Couscous. I don’t like spicy food.|الكسكس. لا أحب الأكل الحار.', 'Me too! We are the same.|وأنا كذلك! نحن متشابهان.'],
+   'What I like|ما أحب|what I like; what I don’t like; my hobby'],
+  [['weather|طقس|🌦️', 'hot|حار|🔥', 'cold|بارد|❄️', 'rain|مطر|🌧️', 'sun|شمس|☀️', 'wind|ريح|💨', 'snow|ثلج|⛄', 'season|فصل|🍂'],
+   ['What’s the weather like today?|كيف الطقس اليوم؟', 'It’s very hot and sunny.|حار جدًا ومشمس.', 'I don’t like the heat.|لا أحب الحرّ.', 'It’s going to rain tomorrow.|ستمطر غدًا.', 'Good. I love the rain.|جيد. أحب المطر.', 'It’s a beautiful day anyway.|إنه يوم جميل على أي حال.'],
+   'The weather|الطقس|today’s weather; my favourite season; why'],
+  [['hotel|فندق|🏨', 'room|غرفة|🛏️', 'key|مفتاح|🔑', 'night|ليلة|🌃', 'breakfast|فطور|🥐', 'check in|تسجيل الوصول|🧳', 'wifi|واي فاي|📶', 'floor|طابق|🔼'],
+   ['Good evening. I have a reservation.|مساء الخير. لدي حجز.', 'Your name, please?|اسمك من فضلك؟', 'Omar Alami. A room for two nights.|عمر العلمي. غرفة لليلتين.', 'Here is your key. Room 305.|هذا مفتاحك. غرفة 305.', 'What time is breakfast?|متى الفطور؟', 'From seven to ten, on the first floor.|من السابعة إلى العاشرة في الطابق الأول.'],
+   'At the hotel|في الفندق|my booking; my room; breakfast time'],
+  [['friend|صديق|🧑‍🤝‍🧑', 'call|مكالمة|📞', 'plan|خطة|🗓️', 'weekend|عطلة|🎉', 'coffee|قهوة|☕', 'meet|ألتقي|🤝', 'late|متأخر|⏰', 'great|رائع|🌟'],
+   ['Hi! Are you free on Saturday?|مرحبًا! هل أنت متفرغ يوم السبت؟', 'Yes, I love to meet. Where shall we go?|نعم أحب اللقاء. أين نذهب؟', 'Let’s have a coffee at six.|لنشرب قهوة في السادسة.', 'Great idea. Which café?|فكرة رائعة. أي مقهى؟', 'The one near the station.|الذي قرب المحطة.', 'Perfect. Don’t be late!|ممتاز. لا تتأخر!'],
+   'Talk to a friend|حديث مع صديق|how I invite; where we meet; what we do'],
+  [['yesterday|أمس|⏪', 'went|ذهبت|🚶', 'met|التقيت|🤝', 'watched|شاهدت|📺', 'ate|أكلت|🍽️', 'woke up|استيقظت|⏰', 'bought|اشتريت|🛍️', 'enjoyed|استمتعت|🎉'],
+   ['What did you do yesterday?|ماذا فعلت أمس؟', 'I woke up early and went to work.|استيقظت باكرًا وذهبت إلى العمل.', 'And in the evening?|وفي المساء؟', 'I met a friend and we watched a match.|التقيت صديقًا وشاهدنا مباراة.', 'Did you enjoy it?|هل استمتعت؟', 'Yes, it was a very good day.|نعم كان يومًا جيدًا جدًا.'],
+   'Yesterday|البارحة|what I did in the morning; in the evening; how it was'],
+  [['plan|خطة|🗓️', 'travel|سفر|🧳', 'visit|زيارة|🏡', 'next|القادم|⏭️', 'month|شهر|🗓️', 'study|أدرس|📚', 'maybe|ربما|🤔', 'dream|حلم|✨'],
+   ['What are you going to do next month?|ماذا ستفعل الشهر القادم؟', 'I’m going to travel to Spain.|سأسافر إلى إسبانيا.', 'Wow! Who are you going with?|رائع! مع من ستذهب؟', 'With my cousin. We want to visit Madrid.|مع ابن عمي. نريد زيارة مدريد.', 'I can’t wait! And after that?|لا أطيق الانتظار! وبعد ذلك؟', 'Maybe I’ll study English abroad.|ربما أدرس الإنجليزية في الخارج.'],
+   'My plans|خططي|what I’m going to do; where; why'],
+  [['think|أظن|💭', 'agree|أتفق|🤝', 'idea|فكرة|💡', 'true|صحيح|✔️', 'wrong|خطأ|❌', 'important|مهم|❗', 'depends|يعتمد|⚖️', 'because|لأن|🔗'],
+   ['What do you think about this idea?|ما رأيك في هذه الفكرة؟', 'I think it’s a good idea.|أظن أنها فكرة جيدة.', 'I don’t agree. It’s too expensive.|لا أتفق. إنها غالية جدًا.', 'That’s true. But it’s important.|هذا صحيح. لكنها مهمة.', 'It depends. Let’s ask the others.|ذلك يعتمد. لنسأل الآخرين.', 'Good point. Let’s do that.|نقطة جيدة. لنفعل ذلك.'],
+   'My opinion|رأيي|what I think; why; what I suggest'],
+  [['problem|مشكلة|⚠️', 'broken|معطّل|🔧', 'manager|مدير|🧑‍💼', 'refund|استرجاع|💸', 'wrong|خاطئ|❌', 'wait|أنتظر|⏳', 'sorry|آسف|😔', 'fix|أصلح|🛠️'],
+   ['Excuse me, I have a problem.|عفوًا عندي مشكلة.', 'I’m sorry. What’s wrong?|آسف. ما الخطأ؟', 'This phone doesn’t work.|هذا الهاتف لا يعمل.', 'Can I see your receipt?|هل أرى الوصل؟', 'Here it is. I’d like a refund, please.|تفضّل. أريد استرجاع المال من فضلك.', 'No problem. I’m sorry for the trouble.|لا مشكلة. آسف على الإزعاج.'],
+   'Solving a problem|حل مشكلة|what was wrong; what I asked; the result'],
+  [['famous|مشهور|🌟', 'old|قديم|🏛️', 'people|ناس|👥', 'friendly|ودود|😊', 'beautiful|جميل|🌸', 'visit|أزور|🧳', 'spring|ربيع|🌷', 'food|أكل|🍲'],
+   ['Tell me about your city.|حدّثني عن مدينتك.', 'It’s big and very beautiful.|كبيرة وجميلة جدًا.', 'What is it famous for?|بماذا تشتهر؟', 'Its old market and its food.|بسوقها القديم وأكلها.', 'When should I visit?|متى يجب أن أزور؟', 'In spring. The people are friendly.|في الربيع. الناس ودودون.'],
+   'My city|مدينتي|where it is; what it is famous for; why visit'],
+  [['final|نهائي|🏁', 'proud|فخور|🏅', 'progress|تقدّم|📈', 'brave|شجاع|🦁', 'story|قصة|📖', 'future|مستقبل|🚀', 'speak|أتكلّم|🎤', 'confident|واثق|💪'],
+   ['You did it! Thirty days!|فعلتها! ثلاثون يومًا!', 'Yes! I can’t believe it.|نعم! لا أصدّق.', 'How do you feel about English now?|كيف تشعر تجاه الإنجليزية الآن؟', 'I feel confident. I can speak!|أشعر بالثقة. أستطيع التكلّم!', 'What’s your next goal?|ما هدفك التالي؟', 'To speak English every single day.|أن أتكلّم الإنجليزية كل يوم.'],
+   'My final video|فيديوي الأخير|who I am and my city; yesterday and my plans; what I like'],
+]
+
+import { DAYS } from './days'
+
+export const CONTENT: DayContent[] = D.map(([w, t, s], i) => {
+  const [topic, ar, cues] = s.split('|')
+  return {
+    words: w.map(x => { const [en, a, pic] = x.split('|'); return { en, ar: a, pic } }),
+    talk: t.map((x, k) => { const [en, a] = x.split('|'); return { who: (k % 2 ? 'B' : 'A') as 'A' | 'B', en, ar: a } }),
+    speech: { topic, ar, cues: cues.split(';').map(c => c.trim()).filter(Boolean) },
+    seconds: speechSeconds(i + 1),
+  }
+})
+
+if (CONTENT.length !== DAYS.length) throw new Error(`shortcut content: ${CONTENT.length} days of content for ${DAYS.length} days`)
+export const contentOf = (day: number) => CONTENT[day - 1]

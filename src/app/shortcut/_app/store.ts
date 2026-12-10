@@ -16,30 +16,36 @@ export const GAMES: { id: GameId; ar: string; en: string }[] = [
   { id: 'missing', ar: 'الكلمة الناقصة', en: 'Missing word' },
 ]
 
+export interface VideoMeta { secs: number; words: number; at: number }
 export interface DayStat {
-  heard: number[]                     // sentence indexes played in the Listen step
+  heard: number[]                     // sentence indexes played in the Expressions step
   said: Record<number, number>        // sentence index → best speaking score, 0–100
+  words: number[]                     // word cards seen
+  talk?: VideoMeta                    // the conversation video
+  speech?: VideoMeta                  // the speech video (20 s on day 1 … 60 s on day 30)
   games: Partial<Record<GameId, number>>
   doneAt?: string
 }
-export interface LogEntry { t: number; day: number; kind: 'listen' | 'speak' | 'game'; score: number }
+export interface LogEntry { t: number; day: number; kind: 'listen' | 'speak' | 'game' | 'word' | 'video'; score: number }
 export interface Store { days: Record<number, DayStat>; log: LogEntry[]; startedAt: number }
 
 const KEY = 'shortcut.v1'
 const empty = (): Store => ({ days: {}, log: [], startedAt: Date.now() })
-const blank = (): DayStat => ({ heard: [], said: {}, games: {} })
+const blank = (): DayStat => ({ heard: [], said: {}, words: [], games: {} })
 
 function read(): Store {
   try { return { ...empty(), ...(JSON.parse(localStorage.getItem(KEY) || 'null') ?? {}) } } catch { return empty() }
 }
 
-/** Rules of a day: all five sentences heard, at least three spoken, at least two games played. */
+/** Rules of a day: the five expressions heard and three spoken, the eight words seen, both videos made, two games played. */
 export const stepsDone = (d: DayStat | undefined) => ({
-  listen: (d?.heard.length ?? 0) >= 5,
-  speak: Object.keys(d?.said ?? {}).length >= 3,
+  expr: (d?.heard.length ?? 0) >= 5 && Object.keys(d?.said ?? {}).length >= 3,
+  words: (d?.words?.length ?? 0) >= 8,
+  talk: !!d?.talk,
+  speech: !!d?.speech,
   play: Object.keys(d?.games ?? {}).length >= 2,
 })
-export const isDayDone = (d: DayStat | undefined) => { const s = stepsDone(d); return s.listen && s.speak && s.play }
+export const isDayDone = (d: DayStat | undefined) => Object.values(stepsDone(d)).every(Boolean)
 
 const avg = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : 0)
 export const speakAvg = (d?: DayStat) => avg(Object.values(d?.said ?? {}))
@@ -69,9 +75,11 @@ export function useStore() {
   const heard = (day: number, i: number) => update(day, 'listen', 100, d => { if (!d.heard.includes(i)) d.heard = [...d.heard, i] })
   const said = (day: number, i: number, score: number) => update(day, 'speak', score, d => { d.said = { ...d.said, [i]: Math.max(score, d.said[i] ?? 0) } })
   const played = (day: number, g: GameId, score: number) => update(day, 'game', score, d => { d.games = { ...d.games, [g]: Math.max(score, d.games[g] ?? 0) } })
+  const seen = (day: number, i: number) => update(day, 'word', 100, d => { if (!(d.words ?? []).includes(i)) d.words = [...(d.words ?? []), i] })
+  const video = (day: number, kind: 'talk' | 'speech', meta: VideoMeta) => update(day, 'video', meta.secs, d => { d[kind] = meta })
   const reset = () => { try { localStorage.removeItem(KEY) } catch {}; setStore(empty()) }
 
-  return { store, ready, heard, said, played, reset }
+  return { store, ready, heard, said, played, seen, video, reset }
 }
 
 /** The day the student should do now: the first one not finished. */
@@ -89,7 +97,7 @@ export function summary(s: Store) {
   const speakScore = avg(spoken)
   const playScore = avg(all.flatMap(d => (['order', 'pairs', 'missing'] as GameId[]).map(g => d?.games[g])).filter((x): x is number => x !== undefined))
   const stars = all.reduce((n, d) => n + starsOf(d), 0)
-  const xp = heardN * 5 + spoken.reduce((a, b) => a + Math.round(b / 5), 0) + games.reduce((a, b) => a + Math.round(b / 4), 0) + done * 50
+  const xp = (all.reduce((n, d) => n + (d?.words?.length ?? 0), 0)) * 3 + all.reduce((n, d) => n + (d?.talk ? 40 : 0) + (d?.speech ? 60 : 0), 0) + heardN * 5 + spoken.reduce((a, b) => a + Math.round(b / 5), 0) + games.reduce((a, b) => a + Math.round(b / 4), 0) + done * 50
   const dayKeys = Array.from(new Set(s.log.map(l => new Date(l.t).toDateString())))
   let streak = 0
   for (let i = 0; i < 400; i++) {
@@ -101,5 +109,10 @@ export function summary(s: Store) {
     const dt = new Date(Date.now() - (6 - i) * 864e5)
     return { label: dt.toLocaleDateString('en', { weekday: 'short' }), n: s.log.filter(l => new Date(l.t).toDateString() === dt.toDateString()).length }
   })
-  return { done, heardN, sentencesSpoken: spoken.length, gamesPlayed: games.length, listenScore, speakScore, playScore, stars, xp, streak, week, level: Math.floor(xp / 250) + 1 }
+  const talkVideos = all.filter(d => d?.talk).length
+  const speechVideos = all.filter(d => d?.speech).length
+  const secsSpoken = all.reduce((n, d) => n + (d?.talk?.secs ?? 0) + (d?.speech?.secs ?? 0), 0)
+  const wordsLearned = all.reduce((n, d) => n + (d?.words?.length ?? 0), 0)
+  const wordsSaid = all.reduce((n, d) => n + (d?.talk?.words ?? 0) + (d?.speech?.words ?? 0), 0)
+  return { talkVideos, speechVideos, videos: talkVideos + speechVideos, secsSpoken, wordsLearned, wordsSaid, done, heardN, sentencesSpoken: spoken.length, gamesPlayed: games.length, listenScore, speakScore, playScore, stars, xp, streak, week, level: Math.floor(xp / 250) + 1 }
 }
