@@ -85,7 +85,8 @@ export async function saveProgress(phone: string, snap: Snapshot, open: boolean)
   }).eq('id', b.id)
 
   const events = [
-    ...(firstOfDay ? [{ buyer_id: b.id, kind: 'open', day: next }] : []),
+    // Every row carries every column: in a bulk insert a missing key is sent as null, not as the default.
+    ...(firstOfDay ? [{ buyer_id: b.id, kind: 'open', day: next, meta: {} }] : []),
     ...doneDays.filter(n => !before.has(n)).map(n => ({ buyer_id: b.id, kind: 'day_done', day: n, meta: { stars: snap.days[n].stars ?? 0 } })),
   ]
   if (events.length) await db.from('shortcut_events').insert(events)
