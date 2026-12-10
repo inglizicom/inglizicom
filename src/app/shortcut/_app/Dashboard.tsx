@@ -1,150 +1,151 @@
 'use client'
 
-/* The student's dashboard: everything the three kinds of work add up to. Listening is the Hear & pick score,
-   speaking is the average of the recorded sentences, games is the other three games. All of it is computed from the
-   device's store (store.ts), so it is the same numbers the student sees after each action. */
+/* The student's dashboard, in the books' look: a navy header, a hero sheet with the day to do next, one strip of
+   numbers, skills, the week, the speech curve (20 -> 60 s), the 30-day map made of the day scenes, and badges.
+   Listening is the Hear & pick score, speaking the average of the recorded sentences, games the other games. All of
+   it is computed from the device's store (store.ts), so it matches what the student sees after each action. */
 
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
-import { Flame, Gamepad2, Headphones, Layers, Lock, MessageCircle, Mic, Timer, Trophy, Video } from 'lucide-react'
+import { Award, Flame, Gamepad2, Layers, Lock, LogOut, Mic, Timer, Trophy, Video } from 'lucide-react'
 import { DAYS, TOTAL, WEEKS } from '@/data/shortcut/days'
 import { CONTENT } from '@/data/shortcut/content'
 import { isDayDone, nextDay, starsOf, summary, unlockedDay, useStore } from './store'
-import { BRICO, Btn, C, Card, Ring, Stage } from './ui'
+import { BRICO, Btn, C, Card, Label, Ring, Stage, TopBar } from './ui'
 
 const Bar = ({ pct, color }: { pct: number; color: string }) => (
-  <div className="h-3 w-full overflow-hidden rounded-full bg-[#0E1240]/10">
-    <motion.div className="h-full rounded-full" style={{ background: color }} initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.9, ease: 'easeOut' }} />
+  <div className="h-[10px] w-full" style={{ background: C.line, borderRadius: 1 }}>
+    <motion.div className="h-full" style={{ background: color, borderRadius: 1 }} initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.9, ease: 'easeOut' }} />
   </div>
 )
 
 export function Dashboard() {
+  const router = useRouter()
   const { store, ready, reset } = useStore()
   const s = summary(store)
   const next = nextDay(store)
   const max = Math.max(1, ...s.week.map(w => w.n))
   const badges = [
-    { ok: s.done >= 1, t: 'اليوم الأول', i: '🥇' }, { ok: s.streak >= 3, t: '3 أيام متتالية', i: '🔥' },
-    { ok: s.sentencesSpoken >= 25, t: '25 جملة نطقتها', i: '🎤' }, { ok: s.done >= 6, t: 'الأسبوع الأول', i: '📘' },
-    { ok: s.gamesPlayed >= 20, t: '20 لعبة', i: '🎮' }, { ok: s.done >= 30, t: 'أنهيت التحدي', i: '🏆' },
+    { ok: s.done >= 1, t: 'اليوم الأول' }, { ok: s.streak >= 3, t: '3 أيام متتالية' },
+    { ok: s.sentencesSpoken >= 25, t: '25 جملة نطقتها' }, { ok: s.done >= 6, t: 'الأسبوع الأول' },
+    { ok: s.gamesPlayed >= 20, t: '20 لعبة' }, { ok: s.done >= 30, t: 'أنهيت التحدي' },
   ]
   const skills = [
-    { ar: 'المفردات', v: s.vocabScore, Icon: Layers, c: C.sky }, { ar: 'فهم العبارات', v: Math.round((s.listenScore + s.playScore) / (s.listenScore && s.playScore ? 2 : 1)), Icon: Headphones, c: C.saff },
-    { ar: 'الحوار', v: s.clozeScore, Icon: MessageCircle, c: C.sky }, { ar: 'التحدّث', v: s.speakScore, Icon: Mic, c: C.red },
+    { ar: 'المفردات', v: s.vocabScore, c: C.navy }, { ar: 'فهم العبارات', v: Math.round((s.listenScore + s.playScore) / (s.listenScore && s.playScore ? 2 : 1)), c: C.saff },
+    { ar: 'الحوار', v: s.clozeScore, c: C.navy }, { ar: 'التحدّث', v: s.speakScore, c: C.red },
   ]
+  const lock = async () => { await fetch('/api/shortcut/unlock', { method: 'DELETE' }); router.refresh() }
 
   return (
-    <Stage art="talk">
-      <div className="mx-auto max-w-3xl px-4 pb-24 pt-6">
-        <p className="text-[13px] font-extrabold tracking-[0.25em]" style={{ ...BRICO, color: C.saff }}>ENGLISH SHORTCUT · 30 DAYS</p>
+    <Stage>
+      <TopBar><button type="button" onClick={lock} className="flex items-center gap-1.5 px-2.5 py-1.5 text-[12px] font-bold" style={{ border: '1px solid rgba(255,255,255,.35)', borderRadius: 3 }}><LogOut size={13} /> قفل</button></TopBar>
+      <div className="mx-auto max-w-2xl px-4 pb-20 pt-5">
 
-        <div className="relative mt-3 overflow-hidden rounded-sm border-2 border-white/20 bg-white/10 p-5 backdrop-blur">
-          <img src="/shortcut/cheer.png" alt="" className="pointer-events-none absolute -left-4 -bottom-6 h-44 w-44 object-contain opacity-95" />
-          <div className="flex items-center gap-5 pr-1 sm:pr-4" style={{ paddingLeft: 150 }}>
-            <Ring pct={(s.done / TOTAL) * 100} size={128}>
-              <div><p className="text-[34px] font-extrabold leading-none" style={BRICO}>{s.done}</p><p className="text-[12px] font-bold opacity-80">من {TOTAL} يومًا</p></div>
+        {/* the hero: where the student is and the one button */}
+        <div className="overflow-hidden" style={{ background: C.navy, borderRadius: 3, borderBottom: `6px solid ${C.saff}` }}>
+          <div className="relative flex items-center gap-4 p-5">
+            <Ring pct={(s.done / TOTAL) * 100} size={112} stroke={10} track="rgba(255,255,255,.18)">
+              <div className="text-white"><p className="text-[32px] font-extrabold leading-none" style={BRICO}>{s.done}</p><p className="text-[11px] font-bold opacity-75">من {TOTAL} يومًا</p></div>
             </Ring>
-            <div className="min-w-0 flex-1">
-              <p className="text-[22px] font-extrabold leading-snug">{s.done === 0 ? 'ابدأ رحلتك اليوم' : s.done >= TOTAL ? 'أنهيت التحدي!' : `أنت في اليوم ${next}`}</p>
-              <p className="mt-1 text-[14px] opacity-80">المستوى {s.level} · {s.xp} نقطة</p>
-              <Btn href={`/shortcut/${next}`} className="mt-3">{s.done === 0 ? 'ابدأ اليوم 1' : `تابع اليوم ${next}`}</Btn>
+            <div className="min-w-0 flex-1 text-white">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em]" style={{ ...BRICO, color: C.saff }}>Level {s.level} · {s.xp} XP</p>
+              <p className="mt-1 text-[21px] font-extrabold leading-snug">{s.done === 0 ? 'ابدأ رحلتك اليوم' : s.done >= TOTAL ? 'أنهيت التحدي!' : `أنت في اليوم ${next}`}</p>
+              <Btn href={`/shortcut/${next}`} className="mt-3 !py-2.5">{s.done === 0 ? 'ابدأ اليوم 1' : `تابع اليوم ${next}`}</Btn>
             </div>
+            <img src="/shortcut/cheer.png" alt="" className="pointer-events-none hidden h-[150px] w-auto shrink-0 object-contain sm:block" />
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {/* one strip of numbers */}
+        <div className="mt-4 grid grid-cols-3 overflow-hidden bg-white" style={{ border: `2px solid ${C.navy}`, borderRadius: 3 }}>
           {[
-            { v: s.streak, l: 'أيام متتالية', Icon: Flame, c: C.red }, { v: s.videos, l: 'فيديو أرسلته', Icon: Video, c: C.sky },
-            { v: s.secsSpoken, l: 'ثانية تكلّمت', Icon: Timer, c: C.saff }, { v: s.sentencesSpoken, l: 'جملة نطقتها', Icon: Mic, c: C.red },
-            { v: s.wordsLearned, l: 'كلمة تعلّمتها', Icon: Layers, c: C.sky }, { v: s.gamesPlayed, l: 'لعبة لعبتها', Icon: Gamepad2, c: C.saff },
-          ].map(({ v, l, Icon, c }, i) => (
-            <motion.div key={l} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: i * 0.07 }}>
-              <Card className="p-4" shadow={c}>
-                <Icon size={22} color={c === C.saff ? '#B98700' : c} />
-                <p className="mt-2 text-[34px] font-extrabold leading-none" style={BRICO}>{v}</p>
-                <p className="mt-1 text-[13px] font-bold opacity-70">{l}</p>
-              </Card>
+            { v: s.streak, l: 'أيام متتالية', Icon: Flame }, { v: s.videos, l: 'فيديو أرسلته', Icon: Video }, { v: s.secsSpoken, l: 'ثانية تكلّمت', Icon: Timer },
+            { v: s.sentencesSpoken, l: 'جملة نطقتها', Icon: Mic }, { v: s.wordsLearned, l: 'كلمة تعلّمتها', Icon: Layers }, { v: s.gamesPlayed, l: 'لعبة لعبتها', Icon: Gamepad2 },
+          ].map(({ v, l, Icon }, i) => (
+            <motion.div key={l} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }} className="p-3.5 text-center" style={{ borderInlineEnd: i % 3 !== 2 ? `1px solid ${C.line}` : 'none', borderTop: i > 2 ? `1px solid ${C.line}` : 'none' }}>
+              <Icon size={16} color={C.red} className="mx-auto" />
+              <p className="mt-1.5 text-[30px] font-extrabold leading-none" style={BRICO}>{v}</p>
+              <p className="mt-1 text-[11.5px] font-bold" style={{ color: C.grey }}>{l}</p>
             </motion.div>
           ))}
         </div>
 
-        <div className="mt-5 grid gap-5 sm:grid-cols-2">
-          <Card className="p-5" shadow={C.sky}>
-            <p className="text-[16px] font-extrabold">مهاراتك</p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <Card className="p-5">
+            <Label>مهاراتك</Label>
             <div className="mt-4 space-y-4">
-              {skills.map(({ ar, v, Icon, c }) => (
+              {skills.map(({ ar, v, c }) => (
                 <div key={ar}>
-                  <div className="mb-1 flex items-center justify-between text-[14px] font-extrabold"><span className="flex items-center gap-2"><Icon size={16} />{ar}</span><span style={BRICO}>{v}%</span></div>
+                  <div className="mb-1.5 flex items-center justify-between text-[13.5px] font-extrabold"><span>{ar}</span><span style={BRICO}>{v}%</span></div>
                   <Bar pct={v} color={c} />
                 </div>
               ))}
             </div>
           </Card>
           <Card className="p-5" shadow={C.red}>
-            <p className="text-[16px] font-extrabold">نشاط آخر 7 أيام</p>
+            <Label>نشاط آخر 7 أيام</Label>
             <div className="mt-4 flex h-28 items-end gap-2">
               {s.week.map((w, i) => (
                 <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
-                  <motion.div className="w-full rounded-t-sm" style={{ background: w.n ? C.saff : '#0E1240' + '18' }} initial={{ height: 0 }} animate={{ height: `${Math.max(6, (w.n / max) * 100)}%` }} transition={{ delay: i * 0.05, duration: 0.6 }} />
-                  <span className="text-[10px] font-bold opacity-60" style={BRICO}>{w.label}</span>
+                  <motion.div className="w-full" style={{ background: w.n ? C.navy : C.line, borderRadius: '2px 2px 0 0' }} initial={{ height: 0 }} animate={{ height: `${Math.max(6, (w.n / max) * 100)}%` }} transition={{ delay: i * 0.05, duration: 0.6 }} />
+                  <span className="text-[10px] font-bold" style={{ ...BRICO, color: C.grey }}>{w.label}</span>
                 </div>
               ))}
             </div>
           </Card>
         </div>
 
-
-        <Card className="mt-5 p-5" shadow={C.red}>
-          <div className="flex items-center justify-between"><p className="text-[16px] font-extrabold">منحنى الكلام: 20 ← 60 ثانية</p><span className="text-[12px] font-bold opacity-60">{s.wordsSaid} كلمة قلتها</span></div>
+        <Card className="mt-4 p-5" shadow={C.navy}>
+          <div className="flex items-center justify-between"><Label>منحنى الكلام · 20 ← 60 ثانية</Label><span className="text-[12px] font-bold" style={{ color: C.grey }}>{s.wordsSaid} كلمة قلتها</span></div>
           <div className="mt-4 flex h-24 items-end gap-[3px]">
             {CONTENT.map((c, i) => {
               const got = store.days[i + 1]?.speech
-              return <motion.div key={i} className="flex-1 rounded-t-sm" style={{ background: got ? C.saff : '#0E1240' + '22', outline: i + 1 === next && ready ? `2px solid ${C.red}` : 'none' }} initial={{ height: 0 }} animate={{ height: `${(c.seconds / 60) * 100}%` }} transition={{ delay: i * 0.02 }} title={`اليوم ${i + 1}: ${c.seconds} ثانية`} />
+              return <motion.div key={i} className="flex-1" style={{ background: got ? C.saff : C.line, borderTop: got ? `2px solid ${C.navy}` : 'none', outline: i + 1 === next && ready ? `2px solid ${C.red}` : 'none' }} initial={{ height: 0 }} animate={{ height: `${(c.seconds / 60) * 100}%` }} transition={{ delay: i * 0.02 }} title={`اليوم ${i + 1}: ${c.seconds} ثانية`} />
             })}
           </div>
-          <div className="mt-1 flex justify-between text-[11px] font-bold opacity-60" style={BRICO}><span>Day 1 · 20s</span><span>Day 30 · 60s</span></div>
+          <div className="mt-1.5 flex justify-between text-[11px] font-bold" style={{ ...BRICO, color: C.grey }}><span>Day 1 · 20s</span><span>Day 30 · 60s</span></div>
         </Card>
 
-        <Card className="mt-5 p-5" shadow={C.saff}>
-          <p className="text-[16px] font-extrabold">خريطة الأيام الثلاثين</p>
-          <div className="mt-4 space-y-4">
+        <Card className="mt-4 p-5">
+          <Label>خريطة الأيام الثلاثين</Label>
+          <div className="mt-4 space-y-5">
             {WEEKS.map((w, wi) => (
               <div key={w}>
-                <p className="mb-2 text-[12px] font-extrabold" style={{ color: C.red }}>الأسبوع {wi + 1} · {w}</p>
-                <div className="grid grid-cols-6 gap-2">
+                <p className="mb-2 text-[12px] font-extrabold">الأسبوع {wi + 1} · <span style={{ color: C.red }}>{w}</span></p>
+                <div className="grid grid-cols-6 gap-1.5">
                   {DAYS.filter(d => d.week === wi).map(d => {
                     const done = isDayDone(store.days[d.day]); const open = !ready || unlockedDay(store, d.day); const cur = d.day === next && ready
-                    const bg = done ? C.navy : cur ? C.saff : open ? '#fff' : '#E8E0CD'
                     const scene = open ? CONTENT[d.day - 1].scene : null
-                    const fg = done ? C.saff : C.navy
+                    const veil = done ? 'rgba(14,18,64,.78)' : cur ? 'rgba(242,183,5,.72)' : 'rgba(255,255,255,.82)'
                     const inner = (
-                      <div className="relative flex aspect-square flex-col items-center justify-center rounded-sm text-center" style={{ background: scene ? `linear-gradient(${done ? 'rgba(14,18,64,.55)' : cur ? 'rgba(242,179,0,.55)' : 'rgba(255,255,255,.6)'}, ${done ? 'rgba(14,18,64,.8)' : cur ? 'rgba(242,179,0,.8)' : 'rgba(255,255,255,.85)'}), url(${scene}) center/cover` : bg, color: fg, border: d.review ? `2px dashed ${C.red}` : '2px solid transparent', boxShadow: cur ? `0 0 0 3px ${C.red}` : 'none' }}>
-                        {open ? <span className="text-[18px] font-extrabold leading-none" style={BRICO}>{d.day}</span> : <Lock size={16} />}
+                      <div className="relative flex aspect-square flex-col items-center justify-center text-center" style={{ background: scene ? `linear-gradient(${veil}, ${veil}), url(${scene}) center/cover` : C.line, color: done ? C.saff : C.navy, border: `2px ${d.review ? 'dashed' : 'solid'} ${cur ? C.red : C.navy}`, borderRadius: 3, outline: cur ? `2px solid ${C.red}` : 'none', outlineOffset: 2 }}>
+                        {open ? <span className="text-[18px] font-extrabold leading-none" style={BRICO}>{d.day}</span> : <Lock size={15} />}
                         {done && <span className="text-[9px] leading-none">{'★'.repeat(starsOf(store.days[d.day]))}</span>}
                       </div>
                     )
-                    return open ? <Link key={d.day} href={`/shortcut/${d.day}`}>{inner}</Link> : <div key={d.day}>{inner}</div>
+                    return open ? <Link key={d.day} href={`/shortcut/${d.day}`}>{inner}</Link> : <div key={d.day} style={{ opacity: 0.55 }}>{inner}</div>
                   })}
                 </div>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-[12px] font-bold opacity-60">الإطار المتقطّع = يوم مراجعة · يوم 30 = فيديو الـ 60 ثانية</p>
+          <p className="mt-4 text-[11.5px] font-bold" style={{ color: C.grey }}>الإطار المتقطّع = يوم مراجعة · يوم 30 = فيديو الـ 60 ثانية</p>
         </Card>
 
-        <Card className="mt-5 p-5" shadow={C.navy2}>
-          <p className="flex items-center gap-2 text-[16px] font-extrabold"><Trophy size={18} /> إنجازاتك</p>
-          <div className="mt-3 grid grid-cols-3 gap-3">
+        <Card className="mt-4 p-5" shadow={C.red}>
+          <p className="flex items-center gap-2"><Trophy size={16} color={C.red} /><Label>إنجازاتك</Label></p>
+          <div className="mt-3 grid grid-cols-3 gap-2">
             {badges.map(b => (
-              <div key={b.t} className="rounded-sm p-3 text-center" style={{ background: b.ok ? '#FFF3C4' : '#EFE6D2', opacity: b.ok ? 1 : 0.5 }}>
-                <div className="text-[30px]" style={{ filter: b.ok ? 'none' : 'grayscale(1)' }}>{b.i}</div>
-                <p className="mt-1 text-[12px] font-extrabold">{b.t}</p>
+              <div key={b.t} className="p-3 text-center" style={{ background: b.ok ? C.saffSoft : C.paper, border: `2px solid ${b.ok ? C.navy : C.line}`, borderRadius: 3, opacity: b.ok ? 1 : 0.6 }}>
+                <Award size={24} className="mx-auto" color={b.ok ? C.red : C.grey} />
+                <p className="mt-1.5 text-[11.5px] font-extrabold leading-tight">{b.t}</p>
               </div>
             ))}
           </div>
         </Card>
 
-        <button type="button" onClick={() => { if (confirm('مسح كل تقدّمك على هذا الجهاز؟')) reset() }} className="mx-auto mt-8 block text-[12px] font-bold text-white/50 underline">ابدأ من جديد (مسح التقدّم)</button>
+        <button type="button" onClick={() => { if (confirm('مسح كل تقدّمك على هذا الجهاز؟')) reset() }} className="mx-auto mt-8 block text-[12px] font-bold underline" style={{ color: C.grey }}>ابدأ من جديد (مسح التقدّم)</button>
       </div>
     </Stage>
   )

@@ -16,10 +16,10 @@ import { speechOf } from '@/data/shortcut/speeches'
 import { isDayDone, PASS, PHASES, phaseDone, starsOf, useStore, unlockedDay, type Phase } from './store'
 import { similarity, speak, stopSpeaking, useRecorder } from './speech'
 import { Cloze, ExprTests, VocabTest } from './Tests'
-import { IntroScene, WinScene } from './scenes'
+import { WinScene } from './scenes'
 import { VideoRec } from './VideoRec'
 import { sfx } from './sfx'
-import { BRICO, Btn, C, Card, Ring, Stage } from './ui'
+import { BRICO, Btn, C, Card, Label, Result, Ring, Segs, Stage, TopBar } from './ui'
 import { Mic, Square } from 'lucide-react'
 
 const LABEL: Record<Phase, { ar: string; sub: string; cam?: boolean }> = {
@@ -76,60 +76,63 @@ export function DayRunner({ n }: { n: number }) {
 
   return (
     <Stage>
-      <div className="mx-auto max-w-xl px-4 pb-36 pt-4">
-        <div className="flex items-center justify-between">
-          <Link href="/shortcut" className="flex items-center gap-1 text-[14px] font-bold text-white/80 no-underline"><ArrowRight size={18} /> لوحتي</Link>
-          <span className="text-[13px] font-extrabold tracking-widest" style={{ ...BRICO, color: C.saff }}><bdi>DAY {n} / {TOTAL}</bdi> · {WEEKS[day.week]}{day.review ? ' · REVIEW' : ''}</span>
-        </div>
+      <TopBar back={<Link href="/shortcut" className="flex items-center text-white" aria-label="لوحتي"><ArrowRight size={20} /></Link>}>
+        <span className="text-[12px] font-extrabold tracking-[0.14em]" style={BRICO}><bdi>DAY {n} / {TOTAL}</bdi></span>
+      </TopBar>
 
-        {/* the day's opening, a Remotion scene, in full on the first step; a slim strip after that so the work stays on screen */}
-        {phase === 'words' || finished ? (
-          <div className="mt-3 overflow-hidden rounded-sm border-2 border-white/25" style={{ boxShadow: `8px 8px 0 ${C.saff}` }}>
-            <IntroScene title={day.title} ar={day.ar} scene={c.scene} chips={c.words.slice(0, 3).map(w => w.en)} pose={`/shortcut/${POSE[finished ? 'done' : phase]}.png`} />
+      <div className="mx-auto max-w-2xl px-4 pb-32 pt-4">
+        {/* the day: its title, and the path in four chapters with the steps of each */}
+        <div className="flex items-end justify-between gap-3">
+          <div className="min-w-0">
+            <Label>{`الأسبوع ${day.week + 1} · ${WEEKS[day.week]}${day.review ? ' · مراجعة' : ''}`}</Label>
+            <h1 className="mt-1 text-[26px] font-extrabold leading-tight">{day.ar}</h1>
+            <p className="text-[14px] font-extrabold" dir="ltr" style={{ ...BRICO, color: C.grey, textAlign: 'right' }}>{day.title}</p>
           </div>
-        ) : (
-          <div className="relative mt-3 flex h-[64px] items-center overflow-hidden rounded-sm border-2 border-white/25" style={{ boxShadow: `5px 5px 0 ${C.saff}` }}>
-            <img src={c.scene} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(14,18,64,.35), rgba(14,18,64,.92))' }} />
-            <img src={`/shortcut/${POSE[phase]}.png`} alt="" className="relative h-[76px] w-[76px] shrink-0 object-contain" style={{ marginBottom: -10 }} />
-            <div className="relative min-w-0 flex-1 px-3 text-right"><p className="truncate text-[17px] font-extrabold" style={{ color: '#fff' }}>{day.ar}</p><p className="truncate text-[13px] font-bold" dir="ltr" style={{ ...BRICO, color: C.saff, textAlign: 'right' }}>{day.title}</p></div>
-          </div>
-        )}
+          <Ring pct={(doneCount / 9) * 100} size={52} stroke={6}><span className="text-[13px] font-extrabold" style={BRICO}>{doneCount}/9</span></Ring>
+        </div>
 
         {locked ? (
           <Card className="mt-6 p-8 text-center" shadow={C.red}>
-            <Lock className="mx-auto" size={40} />
+            <Lock className="mx-auto" size={38} />
             <p className="mt-3 text-[18px] font-extrabold">أنهِ اليوم {n - 1} أولًا لتفتح هذا اليوم</p>
             <Btn href={`/shortcut/${n - 1}`} className="mt-5">اذهب إلى اليوم {n - 1}</Btn>
           </Card>
         ) : (
           <>
-            {/* the path: nine phases in four chapters */}
-            <div className="mt-5">
-              <div className="mb-2 flex gap-1.5">
-                {CHAPTERS.map((ch, ci) => (
-                  <div key={ch.ar} className="text-center text-[11px] font-extrabold" style={{ flex: ch.phases.length, color: ci === chapterOf ? C.saff : 'rgba(255,255,255,.55)' }}>{ch.ar}</div>
-                ))}
+            <div ref={panel} className="mt-4 flex scroll-mt-14 gap-2">
+              {CHAPTERS.map((ch, ci) => {
+                const idxs = ch.phases.map(p => PHASES.indexOf(p))
+                return (
+                  <div key={ch.ar} style={{ flex: ch.phases.length }}>
+                    <p className="mb-1.5 text-[11.5px] font-extrabold" style={{ color: ci === chapterOf ? C.red : C.grey }}>{ch.ar}</p>
+                    <div className="flex gap-1">
+                      {idxs.map(i => {
+                        const p = PHASES[i], ok = done[p], on = p === phase, open = reachable(i)
+                        return <button key={p} type="button" disabled={!open} onClick={() => go(p)} aria-label={LABEL[p].ar} className="h-[10px] flex-1 disabled:cursor-not-allowed" style={{ background: ok ? C.navy : on ? C.saff : C.line, border: on ? `2px solid ${C.navy}` : '2px solid transparent', borderRadius: 1, boxSizing: 'border-box' }} />
+                      })}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+
+            <div className="mt-5 border-t-2 pt-4" style={{ borderColor: C.navy }}>
+              <Label>{`Step ${idx + 1} / 9${LABEL[phase].cam ? ' · CAMERA' : ''}`}</Label>
+              <div className="mt-1 flex items-baseline justify-between gap-3">
+                <h2 className="text-[22px] font-extrabold">{LABEL[phase].ar}</h2>
+                <span className="text-[12px] font-bold" style={{ color: C.grey }}>{LABEL[phase].sub}</span>
               </div>
-              <div className="flex gap-1.5">
-                {PHASES.map((p, i) => {
-                  const ok = done[p], on = p === phase, open = reachable(i)
-                  return (
-                    <button key={p} type="button" disabled={!open} onClick={() => go(p)} aria-label={LABEL[p].ar} className="relative flex h-11 flex-1 items-center justify-center rounded-sm text-[13px] font-extrabold transition disabled:cursor-not-allowed" style={{ background: ok ? C.ok : on ? C.saff : 'rgba(255,255,255,.12)', color: on && !ok ? C.navy : '#fff', boxShadow: on ? `0 0 0 3px ${C.saff}55` : 'none', opacity: open ? 1 : 0.55, marginInlineEnd: [1, 3, 6].includes(i) ? 6 : 0 }}>
-                      {ok ? <Check size={18} strokeWidth={3} /> : !open ? <Lock size={14} /> : LABEL[p].cam ? <Video size={17} /> : i + 1}
-                    </button>
-                  )
-                })}
-              </div>
-              <motion.div ref={panel} key={phase} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-4 flex scroll-mt-3 items-baseline justify-between gap-3">
-                <h2 className="text-[24px] font-extrabold" style={{ color: '#fff' }}>{LABEL[phase].cam && '🎬 '}{LABEL[phase].ar}</h2>
-                <span className="text-[12px] font-bold text-white/70">{idx + 1}/9 · {LABEL[phase].sub}</span>
-              </motion.div>
             </div>
 
             <AnimatePresence initial={false}>
-              <motion.div key={phase} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="mt-4">
-                {phase === 'words' && <Words n={n} seen={st?.words ?? []} onSeen={i => S.seen(n, i)} next={next} />}
+              <motion.div key={phase} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.22 }} className="mt-4">
+                {phase === 'words' && <>
+                  <Words n={n} seen={st?.words ?? []} onSeen={i => S.seen(n, i)} next={next} />
+                  <Card className="mt-6 p-4" shadow={C.red}>
+                    <Label>مهمة اليوم في الحياة الحقيقية</Label>
+                    <p className="mt-1 text-[16px] font-bold leading-relaxed">{day.task}</p>
+                  </Card>
+                </>}
                 {phase === 'vtest' && <Gate pass={done.vtest} score={st?.vtest} what="اختبار الكلمات" next={next}><VocabTest words={c.words} pass={PASS.vtest} onDone={s => { S.vtested(n, s); if (s >= PASS.vtest) { sfx.win(); next() } }} /></Gate>}
                 {phase === 'expr' && <Expressions n={n} st={st} onHeard={i => S.heard(n, i)} onSaid={(i, s) => S.said(n, i, s)} next={next} />}
                 {phase === 'etest' && <Gate pass={done.etest} score={st?.games.hear} what="اختبارات العبارات" next={next}><ExprTests sentences={day.sentences} scores={st?.games ?? {}} onScore={(g, s) => S.played(n, g, s)} onPass={next} /></Gate>}
@@ -142,31 +145,22 @@ export function DayRunner({ n }: { n: number }) {
             </AnimatePresence>
 
             {finished && (
-              <div className="mt-6 overflow-hidden rounded-sm" style={{ boxShadow: `8px 8px 0 ${C.ok}` }}>
+              <div className="mt-6 overflow-hidden" style={{ border: `2px solid ${C.navy}`, borderBottom: `6px solid ${C.saff}`, borderRadius: 3 }}>
                 <WinScene headline={`أنهيت اليوم ${n}!`} sub={`${st?.talk?.secs ?? 0}ث حوار · ${st?.speech?.secs ?? 0}ث خطاب · ${c.words.length} كلمات`} stars={starsOf(st)} height={360} />
-                <div className="p-4 text-center" style={{ background: C.paper }}><Btn href={n < TOTAL ? `/shortcut/${n + 1}` : '/shortcut'}>{n < TOTAL ? `اليوم ${n + 1} ←` : 'لوحتي'}</Btn></div>
+                <div className="bg-white p-4 text-center"><Btn href={n < TOTAL ? `/shortcut/${n + 1}` : '/shortcut'}>{n < TOTAL ? `اليوم ${n + 1} ←` : 'لوحتي'}</Btn></div>
               </div>
             )}
-
-            <Card className="mt-6 p-5" shadow={C.red}>
-              <p className="text-[13px] font-extrabold" style={{ color: C.red }}>مهمة اليوم في الحياة الحقيقية</p>
-              <p className="mt-1 text-[17px] font-bold leading-relaxed">{day.task}</p>
-            </Card>
           </>
         )}
       </div>
 
-      {/* the one big button that moves the lesson on */}
+      {/* the one button that moves the lesson on */}
       {!locked && ready && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t-4 px-4 py-3" style={{ background: C.navy, borderColor: C.saff }}>
-          <div className="mx-auto flex max-w-xl items-center gap-3">
-            <button type="button" onClick={() => idx > 0 && go(PHASES[idx - 1])} disabled={idx === 0} className="flex h-14 w-14 items-center justify-center rounded-sm disabled:opacity-30" style={{ background: 'rgba(255,255,255,.12)' }} aria-label="Back"><ArrowRight size={22} /></button>
-            <div className="min-w-0 flex-1">
-              <div className="h-2 overflow-hidden rounded-full bg-white/15"><motion.div className="h-full rounded-full" style={{ background: C.saff }} animate={{ width: `${(doneCount / 9) * 100}%` }} /></div>
-              <p className="mt-1 text-[11px] font-bold text-white/70">{doneCount}/9 خطوات مكتملة</p>
-            </div>
-            <button type="button" onClick={next} disabled={!canNext} className="flex h-14 items-center gap-2 rounded-sm px-7 text-[17px] font-extrabold transition disabled:opacity-35" style={{ background: C.saff, color: C.navy, boxShadow: canNext ? '0 5px 0 #8A6400' : 'none' }}>
-              {canNext ? 'التالي' : <><Lock size={16} /> أكمل الخطوة</>}<ArrowLeft size={20} />
+        <div className="fixed inset-x-0 bottom-0 z-40 px-4 py-3" style={{ background: '#fff', borderTop: `2px solid ${C.navy}` }}>
+          <div className="mx-auto flex max-w-2xl items-center gap-3">
+            <button type="button" onClick={() => idx > 0 && go(PHASES[idx - 1])} disabled={idx === 0} className="flex h-[52px] w-[52px] items-center justify-center disabled:opacity-30" style={{ border: `2px solid ${C.navy}`, borderRadius: 3 }} aria-label="Back"><ArrowRight size={20} /></button>
+            <button type="button" onClick={next} disabled={!canNext} className="flex h-[52px] flex-1 items-center justify-center gap-2 text-[17px] font-extrabold transition active:translate-y-[1px]" style={{ background: canNext ? C.saff : C.paper, color: canNext ? C.navy : C.grey, border: `2px solid ${canNext ? C.navy : C.line}`, borderRadius: 3 }}>
+              {canNext ? <>التالي <ArrowLeft size={19} /></> : <><Lock size={15} /> أكمل الخطوة لتفتح التالية</>}
             </button>
           </div>
         </div>
@@ -175,20 +169,15 @@ export function DayRunner({ n }: { n: number }) {
   )
 }
 
-/** Shows a passed test as a card (with a retake), or the test itself. */
+/** Shows a passed test as a result (with a retake), or the test itself. */
 function Gate({ pass, score, what, next, children }: { pass: boolean; score?: number; what: string; next: () => void; children: React.ReactNode }) {
   const [retake, setRetake] = useState(false)
   if (pass && !retake) {
     return (
-      <Card className="p-7 text-center" shadow={C.ok}>
-        <p className="text-[44px]">🏆</p>
-        <p className="text-[19px] font-extrabold">اجتزت {what}</p>
-        {score !== undefined && <p className="mt-1 text-[40px] font-extrabold leading-none" style={{ ...BRICO, color: C.ok }}>{score}%</p>}
-        <div className="mt-5 flex justify-center gap-3">
-          <Btn tone="ghost" onClick={() => setRetake(true)} className="!text-[#0E1240] !shadow-[inset_0_0_0_2px_#0E1240]">أعد</Btn>
-          <Btn onClick={next}>التالي ←</Btn>
-        </div>
-      </Card>
+      <Result ok score={score} title={`اجتزت ${what}`}>
+        <Btn tone="ghost" onClick={() => setRetake(true)}>أعد</Btn>
+        <Btn onClick={next}>التالي ←</Btn>
+      </Result>
     )
   }
   return <>{children}</>
@@ -201,7 +190,7 @@ function Expressions({ n, st, onHeard, onSaid, next }: { n: number; st: ReturnTy
     <div>
       <div className="mb-4 grid grid-cols-2 gap-2">
         {([['listen', '١ · استمع'], ['speak', '٢ · انطق (اختياري)']] as const).map(([id, t]) => (
-          <button key={id} type="button" onClick={() => setPhase(id)} className="rounded-sm py-2.5 text-[14px] font-extrabold" style={{ background: phase === id ? '#fff' : 'rgba(255,255,255,.12)', color: phase === id ? C.navy : '#fff' }}>{t}</button>
+          <button key={id} type="button" onClick={() => setPhase(id)} className="py-2.5 text-[14px] font-extrabold" style={{ background: phase === id ? C.navy : '#fff', color: phase === id ? C.saff : C.navy, border: `2px solid ${C.navy}`, borderRadius: 3 }}>{t}</button>
         ))}
       </div>
       {phase === 'listen'
@@ -221,16 +210,16 @@ function Words({ n, seen, onSeen, next }: { n: number; seen: number[]; onSeen: (
   const go = (d: number) => { setFlip(false); setI(k => Math.min(words.length - 1, Math.max(0, k + d))) }
   return (
     <div>
-      <div className="mb-3 flex justify-center gap-1.5">{words.map((_, k) => <span key={k} className="h-2 flex-1 rounded-full" style={{ background: seen.includes(k) ? C.saff : k === i ? '#fff' : 'rgba(255,255,255,.25)' }} />)}</div>
+      <Segs total={words.length} done={k => seen.includes(k)} current={i} className="mb-3" />
       <div style={{ perspective: 1000 }}>
-        <motion.button type="button" onClick={show} animate={{ rotateY: flip ? 180 : 0 }} transition={{ duration: 0.45 }} className="relative block h-[340px] w-full" style={{ transformStyle: 'preserve-3d' }}>
-          <div className="absolute inset-0 flex flex-col items-center justify-center rounded-sm p-6" style={{ background: C.paper, color: C.navy, boxShadow: `9px 9px 0 ${C.saff}`, backfaceVisibility: 'hidden' }}>
-            {w.img ? <motion.img key={i} src={w.img} alt="" initial={{ scale: 0.6, rotate: -6 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', damping: 9 }} className="h-[210px] w-[210px] object-contain" /> : <motion.span key={i} initial={{ scale: 0.4, rotate: -12 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', damping: 8 }} className="text-[120px] leading-none">{w.pic}</motion.span>}
+        <motion.button type="button" onClick={show} animate={{ rotateY: flip ? 180 : 0 }} transition={{ duration: 0.45 }} className="relative block h-[300px] w-full" style={{ transformStyle: 'preserve-3d' }}>
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-6" style={{ background: '#fff', color: C.navy, border: `2px solid ${C.navy}`, borderTop: `6px solid ${C.saff}`, borderRadius: 3, backfaceVisibility: 'hidden' }}>
+            {w.img ? <motion.img key={i} src={w.img} alt="" initial={{ scale: 0.6, rotate: -6 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', damping: 9 }} className="h-[180px] w-[180px] object-contain" /> : <motion.span key={i} initial={{ scale: 0.4, rotate: -12 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', damping: 8 }} className="text-[120px] leading-none">{w.pic}</motion.span>}
             <p className="mt-3 text-[42px] font-extrabold leading-none" dir="ltr" style={BRICO}>{w.en}</p>
-            <p className="mt-3 text-[13px] font-bold opacity-50">اضغط لترى المعنى</p>
+            <p className="mt-3 text-[12px] font-bold" style={{ color: C.grey }}>اضغط لترى المعنى</p>
           </div>
-          <div className="absolute inset-0 flex flex-col items-center justify-center rounded-sm p-6" style={{ background: C.navy2, color: '#fff', boxShadow: `9px 9px 0 ${C.red}`, backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
-            {w.img ? <img src={w.img} alt="" className="h-[120px] w-[120px] rounded-sm bg-[#FBF6EC] object-contain" /> : <span className="text-[64px] leading-none">{w.pic}</span>}
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-6" style={{ background: C.navy, color: '#fff', borderTop: `6px solid ${C.red}`, borderRadius: 3, backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
+            {w.img ? <img src={w.img} alt="" className="h-[120px] w-[120px] bg-[#F5EEE3] object-contain" style={{ borderRadius: 3 }} /> : <span className="text-[64px] leading-none">{w.pic}</span>}
             <p className="mt-4 text-[44px] font-extrabold leading-tight" style={{ color: C.saff }}>{w.ar}</p>
             <p className="mt-2 text-[22px] font-bold opacity-80" dir="ltr" style={BRICO}>{w.en}</p>
           </div>
@@ -238,7 +227,7 @@ function Words({ n, seen, onSeen, next }: { n: number; seen: number[]; onSeen: (
       </div>
       <div className="mt-5 flex items-center justify-between gap-3">
         <Btn tone="ghost" onClick={() => go(-1)} disabled={i === 0}>السابق</Btn>
-        <button type="button" onClick={() => { speak(w.en, 0.8); onSeen(i) }} className="flex h-16 w-16 items-center justify-center rounded-full" style={{ background: C.saff, boxShadow: '0 5px 0 #8A6400' }} aria-label="Hear"><Volume2 size={28} color={C.navy} /></button>
+        <button type="button" onClick={() => { speak(w.en, 0.8); onSeen(i) }} className="flex h-16 w-16 items-center justify-center rounded-full" style={{ background: C.saff, border: `2px solid ${C.navy}` }} aria-label="Hear"><Volume2 size={28} color={C.navy} /></button>
         {i < words.length - 1 ? <Btn onClick={() => go(1)}>التالية</Btn> : <Btn onClick={next} disabled={seen.length < words.length}>{seen.length < words.length ? `${seen.length}/${words.length}` : 'التالي ←'}</Btn>}
       </div>
     </div>
@@ -254,31 +243,21 @@ function useMe() {
 }
 
 
-/** The chat, in big bubbles. `on` lights the line being read; tapping a bubble reads it. */
-function Chat({ n, on, role, onTap }: { n: number; on: number | null; role?: 'A' | 'B'; onTap?: (k: number) => void }) {
+/** The conversation as printed rows: a letter for the speaker, a rule in his colour, the English big, the Arabic small. `on` lights the line being read; tapping a row reads it. */
+function Chat({ n, on, onTap }: { n: number; on: number | null; role?: 'A' | 'B'; onTap?: (k: number) => void }) {
   const lines = contentOf(n).talk
   useEffect(() => { if (on !== null) document.getElementById(`ln-${on}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }, [on])
   return (
-    <div className="space-y-4 rounded-sm p-4 sm:p-5" style={{ background: C.paper, boxShadow: `8px 8px 0 ${C.saff}`, color: C.navy }}>
+    <div className="space-y-3">
       {lines.map((l, k) => (
-        <div key={k} className={`flex items-end gap-3 ${l.who === 'A' ? '' : 'flex-row-reverse'}`}>
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[20px] font-extrabold" style={{ background: l.who === 'A' ? C.navy : C.red, color: '#fff', ...BRICO }}>{l.who}</span>
-          <motion.div id={`ln-${k}`} animate={{ scale: on === k ? 1.03 : 1 }} onClick={() => onTap?.(k)} className="max-w-[82%] cursor-pointer rounded-3xl px-5 py-3.5" style={{ background: on === k ? '#FFE9A0' : l.who === 'A' ? '#fff' : '#F6DEDE', border: `2.5px solid ${role && l.who === role ? C.saff : 'rgba(14,18,64,.12)'}`, boxShadow: '0 3px 0 rgba(14,18,64,.1)' }}>
-            <p className="text-[22px] font-extrabold leading-snug" dir="ltr" style={BRICO}>{l.en}</p>
-            <p className="mt-1 text-[15px] font-bold opacity-65">{l.ar}</p>
-          </motion.div>
+        <div key={k} className="flex items-stretch gap-3">
+          <span className="flex w-9 shrink-0 items-start justify-center pt-3 text-[18px] font-extrabold" style={{ ...BRICO, color: l.who === 'A' ? C.navy : C.red }}>{l.who}</span>
+          <div id={`ln-${k}`} onClick={() => onTap?.(k)} className="min-w-0 flex-1 cursor-pointer px-4 py-3 transition" style={{ background: on === k ? C.saffSoft : '#fff', border: `2px solid ${C.navy}`, borderInlineStart: `6px solid ${l.who === 'A' ? C.navy : C.red}`, borderRadius: 3 }}>
+            <p className="text-[21px] font-extrabold leading-snug" dir="ltr" style={BRICO}>{l.en}</p>
+            <p className="mt-1 text-[14px] font-bold" style={{ color: C.grey }}>{l.ar}</p>
+          </div>
         </div>
       ))}
-    </div>
-  )
-}
-
-/** A row of dots: how many full listens are done, and how many are needed. */
-function Dots({ n, need, best }: { n: number; need: number; best: number }) {
-  return (
-    <div className="flex items-center justify-center gap-2">
-      {Array.from({ length: best }, (_, i) => <span key={i} className="flex h-9 w-9 items-center justify-center rounded-full text-[15px] font-extrabold" style={{ background: i < n ? C.saff : 'rgba(255,255,255,.15)', color: i < n ? C.navy : '#fff', outline: i === need - 1 ? `2px dashed ${C.saff}` : 'none', outlineOffset: 2 }}>{i < n ? <Check size={18} strokeWidth={3} /> : i + 1}</span>)}
-      <span className="mr-2 text-[13px] font-bold text-white/85">{n >= need ? 'يمكنك المتابعة (الأفضل أن تزيد)' : `استمع ${need - n} مرة أخرى على الأقل`}</span>
     </div>
   )
 }
@@ -299,12 +278,15 @@ function TalkListen({ n, listens, onListened }: { n: number; listens: number; on
   }
   const stop = () => { (window as any).__stopTalk = true; stopSpeaking() }
   return (
-    <div className="space-y-5">
-      <div className="overflow-hidden rounded-sm border-2 border-white/30" style={{ boxShadow: `8px 8px 0 ${C.sky}` }}>
+    <div className="space-y-4">
+      <div className="overflow-hidden" style={{ border: `2px solid ${C.navy}`, borderRadius: 3 }}>
         <img src={c.scene} alt="" className="block w-full" style={{ aspectRatio: '3 / 1', objectFit: 'cover' }} />
-        <div className="flex items-center justify-between gap-3 px-4 py-3" style={{ background: C.navy2 }}>
-          <div><p className="text-[17px] font-extrabold">الحوار الكامل</p><p className="text-[12px] font-bold text-white/75">{listens}/{PASS.talkListens} مرات · الأفضل 3</p></div>
-          <button type="button" onClick={playing ? stop : play} className="flex items-center gap-2 rounded-full px-6 py-3 text-[16px] font-extrabold" style={{ background: C.saff, color: C.navy, boxShadow: '0 4px 0 #8A6400' }}>
+        <div className="flex items-center justify-between gap-3 px-4 py-3" style={{ background: C.navy }}>
+          <div className="text-white">
+            <p className="text-[16px] font-extrabold">الحوار كاملًا</p>
+            <p className="mt-1 flex items-center gap-1.5">{Array.from({ length: 3 }, (_, i) => <span key={i} className="flex h-5 w-5 items-center justify-center" style={{ background: i < listens ? C.saff : 'rgba(255,255,255,.2)', borderRadius: 2 }}>{i < listens && <Check size={13} strokeWidth={3} color={C.navy} />}</span>)}<span className="mr-1 text-[11.5px] font-bold opacity-80">{listens}/{PASS.talkListens} مرات على الأقل</span></p>
+          </div>
+          <button type="button" onClick={playing ? stop : play} className="flex items-center gap-2 px-5 py-3 text-[16px] font-extrabold" style={{ background: C.saff, color: C.navy, borderRadius: 3 }}>
             {playing ? <><Pause size={18} /> إيقاف</> : <><Play size={18} /> استمع</>}
           </button>
         </div>
@@ -319,9 +301,9 @@ function TalkRec({ n, saved, onSaved }: { n: number; saved?: ReturnType<typeof u
   const lines = contentOf(n).talk
   return (
     <div className="space-y-4">
-      <div className="overflow-hidden rounded-sm"><WinScene headline="الكاميرا جاهزة!" sub="أتقنت الكلمات والعبارات والحوار" stars={0} height={240} /></div>
-      <Card className="p-4" shadow={C.sky}>
-        <p className="text-[15px] font-bold leading-relaxed">صوّر الحوار كاملًا: بدورين، أو مع صديق. النص يمرّ أمامك على الكاميرا. A و B يتبادلان الكلام.</p>
+      <Card className="p-4" shadow={C.ok}>
+        <Label color={C.ok}>أتقنت الكلمات والعبارات والحوار · الكاميرا جاهزة</Label>
+        <p className="mt-1.5 text-[15px] font-bold leading-relaxed">صوّر الحوار كاملًا: بدورين، أو مع صديق. النص يمرّ أمامك على الكاميرا. A و B يتبادلان الكلام.</p>
       </Card>
       <VideoRec id={`d${n}-talk`} target={30} label="فيديو الحوار" saved={saved} onSaved={onSaved} script={lines.map(l => `${l.who}:  ${l.en}`)} />
     </div>
@@ -344,35 +326,33 @@ function SpeechListen({ n, listens, onListened }: { n: number; listens: number; 
     if (ok) { sfx.ok(); onListened() }
   }
   useEffect(() => { if (on !== null) document.getElementById(`sl-${on}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }, [on])
-  const field = 'w-full rounded-sm border-2 px-4 py-3 text-[18px] font-extrabold outline-none'
+  const field = 'w-full px-4 py-3 text-[18px] font-extrabold outline-none'
   return (
-    <div className="space-y-5">
-      <div className="overflow-hidden rounded-sm" style={{ boxShadow: `8px 8px 0 ${C.red}` }}>
-        <div className="flex items-center justify-between px-5 py-3.5" style={{ background: C.navy2 }}>
-          <div><p className="text-[13px] font-bold opacity-80">خطاب اليوم</p><p className="text-[24px] font-extrabold leading-tight" dir="ltr" style={BRICO}>{c.speech.topic}</p></div>
-          <span className="rounded-full px-4 py-2 text-[19px] font-extrabold" style={{ background: C.saff, color: C.navy, ...BRICO }}>{c.seconds}s</span>
+    <div className="space-y-4">
+      <div className="flex items-center justify-between px-5 py-3.5" style={{ background: C.navy, borderRadius: 3, borderBottom: `6px solid ${C.red}` }}>
+        <div className="text-white"><p className="text-[11px] font-extrabold uppercase tracking-[0.14em]" style={{ ...BRICO, color: C.saff }}>Today&apos;s speech</p><p className="mt-0.5 text-[22px] font-extrabold leading-tight" dir="ltr" style={BRICO}>{c.speech.topic}</p></div>
+        <span className="px-3.5 py-1.5 text-[19px] font-extrabold" style={{ background: C.saff, color: C.navy, borderRadius: 3, ...BRICO }}>{c.seconds}s</span>
+      </div>
+      <Card className="p-4" shadow={C.saff}>
+        <Label>اكتب اسمك ومدينتك ليصير الخطاب لك</Label>
+        <div className="mt-2 grid grid-cols-2 gap-3">
+          <input value={me.name} onChange={e => setMe({ ...me, name: e.target.value })} placeholder="Name" dir="ltr" className={field} style={{ ...BRICO, border: `2px solid ${me.name ? C.navy : C.line}`, borderRadius: 3, background: C.paper }} />
+          <input value={me.city} onChange={e => setMe({ ...me, city: e.target.value })} placeholder="City" dir="ltr" className={field} style={{ ...BRICO, border: `2px solid ${me.city ? C.navy : C.line}`, borderRadius: 3, background: C.paper }} />
         </div>
-        <div className="p-4" style={{ background: C.paper, color: C.navy }}>
-          <p className="text-[14px] font-extrabold" style={{ color: C.red }}>اكتب اسمك ومدينتك ليصير الخطاب لك</p>
-          <div className="mt-2 grid grid-cols-2 gap-3">
-            <input value={me.name} onChange={e => setMe({ ...me, name: e.target.value })} placeholder="Name" dir="ltr" className={field} style={{ ...BRICO, borderColor: me.name ? C.saff : 'rgba(14,18,64,.2)', background: '#fff' }} />
-            <input value={me.city} onChange={e => setMe({ ...me, city: e.target.value })} placeholder="City" dir="ltr" className={field} style={{ ...BRICO, borderColor: me.city ? C.saff : 'rgba(14,18,64,.2)', background: '#fff' }} />
-          </div>
-          <div className="mt-5 flex items-center justify-between">
-            <p className="text-[14px] font-extrabold" style={{ color: C.red }}>استمع مرة أو مرتين · {listens}/2</p>
-            <button type="button" onClick={playing ? () => { (window as any).__stopSp = true; stopSpeaking() } : play} className="flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-extrabold" style={{ background: C.navy, color: C.saff }}>
-              {playing ? <><Square size={15} /> إيقاف</> : <><Play size={17} /> استمع</>}
-            </button>
-          </div>
-          <div className="mt-3 space-y-2.5">
-            {text.map((l, k) => (
-              <button key={k} id={`sl-${k}`} type="button" onClick={() => speak(l.en, 0.9)} className="block w-full rounded-xl px-4 py-3 text-right transition" style={{ background: on === k ? '#FFE9A0' : '#fff', border: `2px solid ${on === k ? C.saff : 'rgba(14,18,64,.1)'}` }}>
-                <p className="text-[21px] font-extrabold leading-snug" dir="ltr" style={{ ...BRICO, textAlign: 'left' }}>{l.en}</p>
-                <p className="mt-0.5 text-[14px] font-bold opacity-60">{l.ar}</p>
-              </button>
-            ))}
-          </div>
-        </div>
+      </Card>
+      <div className="flex items-center justify-between gap-3 px-1">
+        <p className="flex items-center gap-1.5 text-[13px] font-extrabold">استمع مرة أو مرتين {Array.from({ length: 2 }, (_, i) => <span key={i} className="flex h-5 w-5 items-center justify-center" style={{ background: i < listens ? C.navy : C.line, borderRadius: 2 }}>{i < listens && <Check size={13} strokeWidth={3} color={C.saff} />}</span>)}</p>
+        <button type="button" onClick={playing ? () => { (window as any).__stopSp = true; stopSpeaking() } : play} className="flex items-center gap-2 px-5 py-2.5 text-[15px] font-extrabold" style={{ background: C.saff, color: C.navy, border: `2px solid ${C.navy}`, borderRadius: 3 }}>
+          {playing ? <><Square size={15} /> إيقاف</> : <><Play size={17} /> استمع</>}
+        </button>
+      </div>
+      <div className="space-y-2.5">
+        {text.map((l, k) => (
+          <button key={k} id={`sl-${k}`} type="button" onClick={() => speak(l.en, 0.9)} className="block w-full px-4 py-3 text-right transition" style={{ background: on === k ? C.saffSoft : '#fff', border: `2px solid ${C.navy}`, borderInlineStart: `6px solid ${C.red}`, borderRadius: 3 }}>
+            <p className="text-[20px] font-extrabold leading-snug" dir="ltr" style={{ ...BRICO, textAlign: 'left' }}>{l.en}</p>
+            <p className="mt-0.5 text-[13.5px] font-bold" style={{ color: C.grey }}>{l.ar}</p>
+          </button>
+        ))}
       </div>
     </div>
   )
@@ -388,9 +368,9 @@ function SpeechRec({ n, saved, onSaved, onHint }: { n: number; saved?: ReturnTyp
   return (
     <div className="space-y-5">
       <Card className="p-5" shadow={C.red}>
-        <p className="text-[13px] font-extrabold" style={{ color: C.red }}>تحدّي الخطاب</p>
-        <p className="mt-1 text-[17px] font-bold leading-relaxed">يظهر أمامك أول 3 كلمات من كل جملة فقط. قل الباقي من ذاكرتك، وأضف في النهاية جملة من عندك. المدة {c.seconds} ثانية.</p>
-        <button type="button" onClick={() => { setFull(f => !f); if (!full) onHint() }} className="mt-3 flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-extrabold" style={{ background: full ? C.saff : '#EFE6D2' }}><Eye size={15} /> {full ? 'النص الكامل ظاهر (مساعدة)' : 'أحتاج مساعدة: أظهر النص كاملًا'}</button>
+        <Label>تحدّي الخطاب</Label>
+        <p className="mt-1 text-[16px] font-bold leading-relaxed">يظهر أمامك أول 3 كلمات من كل جملة فقط. قل الباقي من ذاكرتك، وأضف في النهاية جملة من عندك. المدة {c.seconds} ثانية.</p>
+        <button type="button" onClick={() => { setFull(f => !f); if (!full) onHint() }} className="mt-3 flex items-center gap-2 px-4 py-2 text-[13px] font-extrabold" style={{ background: full ? C.saff : '#fff', border: `2px solid ${C.navy}`, borderRadius: 3 }}><Eye size={15} /> {full ? 'النص الكامل ظاهر (مساعدة)' : 'أحتاج مساعدة: أظهر النص كاملًا'}</button>
       </Card>
       <VideoRec key={String(full)} id={`d${n}-speech`} target={c.seconds} label={`قل الخطاب ${c.seconds} ثانية`} saved={saved} onSaved={onSaved} script={text.map(l => full ? l.en : cue(l.en))} />
     </div>
@@ -403,7 +383,7 @@ function Listen({ n, onHeard, done, next }: { n: number; onHeard: (i: number) =>
   const play = async (i: number, rate: number) => { setOn(i); await speak(day.sentences[i].en, rate); setOn(null); onHeard(i) }
   return (
     <div className="space-y-3">
-      <p className="text-center text-[14px] font-bold text-white/80">اضغط كل جملة واسمعها ({done.length}/5)</p>
+      <div className="flex items-center justify-between"><Label color={C.navy}>اضغط كل جملة واسمعها</Label><span className="text-[13px] font-extrabold" style={BRICO}>{done.length}/5</span></div>
       {day.sentences.map((s, i) => (
         <Card key={i} className="flex items-center gap-3 p-4" shadow={done.includes(i) ? C.ok : C.saff}>
           <button type="button" onClick={() => play(i, 0.9)} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full" style={{ background: on === i ? C.red : C.navy }} aria-label="Play">
@@ -413,7 +393,7 @@ function Listen({ n, onHeard, done, next }: { n: number; onHeard: (i: number) =>
             <p className="text-[19px] font-extrabold leading-snug" style={BRICO}>{s.en}</p>
             <p className="mt-0.5 text-[14px] font-bold opacity-70" dir="rtl" style={{ fontFamily: "'Noto Kufi Arabic', sans-serif" }}>{s.ar}</p>
           </div>
-          <button type="button" onClick={() => play(i, 0.6)} className="shrink-0 rounded-full px-3 py-2" style={{ background: '#EFE6D2' }} aria-label="Slow"><span className="text-[12px] font-extrabold">بطيء</span></button>
+          <button type="button" onClick={() => play(i, 0.6)} className="shrink-0 px-3 py-2" style={{ border: `2px solid ${C.navy}`, borderRadius: 3 }} aria-label="Slow"><span className="text-[12px] font-extrabold">بطيء</span></button>
           {done.includes(i) && <Check size={22} color={C.ok} />}
         </Card>
       ))}
@@ -434,15 +414,15 @@ function Speak({ n, said, onSaid, next }: { n: number; said: Record<number, numb
 
   return (
     <Card className="p-6 text-center">
-      <p className="text-[13px] font-bold opacity-70">الجملة {i + 1} / 5 · أفضل نتيجة: {said[i] ?? '—'}</p>
+      <Label>الجملة {i + 1} / 5 · أفضل نتيجة: {said[i] ?? '—'}</Label>
       <p className="mt-3 text-[26px] font-extrabold leading-snug" style={{ ...BRICO, direction: 'ltr' }}>{target}</p>
       <p className="mt-1 text-[15px] font-bold opacity-70">{day.sentences[i].ar}</p>
       <button type="button" onClick={() => speak(target, 0.85)} className="mt-3 inline-flex items-center gap-2 text-[14px] font-bold underline"><Volume2 size={16} /> اسمعها أولًا</button>
 
       <div className="mt-6 flex justify-center">
         {r.state !== 'recording'
-          ? <button type="button" onClick={r.start} className="flex h-24 w-24 items-center justify-center rounded-full" style={{ background: C.red, boxShadow: '0 6px 0 #5C1519' }} aria-label="Record"><Mic size={42} color="#fff" /></button>
-          : <motion.button type="button" onClick={r.stop} animate={{ scale: [1, 1.1, 1] }} transition={{ repeat: Infinity, duration: 1 }} className="flex h-24 w-24 items-center justify-center rounded-full" style={{ background: C.navy, boxShadow: `0 0 0 8px ${C.red}55` }} aria-label="Stop"><Square size={34} color="#fff" /></motion.button>}
+          ? <button type="button" onClick={r.start} className="flex h-24 w-24 items-center justify-center rounded-full" style={{ background: C.red, border: `2px solid ${C.navy}` }} aria-label="Record"><Mic size={42} color="#fff" /></button>
+          : <motion.button type="button" onClick={r.stop} animate={{ scale: [1, 1.1, 1] }} transition={{ repeat: Infinity, duration: 1 }} className="flex h-24 w-24 items-center justify-center rounded-full" style={{ background: C.navy, boxShadow: `0 0 0 8px ${C.red}44` }} aria-label="Stop"><Square size={34} color="#fff" /></motion.button>}
       </div>
       <p className="mt-2 text-[13px] font-bold opacity-70">{r.state === 'recording' ? 'جارٍ التسجيل… اضغط للإيقاف' : 'اضغط وانطق الجملة'}</p>
       {r.error && <p className="mt-2 text-[14px] font-bold" style={{ color: C.red }}>{r.error}</p>}
@@ -455,7 +435,7 @@ function Speak({ n, said, onSaid, next }: { n: number; said: Record<number, numb
               {r.heard && <p className="text-[14px] opacity-70" style={{ direction: 'ltr' }}>“{r.heard}”</p>}
               <Ring pct={auto} size={110} color={auto >= 80 ? C.ok : auto >= 50 ? C.saff : C.red}><span className="text-[28px] font-extrabold" style={BRICO}>{auto}%</span></Ring>
               <div className="flex justify-center gap-3">
-                <Btn tone="ghost" onClick={r.reset} className="!text-[#0E1240] !shadow-[inset_0_0_0_2px_#0E1240]">أعد</Btn>
+                <Btn tone="ghost" onClick={r.reset}>أعد</Btn>
                 <Btn onClick={() => save(auto)}>{i < 4 ? 'التالية' : 'إنهاء'}</Btn>
               </div>
             </>
@@ -464,7 +444,7 @@ function Speak({ n, said, onSaid, next }: { n: number; said: Record<number, numb
             <>
               <p className="text-[14px] font-bold">{r.canScore ? 'لم أسمع شيئًا واضحًا. أعد، أو قيّم نفسك:' : 'كيف كان نطقك؟ قيّم نفسك بصدق:'}</p>
               <div className="flex justify-center gap-3">
-                {[['😕', 50], ['🙂', 75], ['😎', 100]].map(([e, s]) => <button key={String(e)} type="button" onClick={() => save(s as number)} className="rounded-sm border-2 border-[#0E1240]/20 bg-white px-5 py-3 text-[28px]">{e}</button>)}
+                {[['😕', 50], ['🙂', 75], ['😎', 100]].map(([e, s]) => <button key={String(e)} type="button" onClick={() => save(s as number)} className="border-2 border-[#0E1240] bg-white px-5 py-3 text-[28px]" style={{ borderRadius: 3 }}>{e}</button>)}
               </div>
               <button type="button" onClick={r.reset} className="text-[13px] font-bold underline">أعد التسجيل</button>
             </>

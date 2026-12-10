@@ -4,11 +4,11 @@
    score is "how much was right without a second try". Hear & pick and Missing word read the sentence aloud. */
 
 import { useMemo, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { Volume2 } from 'lucide-react'
 import type { Sentence } from '@/data/shortcut/days'
 import { speak } from './speech'
-import { BRICO, Btn, C, Card } from './ui'
+import { BRICO, Btn, C, Card, Label, Result, Segs } from './ui'
 
 const shuffle = <T,>(xs: T[]) => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
 
@@ -16,14 +16,14 @@ const shuffle = <T,>(xs: T[]) => { const a = [...xs]; for (let i = a.length - 1;
 function Round({ n, total, children }: { n: number; total: number; children: ReactNodeLike }) {
   return (
     <div>
-      <div className="mb-4 flex justify-center gap-2">{Array.from({ length: total }, (_, i) => <span key={i} className="h-2 w-8 rounded-full" style={{ background: i < n ? C.saff : i === n ? '#fff' : 'rgba(255,255,255,.25)' }} />)}</div>
+      <Segs total={total} done={n} current={n} className="mb-4" />
       {children}
     </div>
   )
 }
 type ReactNodeLike = React.ReactNode
 
-const choiceCls = (state: 'idle' | 'right' | 'wrong') => `w-full rounded-sm border-2 px-4 py-4 text-[17px] font-extrabold transition ${state === 'right' ? 'border-[#1E8E5A] bg-[#E5F5EC]' : state === 'wrong' ? 'border-[#A3262A] bg-[#FDECEC]' : 'border-[#0E1240]/15 bg-white hover:border-[#F2B300]'}`
+const choiceCls = (state: 'idle' | 'right' | 'wrong') => `w-full rounded-[3px] border-2 px-4 py-4 text-[17px] font-extrabold transition ${state === 'right' ? 'border-[#1E7A4F] bg-[#DDF1E5]' : state === 'wrong' ? 'border-[#A3262A] bg-[#F6DEDE]' : 'border-[#0E1240] bg-white active:bg-[#FDF1CC]'}`
 
 /** Hear the sentence, pick its Arabic meaning. */
 export function HearPick({ sentences, onDone }: { sentences: Sentence[]; onDone: (s: number) => void }) {
@@ -40,8 +40,8 @@ export function HearPick({ sentences, onDone }: { sentences: Sentence[]; onDone:
   return (
     <Round n={n} total={order.length}>
       <Card className="p-6 text-center">
-        <p className="text-[15px] font-bold opacity-70">اسمع ثم اختر المعنى</p>
-        <button type="button" onClick={() => speak(sentences[i].en)} className="mx-auto mt-4 flex h-24 w-24 items-center justify-center rounded-full" style={{ background: C.saff, boxShadow: '0 6px 0 #8A6400' }} aria-label="Play"><Volume2 size={44} color={C.navy} /></button>
+        <Label>اسمع ثم اختر المعنى</Label>
+        <button type="button" onClick={() => speak(sentences[i].en)} className="mx-auto mt-4 flex h-24 w-24 items-center justify-center rounded-full" style={{ background: C.saff, border: `2px solid ${C.navy}` }} aria-label="Play"><Volume2 size={44} color={C.navy} /></button>
         <button type="button" onClick={() => speak(sentences[i].en, 0.6)} className="mt-3 text-[13px] font-bold underline opacity-70">أبطأ</button>
         <div className="mt-5 space-y-3">{opts.map(k => <button key={k} type="button" onClick={() => choose(k)} className={choiceCls(pick === k ? (k === i ? 'right' : 'wrong') : 'idle')}>{sentences[k].ar}</button>)}</div>
       </Card>
@@ -67,13 +67,13 @@ export function Order({ sentences, onDone }: { sentences: Sentence[]; onDone: (s
   return (
     <Round n={n} total={sentences.length}>
       <Card className="p-6">
-        <p className="text-center text-[15px] font-bold opacity-70">رتّب الكلمات لتكوّن الجملة</p>
+        <Label className="text-center">رتّب الكلمات لتكوّن الجملة</Label>
         <p className="mt-2 text-center text-[22px] font-extrabold">{sentences[n].ar}</p>
-        <motion.div animate={wrong ? { x: [0, -10, 10, -6, 6, 0] } : {}} className="mt-5 flex min-h-[64px] flex-wrap justify-center gap-2 border-b-4 border-dashed pb-3" style={{ borderColor: C.saff, direction: 'ltr', ...BRICO }}>
-          {built.map(k => <span key={k} className="rounded-sm px-3 py-2 text-[20px] font-extrabold" style={{ background: C.navy, color: C.saff }}>{target[k]}</span>)}
+        <motion.div animate={wrong ? { x: [0, -10, 10, -6, 6, 0] } : {}} className="mt-5 flex min-h-[64px] flex-wrap justify-center gap-2 border-b-2 pb-3" style={{ borderColor: C.navy, direction: 'ltr', ...BRICO }}>
+          {built.map(k => <span key={k} className="rounded-[3px] px-3 py-2 text-[20px] font-extrabold" style={{ background: C.navy, color: C.saff }}>{target[k]}</span>)}
         </motion.div>
         <div className="mt-5 flex flex-wrap justify-center gap-3" style={{ direction: 'ltr', ...BRICO }}>
-          {chips.map(({ w, k }) => <button key={k} type="button" onClick={() => tap(k)} disabled={built.includes(k)} className="rounded-sm border-2 border-[#0E1240]/20 bg-white px-4 py-3 text-[20px] font-extrabold transition hover:border-[#F2B300] disabled:opacity-20">{w}</button>)}
+          {chips.map(({ w, k }) => <button key={k} type="button" onClick={() => tap(k)} disabled={built.includes(k)} className="rounded-[3px] border-2 border-[#0E1240] bg-white px-4 py-3 text-[20px] font-extrabold transition active:bg-[#FDF1CC] disabled:opacity-20">{w}</button>)}
         </div>
       </Card>
     </Round>
@@ -92,10 +92,10 @@ export function Pairs({ sentences, onDone }: { sentences: Sentence[]; onDone: (s
   }
   return (
     <Card className="p-4">
-      <p className="mb-3 text-center text-[15px] font-bold opacity-70">اضغط الجملة الإنجليزية ثم معناها</p>
+      <Label className="mb-3 text-center">اضغط الجملة الإنجليزية ثم معناها</Label>
       <div className="grid grid-cols-2 gap-3">
-        <div className="space-y-3" style={{ direction: 'ltr' }}>{en.map(i => <button key={i} type="button" disabled={got.includes(i)} onClick={() => { setA(i); speak(sentences[i].en) }} className="w-full rounded-sm border-2 px-2 py-3 text-[15px] font-extrabold transition disabled:opacity-25" style={{ ...BRICO, borderColor: a === i ? C.saff : 'rgba(14,18,64,.15)', background: a === i ? '#FFF3C4' : '#fff' }}>{sentences[i].en}</button>)}</div>
-        <div className="space-y-3">{ar.map(i => <motion.button key={i} type="button" disabled={got.includes(i)} onClick={() => pickAr(i)} animate={bad === i ? { x: [0, -8, 8, 0] } : {}} className="w-full rounded-sm border-2 border-[#0E1240]/15 bg-white px-2 py-3 text-[14px] font-extrabold transition disabled:opacity-25">{sentences[i].ar}</motion.button>)}</div>
+        <div className="space-y-3" style={{ direction: 'ltr' }}>{en.map(i => <button key={i} type="button" disabled={got.includes(i)} onClick={() => { setA(i); speak(sentences[i].en) }} className="w-full rounded-[3px] border-2 px-2 py-3 text-[15px] font-extrabold transition disabled:opacity-25" style={{ ...BRICO, borderColor: C.navy, background: a === i ? C.saff : '#fff' }}>{sentences[i].en}</button>)}</div>
+        <div className="space-y-3">{ar.map(i => <motion.button key={i} type="button" disabled={got.includes(i)} onClick={() => pickAr(i)} animate={bad === i ? { x: [0, -8, 8, 0] } : {}} className="w-full rounded-[3px] border-2 border-[#0E1240] bg-white px-2 py-3 text-[14px] font-extrabold transition disabled:opacity-25">{sentences[i].ar}</motion.button>)}</div>
       </div>
     </Card>
   )
@@ -122,11 +122,11 @@ export function Missing({ sentences, onDone }: { sentences: Sentence[]; onDone: 
   return (
     <Round n={n} total={sentences.length}>
       <Card className="p-6 text-center">
-        <p className="text-[15px] font-bold opacity-70">أيّ كلمة ناقصة؟</p>
+        <Label>أيّ كلمة ناقصة؟</Label>
         <p className="mt-2 text-[20px] font-extrabold">{sentences[n].ar}</p>
         <p className="mt-5 flex flex-wrap justify-center gap-x-2 text-[28px] font-extrabold" style={{ direction: 'ltr', ...BRICO }}>
           {round.ws.map((w, k) => k === round.hole.k
-            ? <span key={k} className="min-w-[90px] border-b-4 px-2" style={{ borderColor: C.saff, color: pick === round.hole.w ? C.ok : C.red }}>{pick === round.hole.w ? w : '＿＿'}</span>
+            ? <span key={k} className="min-w-[90px] border-b-4 px-2" style={{ borderColor: C.navy, color: pick === round.hole.w ? C.ok : C.red }}>{pick === round.hole.w ? w : '＿＿'}</span>
             : <span key={k}>{w}</span>)}
         </p>
         <div className="mt-6 grid gap-3">{round.opts.map(w => <button key={w} type="button" onClick={() => choose(w)} className={choiceCls(pick === w ? (w === round.hole.w ? 'right' : 'wrong') : 'idle')} style={BRICO}>{w}</button>)}</div>
@@ -136,17 +136,9 @@ export function Missing({ sentences, onDone }: { sentences: Sentence[]; onDone: 
 }
 
 function Done({ score, onDone }: { score: number; onDone: (s: number) => void }) {
-  const stars = score >= 85 ? 3 : score >= 60 ? 2 : 1
   return (
-    <AnimatePresence>
-      <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', damping: 11 }}>
-        <Card className="p-8 text-center">
-          <div className="text-[44px]">{'⭐'.repeat(stars)}</div>
-          <p className="mt-2 text-[54px] font-extrabold leading-none" style={BRICO}>{score}%</p>
-          <p className="mt-2 text-[16px] font-bold">{score >= 85 ? 'ممتاز!' : score >= 60 ? 'جيّد، تقدر أحسن' : 'أعدها لتتحسّن'}</p>
-          <Btn onClick={() => onDone(score)} className="mt-5">متابعة</Btn>
-        </Card>
-      </motion.div>
-    </AnimatePresence>
+    <Result ok={score >= 60} score={score} title={score >= 85 ? 'ممتاز!' : score >= 60 ? 'جيّد، تقدر أحسن' : 'أعدها لتتحسّن'}>
+      <Btn onClick={() => onDone(score)}>متابعة</Btn>
+    </Result>
   )
 }

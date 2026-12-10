@@ -13,7 +13,7 @@ import type { Sentence } from '@/data/shortcut/days'
 import { HearPick, Missing, Order } from './Games'
 import { speak } from './speech'
 import { sfx } from './sfx'
-import { BRICO, Btn, C, Card } from './ui'
+import { BRICO, Btn, C, Card, Label, Result, Segs } from './ui'
 
 const shuffle = <T,>(xs: T[]) => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a }
 
@@ -31,16 +31,11 @@ export function VocabTest({ words, pass, onDone }: { words: Word[]; pass: number
   if (!q) {
     const ok = score >= pass
     return (
-      <Card className="p-7 text-center" shadow={ok ? C.ok : C.red}>
-        <p className="text-[46px]">{ok ? '🏆' : '💪'}</p>
-        <p className="mt-1 text-[56px] font-extrabold leading-none" style={BRICO}>{score}%</p>
-        <p className="mt-2 text-[17px] font-extrabold">{ok ? 'أتقنت كلمات اليوم!' : `تحتاج ${pass}% لتنتقل. حاول مرة أخرى`}</p>
-        <div className="mt-5 flex justify-center gap-3">
-          {!ok && <Btn tone="ghost" onClick={() => { setN(0); setMiss(0); setRound(r => r + 1) }} className="!text-[#0E1240] !shadow-[inset_0_0_0_2px_#0E1240]">أعد الاختبار</Btn>}
-          {ok && <Btn onClick={() => onDone(score)}>متابعة ←</Btn>}
-        </div>
-        {!ok && <button type="button" onClick={() => onDone(score)} className="mt-3 text-[12px] font-bold underline opacity-60">احفظ نتيجتي</button>}
-      </Card>
+      <Result ok={ok} score={score} title={ok ? 'أتقنت كلمات اليوم!' : `تحتاج ${pass}% لتنتقل. حاول مرة أخرى`}>
+        {!ok && <Btn tone="ghost" onClick={() => { setN(0); setMiss(0); setRound(r => r + 1) }}>أعد الاختبار</Btn>}
+        {ok && <Btn onClick={() => onDone(score)}>متابعة ←</Btn>}
+        {!ok && <button type="button" onClick={() => onDone(score)} className="w-full text-[12px] font-bold underline" style={{ color: C.grey }}>احفظ نتيجتي</button>}
+      </Result>
     )
   }
   const choose = (id: string) => {
@@ -50,18 +45,18 @@ export function VocabTest({ words, pass, onDone }: { words: Word[]; pass: number
   }
   return (
     <div>
-      <div className="mb-4 flex justify-center gap-1.5">{qs.map((_, k) => <span key={k} className="h-2 flex-1 rounded-full" style={{ background: k < n ? C.saff : k === n ? '#fff' : 'rgba(255,255,255,.25)' }} />)}</div>
+      <Segs total={qs.length} done={n} current={n} className="mb-4" />
       <Card className="p-6 text-center">
-        <p className="text-[14px] font-extrabold opacity-60">{q.kind === 'hear' ? 'اسمع واختر المعنى' : q.kind === 'ar' ? 'ما الكلمة بالإنجليزية؟' : 'ما هذه؟'}</p>
+        <Label>{q.kind === 'hear' ? 'اسمع واختر المعنى' : q.kind === 'ar' ? 'ما الكلمة بالإنجليزية؟' : 'ما هذه؟'}</Label>
         <div className="my-4 flex min-h-[170px] items-center justify-center">
           {q.kind === 'pic' && (q.w.img ? <img src={q.w.img} alt="" className="h-[170px] w-[170px] object-contain" /> : <span className="text-[110px] leading-none">{q.w.pic}</span>)}
           {q.kind === 'ar' && <p className="text-[48px] font-extrabold leading-tight" style={{ color: C.red }}>{q.w.ar}</p>}
-          {q.kind === 'hear' && <button type="button" onClick={() => speak(q.w.en, 0.8)} className="flex h-24 w-24 items-center justify-center rounded-full" style={{ background: C.saff, boxShadow: '0 6px 0 #8A6400' }} aria-label="Play"><Volume2 size={44} color={C.navy} /></button>}
+          {q.kind === 'hear' && <button type="button" onClick={() => speak(q.w.en, 0.8)} className="flex h-24 w-24 items-center justify-center rounded-full" style={{ background: C.saff, border: `2px solid ${C.navy}` }} aria-label="Play"><Volume2 size={44} color={C.navy} /></button>}
         </div>
         <div className="grid grid-cols-2 gap-3" dir={q.kind === 'hear' ? 'rtl' : 'ltr'}>
           {opts.map(o => {
             const st = pick === o.id ? (o.id === q.w.en ? 'right' : 'wrong') : 'idle'
-            return <motion.button key={o.id} type="button" onClick={() => choose(o.id)} animate={st === 'wrong' ? { x: [0, -8, 8, -4, 0] } : {}} className="rounded-sm border-2 px-3 py-4 text-[20px] font-extrabold" style={{ ...BRICO, borderColor: st === 'right' ? C.ok : st === 'wrong' ? C.red : 'rgba(14,18,64,.15)', background: st === 'right' ? '#E5F5EC' : st === 'wrong' ? '#FDECEC' : '#fff' }}>{o.text}</motion.button>
+            return <motion.button key={o.id} type="button" onClick={() => choose(o.id)} animate={st === 'wrong' ? { x: [0, -8, 8, -4, 0] } : {}} className="rounded-[3px] border-2 px-3 py-4 text-[20px] font-extrabold" style={{ ...BRICO, borderColor: st === 'right' ? C.ok : st === 'wrong' ? C.red : C.navy, background: st === 'right' ? C.okSoft : st === 'wrong' ? C.redSoft : '#fff' }}>{o.text}</motion.button>
           })}
         </div>
       </Card>
@@ -80,23 +75,18 @@ export function ExprTests({ sentences, scores, onScore, onPass }: { sentences: S
   const pass = hearOk && restOk
   if (i >= 3) {
     return (
-      <Card className="p-6 text-center" shadow={pass ? C.ok : C.red}>
-        <p className="text-[44px]">{pass ? '🏆' : '💪'}</p>
-        <p className="text-[19px] font-extrabold">{pass ? 'فهمت عبارات اليوم!' : 'قريب! تحتاج رفع بعض النتائج'}</p>
-        <div className="mt-4 space-y-2 text-right">
-          {games.map((g, k) => <div key={g} className="flex items-center justify-between rounded-sm px-4 py-2 text-[15px] font-extrabold" style={{ background: '#fff' }}><span>{names[k]}</span><span style={{ ...BRICO, color: (scores[g] ?? 0) >= (g === 'hear' ? 80 : 60) ? C.ok : C.red }}>{scores[g] ?? 0}%</span></div>)}
+      <Result ok={pass} title={pass ? 'فهمت عبارات اليوم!' : 'قريب! تحتاج رفع بعض النتائج'} sub="المطلوب: اسمع واختر 80% فأكثر، ومعدّل اللعبتين الأخريين 60% فأكثر">
+        <div className="w-full space-y-2 text-right">
+          {games.map((g, k) => <div key={g} className="flex items-center justify-between px-4 py-2 text-[15px] font-extrabold" style={{ background: C.paper, borderRadius: 3 }}><span>{names[k]}</span><span style={{ ...BRICO, color: (scores[g] ?? 0) >= (g === 'hear' ? 80 : 60) ? C.ok : C.red }}>{scores[g] ?? 0}%</span></div>)}
         </div>
-        <p className="mt-3 text-[12px] font-bold opacity-60">المطلوب: اسمع واختر 80% فأكثر، ومعدّل اللعبتين الأخريين 60% فأكثر</p>
-        <div className="mt-4 flex justify-center gap-3">
-          {!pass && <Btn onClick={() => { setSeq(q => q + 1); setI(0) }}>أعد الاختبارات</Btn>}
-          {pass && <Btn onClick={() => { sfx.win(); onPass() }}>متابعة ←</Btn>}
-        </div>
-      </Card>
+        {!pass && <Btn onClick={() => { setSeq(q => q + 1); setI(0) }}>أعد الاختبارات</Btn>}
+        {pass && <Btn onClick={() => { sfx.win(); onPass() }}>متابعة ←</Btn>}
+      </Result>
     )
   }
   return (
     <div>
-      <p className="mb-3 text-center text-[14px] font-extrabold text-white/90">اختبار {i + 1} من 3 · {names[i]}</p>
+      <Label className="mb-3 text-center" color={C.navy}>اختبار {i + 1} من 3 · {names[i]}</Label>
       <div key={`${seq}-${i}`}>
         {i === 0 ? <HearPick sentences={sentences} onDone={done} /> : i === 1 ? <Order sentences={sentences} onDone={done} /> : <Missing sentences={sentences} onDone={done} />}
       </div>
@@ -148,49 +138,45 @@ export function Cloze({ lines, pass, onDone }: { lines: Line[]; pass: number; on
   if (finished) {
     const ok = score >= pass
     return (
-      <Card className="p-7 text-center" shadow={ok ? C.ok : C.red}>
-        <p className="text-[46px]">{ok ? '🏆' : '💪'}</p>
-        <p className="mt-1 text-[56px] font-extrabold leading-none" style={BRICO}>{score}%</p>
-        <p className="mt-2 text-[17px] font-extrabold">{ok ? 'تعرف الحوار جيدًا. أنت جاهز للتصوير!' : `تحتاج ${pass}% لتنتقل. أعد المحاولة`}</p>
-        <div className="mt-5 flex justify-center gap-3">
-          {!ok && <Btn onClick={() => { setFilled({}); setPickedId(null); setMiss(0); setFinished(false) }}>أعد</Btn>}
-          {ok && <Btn onClick={() => { sfx.win(); onDone(score) }}>افتح التصوير 🎬</Btn>}
-        </div>
-      </Card>
+      <Result ok={ok} score={score} title={ok ? 'تعرف الحوار جيدًا. أنت جاهز للتصوير!' : `تحتاج ${pass}% لتنتقل. أعد المحاولة`}>
+        {!ok && <Btn onClick={() => { setFilled({}); setPickedId(null); setMiss(0); setFinished(false) }}>أعد</Btn>}
+        {ok && <Btn onClick={() => { sfx.win(); onDone(score) }}>افتح التصوير ←</Btn>}
+      </Result>
     )
   }
   return (
-    <div className="pb-40">
-      <p className="mb-3 text-center text-[13px] font-bold text-white/85">{Object.keys(filled).length}/{total} · اضغط أي فراغ لتنتقل إليه</p>
-      <div className="space-y-3 rounded-sm p-4" style={{ background: C.paper, color: C.navy, boxShadow: `8px 8px 0 ${C.saff}` }}>
+    <div className="pb-44">
+      <div className="mb-3 flex items-center justify-between gap-3"><Label color={C.navy}>أكمل الحوار · اضغط أي فراغ لتنتقل إليه</Label><span className="text-[13px] font-extrabold" style={BRICO}>{Object.keys(filled).length}/{total}</span></div>
+      <Segs total={total} done={Object.keys(filled).length} className="mb-4" />
+      <div className="space-y-3">
         {lines.map((l, li) => (
-          <div key={li} className={`flex items-end gap-3 ${l.who === 'A' ? '' : 'flex-row-reverse'}`}>
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[18px] font-extrabold" style={{ background: l.who === 'A' ? C.navy : C.red, color: '#fff', ...BRICO }}>{l.who}</span>
-            <div className="max-w-[84%] rounded-3xl px-4 py-3" style={{ background: l.who === 'A' ? '#fff' : '#F6DEDE', border: '2px solid rgba(14,18,64,.12)' }}>
+          <div key={li} className="flex items-stretch gap-3">
+            <span className="flex w-9 shrink-0 items-start justify-center pt-3 text-[18px] font-extrabold" style={{ ...BRICO, color: l.who === 'A' ? C.navy : C.red }}>{l.who}</span>
+            <div className="min-w-0 flex-1 px-4 py-3" style={{ background: '#fff', border: `2px solid ${C.navy}`, borderInlineStart: `6px solid ${l.who === 'A' ? C.navy : C.red}`, borderRadius: 3 }}>
               <p className="flex flex-wrap gap-x-1.5 gap-y-1 text-[20px] font-extrabold leading-snug" dir="ltr" style={BRICO}>
                 {l.en.split(' ').map((w, k) => {
                   if (!blanks[li].includes(k)) return <span key={k}>{w}</span>
                   const id = `${li}-${k}`, word = w.replace(/[.?!,…]/g, ''), tail = w.slice(word.length), isA = id === active
                   return (
-                    <motion.button key={k} id={`bl-${id}`} type="button" onClick={() => !filled[id] && setPickedId(id)} animate={isA ? { scale: [1, 1.06, 1] } : {}} transition={{ repeat: isA ? Infinity : 0, duration: 1.3 }} className="rounded-md px-2 py-0.5" style={{ minWidth: 70, background: filled[id] ? '#CFEFD9' : isA ? '#FFF1BF' : '#EFE6D2', border: `2px ${filled[id] ? 'solid' : 'dashed'} ${filled[id] ? C.ok : isA ? C.saff : 'rgba(14,18,64,.3)'}`, boxShadow: isA ? `0 0 0 4px ${C.saff}66` : 'none', color: filled[id] ? C.ok : 'transparent' }}>
+                    <button key={k} id={`bl-${id}`} type="button" onClick={() => !filled[id] && setPickedId(id)} className="px-2 py-0.5" style={{ minWidth: 70, borderRadius: 3, background: filled[id] ? C.okSoft : isA ? C.saff : C.paper, border: `2px ${filled[id] ? 'solid' : 'dashed'} ${filled[id] ? C.ok : C.navy}`, color: filled[id] ? C.ok : 'transparent' }}>
                       {filled[id] ? word : '＿＿'}{filled[id] ? tail : ''}
-                    </motion.button>
+                    </button>
                   )
                 })}
               </p>
-              <p className="mt-0.5 text-[13px] font-bold opacity-60">{l.ar}</p>
+              <p className="mt-0.5 text-[13px] font-bold" style={{ color: C.grey }}>{l.ar}</p>
             </div>
           </div>
         ))}
       </div>
 
       {/* the choices, fixed above the bottom button */}
-      <div className="fixed inset-x-0 z-30 px-3" style={{ bottom: 84 }}>
-        <div className="mx-auto max-w-xl rounded-sm p-3" style={{ background: C.navy2, boxShadow: '0 -6px 24px rgba(0,0,0,.45)', border: `2px solid ${C.saff}` }}>
-          <p className="mb-2 text-center text-[12px] font-extrabold" style={{ color: C.saff }}>ما الكلمة الناقصة؟</p>
+      <div className="fixed inset-x-0 z-30 px-3" style={{ bottom: 78 }}>
+        <div className="mx-auto max-w-2xl p-3" style={{ background: C.navy, borderTop: `4px solid ${C.saff}`, borderRadius: 3, boxShadow: '0 -10px 30px rgba(14,18,64,.25)' }}>
+          <p className="mb-2 text-center text-[11px] font-extrabold uppercase tracking-[0.14em]" style={{ color: C.saff, ...BRICO }}>ما الكلمة الناقصة؟</p>
           <div className="grid grid-cols-3 gap-2" dir="ltr">
             {choices.map(w => (
-              <motion.button key={w} type="button" onClick={() => choose(w)} animate={bad === w ? { x: [0, -8, 8, -4, 0] } : {}} className="rounded-sm py-3.5 text-[20px] font-extrabold" style={{ ...BRICO, background: bad === w ? '#FDECEC' : '#fff', color: C.navy, boxShadow: '0 4px 0 rgba(0,0,0,.3)' }}>{w}</motion.button>
+              <motion.button key={w} type="button" onClick={() => choose(w)} animate={bad === w ? { x: [0, -8, 8, -4, 0] } : {}} className="py-3.5 text-[19px] font-extrabold" style={{ ...BRICO, background: bad === w ? C.redSoft : '#fff', color: bad === w ? C.red : C.navy, borderRadius: 3 }}>{w}</motion.button>
             ))}
           </div>
         </div>

@@ -87,8 +87,8 @@ export function VideoRec({ id, target, label, saved, onSaved, script }: { id: st
   const hasVideo = url && saved ? true : !!url
 
   return (
-    <div className="overflow-hidden rounded-sm border-2 border-white/25 bg-black/40 backdrop-blur">
-      <div className={`relative w-full bg-[#0B0F33] ${script ? 'aspect-[3/4]' : 'aspect-[4/3]'}`}>
+    <div className="overflow-hidden" style={{ background: '#fff', border: `2px solid ${C.navy}`, borderTop: `6px solid ${C.red}`, borderRadius: 3 }}>
+      <div className={`relative w-full ${phase === 'idle' || phase === 'review' ? 'aspect-[16/10]' : script ? 'aspect-[3/4]' : 'aspect-[4/3]'}`} style={{ background: phase === 'idle' ? C.paper : '#0B0F33' }}>
         {(phase === 'ready' || phase === 'count' || phase === 'rec') && (
           <video ref={live} muted playsInline className="h-full w-full object-cover" style={{ transform: 'scaleX(-1)', display: cam ? 'block' : 'none' }} />
         )}
@@ -100,7 +100,7 @@ export function VideoRec({ id, target, label, saved, onSaved, script }: { id: st
         {phase === 'idle' && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center">
             <img src="/shortcut/record.png" alt="" className="h-36 object-contain" />
-            <p className="text-[15px] font-bold text-white/90">{label}</p>
+            <p className="text-[16px] font-extrabold" style={{ color: C.navy }}>{label}</p>
           </div>
         )}
         {script && (phase === 'ready' || phase === 'count' || phase === 'rec') && (
@@ -123,7 +123,7 @@ export function VideoRec({ id, target, label, saved, onSaved, script }: { id: st
           <>
             <div className="flex gap-2">
               {[{ on: true, I: Camera, t: 'بالكاميرا' }, { on: false, I: CameraOff, t: 'بالصوت فقط' }].map(o => (
-                <button key={o.t} type="button" onClick={() => setCam(o.on)} className="flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-extrabold" style={{ background: cam === o.on ? C.saff : 'rgba(255,255,255,.12)', color: cam === o.on ? C.navy : '#fff' }}><o.I size={16} />{o.t}</button>
+                <button key={o.t} type="button" onClick={() => setCam(o.on)} className="flex items-center gap-2 px-4 py-2 text-[13px] font-extrabold" style={{ background: cam === o.on ? C.saff : '#fff', color: C.navy, border: `2px solid ${C.navy}` }}><o.I size={16} />{o.t}</button>
               ))}
             </div>
             <Btn onClick={openMedia}><Video size={18} /> افتح {cam ? 'الكاميرا' : 'الميكروفون'}</Btn>
@@ -132,21 +132,21 @@ export function VideoRec({ id, target, label, saved, onSaved, script }: { id: st
         {phase === 'ready' && <Btn tone="red" onClick={begin}>● ابدأ التسجيل</Btn>}
         {phase === 'rec' && (
           <div className="flex items-center gap-5">
-            <Ring pct={(secs / target) * 100} size={78} stroke={8} color={secs >= target ? '#46D391' : C.saff}><span className="text-[20px] font-extrabold" style={BRICO}>{Math.max(0, target - secs)}</span></Ring>
-            <button type="button" onClick={stop} disabled={secs < min} className="flex h-16 w-16 items-center justify-center rounded-full disabled:opacity-30" style={{ background: C.red, boxShadow: '0 5px 0 #5C1519' }} aria-label="Stop"><Square size={26} color="#fff" /></button>
-            <p className="max-w-[9rem] text-[12px] font-bold text-white/80">{secs < min ? `تابع الكلام… الهدف ${target} ثانية` : 'أحسنت! يمكنك الإيقاف'}</p>
+            <Ring pct={(secs / target) * 100} size={78} stroke={8} color={secs >= target ? C.ok : C.red}><span className="text-[20px] font-extrabold" style={BRICO}>{Math.max(0, target - secs)}</span></Ring>
+            <button type="button" onClick={stop} disabled={secs < min} className="flex h-16 w-16 items-center justify-center rounded-full disabled:opacity-30" style={{ background: C.red, border: `2px solid ${C.navy}` }} aria-label="Stop"><Square size={26} color="#fff" /></button>
+            <p className="max-w-[9rem] text-[12px] font-bold" style={{ color: C.grey }}>{secs < min ? `تابع الكلام… الهدف ${target} ثانية` : 'أحسنت! يمكنك الإيقاف'}</p>
           </div>
         )}
         {phase === 'review' && (
           <>
-            {saved && <p className="text-[14px] font-extrabold" style={{ color: '#46D391' }}>✓ سُجّل {saved.secs} ثانية{saved.words ? ` · ${saved.words} كلمة` : ''}</p>}
+            {saved && <p className="text-[14px] font-extrabold" style={{ color: C.ok }}>✓ سُجّل {saved.secs} ثانية{saved.words ? ` · ${saved.words} كلمة` : ''}</p>}
             <div className="flex gap-3">
               <Btn tone="ghost" onClick={again}><RotateCcw size={16} /> أعد التسجيل</Btn>
-              {url && <a href={url} download={`${id}.webm`} className="inline-flex items-center gap-2 rounded-sm px-4 py-3 text-[14px] font-extrabold text-white no-underline" style={{ boxShadow: 'inset 0 0 0 2px rgba(255,255,255,.35)' }}><Download size={16} /> حفظ</a>}
+              {url && <a href={url} download={`${id}.webm`} className="inline-flex items-center gap-2 px-4 py-3 text-[14px] font-extrabold no-underline" style={{ border: `2px solid ${C.navy}`, color: C.navy, borderRadius: 3 }}><Download size={16} /> حفظ</a>}
             </div>
           </>
         )}
-        {err && <p className="text-center text-[13px] font-bold" style={{ color: '#FF9A9A' }}>{err}</p>}
+        {err && <p className="text-center text-[13px] font-bold" style={{ color: C.red }}>{err}</p>}
       </div>
     </div>
   )
