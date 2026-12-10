@@ -14,7 +14,7 @@ import { BRICO, Btn, C, Ring } from './ui'
 
 type Phase = 'idle' | 'ready' | 'count' | 'rec' | 'review'
 
-export function VideoRec({ id, target, label, saved, onSaved, script }: { id: string; target: number; label: string; saved?: VideoMeta; onSaved: (m: VideoMeta) => void; script?: string[] }) {
+export function VideoRec({ id, target, label, saved, onSaved, script, free }: { id: string; target: number; label: string; free?: boolean; saved?: VideoMeta; onSaved: (m: VideoMeta) => void; script?: string[] }) {
   const [phase, setPhase] = useState<Phase>(saved ? 'review' : 'idle')
   const [cam, setCam] = useState(true)
   const [count, setCount] = useState(3)
@@ -30,7 +30,8 @@ export function VideoRec({ id, target, label, saved, onSaved, script }: { id: st
   const t0 = useRef(0)
   const box = useRef<HTMLDivElement>(null)
   const inner = useRef<HTMLDivElement>(null)
-  const min = Math.round(target * 0.8), max = Math.round(target * 1.5)
+  // `free`: the conversation has no fixed length, so it can be stopped any time after 3 s and runs up to 3 minutes
+  const min = free ? 3 : Math.round(target * 0.8), max = free ? 180 : Math.round(target * 1.5)
 
   useEffect(() => { if (saved) getVideo(id).then(b => b && setUrl(URL.createObjectURL(b))) }, [id]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { stream.current?.getTracks().forEach(t => t.stop()) }, [])
@@ -104,8 +105,8 @@ export function VideoRec({ id, target, label, saved, onSaved, script }: { id: st
           </div>
         )}
         {script && (phase === 'ready' || phase === 'count' || phase === 'rec') && (
-          <div ref={box} className="absolute inset-x-0 bottom-0 h-[62%] overflow-hidden" style={{ background: 'linear-gradient(to top, rgba(8,10,40,.92) 70%, rgba(8,10,40,0))' }}>
-            <div ref={inner} className="px-5 pb-4 pt-6 text-center" dir="ltr" style={{ ...BRICO, transform: `translateY(-${phase === 'rec' && box.current && inner.current ? Math.max(0, inner.current.scrollHeight - box.current.clientHeight + 24) * Math.min(1, secs / target) : 0}px)` }}>
+          <div ref={box} className={`absolute inset-x-0 bottom-0 h-[62%] ${free ? 'overflow-y-auto' : 'overflow-hidden'}`} style={{ background: 'linear-gradient(to top, rgba(8,10,40,.92) 70%, rgba(8,10,40,0))' }}>
+            <div ref={inner} className="px-5 pb-4 pt-6 text-center" dir="ltr" style={{ ...BRICO, transform: `translateY(-${!free && phase === 'rec' && box.current && inner.current ? Math.max(0, inner.current.scrollHeight - box.current.clientHeight + 24) * Math.min(1, secs / target) : 0}px)` }}>
               {script.map((l, k) => <p key={k} className="mb-2 text-[21px] font-extrabold leading-snug text-white">{l}</p>)}
             </div>
           </div>
@@ -132,9 +133,9 @@ export function VideoRec({ id, target, label, saved, onSaved, script }: { id: st
         {phase === 'ready' && <Btn tone="red" onClick={begin}>● ابدأ التسجيل</Btn>}
         {phase === 'rec' && (
           <div className="flex items-center gap-5">
-            <Ring pct={(secs / target) * 100} size={78} stroke={8} color={secs >= target ? C.ok : C.red}><span className="text-[20px] font-extrabold" style={BRICO}>{Math.max(0, target - secs)}</span></Ring>
+            <Ring pct={free ? 100 : (secs / target) * 100} size={78} stroke={8} color={free || secs >= target ? C.ok : C.red}><span className="text-[20px] font-extrabold" style={BRICO}>{free ? secs : Math.max(0, target - secs)}</span></Ring>
             <button type="button" onClick={stop} disabled={secs < min} className="flex h-16 w-16 items-center justify-center rounded-full disabled:opacity-30" style={{ background: C.red, border: `2px solid ${C.navy}` }} aria-label="Stop"><Square size={26} color="#fff" /></button>
-            <p className="max-w-[9rem] text-[12px] font-bold" style={{ color: C.grey }}>{secs < min ? `تابع الكلام… الهدف ${target} ثانية` : 'أحسنت! يمكنك الإيقاف'}</p>
+            <p className="max-w-[9rem] text-[12px] font-bold" style={{ color: C.grey }}>{free ? 'أوقف التسجيل متى انتهيت' : secs < min ? `تابع الكلام… الهدف ${target} ثانية` : 'أحسنت! يمكنك الإيقاف'}</p>
           </div>
         )}
         {phase === 'review' && (

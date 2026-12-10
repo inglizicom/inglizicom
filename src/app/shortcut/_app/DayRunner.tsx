@@ -305,7 +305,7 @@ function TalkRec({ n, saved, onSaved }: { n: number; saved?: ReturnType<typeof u
         <Label color={C.ok}>أتقنت الكلمات والعبارات والحوار · الكاميرا جاهزة</Label>
         <p className="mt-1.5 text-[15px] font-bold leading-relaxed">صوّر الحوار كاملًا: بدورين، أو مع صديق. النص يمرّ أمامك على الكاميرا. A و B يتبادلان الكلام.</p>
       </Card>
-      <VideoRec id={`d${n}-talk`} target={30} label="فيديو الحوار" saved={saved} onSaved={onSaved} script={lines.map(l => `${l.who}:  ${l.en}`)} />
+      <VideoRec id={`d${n}-talk`} target={30} free label="فيديو الحوار" saved={saved} onSaved={onSaved} script={lines.map(l => `${l.who}:  ${l.en}`)} />
     </div>
   )
 }
