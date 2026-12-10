@@ -7,7 +7,7 @@
    thing the student meets: it opens only for someone who has mastered the day. */
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Check, Eye, Lock, Pause, Play, Video, Volume2 } from 'lucide-react'
 import { dayOf, TOTAL, WEEKS } from '@/data/shortcut/days'
@@ -61,11 +61,15 @@ export function DayRunner({ n }: { n: number }) {
     setPhase((PHASES as readonly string[]).includes(q || '') ? (q as Phase) : PHASES[Math.max(0, firstOpen === -1 ? PHASES.length - 1 : firstOpen)])
     setBooted(true)
   }, [ready, booted, firstOpen])
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [phase])
+  const panel = useRef<HTMLDivElement>(null)
+  const first = useRef(true)
+  // a new step scrolls to its own content, not to the top of the page
+  useEffect(() => { if (first.current) { first.current = false; return } setTimeout(() => panel.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60) }, [phase])
   if (!day) return null
   const c = contentOf(n)
   const go = (p: Phase) => { stopSpeaking(); setPhase(p) }
-  const next = () => { const i = idx + 1; if (i < PHASES.length && reachable(i)) { sfx.tap(); go(PHASES[i]) } }
+  // `next` is only called by a pass the student has just earned (or by the bottom button, which is disabled until the step is done)
+  const next = () => { if (idx + 1 < PHASES.length) { sfx.tap(); go(PHASES[idx + 1]) } }
   const canNext = done[phase] && idx < PHASES.length - 1
   const chapterOf = CHAPTERS.findIndex(ch => ch.phases.includes(phase))
   const doneCount = PHASES.filter(p => done[p]).length
@@ -78,10 +82,19 @@ export function DayRunner({ n }: { n: number }) {
           <span className="text-[13px] font-extrabold tracking-widest" style={{ ...BRICO, color: C.saff }}><bdi>DAY {n} / {TOTAL}</bdi> · {WEEKS[day.week]}{day.review ? ' · REVIEW' : ''}</span>
         </div>
 
-        {/* the day's opening, a Remotion scene */}
-        <div className="mt-3 overflow-hidden rounded-sm border-2 border-white/25" style={{ boxShadow: `8px 8px 0 ${C.saff}` }}>
-          <IntroScene title={day.title} ar={day.ar} scene={c.scene} chips={c.words.slice(0, 3).map(w => w.en)} pose={`/shortcut/${POSE[finished ? 'done' : phase]}.png`} />
-        </div>
+        {/* the day's opening, a Remotion scene, in full on the first step; a slim strip after that so the work stays on screen */}
+        {phase === 'words' || finished ? (
+          <div className="mt-3 overflow-hidden rounded-sm border-2 border-white/25" style={{ boxShadow: `8px 8px 0 ${C.saff}` }}>
+            <IntroScene title={day.title} ar={day.ar} scene={c.scene} chips={c.words.slice(0, 3).map(w => w.en)} pose={`/shortcut/${POSE[finished ? 'done' : phase]}.png`} />
+          </div>
+        ) : (
+          <div className="relative mt-3 flex h-[64px] items-center overflow-hidden rounded-sm border-2 border-white/25" style={{ boxShadow: `5px 5px 0 ${C.saff}` }}>
+            <img src={c.scene} alt="" className="absolute inset-0 h-full w-full object-cover opacity-50" />
+            <div className="absolute inset-0" style={{ background: 'linear-gradient(90deg, rgba(14,18,64,.35), rgba(14,18,64,.92))' }} />
+            <img src={`/shortcut/${POSE[phase]}.png`} alt="" className="relative h-[76px] w-[76px] shrink-0 object-contain" style={{ marginBottom: -10 }} />
+            <div className="relative min-w-0 flex-1 px-3 text-right"><p className="truncate text-[17px] font-extrabold" style={{ color: '#fff' }}>{day.ar}</p><p className="truncate text-[13px] font-bold" dir="ltr" style={{ ...BRICO, color: C.saff, textAlign: 'right' }}>{day.title}</p></div>
+          </div>
+        )}
 
         {locked ? (
           <Card className="mt-6 p-8 text-center" shadow={C.red}>
@@ -108,7 +121,7 @@ export function DayRunner({ n }: { n: number }) {
                   )
                 })}
               </div>
-              <motion.div key={phase} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-4 flex items-baseline justify-between gap-3">
+              <motion.div ref={panel} key={phase} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-4 flex scroll-mt-3 items-baseline justify-between gap-3">
                 <h2 className="text-[24px] font-extrabold" style={{ color: '#fff' }}>{LABEL[phase].cam && '🎬 '}{LABEL[phase].ar}</h2>
                 <span className="text-[12px] font-bold text-white/70">{idx + 1}/9 · {LABEL[phase].sub}</span>
               </motion.div>
@@ -244,12 +257,13 @@ function useMe() {
 /** The chat, in big bubbles. `on` lights the line being read; tapping a bubble reads it. */
 function Chat({ n, on, role, onTap }: { n: number; on: number | null; role?: 'A' | 'B'; onTap?: (k: number) => void }) {
   const lines = contentOf(n).talk
+  useEffect(() => { if (on !== null) document.getElementById(`ln-${on}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }, [on])
   return (
     <div className="space-y-4 rounded-sm p-4 sm:p-5" style={{ background: C.paper, boxShadow: `8px 8px 0 ${C.saff}`, color: C.navy }}>
       {lines.map((l, k) => (
         <div key={k} className={`flex items-end gap-3 ${l.who === 'A' ? '' : 'flex-row-reverse'}`}>
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-[20px] font-extrabold" style={{ background: l.who === 'A' ? C.navy : C.red, color: '#fff', ...BRICO }}>{l.who}</span>
-          <motion.div animate={{ scale: on === k ? 1.03 : 1 }} onClick={() => onTap?.(k)} className="max-w-[82%] cursor-pointer rounded-3xl px-5 py-3.5" style={{ background: on === k ? '#FFE9A0' : l.who === 'A' ? '#fff' : '#F6DEDE', border: `2.5px solid ${role && l.who === role ? C.saff : 'rgba(14,18,64,.12)'}`, boxShadow: '0 3px 0 rgba(14,18,64,.1)' }}>
+          <motion.div id={`ln-${k}`} animate={{ scale: on === k ? 1.03 : 1 }} onClick={() => onTap?.(k)} className="max-w-[82%] cursor-pointer rounded-3xl px-5 py-3.5" style={{ background: on === k ? '#FFE9A0' : l.who === 'A' ? '#fff' : '#F6DEDE', border: `2.5px solid ${role && l.who === role ? C.saff : 'rgba(14,18,64,.12)'}`, boxShadow: '0 3px 0 rgba(14,18,64,.1)' }}>
             <p className="text-[22px] font-extrabold leading-snug" dir="ltr" style={BRICO}>{l.en}</p>
             <p className="mt-1 text-[15px] font-bold opacity-65">{l.ar}</p>
           </motion.div>
@@ -289,27 +303,27 @@ function TalkListen({ n, listens, onListened }: { n: number; listens: number; on
       <div className="overflow-hidden rounded-sm border-2 border-white/30" style={{ boxShadow: `8px 8px 0 ${C.sky}` }}>
         <img src={c.scene} alt="" className="block w-full" style={{ aspectRatio: '3 / 1', objectFit: 'cover' }} />
         <div className="flex items-center justify-between gap-3 px-4 py-3" style={{ background: C.navy2 }}>
-          <p className="text-[17px] font-extrabold">الحوار الكامل</p>
+          <div><p className="text-[17px] font-extrabold">الحوار الكامل</p><p className="text-[12px] font-bold text-white/75">{listens}/{PASS.talkListens} مرات · الأفضل 3</p></div>
           <button type="button" onClick={playing ? stop : play} className="flex items-center gap-2 rounded-full px-6 py-3 text-[16px] font-extrabold" style={{ background: C.saff, color: C.navy, boxShadow: '0 4px 0 #8A6400' }}>
             {playing ? <><Pause size={18} /> إيقاف</> : <><Play size={18} /> استمع</>}
           </button>
         </div>
       </div>
-      <Dots n={listens} need={PASS.talkListens} best={3} />
       <Chat n={n} on={on} onTap={k => speak(c.talk[k].en, 0.85, c.talk[k].who === 'A' ? 1 : 1.3)} />
     </div>
   )
 }
 
-/** Conversation, filming: the chat stays above the camera. The camera is the last thing, and it is earned. */
+/** Conversation, filming: the lines scroll over the camera (like the speech), so nothing is read from a page above. */
 function TalkRec({ n, saved, onSaved }: { n: number; saved?: ReturnType<typeof useStore>['store']['days'][number]['talk']; onSaved: (m: NonNullable<typeof saved>) => void }) {
-  const [role, setRole] = useState<'A' | 'B'>('A')
+  const lines = contentOf(n).talk
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <div className="overflow-hidden rounded-sm"><WinScene headline="الكاميرا جاهزة!" sub="أتقنت الكلمات والعبارات والحوار" stars={0} height={240} /></div>
-      <Chat n={n} on={null} role={role} />
-      <p className="text-center text-[15px] font-bold leading-relaxed text-white/90">صوّر الحوار كاملًا: بدورين، أو مع صديق. دورك الأساسي <button type="button" onClick={() => setRole(role === 'A' ? 'B' : 'A')} className="mx-1 rounded-sm px-3 py-0.5 font-extrabold" style={{ background: C.saff, color: C.navy }}>{role}</button></p>
-      <VideoRec id={`d${n}-talk`} target={30} label="فيديو الحوار" saved={saved} onSaved={onSaved} />
+      <Card className="p-4" shadow={C.sky}>
+        <p className="text-[15px] font-bold leading-relaxed">صوّر الحوار كاملًا: بدورين، أو مع صديق. النص يمرّ أمامك على الكاميرا. A و B يتبادلان الكلام.</p>
+      </Card>
+      <VideoRec id={`d${n}-talk`} target={30} label="فيديو الحوار" saved={saved} onSaved={onSaved} script={lines.map(l => `${l.who}:  ${l.en}`)} />
     </div>
   )
 }
@@ -329,6 +343,7 @@ function SpeechListen({ n, listens, onListened }: { n: number; listens: number; 
     (window as any).__stopSp = false; setOn(null); setPlaying(false)
     if (ok) { sfx.ok(); onListened() }
   }
+  useEffect(() => { if (on !== null) document.getElementById(`sl-${on}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }, [on])
   const field = 'w-full rounded-sm border-2 px-4 py-3 text-[18px] font-extrabold outline-none'
   return (
     <div className="space-y-5">
@@ -344,14 +359,14 @@ function SpeechListen({ n, listens, onListened }: { n: number; listens: number; 
             <input value={me.city} onChange={e => setMe({ ...me, city: e.target.value })} placeholder="City" dir="ltr" className={field} style={{ ...BRICO, borderColor: me.city ? C.saff : 'rgba(14,18,64,.2)', background: '#fff' }} />
           </div>
           <div className="mt-5 flex items-center justify-between">
-            <p className="text-[14px] font-extrabold" style={{ color: C.red }}>استمع مرة أو مرتين</p>
+            <p className="text-[14px] font-extrabold" style={{ color: C.red }}>استمع مرة أو مرتين · {listens}/2</p>
             <button type="button" onClick={playing ? () => { (window as any).__stopSp = true; stopSpeaking() } : play} className="flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-extrabold" style={{ background: C.navy, color: C.saff }}>
               {playing ? <><Square size={15} /> إيقاف</> : <><Play size={17} /> استمع</>}
             </button>
           </div>
           <div className="mt-3 space-y-2.5">
             {text.map((l, k) => (
-              <button key={k} type="button" onClick={() => speak(l.en, 0.9)} className="block w-full rounded-xl px-4 py-3 text-right transition" style={{ background: on === k ? '#FFE9A0' : '#fff', border: `2px solid ${on === k ? C.saff : 'rgba(14,18,64,.1)'}` }}>
+              <button key={k} id={`sl-${k}`} type="button" onClick={() => speak(l.en, 0.9)} className="block w-full rounded-xl px-4 py-3 text-right transition" style={{ background: on === k ? '#FFE9A0' : '#fff', border: `2px solid ${on === k ? C.saff : 'rgba(14,18,64,.1)'}` }}>
                 <p className="text-[21px] font-extrabold leading-snug" dir="ltr" style={{ ...BRICO, textAlign: 'left' }}>{l.en}</p>
                 <p className="mt-0.5 text-[14px] font-bold opacity-60">{l.ar}</p>
               </button>
@@ -359,7 +374,6 @@ function SpeechListen({ n, listens, onListened }: { n: number; listens: number; 
           </div>
         </div>
       </div>
-      <Dots n={listens} need={PASS.speechListens} best={2} />
     </div>
   )
 }

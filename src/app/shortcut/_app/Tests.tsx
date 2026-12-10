@@ -5,7 +5,7 @@
    words missing). Each reports a 0–100 score; the pass marks are in store.ts (PASS). Failing is never a dead end:
    the missed ones come back and the student can retry at once. */
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Volume2 } from 'lucide-react'
 import type { Line, Word } from '@/data/shortcut/content'
@@ -115,25 +115,36 @@ export function blanksOf(lines: Line[]) {
   })
 }
 
-/** The same conversation with words missing: pick a word from the bank, then tap its blank. */
+/** The same conversation with words missing. One blank is active at a time (highlighted, scrolled into view) and its
+    three choices sit in a bar fixed above the bottom button, so the student never scrolls between the blank and the
+    words: tap the right one and the next blank takes over. */
 export function Cloze({ lines, pass, onDone }: { lines: Line[]; pass: number; onDone: (score: number) => void }) {
   const blanks = useMemo(() => blanksOf(lines), [lines])
-  const bank = useMemo(() => shuffle(lines.flatMap((l, li) => blanks[li].map(k => ({ id: `${li}-${k}`, w: l.en.split(' ')[k].replace(/[.?!,…]/g, '') })))), [lines, blanks])
-  const [filled, setFilled] = useState<Record<string, string>>({})   // blank id → the chip placed in it
-  const [sel, setSel] = useState<string | null>(null)
+  const ids = useMemo(() => lines.flatMap((_, li) => blanks[li].map(k => `${li}-${k}`)), [lines, blanks])
+  const wordOf = (id: string) => { const [li, k] = id.split('-').map(Number); return lines[li].en.split(' ')[k].replace(/[.?!,…]/g, '') }
+  const [filled, setFilled] = useState<Record<string, boolean>>({})
+  const [pickedId, setPickedId] = useState<string | null>(null)
   const [miss, setMiss] = useState(0), [bad, setBad] = useState<string | null>(null), [finished, setFinished] = useState(false)
-  const total = bank.length
+  const firstOpen = ids.find(i => !filled[i]) ?? null
+  const active = pickedId && !filled[pickedId] ? pickedId : firstOpen
+  const total = ids.length
   const score = Math.max(0, 100 - miss * 12)
-  const tapBlank = (id: string) => {
-    if (filled[id] || !sel) return
-    const chip = bank.find(b => b.id === sel)!
-    const [li, k] = id.split('-').map(Number)
-    if (chip.w.toLowerCase() === lines[li].en.split(' ')[k].replace(/[.?!,…]/g, '').toLowerCase()) {
-      sfx.ok(); const next = { ...filled, [id]: chip.id }; setFilled(next); setSel(null)
-      if (Object.keys(next).length >= total) setTimeout(() => setFinished(true), 600)
-    } else { sfx.bad(); setMiss(m => m + 1); setBad(id); setTimeout(() => setBad(null), 400) }
+  const choices = useMemo(() => {
+    if (!active) return []
+    const right = wordOf(active)
+    const pool = Array.from(new Set(ids.map(wordOf))).filter(w => w.toLowerCase() !== right.toLowerCase())
+    return shuffle([right, ...shuffle(pool).slice(0, 2)])
+  }, [active]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (active) document.getElementById(`bl-${active}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }, [active])
+
+  const choose = (w: string) => {
+    if (!active) return
+    if (w.toLowerCase() === wordOf(active).toLowerCase()) {
+      sfx.ok(); speak(lines[+active.split('-')[0]].en, 0.9)
+      const next = { ...filled, [active]: true }; setFilled(next); setPickedId(null)
+      if (Object.keys(next).length >= total) setTimeout(() => setFinished(true), 900)
+    } else { sfx.bad(); setMiss(m => m + 1); setBad(w); setTimeout(() => setBad(null), 400) }
   }
-  const used = (chipId: string) => Object.values(filled).includes(chipId)
   if (finished) {
     const ok = score >= pass
     return (
@@ -142,14 +153,15 @@ export function Cloze({ lines, pass, onDone }: { lines: Line[]; pass: number; on
         <p className="mt-1 text-[56px] font-extrabold leading-none" style={BRICO}>{score}%</p>
         <p className="mt-2 text-[17px] font-extrabold">{ok ? 'تعرف الحوار جيدًا. أنت جاهز للتصوير!' : `تحتاج ${pass}% لتنتقل. أعد المحاولة`}</p>
         <div className="mt-5 flex justify-center gap-3">
-          {!ok && <Btn onClick={() => { setFilled({}); setSel(null); setMiss(0); setFinished(false) }}>أعد</Btn>}
+          {!ok && <Btn onClick={() => { setFilled({}); setPickedId(null); setMiss(0); setFinished(false) }}>أعد</Btn>}
           {ok && <Btn onClick={() => { sfx.win(); onDone(score) }}>افتح التصوير 🎬</Btn>}
         </div>
       </Card>
     )
   }
   return (
-    <div className="space-y-4">
+    <div className="pb-40">
+      <p className="mb-3 text-center text-[13px] font-bold text-white/85">{Object.keys(filled).length}/{total} · اضغط أي فراغ لتنتقل إليه</p>
       <div className="space-y-3 rounded-sm p-4" style={{ background: C.paper, color: C.navy, boxShadow: `8px 8px 0 ${C.saff}` }}>
         {lines.map((l, li) => (
           <div key={li} className={`flex items-end gap-3 ${l.who === 'A' ? '' : 'flex-row-reverse'}`}>
@@ -158,10 +170,9 @@ export function Cloze({ lines, pass, onDone }: { lines: Line[]; pass: number; on
               <p className="flex flex-wrap gap-x-1.5 gap-y-1 text-[20px] font-extrabold leading-snug" dir="ltr" style={BRICO}>
                 {l.en.split(' ').map((w, k) => {
                   if (!blanks[li].includes(k)) return <span key={k}>{w}</span>
-                  const id = `${li}-${k}`
-                  const word = w.replace(/[.?!,…]/g, ''), tail = w.slice(word.length)
+                  const id = `${li}-${k}`, word = w.replace(/[.?!,…]/g, ''), tail = w.slice(word.length), isA = id === active
                   return (
-                    <motion.button key={k} type="button" onClick={() => tapBlank(id)} animate={bad === id ? { x: [0, -6, 6, 0] } : {}} className="rounded-md px-2 py-0.5" style={{ minWidth: 64, background: filled[id] ? '#CFEFD9' : sel ? '#FFF1BF' : '#EFE6D2', border: `2px dashed ${filled[id] ? C.ok : sel ? C.saff : 'rgba(14,18,64,.3)'}`, color: filled[id] ? C.ok : 'transparent' }}>
+                    <motion.button key={k} id={`bl-${id}`} type="button" onClick={() => !filled[id] && setPickedId(id)} animate={isA ? { scale: [1, 1.06, 1] } : {}} transition={{ repeat: isA ? Infinity : 0, duration: 1.3 }} className="rounded-md px-2 py-0.5" style={{ minWidth: 70, background: filled[id] ? '#CFEFD9' : isA ? '#FFF1BF' : '#EFE6D2', border: `2px ${filled[id] ? 'solid' : 'dashed'} ${filled[id] ? C.ok : isA ? C.saff : 'rgba(14,18,64,.3)'}`, boxShadow: isA ? `0 0 0 4px ${C.saff}66` : 'none', color: filled[id] ? C.ok : 'transparent' }}>
                       {filled[id] ? word : '＿＿'}{filled[id] ? tail : ''}
                     </motion.button>
                   )
@@ -172,12 +183,16 @@ export function Cloze({ lines, pass, onDone }: { lines: Line[]; pass: number; on
           </div>
         ))}
       </div>
-      <div>
-        <p className="mb-2 text-center text-[14px] font-extrabold text-white/90">اختر كلمة ثم اضغط مكانها الصحيح</p>
-        <div className="flex flex-wrap justify-center gap-2.5" dir="ltr">
-          {bank.map(b => (
-            <button key={b.id} type="button" disabled={used(b.id)} onClick={() => { sfx.tap(); speak(b.w, 0.8); setSel(b.id) }} className="rounded-full px-5 py-2.5 text-[19px] font-extrabold transition disabled:opacity-20" style={{ ...BRICO, background: sel === b.id ? C.saff : '#fff', color: C.navy, boxShadow: sel === b.id ? `0 0 0 4px ${C.saff}55` : '0 3px 0 rgba(0,0,0,.25)' }}>{b.w}</button>
-          ))}
+
+      {/* the choices, fixed above the bottom button */}
+      <div className="fixed inset-x-0 z-30 px-3" style={{ bottom: 84 }}>
+        <div className="mx-auto max-w-xl rounded-sm p-3" style={{ background: C.navy2, boxShadow: '0 -6px 24px rgba(0,0,0,.45)', border: `2px solid ${C.saff}` }}>
+          <p className="mb-2 text-center text-[12px] font-extrabold" style={{ color: C.saff }}>ما الكلمة الناقصة؟</p>
+          <div className="grid grid-cols-3 gap-2" dir="ltr">
+            {choices.map(w => (
+              <motion.button key={w} type="button" onClick={() => choose(w)} animate={bad === w ? { x: [0, -8, 8, -4, 0] } : {}} className="rounded-sm py-3.5 text-[20px] font-extrabold" style={{ ...BRICO, background: bad === w ? '#FDECEC' : '#fff', color: C.navy, boxShadow: '0 4px 0 rgba(0,0,0,.3)' }}>{w}</motion.button>
+            ))}
+          </div>
         </div>
       </div>
     </div>
