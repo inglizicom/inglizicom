@@ -5,9 +5,15 @@
  * "en|ar" (A speaks first, then B, and so on), speech "topic|arabic topic|cue; cue; cue".
  */
 
-export interface Word { en: string; ar: string; pic: string }
+export interface Word { en: string; ar: string; pic: string; /** the book's own drawing of the word, when it has one */ img?: string }
 export interface Line { who: 'A' | 'B'; en: string; ar: string }
-export interface DayContent { words: Word[]; talk: Line[]; speech: { topic: string; ar: string; cues: string[] }; seconds: number }
+export interface DayContent { words: Word[]; talk: Line[]; speech: { topic: string; ar: string; cues: string[] }; seconds: number; scene: string }
+
+import { BOOK_PICTURES } from '../book-pictures'
+const slug = (w: string) => w.toLowerCase().replace(/[^a-z ]/g, '').trim().replace(/ +/g, '-')
+
+/** The wide scene drawn for each day's conversation: LA KAART's t01–t34 and PIIRMI's p01–p19 (public/books/lakaart/talks). */
+const SCENES = ['t01', 't04', 't06', 't07', 't31', 't08', 't10', 'p02', 'p06', 't28', 'p14', 'p09', 'p16', 'p15', 't25', 'p12', 'p13', 't26', 'p19', 't30', 't24', 't22', 'p17', 'p10', 't19', 't27', 't32', 'p18', 't21', 't33']
 
 /** 20 seconds on day 1, 60 on day 30, in steps of five. */
 export const speechSeconds = (day: number) => Math.round((20 + ((day - 1) * 40) / 29) / 5) * 5
@@ -111,10 +117,11 @@ import { DAYS } from './days'
 export const CONTENT: DayContent[] = D.map(([w, t, s], i) => {
   const [topic, ar, cues] = s.split('|')
   return {
-    words: w.map(x => { const [en, a, pic] = x.split('|'); return { en, ar: a, pic } }),
+    words: w.map(x => { const [en, a, pic] = x.split('|'); return { en, ar: a, pic, img: BOOK_PICTURES.has(slug(en)) ? `/books/lakaart/pictures/${slug(en)}.webp` : undefined } }),
     talk: t.map((x, k) => { const [en, a] = x.split('|'); return { who: (k % 2 ? 'B' : 'A') as 'A' | 'B', en, ar: a } }),
     speech: { topic, ar, cues: cues.split(';').map(c => c.trim()).filter(Boolean) },
     seconds: speechSeconds(i + 1),
+    scene: `/books/lakaart/talks/${SCENES[i]}.webp`,
   }
 })
 

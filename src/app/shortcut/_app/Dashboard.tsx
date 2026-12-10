@@ -114,9 +114,10 @@ export function Dashboard() {
                   {DAYS.filter(d => d.week === wi).map(d => {
                     const done = isDayDone(store.days[d.day]); const open = !ready || unlockedDay(store, d.day); const cur = d.day === next && ready
                     const bg = done ? C.navy : cur ? C.saff : open ? '#fff' : '#E8E0CD'
+                    const scene = open ? CONTENT[d.day - 1].scene : null
                     const fg = done ? C.saff : C.navy
                     const inner = (
-                      <div className="relative flex aspect-square flex-col items-center justify-center rounded-sm text-center" style={{ background: bg, color: fg, border: d.review ? `2px dashed ${C.red}` : '2px solid transparent', boxShadow: cur ? `0 0 0 3px ${C.red}` : 'none' }}>
+                      <div className="relative flex aspect-square flex-col items-center justify-center rounded-sm text-center" style={{ background: scene ? `linear-gradient(${done ? 'rgba(14,18,64,.55)' : cur ? 'rgba(242,179,0,.55)' : 'rgba(255,255,255,.6)'}, ${done ? 'rgba(14,18,64,.8)' : cur ? 'rgba(242,179,0,.8)' : 'rgba(255,255,255,.85)'}), url(${scene}) center/cover` : bg, color: fg, border: d.review ? `2px dashed ${C.red}` : '2px solid transparent', boxShadow: cur ? `0 0 0 3px ${C.red}` : 'none' }}>
                         {open ? <span className="text-[18px] font-extrabold leading-none" style={BRICO}>{d.day}</span> : <Lock size={16} />}
                         {done && <span className="text-[9px] leading-none">{'★'.repeat(starsOf(store.days[d.day]))}</span>}
                       </div>

@@ -14,7 +14,7 @@ import { BRICO, Btn, C, Ring } from './ui'
 
 type Phase = 'idle' | 'ready' | 'count' | 'rec' | 'review'
 
-export function VideoRec({ id, target, label, saved, onSaved }: { id: string; target: number; label: string; saved?: VideoMeta; onSaved: (m: VideoMeta) => void }) {
+export function VideoRec({ id, target, label, saved, onSaved, script }: { id: string; target: number; label: string; saved?: VideoMeta; onSaved: (m: VideoMeta) => void; script?: string[] }) {
   const [phase, setPhase] = useState<Phase>(saved ? 'review' : 'idle')
   const [cam, setCam] = useState(true)
   const [count, setCount] = useState(3)
@@ -28,6 +28,8 @@ export function VideoRec({ id, target, label, saved, onSaved }: { id: string; ta
   const text = useRef('')
   const sr = useRef<any>(null)
   const t0 = useRef(0)
+  const box = useRef<HTMLDivElement>(null)
+  const inner = useRef<HTMLDivElement>(null)
   const min = Math.round(target * 0.8), max = Math.round(target * 1.5)
 
   useEffect(() => { if (saved) getVideo(id).then(b => b && setUrl(URL.createObjectURL(b))) }, [id]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -86,7 +88,7 @@ export function VideoRec({ id, target, label, saved, onSaved }: { id: string; ta
 
   return (
     <div className="overflow-hidden rounded-sm border-2 border-white/25 bg-black/40 backdrop-blur">
-      <div className="relative aspect-[4/3] w-full bg-[#0B0F33]">
+      <div className={`relative w-full bg-[#0B0F33] ${script ? 'aspect-[3/4]' : 'aspect-[4/3]'}`}>
         {(phase === 'ready' || phase === 'count' || phase === 'rec') && (
           <video ref={live} muted playsInline className="h-full w-full object-cover" style={{ transform: 'scaleX(-1)', display: cam ? 'block' : 'none' }} />
         )}
@@ -99,6 +101,13 @@ export function VideoRec({ id, target, label, saved, onSaved }: { id: string; ta
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center">
             <img src="/shortcut/record.png" alt="" className="h-36 object-contain" />
             <p className="text-[15px] font-bold text-white/90">{label}</p>
+          </div>
+        )}
+        {script && (phase === 'ready' || phase === 'count' || phase === 'rec') && (
+          <div ref={box} className="absolute inset-x-0 bottom-0 h-[62%] overflow-hidden" style={{ background: 'linear-gradient(to top, rgba(8,10,40,.92) 70%, rgba(8,10,40,0))' }}>
+            <div ref={inner} className="px-5 pb-4 pt-6 text-center" dir="ltr" style={{ ...BRICO, transform: `translateY(-${phase === 'rec' && box.current && inner.current ? Math.max(0, inner.current.scrollHeight - box.current.clientHeight + 24) * Math.min(1, secs / target) : 0}px)` }}>
+              {script.map((l, k) => <p key={k} className="mb-2 text-[21px] font-extrabold leading-snug text-white">{l}</p>)}
+            </div>
           </div>
         )}
         {phase === 'count' && <div className="absolute inset-0 flex items-center justify-center bg-black/50"><motion.span key={count} initial={{ scale: 2, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="text-[120px] font-extrabold" style={{ ...BRICO, color: C.saff }}>{count || '🎬'}</motion.span></div>}
