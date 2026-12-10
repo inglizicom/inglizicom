@@ -3768,3 +3768,62 @@ every-day|a weekly planner board with seven columns, every one marked with a bri
 on-mondays|a weekly planner board with seven empty columns, the first column marked with a brick red circle and a looping arrow around it
 snack|a small plate with apple slices and two biscuits next to a small juice box
 """
+
+# English Shortcut (/shortcut): the words that still showed an emoji. The man is always fully dressed and modest.
+SHORTCUT = """
+hello|the man smiling and waving one hand in greeting at a friend across a street
+name|a white name badge pinned on the man's shirt, blank, no letters
+thanks|the man with his hand on his heart, smiling and nodding to a woman in a soft headscarf who hands him a bag
+fine|the man smiling with a relaxed thumbs up, calm and happy
+country|a simple globe on a wooden stand with one country area marked in saffron
+city|a city skyline of white buildings and a minaret under a clear blue sky
+arabic|an open book with flowing Arabic calligraphy-like brush strokes in navy ink, no readable letters
+phone|a modern smartphone lying on a table, the screen lit with a blank call screen
+review|a stack of notebooks with a circular arrow above them and a saffron bookmark
+again|a circular looping arrow around a small play button
+goodbye|the man at an open door waving goodbye, a suitcase at his feet
+time|a large round wall clock with navy hands
+hour|an hourglass with saffron sand running down
+hungry|the man holding his stomach, looking at an empty plate on a table
+dirham|a small neat pile of plain round gold and silver coins and a folded brick red banknote on a wooden table, coins blank or with a simple plain crown or flower, no stars, no symbols, no readable text
+sell|a market seller handing a bag of oranges across his stall to a customer
+shopping|the man walking with two full shopping bags in a shopping street
+give|one hand giving a wrapped present to another open hand
+take|a hand taking a book from a shelf
+lost|the man in a street looking at a paper map, confused, a question mark shape made by the path
+help|the man helping a woman lift a heavy suitcase up a step
+problem|a car on the side of the road with its bonnet open and a little smoke, the man scratching his head
+slowly|a tortoise walking slowly on a path
+quickly|the man running fast to catch a bus, motion lines behind him
+idea|the man with a glowing light bulb above his head, pleased
+favourite|a plate of chicken tagine with a saffron heart shape beside it
+movie|two people in a cinema with popcorn, watching a bright screen
+weather|a sky split into sun, cloud and rain sections
+wifi|a wifi router on a shelf with curved signal waves above it
+great|the man raising both arms in happy celebration
+went|the man walking away down a road with a backpack, seen from behind, a curved arrow behind him pointing back
+met|two men shaking hands and smiling in a café
+watched|the man on a sofa watching television in the evening, a lamp on
+ate|an empty plate with a fork and knife laid together, a napkin, finished meal
+woke-up|the man sitting up in bed stretching his arms, morning sun through the window, an alarm clock
+bought|the man at a shop counter paying with a card, a bag being handed to him
+enjoyed|the man laughing with friends around a table of food
+travel|a suitcase, a passport and a plane ticket with a small aeroplane in the sky
+dream|the man asleep in bed with a thought cloud showing a house by the sea
+think|the man with his hand on his chin, thinking, looking up
+agree|two people nodding and shaking hands across a table with papers
+true|a large saffron tick mark inside a circle
+wrong|a large brick red cross mark inside a circle
+important|a document with a big red pin and a star sticker on a desk
+depends|an old balance scale with two different weights on the pans
+famous|a person on a small stage in a spotlight with cameras flashing in front
+people|a group of six different adults standing together, women in headscarves and men
+beautiful|a beautiful garden with a fountain and blooming flowers in a Moroccan riad
+food|a table with tagine, bread, salad and a teapot
+final|a runner breaking through a finish ribbon
+progress|a staircase of rising blocks with a small flag on the highest step
+brave|the man standing on a stage holding a microphone, nervous but standing tall
+story|an open storybook with small pictures of a house and a tree rising from its pages
+future|a road leading towards a rising sun on the horizon
+confident|the man standing tall with arms crossed and a calm smile, in a smart shirt
+"""

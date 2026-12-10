@@ -1,13 +1,44 @@
 'use client'
 
-/* Voice for English Shortcut: the sentence read aloud (the device's English voice, slow or normal), the student's
+/* Voice for English Shortcut: the sentence read aloud (the recorded OpenAI voices, slow or normal, or the device's English voice for a line with no recording), the student's
    own recording with playback, and a speaking score. The score uses the browser's speech recognition where it
    exists (Chrome, Edge, Safari): what it heard is compared with the target sentence word by word. Where it does not
    exist the student rates themselves instead, so nothing blocks. Nothing leaves the device. */
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { audioKey, audioPath, type Voice } from '@/data/shortcut/audio'
+import { RECORDED } from '@/data/shortcut/audio-keys'
+
+/* The recorded voice (OpenAI, public/shortcut/audio) plays when the line has one; `pitch` > 1 is how the
+   conversation asks for its second speaker, so it picks voice B first. `rate` 0.8 and below takes the slow
+   recording. Everything else falls back to the device's voice. */
+let current: HTMLAudioElement | null = null
+let finish: (() => void) | null = null
+
+function recorded(text: string, pitch: number) {
+  const order: Voice[] = pitch > 1 ? ['B', 'teacher', 'A'] : ['teacher', 'A', 'B']
+  for (const v of order) { const k = audioKey(v, text); if (RECORDED.has(k)) return k }
+  return null
+}
 
 export function speak(text: string, rate = 0.9, pitch = 1): Promise<void> {
+  if (typeof window === 'undefined') return Promise.resolve()
+  stopSpeaking()
+  const key = recorded(text, pitch)
+  if (key) return new Promise(res => {
+    const a = new Audio(audioPath(key, rate <= 0.8 ? 'slow' : 'normal'))
+    if (rate < 0.7) a.playbackRate = 0.85
+    current = a
+    const done = () => { if (current === a) current = null; if (finish === done) finish = null; res() }
+    finish = done
+    a.onended = done
+    a.onerror = () => { if (current === a) { current = null; finish = null; deviceSpeak(text, rate, pitch).then(res) } else res() }
+    a.play().catch(() => { if (current === a) { current = null; finish = null; deviceSpeak(text, rate, pitch).then(res) } else res() })
+  })
+  return deviceSpeak(text, rate, pitch)
+}
+
+function deviceSpeak(text: string, rate: number, pitch: number): Promise<void> {
   return new Promise(res => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return res()
     window.speechSynthesis.cancel()
@@ -19,7 +50,11 @@ export function speak(text: string, rate = 0.9, pitch = 1): Promise<void> {
     window.speechSynthesis.speak(u)
   })
 }
-export const stopSpeaking = () => { try { window.speechSynthesis.cancel() } catch {} }
+export const stopSpeaking = () => {
+  if (current) { current.pause(); current = null }
+  if (finish) { const f = finish; finish = null; f() }
+  try { window.speechSynthesis.cancel() } catch {}
+}
 
 const words = (s: string) => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean)
 
