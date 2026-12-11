@@ -9,7 +9,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Check, Eye, Lock, Pause, Play, Video, Volume2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Camera, Check, Eye, ImagePlus, Lock, Pause, PenLine, Play, Video, Volume2, X } from 'lucide-react'
 import { dayOf, TOTAL, WEEKS } from '@/data/shortcut/days'
 import { contentOf } from '@/data/shortcut/content'
 import { speechOf, speechTopic } from '@/data/shortcut/speeches'
@@ -22,7 +22,7 @@ import { sfx } from './sfx'
 import { BRICO, Btn, C, Card, Label, Result, Ring, Segs, Stage, TopBar } from './ui'
 import { LAKAART_WHATSAPP } from '@/data/lakaart-offer'
 import { SHORTCUT_PRICE_MAD } from '@/data/shortcut/price'
-import { rememberSrc, reportTrial, sendLead } from './trial'
+import { rememberSrc, reportTrial, sendLead, visitorId } from './trial'
 import { Certificate } from './Certificate'
 import { Mic, Square } from 'lucide-react'
 
@@ -33,15 +33,17 @@ const LABEL: Record<Phase, { ar: string; sub: string; cam?: boolean }> = {
   etest: { ar: 'اختبارات العبارات', sub: 'ثلاثة اختبارات متتابعة' },
   talkListen: { ar: 'استمع للحوار', sub: `${PASS.talkListens} مرات على الأقل، والأفضل 3` },
   cloze: { ar: 'أكمل الحوار', sub: 'الحوار نفسه وفيه كلمات ناقصة' },
-  talkRec: { ar: 'صوّر الحوار', sub: 'فيديو إجباري', cam: true },
+  talkRec: { ar: 'صوّر الحوار', sub: 'فيديو مطلوب: بالكاميرا أو بالصوت فقط', cam: true },
   speechListen: { ar: 'استمع: خطاب «عنّي»', sub: 'نفس القصة تكبر كل يوم' },
   speechRec: { ar: 'صوّر: تحدّث عن نفسك', sub: 'تحدٍّ: النص يختفي تدريجيًا', cam: true },
+  write: { ar: 'اكتب بخط يدك وأرسل الصورة', sub: 'الحوار والخطاب من ذاكرتك' },
 }
 const CHAPTERS: { ar: string; phases: Phase[] }[] = [
   { ar: 'الكلمات', phases: ['words', 'vtest'] }, { ar: 'العبارات', phases: ['expr', 'etest'] },
   { ar: 'الحوار', phases: ['talkListen', 'cloze', 'talkRec'] }, { ar: 'عنّي', phases: ['speechListen', 'speechRec'] },
+  { ar: 'اكتب', phases: ['write'] },
 ]
-const POSE: Record<Phase | 'done', string> = { words: 'talk', vtest: 'listen', expr: 'listen', etest: 'listen', talkListen: 'talk', cloze: 'talk', talkRec: 'record', speechListen: 'talk', speechRec: 'record', done: 'cheer' }
+const POSE: Record<Phase | 'done', string> = { words: 'talk', vtest: 'listen', expr: 'listen', etest: 'listen', talkListen: 'talk', cloze: 'talk', talkRec: 'record', speechListen: 'talk', speechRec: 'record', write: 'talk', done: 'cheer' }
 
 /** What a guest who finished the free day is sent to: the academy's WhatsApp, to buy the whole challenge. */
 const BUY = `https://wa.me/${LAKAART_WHATSAPP}?text=${encodeURIComponent(`السلام عليكم، أنهيت اليوم الأول من English Shortcut وأريد التحدي كاملًا (${SHORTCUT_PRICE_MAD} درهم).`)}`
@@ -99,7 +101,7 @@ export function DayRunner({ n, guest = false }: { n: number; guest?: boolean }) 
             <h1 className="mt-1 text-[26px] font-extrabold leading-tight">{day.ar}</h1>
             <p className="text-[14px] font-extrabold" dir="ltr" style={{ ...BRICO, color: C.grey, textAlign: 'right' }}>{day.title}</p>
           </div>
-          <Ring pct={(doneCount / 9) * 100} size={52} stroke={6}><span className="text-[13px] font-extrabold" style={BRICO}>{doneCount}/9</span></Ring>
+          <Ring pct={(doneCount / PHASES.length) * 100} size={52} stroke={6}><span className="text-[13px] font-extrabold" style={BRICO}>{doneCount}/{PHASES.length}</span></Ring>
         </div>
 
         {locked ? (
@@ -128,7 +130,7 @@ export function DayRunner({ n, guest = false }: { n: number; guest?: boolean }) 
             </div>
 
             <div className="mt-5 border-t-2 pt-4" style={{ borderColor: C.navy }}>
-              <Label>{`Step ${idx + 1} / 9${LABEL[phase].cam ? ' · CAMERA' : ''}`}</Label>
+              <Label>{`Step ${idx + 1} / ${PHASES.length}${LABEL[phase].cam ? ' · VIDEO' : ''}`}</Label>
               <div className="mt-1 flex items-baseline justify-between gap-3">
                 <h2 className="text-[22px] font-extrabold">{LABEL[phase].ar}</h2>
                 <span className="text-[12px] font-bold" style={{ color: C.grey }}>{LABEL[phase].sub}</span>
@@ -152,6 +154,7 @@ export function DayRunner({ n, guest = false }: { n: number; guest?: boolean }) 
                 {phase === 'talkRec' && <TalkRec n={n} saved={st?.talk} onSaved={m => S.video(n, 'talk', m)} />}
                 {phase === 'speechListen' && <SpeechListen n={n} listens={st?.speechListens ?? 0} onListened={() => S.listened(n, 'speech')} />}
                 {phase === 'speechRec' && <SpeechRec n={n} saved={st?.speech} onSaved={m => S.video(n, 'speech', m)} onHint={() => S.hinted(n)} />}
+                {phase === 'write' && <WriteStep n={n} guest={guest} sent={st?.written?.n ?? 0} onSent={k => S.wrote(n, k)} />}
               </motion.div>
             </AnimatePresence>
 
@@ -509,6 +512,111 @@ function LeadForm() {
       </div>
       <Btn onClick={send} disabled={!valid || state === 'sending'} tone="navy" className="mt-3 w-full">{state === 'sending' ? '...' : 'أرسل رقمي'}</Btn>
       {state === 'error' && <p className="mt-2 text-[13px] font-bold" style={{ color: C.red }}>لم يصل، جرّب مرة أخرى أو اضغط الزر الأخضر.</p>}
+    </div>
+  )
+}
+
+/** Shrinks a phone photo to at most 1600 px on its long side, as a JPEG (a page stays readable, the upload small). */
+async function shrink(file: File): Promise<Blob> {
+  const bmp = await createImageBitmap(file)
+  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height))
+  const cv = document.createElement('canvas')
+  cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k)
+  cv.getContext('2d')!.drawImage(bmp, 0, 0, cv.width, cv.height)
+  bmp.close?.()
+  const b = await new Promise<Blob | null>(r => cv.toBlob(r, 'image/jpeg', 0.82))
+  if (!b) throw new Error('encode')
+  return b
+}
+
+/** The last step of a day: the conversation and the speech written by hand from memory, corrected against the text,
+    photographed and sent to the academy (/api/shortcut/writing, migration 077; the buyer's folder in the CRM). Writing
+    it out fixes it in memory and brings down grammar and spelling mistakes. */
+function WriteStep({ n, guest, sent, onSent }: { n: number; guest: boolean; sent: number; onSent: (k: number) => void }) {
+  const lines = contentOf(n).talk
+  const [me] = useMe()
+  const speech = speechOf(n, me.name.trim(), me.city.trim())
+  const [show, setShow] = useState(false)
+  const [files, setFiles] = useState<{ file: File; url: string }[]>([])
+  const [state, setState] = useState<'idle' | 'sending' | 'error'>('idle')
+  const [err, setErr] = useState('')
+  const pick = (list: FileList | null) => {
+    if (!list) return
+    const add = Array.from(list).filter(f => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic)$/i.test(f.name)).slice(0, 4 - files.length)
+    setFiles(fs => [...fs, ...add.map(file => ({ file, url: URL.createObjectURL(file) }))])
+  }
+  const drop = (i: number) => setFiles(fs => { URL.revokeObjectURL(fs[i].url); return fs.filter((_, k) => k !== i) })
+  const send = async () => {
+    if (!files.length || state === 'sending') return
+    setState('sending'); setErr('')
+    let ok = 0
+    for (const f of files) {
+      try {
+        const body = await shrink(f.file)
+        const q = `day=${n}${guest ? `&visitor=${visitorId()}` : ''}`
+        const r = await fetch(`/api/shortcut/writing?${q}`, { method: 'POST', headers: { 'content-type': 'image/jpeg' }, body })
+        if (!r.ok) throw new Error(String(r.status))
+        ok++
+      } catch (e) {
+        setErr(String((e as Error).message) === 'encode' || String((e as Error).message).includes('decode') ? 'لم نستطع قراءة هذه الصورة. صوّر الورقة من جديد بكاميرا الهاتف.' : 'لم تصل الصورة. تحقّق من الإنترنت وأعد الإرسال.')
+        break
+      }
+    }
+    if (ok) { onSent(ok); setFiles(fs => { fs.slice(0, ok).forEach(x => URL.revokeObjectURL(x.url)); return fs.slice(ok) }) }
+    setState(ok === files.length ? 'idle' : 'error')
+  }
+  return (
+    <div className="space-y-4">
+      <Card className="p-5" shadow={C.red}>
+        <Label>الخطوة الأخيرة: اكتب بخط يدك</Label>
+        <ol className="mt-2 list-decimal space-y-1.5 pr-5 text-[15px] font-bold leading-relaxed">
+          <li>على ورقة، اكتب <b>الحوار</b> كاملًا ثم <b>خطابك</b> بالإنجليزية، من ذاكرتك.</li>
+          <li>قارن بالنص وصحّح أخطاءك بلون آخر.</li>
+          <li>صوّر الورقة وأرسلها. تصل إلى أستاذك في الأكاديمية ليتابع كتابتك.</li>
+        </ol>
+        <p className="mt-2 text-[13px] font-bold" style={{ color: C.grey }}>الكتابة تثبّت الجمل في ذاكرتك وتقلّل أخطاء القواعد والإملاء.</p>
+        <button type="button" onClick={() => setShow(v => !v)} className="mt-3 flex items-center gap-2 px-4 py-2 text-[13px] font-extrabold" style={{ background: show ? C.saff : '#fff', border: `2px solid ${C.navy}`, borderRadius: 3 }}><Eye size={15} /> {show ? 'أخفِ النص' : 'كتبت؟ أظهر النص لأصحّح'}</button>
+      </Card>
+
+      {show && (
+        <Card className="p-5" shadow={C.navy}>
+          <Label color={C.navy}>الحوار</Label>
+          <div className="mt-2 space-y-1" dir="ltr" style={BRICO}>
+            {lines.map((l, k) => <p key={k} className="text-[15px] font-bold"><span style={{ color: C.red }}>{l.who}:</span> {l.en}</p>)}
+          </div>
+          <Label color={C.navy} className="mt-4">خطابك</Label>
+          <div className="mt-2 space-y-1" dir="ltr" style={BRICO}>
+            {speech.map((l, k) => <p key={k} className="text-[15px] font-bold">{l.en}</p>)}
+          </div>
+        </Card>
+      )}
+
+      <div className="overflow-hidden bg-white" style={{ border: `2px solid ${C.navy}`, borderTop: `6px solid ${C.red}`, borderRadius: 3 }}>
+        <div className="p-4">
+          {files.length > 0 && (
+            <div className="mb-3 grid grid-cols-2 gap-2">
+              {files.map((f, i) => (
+                <div key={f.url} className="relative">
+                  <img src={f.url} alt={`صورة ${i + 1}`} className="h-40 w-full object-cover" style={{ border: `1px solid ${C.line}`, borderRadius: 3 }} />
+                  <button type="button" onClick={() => drop(i)} aria-label="احذف" className="absolute left-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white"><X size={15} /></button>
+                </div>
+              ))}
+            </div>
+          )}
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {files.length < 4 && (
+              <label className="inline-flex cursor-pointer items-center gap-2 px-5 py-3 text-[15px] font-extrabold" style={{ border: `2px solid ${C.navy}`, color: C.navy, borderRadius: 3 }}>
+                {files.length ? <ImagePlus size={18} /> : <Camera size={18} />} {files.length ? 'أضف صفحة' : 'صوّر الورقة'}
+                <input type="file" accept="image/*" multiple className="hidden" onChange={e => { pick(e.target.files); e.target.value = '' }} />
+              </label>
+            )}
+            {files.length > 0 && <Btn onClick={send} disabled={state === 'sending'}><PenLine size={18} /> {state === 'sending' ? 'جارٍ الإرسال…' : `أرسل (${files.length})`}</Btn>}
+          </div>
+          {err && <p className="mt-3 text-center text-[13px] font-bold" style={{ color: C.red }}>{err}</p>}
+          {sent > 0 && <p className="mt-3 text-center text-[14px] font-extrabold" style={{ color: C.ok }}>✓ أرسلت {sent} {sent === 1 ? 'صورة' : 'صور'}. يمكنك إضافة صفحة أخرى.</p>}
+          <p className="mt-3 text-center text-[12px] font-bold" style={{ color: C.grey }}>صوّر الورقة فقط. الصورة تُرسل إلى الأكاديمية وحدها، ولا يراها غير فريقها.</p>
+        </div>
+      </div>
     </div>
   )
 }

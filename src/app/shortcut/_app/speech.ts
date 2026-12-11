@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { audioKey, audioPath, type Voice } from '@/data/shortcut/audio'
 import { RECORDED } from '@/data/shortcut/audio-keys'
+import { mediaError } from './media-help'
 
 /* The recorded voice (OpenAI, public/shortcut/audio) plays when the line has one; `pitch` > 1 is how the
    conversation asks for its second speaker, so it picks voice B first. `rate` 0.8 and below takes the slow
@@ -108,7 +109,7 @@ export function useRecorder() {
         try { r.start(); rec.current = r } catch {}
       }
       setState('recording')
-    } catch { setError('اسمح للمتصفح باستعمال الميكروفون ثم أعد المحاولة.') }
+    } catch (e) { setError(mediaError(e, false)) }
   }, [])
 
   const stop = useCallback(() => {

@@ -79,8 +79,8 @@ describe('shortcut free day funnel (076)', () => {
     assert.equal(s.leadRate, 50)
   })
 
-  it('follows the nine steps and groups by source', () => {
-    assert.deepEqual(s.reachedStep, [4, 3, 3, 2, 2, 2, 2, 2, 2])
+  it('follows the ten steps and groups by source', () => {
+    assert.deepEqual(s.reachedStep, [4, 3, 3, 2, 2, 2, 2, 2, 2, 0])
     assert.deepEqual(s.sources.map(x => [x.src, x.visitors]), [['ig', 3], ['direct', 1]])
   })
 })

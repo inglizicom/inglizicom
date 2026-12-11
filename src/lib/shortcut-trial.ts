@@ -18,8 +18,8 @@ export const cleanSrc = (s: unknown) => (typeof s === 'string' ? s.toLowerCase()
 
 /** How far a visitor got in the free day: the furthest step (0–9) and whether they finished. */
 export async function report(visitor: string, phases: number, done: boolean, src: string | null) {
-  const p = Math.min(9, Math.max(0, Math.round(Number(phases) || 0)))
-  await admin().from('shortcut_trial').upsert({ id: visitor, phases: p, done: !!done || p >= 9, src }, { onConflict: 'id' })
+  const p = Math.min(10, Math.max(0, Math.round(Number(phases) || 0)))
+  await admin().from('shortcut_trial').upsert({ id: visitor, phases: p, done: !!done || p >= 10, src }, { onConflict: 'id' })
 }
 
 /** A visitor who finished the free day leaves their name and number: a lead (or the existing buyer), linked to the visit. */

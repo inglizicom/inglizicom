@@ -12,8 +12,8 @@ import { AreaTrend, BarStatus, ChartCard } from '../_components/Charts'
 import { Badge, ErrorNote, Field, INP, Modal } from '@/components/crm/kit'
 import { useStaff } from '@/lib/staff-context'
 import {
-  addShortcutBuyer, deleteShortcutBuyer, fetchShortcutBuyers, fetchShortcutEvents, fetchShortcutTrials, METHOD_AR, SOURCE_AR, STATUS_AR, tokenMessage, updateShortcutBuyer, waLink,
-  type BuyerInput, type ShortcutBuyer, type ShortcutEvent, type ShortcutTrial, type ShortcutMethod, type ShortcutSource, type ShortcutStatus,
+  addShortcutBuyer, deleteShortcutBuyer, fetchShortcutBuyers, fetchShortcutEvents, fetchShortcutTrials, fetchShortcutWriting, markShortcutWriting, METHOD_AR, SOURCE_AR, STATUS_AR, tokenMessage, updateShortcutBuyer, waLink,
+  type BuyerInput, type ShortcutBuyer, type ShortcutEvent, type ShortcutTrial, type ShortcutWriting, type ShortcutMethod, type ShortcutSource, type ShortcutStatus,
 } from '@/lib/shortcut-db'
 import { hasAccess, idleDays, isStuck, REMINDER_AR, reminderMessage, reminderStage, salesByDay, shortcutStats, trialStats } from '@/lib/shortcut-metrics'
 import { SHORTCUT_PRICE_MAD } from '@/data/shortcut/price'
@@ -25,8 +25,8 @@ const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('ar-MA'
 const ago = (b: ShortcutBuyer) => { const d = idleDays(b); return d === null ? 'لم يفتح بعد' : d === 0 ? 'اليوم' : d === 1 ? 'أمس' : `منذ ${d} أيام` }
 const btn = 'inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-[12.5px] font-bold text-zinc-700 hover:bg-zinc-50'
 
-/** The nine steps of a day, in the app's order (store.ts PHASES), for the free day's funnel. */
-const STEP_AR = ['كلمات', 'اختبار', 'عبارات', 'ألعاب', 'استماع', 'إكمال', 'حوار', 'خطاب: استماع', 'خطاب']
+/** The ten steps of a day, in the app's order (store.ts PHASES), for the free day's funnel. */
+const STEP_AR = ['كلمات', 'اختبار', 'عبارات', 'ألعاب', 'استماع', 'إكمال', 'حوار', 'خطاب: استماع', 'خطاب', 'كتابة']
 
 /** The WhatsApp reminder that fits where the buyer is (shortcut-metrics `reminderStage`), or nothing. */
 function Remind({ b }: { b: ShortcutBuyer }) {
@@ -125,8 +125,8 @@ export default function ShortcutCrmPage() {
               <div key={x.l} className="rounded-xl border border-zinc-100 p-3"><p className="text-[24px] font-black text-zinc-900">{x.v}</p><p className="text-[12px] font-bold text-zinc-500">{x.l}</p></div>
             ))}
           </div>
-          <div className="mt-4"><BarStatus height={200} data={funnel.reachedStep.map((n, i) => ({ label: STEP_AR[i], value: n, color: i === 8 ? '#F2B705' : '#0F1240' }))} /></div>
-          <p className="mt-2 text-[12px] text-zinc-500">كم زائرًا أنهى كل خطوة من الخطوات التسع. انخفاض حادّ = خطوة يتوقف عندها الناس قبل الشراء. أضف ‎?src=اسم‎ إلى رابط الإعلان (مثلًا ‎/challenge?src=ig‎) لتراه هنا.</p>
+          <div className="mt-4"><BarStatus height={200} data={funnel.reachedStep.map((n, i) => ({ label: STEP_AR[i], value: n, color: i === 9 ? '#F2B705' : '#0F1240' }))} /></div>
+          <p className="mt-2 text-[12px] text-zinc-500">كم زائرًا أنهى كل خطوة من الخطوات العشر. انخفاض حادّ = خطوة يتوقف عندها الناس قبل الشراء. أضف ‎?src=اسم‎ إلى رابط الإعلان (مثلًا ‎/challenge?src=ig‎) لتراه هنا.</p>
           {funnel.sources.length > 1 && (
             <table className="mt-3 w-full text-[13px]">
               <thead><tr className="border-b border-zinc-100 text-right text-[12px] text-zinc-500"><th className="py-2 font-bold">الرابط (src)</th><th className="font-bold">زوار</th><th className="font-bold">أنهوا</th><th className="font-bold">أرقام</th><th className="font-bold">دفعوا</th></tr></thead>
@@ -299,7 +299,7 @@ function BuyerFile({ b, founder, onClose, onPatch, onDeleted }: { b: ShortcutBuy
               const d = days[i + 1]
               const bg = d?.done ? 'bg-emerald-500 text-white' : d?.phases ? 'bg-amber-200 text-amber-900' : 'bg-zinc-100 text-zinc-400'
               return (
-                <div key={i} title={d ? `مراحل ${d.phases ?? 0}/9 · كلمات ${d.vtest ?? '—'} · حوار ${d.cloze ?? '—'} · نطق ${d.speak ?? '—'}${d.talk ? ' · فيديو حوار' : ''}${d.speech ? ' · فيديو خطاب' : ''}` : 'لم يبدأ'}
+                <div key={i} title={d ? `مراحل ${d.phases ?? 0}/10 · كلمات ${d.vtest ?? '—'} · حوار ${d.cloze ?? '—'} · نطق ${d.speak ?? '—'}${d.talk ? ' · فيديو حوار' : ''}${d.speech ? ' · فيديو خطاب' : ''}${d.write ? ' · كتابة' : ''}` : 'لم يبدأ'}
                   className={`flex h-10 flex-col items-center justify-center rounded-md text-[11px] font-black ${bg}`}>
                   {i + 1}{d?.done && <span className="text-[9px]">{'★'.repeat(d.stars ?? 0)}</span>}
                 </div>
@@ -308,6 +308,8 @@ function BuyerFile({ b, founder, onClose, onPatch, onDeleted }: { b: ShortcutBuy
           </div>
           <p className="mt-1.5 text-[11px] text-zinc-500">أخضر: منتهٍ · أصفر: بدأه ولم ينهه · مرّر الفأرة على يوم لترى نتائجه.</p>
         </div>
+
+        <WritingFolder buyerId={b.id} />
 
         <div className="grid grid-cols-2 gap-3 text-[13px] sm:grid-cols-4">
           <Info k="النطق" v={s.speakScore != null ? `${s.speakScore}%` : '—'} />
@@ -349,3 +351,47 @@ function BuyerFile({ b, founder, onClose, onPatch, onDeleted }: { b: ShortcutBuy
 const Info = ({ k, v }: { k: string; v: React.ReactNode }) => (
   <div className="rounded-lg bg-zinc-50 px-3 py-2"><p className="text-[11px] font-bold text-zinc-500">{k}</p><p className="mt-0.5 font-bold text-zinc-900">{v}</p></div>
 )
+
+/** The buyer's folder: the pictures of the conversation and speech they wrote by hand at the end of each day
+    (migration 077), grouped by day. Staff open a page full size and mark it as looked at. Private to staff. */
+function WritingFolder({ buyerId }: { buyerId: string }) {
+  const [rows, setRows] = useState<ShortcutWriting[] | null | undefined>(undefined)
+  const [open, setOpen] = useState<ShortcutWriting | null>(null)
+  useEffect(() => { fetchShortcutWriting(buyerId).then(setRows).catch(() => setRows([])) }, [buyerId])
+  if (rows === null) return null
+  const days = rows ? [...new Set(rows.map(r => r.day))] : []
+  const toggle = async (w: ShortcutWriting) => {
+    const reviewed = !w.reviewed_at
+    await markShortcutWriting(w.id, reviewed).catch(() => {})
+    setRows(rs => rs?.map(r => (r.id === w.id ? { ...r, reviewed_at: reviewed ? new Date().toISOString() : null } : r)))
+  }
+  return (
+    <div>
+      <h3 className="mb-2 text-[13.5px] font-black text-zinc-900">ملف الكتابة — {rows?.length ?? 0} صفحة{rows?.length ? ` · ${rows.filter(r => !r.reviewed_at).length} لم تُراجع` : ''}</h3>
+      {rows === undefined && <Loader2 className="animate-spin text-zinc-400" size={18} />}
+      {rows && !rows.length && <p className="text-[12.5px] text-zinc-500">لم يرسل صورة كتابة بعد.</p>}
+      <div className="space-y-3">
+        {days.map(day => (
+          <div key={day}>
+            <p className="mb-1 text-[12px] font-bold text-zinc-600">اليوم {day}</p>
+            <div className="flex flex-wrap gap-2">
+              {rows!.filter(r => r.day === day).map(w => (
+                <div key={w.id} className="w-28">
+                  <button type="button" onClick={() => setOpen(w)} className="block h-28 w-28 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50">
+                    {w.url ? <img src={w.url} alt={`كتابة اليوم ${day}`} className="h-full w-full object-cover" /> : <span className="text-[11px] text-zinc-400">—</span>}
+                  </button>
+                  <button type="button" onClick={() => toggle(w)} className={`mt-1 w-full rounded-md px-1 py-0.5 text-[11px] font-bold ${w.reviewed_at ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'}`}>{w.reviewed_at ? '✓ رُوجعت' : 'علّمها مراجَعة'}</button>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      {open?.url && (
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4" onClick={() => setOpen(null)}>
+          <img src={open.url} alt={`كتابة اليوم ${open.day}`} className="max-h-full max-w-full rounded-lg" />
+        </div>
+      )}
+    </div>
+  )
+}

@@ -45,7 +45,7 @@ export async function recordCodeUnlock(phone: string): Promise<boolean> {
 /* ── What the app sends ─────────────────────────────────────────────── */
 
 /** One day as the app reports it: done, stars 0–3, phases passed of 9, scores, the two videos. */
-export interface DaySnap { done?: boolean; stars?: number; phases?: number; vtest?: number; cloze?: number; speak?: number; talk?: boolean; speech?: boolean; doneAt?: string }
+export interface DaySnap { done?: boolean; stars?: number; phases?: number; vtest?: number; cloze?: number; speak?: number; talk?: boolean; speech?: boolean; write?: boolean; doneAt?: string }
 export interface Snapshot {
   days: Record<string, DaySnap>
   summary: { xp?: number; level?: number; streak?: number; speakScore?: number; listenScore?: number; vocabScore?: number; videos?: number; secsSpoken?: number; wordsLearned?: number }
@@ -60,7 +60,7 @@ export function cleanSnapshot(raw: any): Snapshot {
     const n = Number(k)
     if (!Number.isInteger(n) || n < 1 || n > 30 || typeof d !== 'object' || !d) continue
     const x = d as any
-    days[n] = { done: !!x.done, stars: num(x.stars, 0, 3), phases: num(x.phases, 0, 9), vtest: num(x.vtest, 0, 100), cloze: num(x.cloze, 0, 100), speak: num(x.speak, 0, 100), talk: !!x.talk, speech: !!x.speech, doneAt: typeof x.doneAt === 'string' ? x.doneAt.slice(0, 30) : undefined }
+    days[n] = { done: !!x.done, stars: num(x.stars, 0, 3), phases: num(x.phases, 0, 10), vtest: num(x.vtest, 0, 100), cloze: num(x.cloze, 0, 100), speak: num(x.speak, 0, 100), talk: !!x.talk, speech: !!x.speech, write: !!x.write, doneAt: typeof x.doneAt === 'string' ? x.doneAt.slice(0, 30) : undefined }
   }
   const s = raw?.summary ?? {}
   return { days, summary: { xp: num(s.xp, 0, 1e6), level: num(s.level, 0, 1000), streak: num(s.streak, 0, 400), speakScore: num(s.speakScore, 0, 100), listenScore: num(s.listenScore, 0, 100), vocabScore: num(s.vocabScore, 0, 100), videos: num(s.videos, 0, 60), secsSpoken: num(s.secsSpoken, 0, 1e5), wordsLearned: num(s.wordsLearned, 0, 1e4) } }

@@ -9,7 +9,7 @@ export const STATUS_AR: Record<ShortcutStatus, string> = { lead: 'مهتم (لم
 export const SOURCE_AR: Record<ShortcutSource, string> = { instagram: 'إنستغرام', tiktok: 'تيك توك', facebook: 'فيسبوك', whatsapp: 'واتساب', youtube: 'يوتيوب', ads: 'إعلان ممول', friend: 'صديق', student: 'طالب في الأكاديمية', free_day: 'اليوم المجاني', other: 'أخرى' }
 export const METHOD_AR: Record<ShortcutMethod, string> = { cash: 'نقدًا', transfer: 'تحويل بنكي', card: 'بطاقة', wafacash: 'وفاكاش / كاش بلوس', other: 'أخرى' }
 
-export interface DaySnap { done?: boolean; stars?: number; phases?: number; vtest?: number; cloze?: number; speak?: number; talk?: boolean; speech?: boolean; doneAt?: string }
+export interface DaySnap { done?: boolean; stars?: number; phases?: number; vtest?: number; cloze?: number; speak?: number; talk?: boolean; speech?: boolean; write?: boolean; doneAt?: string }
 export interface ShortcutBuyer {
   id: string; token: string; full_name: string; phone: string; city: string | null
   source: ShortcutSource; status: ShortcutStatus; price_mad: number; method: ShortcutMethod | null; paid_at: string | null; notes: string | null
@@ -42,6 +42,25 @@ export async function fetchShortcutTrials(sinceDays = 90): Promise<ShortcutTrial
   const { data, error } = await supabase.from('shortcut_trial').select('id, phases, done, src, buyer_id, lead_at, first_at, last_at').gte('first_at', new Date(Date.now() - sinceDays * 864e5).toISOString()).order('first_at', { ascending: false }).limit(5000)
   if (error) { if (['42P01', 'PGRST205'].includes(error.code)) return null; throw new Error(error.message) }
   return (data ?? []) as ShortcutTrial[]
+}
+
+export interface ShortcutWriting { id: string; buyer_id: string | null; day: number; path: string; at: string; reviewed_at: string | null; note: string | null; url?: string }
+
+/** A buyer's folder of handwritten pages (migration 077), newest first, each with a one-hour link to its picture.
+    null when 077 is not applied yet. */
+export async function fetchShortcutWriting(buyerId: string): Promise<ShortcutWriting[] | null> {
+  const { data, error } = await supabase.from('shortcut_writing').select('id, buyer_id, day, path, at, reviewed_at, note').eq('buyer_id', buyerId).order('day', { ascending: false }).order('at', { ascending: false })
+  if (error) { if (['42P01', 'PGRST205'].includes(error.code)) return null; throw new Error(error.message) }
+  const rows = (data ?? []) as ShortcutWriting[]
+  if (!rows.length) return rows
+  const { data: links } = await supabase.storage.from('shortcut-writing').createSignedUrls(rows.map(r => r.path), 3600)
+  const byPath = new Map((links ?? []).map(l => [l.path, l.signedUrl]))
+  return rows.map(r => ({ ...r, url: byPath.get(r.path) ?? undefined }))
+}
+
+export async function markShortcutWriting(id: string, reviewed: boolean, note?: string): Promise<void> {
+  const { error } = await supabase.from('shortcut_writing').update({ reviewed_at: reviewed ? new Date().toISOString() : null, ...(note !== undefined ? { note: note.trim() || null } : {}) }).eq('id', id)
+  if (error) throw new Error(error.message)
 }
 
 export type BuyerInput = Pick<ShortcutBuyer, 'full_name' | 'phone' | 'city' | 'source' | 'status' | 'price_mad' | 'method' | 'notes'>

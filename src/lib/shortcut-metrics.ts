@@ -79,7 +79,7 @@ export function salesByDay(rows: MetricBuyer[], days = 14, now = Date.now()) {
 }
 
 /* ── The free day's funnel (migration 076) ─────────────────────────────────────────────────────────────────────
- * One row per guest device that opened day 1 without a token (`shortcut_trial`). `phases` is how many of the nine
+ * One row per guest device that opened day 1 without a token (`shortcut_trial`). `phases` is how many of the ten
  * steps it finished; `lead_at` is set when the guest left a number; `buyer_id` links it to a buyer row (a lead from
  * the form, or a token unlocked on the same device). "paid" counts linked buyers whose status is paid.
  */
@@ -97,8 +97,8 @@ export function trialStats(trials: MetricTrial[], buyers: (MetricBuyer & { id: s
     paid: list.filter(t => t.buyer_id && paidIds.has(t.buyer_id)).length,
   })
   const all = count(rows)
-  // reachedStep[i]: devices that finished at least i + 1 of the nine steps
-  const reachedStep = Array.from({ length: 9 }, (_, i) => rows.filter(t => t.phases >= i + 1).length)
+  // reachedStep[i]: devices that finished at least i + 1 of the ten steps (nine before 2026-12-11)
+  const reachedStep = Array.from({ length: 10 }, (_, i) => rows.filter(t => t.phases >= i + 1).length)
   const bySrc = new Map<string, MetricTrial[]>()
   for (const t of rows) { const k = t.src || 'direct'; bySrc.set(k, [...(bySrc.get(k) ?? []), t]) }
   return {

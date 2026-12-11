@@ -2516,7 +2516,7 @@ describe('English Shortcut free day (076)', () => {
     assert.ok(t.done_at)
     await q(ctx.db, `insert into shortcut_trial (id, phases, done) values ('99999999-2222-4333-8444-555555555555', 9, true)`)
     assert.ok((await one(ctx.db, `select done_at from shortcut_trial where id = '99999999-2222-4333-8444-555555555555'`)).done_at, 'finished on its first report')
-    await rejects(q(ctx.db, `insert into shortcut_trial (id, phases) values ('22222222-2222-4333-8444-555555555555', 10)`), /check/)
+    await rejects(q(ctx.db, `insert into shortcut_trial (id, phases) values ('22222222-2222-4333-8444-555555555555', 11)`), /check/)
   })
 
   it('takes a free-day lead (source free_day, event lead) and links the visitor to them', async () => {
@@ -2539,5 +2539,39 @@ describe('English Shortcut free day (076)', () => {
     assert.equal((await q(ctx.db, `select id from shortcut_trial`)).length, 2)
     await as(ctx.db, ctx.founder, () => q(ctx.db, `delete from shortcut_trial`))
     assert.equal((await q(ctx.db, `select id from shortcut_trial`)).length, 0)
+  })
+})
+
+// ════════════════════════════════════════════════════════════
+describe('English Shortcut handwriting pictures (077)', () => {
+  let ctx, buyer
+  before(async () => {
+    ctx = await setup()
+    buyer = (await one(ctx.db, `insert into shortcut_buyers (full_name, phone, status) values ('Salma K', '0644444444', 'paid') returning id`)).id
+    await q(ctx.db, `insert into shortcut_writing (buyer_id, day, path, bytes) values ($1, 3, $2, 1200)`, [buyer, `${buyer}/day-03-1.jpg`])
+  })
+
+  it('the bucket is private, the table closed to the public, and a day has ten steps', async () => {
+    assert.equal((await one(ctx.db, `select public from storage.buckets where id = 'shortcut-writing'`)).public, false)
+    await rejects(as(ctx.db, 'anon', () => q(ctx.db, `select * from shortcut_writing`)), /permission denied/)
+    await q(ctx.db, `insert into shortcut_trial (id, phases, done) values ('44444444-2222-4333-8444-555555555555', 10, true)`)
+  })
+
+  it('staff see and mark, teachers see nothing, only a founder deletes', async () => {
+    const read = who => as(ctx.db, who, () => q(ctx.db, `select id from shortcut_writing`))
+    assert.equal((await read(ctx.assistant)).length, 1)
+    assert.equal((await read(ctx.teacherA)).length, 0)
+    await as(ctx.db, ctx.assistant, () => q(ctx.db, `update shortcut_writing set reviewed_at = now(), note = 'جيد'`))
+    assert.ok((await one(ctx.db, `select reviewed_at from shortcut_writing`)).reviewed_at)
+    await as(ctx.db, ctx.assistant, () => q(ctx.db, `delete from shortcut_writing`))
+    assert.equal((await read(ctx.founder)).length, 1)
+  })
+
+  it('needs an owner and a day of the challenge, and goes with its buyer', async () => {
+    await rejects(q(ctx.db, `insert into shortcut_writing (day, path) values (1, 'x.jpg')`), /check|owner/)
+    await rejects(q(ctx.db, `insert into shortcut_writing (buyer_id, day, path) values ($1, 31, 'y.jpg')`, [buyer]), /check/)
+    await q(ctx.db, `insert into shortcut_writing (visitor, day, path) values ('55555555-2222-4333-8444-555555555555', 1, 'trial/a.jpg')`)
+    await q(ctx.db, `delete from shortcut_buyers where id = $1`, [buyer])
+    assert.equal((await q(ctx.db, `select id from shortcut_writing`)).length, 1, 'pictures go with their buyer; a guest picture stays')
   })
 })

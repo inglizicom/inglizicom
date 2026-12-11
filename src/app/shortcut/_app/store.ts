@@ -31,6 +31,7 @@ export interface DayStat {
   cloze?: number                      // best score of the fill-in conversation
   speechListens?: number              // full plays of the written speech
   hint?: boolean                      // the speech was filmed with the full text showing
+  written?: { at: number; n: number } // the handwritten page(s) of the conversation and speech, sent (n pictures)
   doneAt?: string
 }
 export interface LogEntry { t: number; day: number; kind: 'listen' | 'speak' | 'game' | 'word' | 'video'; score: number }
@@ -47,8 +48,9 @@ function read(): Store {
 /** Pass marks. The camera opens only after the word test, the expression tests and the conversation fill-in are passed. */
 export const PASS = { vtest: 75, hear: 80, other: 60, cloze: 70, talkListens: 2, speechListens: 1 }
 
-/** The nine phases of a day, in order; each opens when the one before it is done. */
-export const PHASES = ['words', 'vtest', 'expr', 'etest', 'talkListen', 'cloze', 'talkRec', 'speechListen', 'speechRec'] as const
+/** The ten phases of a day, in order; each opens when the one before it is done. The last, `write` (2026-12-11), is the
+    picture of the conversation and speech written by hand; days finished before it existed (`doneAt`) count it done. */
+export const PHASES = ['words', 'vtest', 'expr', 'etest', 'talkListen', 'cloze', 'talkRec', 'speechListen', 'speechRec', 'write'] as const
 export type Phase = typeof PHASES[number]
 
 export const phaseDone = (d: DayStat | undefined): Record<Phase, boolean> => {
@@ -64,6 +66,7 @@ export const phaseDone = (d: DayStat | undefined): Record<Phase, boolean> => {
     talkRec: !!d?.talk,
     speechListen: (d?.speechListens ?? 0) >= PASS.speechListens,
     speechRec: !!d?.speech,
+    write: !!d?.written || !!d?.doneAt,
   }
 }
 /** The four chapters (shown on the dashboard and the map). */
@@ -88,7 +91,7 @@ function snapshot(s: Store) {
   const days: Record<number, object> = {}
   for (const [k, d] of Object.entries(s.days)) {
     const p = phaseDone(d)
-    days[+k] = { done: isDayDone(d), stars: starsOf(d), phases: Object.values(p).filter(Boolean).length, vtest: d.vtest, cloze: d.cloze, speak: speakAvg(d) || undefined, talk: !!d.talk, speech: !!d.speech, doneAt: d.doneAt }
+    days[+k] = { done: isDayDone(d), stars: starsOf(d), phases: Object.values(p).filter(Boolean).length, vtest: d.vtest, cloze: d.cloze, speak: speakAvg(d) || undefined, talk: !!d.talk, speech: !!d.speech, write: !!d.written, doneAt: d.doneAt }
   }
   const m = summary(s)
   return { days, summary: { xp: m.xp, level: m.level, streak: m.streak, speakScore: m.speakScore, listenScore: m.listenScore, vocabScore: m.vocabScore, videos: m.videos, secsSpoken: m.secsSpoken, wordsLearned: m.wordsLearned } }
@@ -128,9 +131,10 @@ export function useStore() {
   const clozed = (day: number, score: number) => update(day, 'game', score, d => { d.cloze = Math.max(score, d.cloze ?? 0) })
   const listened = (day: number, kind: 'talk' | 'speech') => update(day, 'listen', 100, d => { if (kind === 'talk') d.talkListens = (d.talkListens ?? 0) + 1; else d.speechListens = (d.speechListens ?? 0) + 1 })
   const hinted = (day: number) => update(day, 'video', 0, d => { d.hint = true })
+  const wrote = (day: number, n: number) => update(day, 'word', 100, d => { d.written = { at: Date.now(), n: (d.written?.n ?? 0) + n } })
   const reset = () => { try { localStorage.removeItem(KEY) } catch {}; setStore(empty()) }
 
-  return { store, ready, heard, said, played, seen, video, vtested, clozed, listened, hinted, reset }
+  return { store, ready, heard, said, played, seen, video, vtested, clozed, listened, hinted, wrote, reset }
 }
 
 /** The day the student should do now: the first one not finished. */

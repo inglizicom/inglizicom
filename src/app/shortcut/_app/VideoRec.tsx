@@ -1,22 +1,67 @@
 'use client'
 
-/* Records one of the day's two videos: always on camera (the step is not passed without a video; the voice-only
-   option was taken out on 2026-12-11 because students used it to skip), a three-second countdown, a timer against the target, and playback. Stopping opens at 80% of the target
+/* Records one of the day's two videos. The step is not passed without one, but the student chooses what it shows:
+   the camera (pointed wherever they like), or the voice alone, which is turned into a video on the device (the app's
+   drawing and moving sound bars, drawn on a canvas and recorded with the voice). Before the first recording a notice
+   says no face or body part has to appear and the recording never leaves the phone; a "read and accepted" box must
+   be ticked (kept per device, `shortcut.videoConsent`). Then a three-second countdown, a timer against the target, and playback. Stopping opens at 80% of the target
    and the recording ends by itself at 150%. Where the browser has speech recognition, the words said are counted
    (the dashboard shows them). The video is kept in IndexedDB (media.ts). */
 
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Download, RotateCcw, Square, Video } from 'lucide-react'
+import { Camera, Download, Mic, RotateCcw, ShieldCheck, Square, Video } from 'lucide-react'
 import type { VideoMeta } from './store'
 import { getVideo, putVideo } from './media'
+import { inAppBrowser, mediaError } from './media-help'
 import { BRICO, Btn, C, Ring } from './ui'
 
 type Phase = 'idle' | 'ready' | 'count' | 'rec' | 'review'
+const CONSENT = 'shortcut.videoConsent'
+
+/** Turns a voice-only stream into a video stream: a 640×480 canvas with the app's drawing and bars that follow the
+    voice, plus the voice itself. null when the browser cannot record a canvas (then the voice alone is kept). */
+function voiceVideo(mic: MediaStream): { stream: MediaStream; stop: () => void } | null {
+  const cv = document.createElement('canvas')
+  if (!('captureStream' in cv)) return null
+  cv.width = 640; cv.height = 480
+  const g = cv.getContext('2d')
+  if (!g) return null
+  const AC = window.AudioContext || (window as any).webkitAudioContext
+  const ac: AudioContext | null = AC ? new AC() : null
+  const an = ac ? ac.createAnalyser() : null
+  if (ac && an) { an.fftSize = 64; ac.createMediaStreamSource(mic).connect(an) }
+  const bins = new Uint8Array(an ? an.frequencyBinCount : 32)
+  const img = new Image(); img.src = '/shortcut/record.png'
+  let raf = 0
+  const draw = () => {
+    g.fillStyle = C.paper; g.fillRect(0, 0, 640, 480)
+    g.fillStyle = C.navy; g.fillRect(0, 0, 640, 56)
+    g.fillStyle = C.saff; g.font = '800 22px sans-serif'; g.textAlign = 'center'; g.fillText('ENGLISH SHORTCUT', 320, 37)
+    if (img.complete && img.naturalWidth) { const h = 230, w = (img.naturalWidth / img.naturalHeight) * h; g.drawImage(img, 320 - w / 2, 80, w, h) }
+    an?.getByteFrequencyData(bins)
+    const n = 24, bw = 14, gap = 8, x0 = 320 - (n * (bw + gap) - gap) / 2
+    for (let i = 0; i < n; i++) {
+      const v = (bins[i + 2] ?? 0) / 255, h = 8 + v * 110
+      g.fillStyle = i % 5 === 0 ? C.red : C.navy; g.fillRect(x0 + i * (bw + gap), 400 - h / 2, bw, h)
+    }
+    raf = requestAnimationFrame(draw)
+  }
+  draw()
+  const video = (cv as HTMLCanvasElement & { captureStream: (fps: number) => MediaStream }).captureStream(30)
+  const stream = new MediaStream([...video.getVideoTracks(), ...mic.getAudioTracks()])
+  return { stream, stop: () => { cancelAnimationFrame(raf); video.getTracks().forEach(t => t.stop()); ac?.close().catch(() => {}) } }
+}
 
 export function VideoRec({ id, target, label, saved, onSaved, script, free }: { id: string; target: number; label: string; free?: boolean; saved?: VideoMeta; onSaved: (m: VideoMeta) => void; script?: string[] }) {
   const [phase, setPhase] = useState<Phase>(saved ? 'review' : 'idle')
-  const cam = true
+  const [cam, setCam] = useState(true)
+  const [agreed, setAgreed] = useState(false)
+  const [app, setApp] = useState<string | null>(null)
+  useEffect(() => setApp(inAppBrowser()), [])
+  useEffect(() => { try { setAgreed(!!localStorage.getItem(CONSENT)) } catch {} }, [])
+  const agree = (v: boolean) => { setAgreed(v); try { v ? localStorage.setItem(CONSENT, new Date().toISOString()) : localStorage.removeItem(CONSENT) } catch {} }
+  const voice = useRef<{ stop: () => void } | null>(null)
   const [count, setCount] = useState(3)
   const [secs, setSecs] = useState(0)
   const [url, setUrl] = useState<string | null>(null)
@@ -34,7 +79,7 @@ export function VideoRec({ id, target, label, saved, onSaved, script, free }: { 
   const min = free ? 15 : Math.round(target * 0.8), max = free ? 180 : Math.round(target * 1.5)
 
   useEffect(() => { if (saved) getVideo(id).then(b => b && setUrl(URL.createObjectURL(b))) }, [id]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => () => { stream.current?.getTracks().forEach(t => t.stop()) }, [])
+  useEffect(() => () => { stream.current?.getTracks().forEach(t => t.stop()); voice.current?.stop() }, [])
 
   const openMedia = async () => {
     setErr('')
@@ -43,7 +88,7 @@ export function VideoRec({ id, target, label, saved, onSaved, script, free }: { 
       stream.current = await navigator.mediaDevices.getUserMedia({ audio: true, video: cam ? { facingMode: 'user', width: 640, height: 480 } : false })
       setPhase('ready')
       setTimeout(() => { if (live.current) { live.current.srcObject = stream.current; live.current.play().catch(() => {}) } }, 50)
-    } catch { setErr('هذه الخطوة تحتاج فيديو: اسمح للمتصفح باستعمال الكاميرا والميكروفون ثم أعد المحاولة.') }
+    } catch (e) { setErr(mediaError(e, cam)) }
   }
 
   const begin = () => {
@@ -55,10 +100,14 @@ export function VideoRec({ id, target, label, saved, onSaved, script, free }: { 
   const record = () => {
     if (!stream.current) return
     chunks.current = []; text.current = ''
-    const rec = new MediaRecorder(stream.current)
+    // voice only: the recording is still a video, of the app's drawing and the voice's sound bars
+    let src = stream.current
+    if (!cam) { const v = voiceVideo(stream.current); if (v) { voice.current = v; src = v.stream } }
+    const rec = new MediaRecorder(src)
     rec.ondataavailable = e => { if (e.data.size) chunks.current.push(e.data) }
     rec.onstop = async () => {
-      const blob = new Blob(chunks.current, { type: rec.mimeType || (cam ? 'video/webm' : 'audio/webm') })
+      const blob = new Blob(chunks.current, { type: rec.mimeType || (cam || voice.current ? 'video/webm' : 'audio/webm') })
+      voice.current?.stop(); voice.current = null
       const s = Math.max(1, Math.round((Date.now() - t0.current) / 1000))
       const words = text.current.split(/\s+/).filter(Boolean).length
       stream.current?.getTracks().forEach(t => t.stop())
@@ -122,8 +171,26 @@ export function VideoRec({ id, target, label, saved, onSaved, script, free }: { 
       <div className="flex flex-col items-center gap-3 p-4">
         {phase === 'idle' && (
           <>
-            <p className="text-center text-[13px] font-bold" style={{ color: C.grey }}>الفيديو إجباري: لا تنتقل إلى الخطوة التالية بدونه. الفيديو يبقى في هاتفك ولا يُرسل لأحد.</p>
-            <Btn onClick={openMedia}><Video size={18} /> افتح الكاميرا</Btn>
+            {app && (
+              <div className="w-full p-3 text-right text-[13px] font-bold leading-relaxed" style={{ background: C.redSoft, border: `1px solid ${C.red}`, borderRadius: 3, color: C.red }}>
+                أنت داخل متصفح {app}، وغالبًا لا يسمح بالتسجيل. افتح هذا الرابط في Chrome أو Safari: اضغط على ⋮ أو ••• في أعلى الشاشة ثم «فتح في المتصفح». الأفضل أن تكمل التحدي كله من هناك، لأن تقدّمك يُحفظ في المتصفح الذي تستعمله.
+              </div>
+            )}
+            <div className="w-full p-3 text-right text-[13px] font-bold leading-relaxed" style={{ background: C.saffSoft, border: `1px solid ${C.saff}`, borderRadius: 3, color: C.navy }}>
+              <p className="flex items-center gap-1.5 font-extrabold"><ShieldCheck size={16} /> الفيديو مطلوب لتنتقل إلى الخطوة التالية</p>
+              <p className="mt-1">لا يلزمك إظهار وجهك أو أي جزء من جسمك. اختر «بالصوت فقط» فيتحوّل صوتك إلى فيديو بلا صورة، أو وجّه الكاميرا إلى ما تريد. التسجيل يبقى في هاتفك ولا يُرسل إلينا ولا إلى أي أحد، وأنت وحدك من يقرّر ما يظهر فيه ومع من يشاركه.</p>
+              <label className="mt-2 flex cursor-pointer items-center gap-2 font-extrabold">
+                <input type="checkbox" checked={agreed} onChange={e => agree(e.target.checked)} className="h-5 w-5 accent-[#0E1240]" />
+                قرأت هذا وأوافق عليه
+              </label>
+            </div>
+            <div className="flex gap-2">
+              {[{ on: true, I: Camera, t: 'بالكاميرا' }, { on: false, I: Mic, t: 'بالصوت فقط' }].map(o => (
+                <button key={o.t} type="button" onClick={() => setCam(o.on)} aria-pressed={cam === o.on} className="flex items-center gap-2 px-4 py-2 text-[13px] font-extrabold" style={{ background: cam === o.on ? C.saff : '#fff', color: C.navy, border: `2px solid ${C.navy}` }}><o.I size={16} />{o.t}</button>
+              ))}
+            </div>
+            <Btn onClick={openMedia} disabled={!agreed}><Video size={18} /> {cam ? 'افتح الكاميرا' : 'افتح الميكروفون'}</Btn>
+            {!agreed && <p className="text-[12px] font-bold" style={{ color: C.red }}>ضع علامة على «قرأت هذا وأوافق عليه» لتبدأ.</p>}
           </>
         )}
         {phase === 'ready' && <Btn tone="red" onClick={begin}>● ابدأ التسجيل</Btn>}
