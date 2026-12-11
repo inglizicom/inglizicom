@@ -22,6 +22,8 @@ import { sfx } from './sfx'
 import { BRICO, Btn, C, Card, Label, Result, Ring, Segs, Stage, TopBar } from './ui'
 import { LAKAART_WHATSAPP } from '@/data/lakaart-offer'
 import { SHORTCUT_PRICE_MAD } from '@/data/shortcut/price'
+import { rememberSrc, reportTrial, sendLead } from './trial'
+import { Certificate } from './Certificate'
 import { Mic, Square } from 'lucide-react'
 
 const LABEL: Record<Phase, { ar: string; sub: string; cam?: boolean }> = {
@@ -79,6 +81,9 @@ export function DayRunner({ n, guest = false }: { n: number; guest?: boolean }) 
   const canNext = done[phase] && idx < PHASES.length - 1
   const chapterOf = CHAPTERS.findIndex(ch => ch.phases.includes(phase))
   const doneCount = PHASES.filter(p => done[p]).length
+  // a guest's free day is counted (how far they got), so the CRM can see where people stop
+  useEffect(() => { if (guest) rememberSrc() }, [guest])
+  useEffect(() => { if (guest && ready) reportTrial(doneCount, finished) }, [guest, ready, doneCount, finished])
 
   return (
     <Stage>
@@ -158,8 +163,10 @@ export function DayRunner({ n, guest = false }: { n: number; guest?: boolean }) 
                     <p className="text-[17px] font-extrabold">هذا كان اليوم المجاني. باقي 29 يومًا حتى تتكلّم دقيقة كاملة.</p>
                     <p className="mt-1 text-[14px] font-bold" style={{ color: C.grey }}>التحدي كاملًا: <bdi style={BRICO}>{SHORTCUT_PRICE_MAD}</bdi> درهم. يصلك التوكن الخاص بك على واتساب وتكمل من اليوم 2، وتقدّمك محفوظ.</p>
                     <a href={BUY} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[16px] font-extrabold text-white no-underline" style={{ background: '#1FA855', borderRadius: 3 }}>أريد التحدي كاملًا <ArrowLeft size={18} /></a>
+                    <LeadForm />
                   </div>
-                ) : <div className="bg-white p-4 text-center"><Btn href={n < TOTAL ? `/shortcut/${n + 1}` : '/shortcut'}>{n < TOTAL ? `اليوم ${n + 1} ←` : 'لوحتي'}</Btn></div>}
+                ) : n >= TOTAL ? <div className="bg-white p-4"><Certificate home /></div>
+                  : <div className="bg-white p-4 text-center"><Btn href={`/shortcut/${n + 1}`}>{`اليوم ${n + 1} ←`}</Btn></div>}
               </div>
             )}
           </>
@@ -467,3 +474,41 @@ function Speak({ n, said, onSaid, next }: { n: number; said: Record<number, numb
   )
 }
 
+
+/** The end of the free day: a guest who isn't ready to buy leaves a name and a WhatsApp number, and the academy
+    writes to them (a lead in /sales/shortcut, source "free day"). The name is the one they gave the daily speech. */
+function LeadForm() {
+  const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [city, setCity] = useState('')
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  useEffect(() => {
+    try { const me = JSON.parse(localStorage.getItem('shortcut.me') || '{}'); if (me?.name) setName(me.name); if (me?.city) setCity(me.city) } catch {}
+    try { if (localStorage.getItem('shortcut.lead')) setState('sent') } catch {}
+  }, [])
+  const valid = name.trim().length >= 2 && phone.replace(/\D/g, '').length >= 9
+  const send = async () => {
+    if (!valid || state === 'sending') return
+    setState('sending')
+    const ok = await sendLead(name.trim(), phone, city.trim())
+    if (ok) { try { localStorage.setItem('shortcut.lead', '1') } catch {} }
+    setState(ok ? 'sent' : 'error')
+  }
+  if (state === 'sent') return (
+    <p className="mt-5 flex items-center justify-center gap-2 p-3 text-[14.5px] font-extrabold" style={{ background: C.okSoft, color: C.ok, borderRadius: 3 }}><Check size={17} /> وصلنا رقمك، سنكتب لك على واتساب قريبًا.</p>
+  )
+  const field = 'w-full px-3 py-2.5 text-[15px] font-bold outline-none'
+  const box = { border: `2px solid ${C.line}`, borderRadius: 3, background: '#fff' }
+  return (
+    <div className="mt-5 border-t pt-4 text-right" style={{ borderColor: C.line }}>
+      <p className="text-[14.5px] font-extrabold">لست جاهزًا الآن؟ اترك رقمك ونرسل لك التفاصيل على واتساب.</p>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        <input className={field} style={box} placeholder="اسمك" value={name} onChange={e => setName(e.target.value)} autoComplete="name" />
+        <input className={field} style={{ ...box, textAlign: 'left' }} dir="ltr" inputMode="tel" placeholder="06 00 00 00 00" value={phone} onChange={e => setPhone(e.target.value)} autoComplete="tel" />
+        <input className={`${field} sm:col-span-2`} style={box} placeholder="مدينتك (اختياري)" value={city} onChange={e => setCity(e.target.value)} />
+      </div>
+      <Btn onClick={send} disabled={!valid || state === 'sending'} tone="navy" className="mt-3 w-full">{state === 'sending' ? '...' : 'أرسل رقمي'}</Btn>
+      {state === 'error' && <p className="mt-2 text-[13px] font-bold" style={{ color: C.red }}>لم يصل، جرّب مرة أخرى أو اضغط الزر الأخضر.</p>}
+    </div>
+  )
+}

@@ -2495,3 +2495,49 @@ describe('English Shortcut buyers (075)', () => {
     assert.equal((await q(ctx.db, `select id from shortcut_events`)).length, 0, 'the timeline goes with the buyer')
   })
 })
+
+describe('English Shortcut free day (076)', () => {
+  let ctx
+  before(async () => { ctx = await setup() })
+  const V = '11111111-2222-4333-8444-555555555555'
+
+  it('keeps the furthest step of a visitor, whatever order the reports come in', async () => {
+    await q(ctx.db, `insert into shortcut_trial (id, phases, src) values ($1, 2, 'ig')`, [V])
+    await q(ctx.db, `update shortcut_trial set phases = 6 where id = $1`, [V])
+    await q(ctx.db, `update shortcut_trial set phases = 3, src = 'tiktok' where id = $1`, [V])
+    let t = await one(ctx.db, `select phases, done, done_at, src from shortcut_trial where id = $1`, [V])
+    assert.equal(t.phases, 6, 'a late, smaller report does not lower it')
+    assert.equal(t.src, 'ig', 'the first source stays')
+    assert.equal(t.done_at, null)
+    await q(ctx.db, `update shortcut_trial set phases = 9, done = true where id = $1`, [V])
+    await q(ctx.db, `update shortcut_trial set done = false where id = $1`, [V])
+    t = await one(ctx.db, `select phases, done, done_at from shortcut_trial where id = $1`, [V])
+    assert.equal(t.done, true, 'a finished day stays finished')
+    assert.ok(t.done_at)
+    await q(ctx.db, `insert into shortcut_trial (id, phases, done) values ('99999999-2222-4333-8444-555555555555', 9, true)`)
+    assert.ok((await one(ctx.db, `select done_at from shortcut_trial where id = '99999999-2222-4333-8444-555555555555'`)).done_at, 'finished on its first report')
+    await rejects(q(ctx.db, `insert into shortcut_trial (id, phases) values ('22222222-2222-4333-8444-555555555555', 10)`), /check/)
+  })
+
+  it('takes a free-day lead (source free_day, event lead) and links the visitor to them', async () => {
+    const b = await one(ctx.db, `insert into shortcut_buyers (full_name, phone, status, source) values ('Yassine T', '0633333333', 'lead', 'free_day') returning id, price_mad`)
+    assert.equal(Number(b.price_mad), 200, 'the new price is the default')
+    await q(ctx.db, `insert into shortcut_events (buyer_id, kind, day) values ($1, 'lead', 1)`, [b.id])
+    await q(ctx.db, `update shortcut_trial set buyer_id = $2, lead_at = now() where id = $1`, [V, b.id])
+    await q(ctx.db, `update shortcut_trial set buyer_id = null where id = $1`, [V])
+    assert.equal((await one(ctx.db, `select buyer_id from shortcut_trial where id = $1`, [V])).buyer_id, b.id, 'a link is never lost')
+    await q(ctx.db, `delete from shortcut_buyers where id = $1`, [b.id])
+    assert.equal((await one(ctx.db, `select buyer_id from shortcut_trial where id = $1`, [V])).buyer_id, null, 'the visit stays when the buyer is deleted')
+  })
+
+  it('is closed to the public and to teachers; staff read, only a founder deletes', async () => {
+    await rejects(as(ctx.db, 'anon', () => q(ctx.db, `select * from shortcut_trial`)), /permission denied/)
+    assert.equal((await as(ctx.db, ctx.teacherA, () => q(ctx.db, `select id from shortcut_trial`))).length, 0)
+    assert.equal((await as(ctx.db, ctx.assistant, () => q(ctx.db, `select id from shortcut_trial`))).length, 2)
+    await rejects(as(ctx.db, ctx.assistant, () => q(ctx.db, `insert into shortcut_trial (id) values ('33333333-2222-4333-8444-555555555555')`)), /permission denied|row-level/)
+    await as(ctx.db, ctx.assistant, () => q(ctx.db, `delete from shortcut_trial`))
+    assert.equal((await q(ctx.db, `select id from shortcut_trial`)).length, 2)
+    await as(ctx.db, ctx.founder, () => q(ctx.db, `delete from shortcut_trial`))
+    assert.equal((await q(ctx.db, `select id from shortcut_trial`)).length, 0)
+  })
+})

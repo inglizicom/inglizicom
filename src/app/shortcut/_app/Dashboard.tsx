@@ -13,6 +13,7 @@ import { DAYS, TOTAL, WEEKS } from '@/data/shortcut/days'
 import { CONTENT } from '@/data/shortcut/content'
 import { isDayDone, nextDay, starsOf, summary, unlockedDay, useStore } from './store'
 import { BRICO, Btn, C, Card, Label, Ring, Stage, TopBar } from './ui'
+import { Certificate } from './Certificate'
 
 const Bar = ({ pct, color }: { pct: number; color: string }) => (
   <div className="h-[10px] w-full" style={{ background: C.line, borderRadius: 1 }}>
@@ -56,6 +57,8 @@ export function Dashboard() {
             <img src="/shortcut/cheer.png" alt="" className="pointer-events-none hidden h-[150px] w-auto shrink-0 object-contain sm:block" />
           </div>
         </div>
+
+        {s.done >= TOTAL && <div className="mt-4"><Certificate /></div>}
 
         {/* one strip of numbers */}
         <div className="mt-4 grid grid-cols-3 overflow-hidden bg-white" style={{ border: `2px solid ${C.navy}`, borderRadius: 3 }}>

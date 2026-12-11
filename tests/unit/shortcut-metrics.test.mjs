@@ -4,7 +4,7 @@
 
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { isStuck, salesByDay, shortcutStats } from '../../src/lib/shortcut-metrics.ts'
+import { isStuck, reminderMessage, reminderStage, salesByDay, shortcutStats, trialStats } from '../../src/lib/shortcut-metrics.ts'
 
 const NOW = Date.parse('2026-12-10T12:00:00Z')
 const ago = d => new Date(NOW - d * 864e5).toISOString()
@@ -55,5 +55,55 @@ describe('shortcut metrics', () => {
     assert.equal(days[6].sales, 2)
     assert.equal(days[4].revenue, 150)
     assert.equal(days.reduce((n, d) => n + d.sales, 0), 3)
+  })
+})
+
+describe('shortcut free day funnel (076)', () => {
+  const t = (o = {}) => ({ phases: 0, done: false, src: null, buyer_id: null, lead_at: null, first_at: ago(1), ...o })
+  const buyers = [{ ...b({ status: 'paid' }), id: 'p1' }, { ...b({ status: 'lead', source: 'free_day' }), id: 'l1' }]
+  const trials = [
+    t({ phases: 9, done: true, src: 'ig', lead_at: ago(1), buyer_id: 'l1' }),
+    t({ phases: 9, done: true, src: 'ig', buyer_id: 'p1' }),
+    t({ phases: 3, src: 'ig' }),
+    t({ phases: 1 }),
+    t({ phases: 9, done: true, first_at: ago(45) }), // outside the 30 days
+  ]
+  const s = trialStats(trials, buyers, 30, NOW)
+
+  it('counts visitors, finishers, leads and payers over the window', () => {
+    assert.equal(s.visitors, 4)
+    assert.equal(s.finished, 2)
+    assert.equal(s.leads, 1)
+    assert.equal(s.paid, 1) // only the trial linked to a paid buyer
+    assert.equal(s.finishRate, 50)
+    assert.equal(s.leadRate, 50)
+  })
+
+  it('follows the nine steps and groups by source', () => {
+    assert.deepEqual(s.reachedStep, [4, 3, 3, 2, 2, 2, 2, 2, 2])
+    assert.deepEqual(s.sources.map(x => [x.src, x.visitors]), [['ig', 3], ['direct', 1]])
+  })
+})
+
+describe('shortcut reminders', () => {
+  const r = (o = {}) => ({ full_name: 'Sara Amrani', current_day: 1, ...b(o) })
+
+  it('picks the stage that matches where the buyer is', () => {
+    assert.equal(reminderStage(r({ paid_at: ago(3) }), NOW), 'never')
+    assert.equal(reminderStage(r({ paid_at: ago(1) }), NOW), null) // give them two days
+    assert.equal(reminderStage(r({ days_done: 5, first_seen_at: ago(9), last_seen_at: ago(4) }), NOW), 'stuck')
+    assert.equal(reminderStage(r({ days_done: 5, first_seen_at: ago(9), last_seen_at: ago(1) }), NOW), null)
+    assert.equal(reminderStage(r({ days_done: 30, first_seen_at: ago(40), last_seen_at: ago(1) }), NOW), 'finished')
+    assert.equal(reminderStage(r({ status: 'lead', source: 'free_day', paid_at: null }), NOW), 'free_day')
+    assert.equal(reminderStage(r({ status: 'lead', paid_at: null }), NOW), null)
+    assert.equal(reminderStage(r({ status: 'refunded' }), NOW), null)
+  })
+
+  it('writes to the buyer by first name, with their day and the price', () => {
+    const stuck = reminderMessage(r({ days_done: 5, current_day: 6 }), 'stuck')
+    assert.match(stuck, /مرحبًا Sara/)
+    assert.match(stuck, /اليوم 6 من 30/)
+    assert.match(stuck, /\/shortcut\/6/)
+    assert.match(reminderMessage(r(), 'free_day', 200), /200 درهم/)
   })
 })

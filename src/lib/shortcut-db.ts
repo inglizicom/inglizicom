@@ -2,11 +2,11 @@
 import { supabase } from './supabase'
 
 export type ShortcutStatus = 'lead' | 'paid' | 'free' | 'refunded'
-export type ShortcutSource = 'instagram' | 'tiktok' | 'facebook' | 'whatsapp' | 'youtube' | 'ads' | 'friend' | 'student' | 'other'
+export type ShortcutSource = 'instagram' | 'tiktok' | 'facebook' | 'whatsapp' | 'youtube' | 'ads' | 'friend' | 'student' | 'free_day' | 'other'
 export type ShortcutMethod = 'cash' | 'transfer' | 'card' | 'wafacash' | 'other'
 
 export const STATUS_AR: Record<ShortcutStatus, string> = { lead: 'مهتم (لم يدفع)', paid: 'دفع', free: 'مجاني / هدية', refunded: 'مسترجع' }
-export const SOURCE_AR: Record<ShortcutSource, string> = { instagram: 'إنستغرام', tiktok: 'تيك توك', facebook: 'فيسبوك', whatsapp: 'واتساب', youtube: 'يوتيوب', ads: 'إعلان ممول', friend: 'صديق', student: 'طالب في الأكاديمية', other: 'أخرى' }
+export const SOURCE_AR: Record<ShortcutSource, string> = { instagram: 'إنستغرام', tiktok: 'تيك توك', facebook: 'فيسبوك', whatsapp: 'واتساب', youtube: 'يوتيوب', ads: 'إعلان ممول', friend: 'صديق', student: 'طالب في الأكاديمية', free_day: 'اليوم المجاني', other: 'أخرى' }
 export const METHOD_AR: Record<ShortcutMethod, string> = { cash: 'نقدًا', transfer: 'تحويل بنكي', card: 'بطاقة', wafacash: 'وفاكاش / كاش بلوس', other: 'أخرى' }
 
 export interface DaySnap { done?: boolean; stars?: number; phases?: number; vtest?: number; cloze?: number; speak?: number; talk?: boolean; speech?: boolean; doneAt?: string }
@@ -16,7 +16,7 @@ export interface ShortcutBuyer {
   progress: { days?: Record<string, DaySnap>; summary?: { xp?: number; level?: number; streak?: number; speakScore?: number; listenScore?: number; vocabScore?: number; videos?: number; secsSpoken?: number; wordsLearned?: number } }
   days_done: number; current_day: number; opens: number; first_seen_at: string | null; last_seen_at: string | null; created_at: string
 }
-export interface ShortcutEvent { id: number; buyer_id: string; kind: 'unlock' | 'open' | 'day_done'; day: number | null; meta: { stars?: number }; at: string }
+export interface ShortcutEvent { id: number; buyer_id: string; kind: 'unlock' | 'open' | 'day_done' | 'lead'; day: number | null; meta: { stars?: number }; at: string }
 
 const COLS = 'id, token, full_name, phone, city, source, status, price_mad, method, paid_at, notes, progress, days_done, current_day, opens, first_seen_at, last_seen_at, created_at'
 
@@ -33,6 +33,15 @@ export async function fetchShortcutEvents(sinceDays = 60, buyerId?: string): Pro
   const { data, error } = await q
   if (error) throw new Error(error.message)
   return (data ?? []) as ShortcutEvent[]
+}
+
+export interface ShortcutTrial { id: string; phases: number; done: boolean; src: string | null; buyer_id: string | null; lead_at: string | null; first_at: string; last_at: string }
+
+/** Guest devices that tried the free day (migration 076); null when it is not applied yet. */
+export async function fetchShortcutTrials(sinceDays = 90): Promise<ShortcutTrial[] | null> {
+  const { data, error } = await supabase.from('shortcut_trial').select('id, phases, done, src, buyer_id, lead_at, first_at, last_at').gte('first_at', new Date(Date.now() - sinceDays * 864e5).toISOString()).order('first_at', { ascending: false }).limit(5000)
+  if (error) { if (['42P01', 'PGRST205'].includes(error.code)) return null; throw new Error(error.message) }
+  return (data ?? []) as ShortcutTrial[]
 }
 
 export type BuyerInput = Pick<ShortcutBuyer, 'full_name' | 'phone' | 'city' | 'source' | 'status' | 'price_mad' | 'method' | 'notes'>

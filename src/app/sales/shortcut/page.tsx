@@ -12,23 +12,34 @@ import { AreaTrend, BarStatus, ChartCard } from '../_components/Charts'
 import { Badge, ErrorNote, Field, INP, Modal } from '@/components/crm/kit'
 import { useStaff } from '@/lib/staff-context'
 import {
-  addShortcutBuyer, deleteShortcutBuyer, fetchShortcutBuyers, fetchShortcutEvents, METHOD_AR, SOURCE_AR, STATUS_AR, tokenMessage, updateShortcutBuyer, waLink,
-  type BuyerInput, type ShortcutBuyer, type ShortcutEvent, type ShortcutMethod, type ShortcutSource, type ShortcutStatus,
+  addShortcutBuyer, deleteShortcutBuyer, fetchShortcutBuyers, fetchShortcutEvents, fetchShortcutTrials, METHOD_AR, SOURCE_AR, STATUS_AR, tokenMessage, updateShortcutBuyer, waLink,
+  type BuyerInput, type ShortcutBuyer, type ShortcutEvent, type ShortcutTrial, type ShortcutMethod, type ShortcutSource, type ShortcutStatus,
 } from '@/lib/shortcut-db'
-import { hasAccess, idleDays, isStuck, salesByDay, shortcutStats } from '@/lib/shortcut-metrics'
+import { hasAccess, idleDays, isStuck, REMINDER_AR, reminderMessage, reminderStage, salesByDay, shortcutStats, trialStats } from '@/lib/shortcut-metrics'
 import { SHORTCUT_PRICE_MAD } from '@/data/shortcut/price'
 
 const STATUS_TONE: Record<ShortcutStatus, string> = { paid: 'active', lead: 'waitlisted', free: 'group', refunded: 'cancelled' }
-const FILTERS = [['all', 'الكل'], ['paid', 'دفعوا'], ['lead', 'مهتمون'], ['stuck', 'توقفوا +3 أيام'], ['never', 'لم يفتحوا التطبيق'], ['finished', 'أنهوا 30 يومًا']] as const
+const FILTERS = [['all', 'الكل'], ['paid', 'دفعوا'], ['lead', 'مهتمون'], ['stuck', 'توقفوا +3 أيام'], ['never', 'لم يفتحوا التطبيق'], ['finished', 'أنهوا 30 يومًا'], ['remind', 'للتذكير اليوم']] as const
 type Filter = (typeof FILTERS)[number][0]
 const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('ar-MA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Casablanca' }) : '—')
 const ago = (b: ShortcutBuyer) => { const d = idleDays(b); return d === null ? 'لم يفتح بعد' : d === 0 ? 'اليوم' : d === 1 ? 'أمس' : `منذ ${d} أيام` }
 const btn = 'inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-[12.5px] font-bold text-zinc-700 hover:bg-zinc-50'
 
+/** The nine steps of a day, in the app's order (store.ts PHASES), for the free day's funnel. */
+const STEP_AR = ['كلمات', 'اختبار', 'عبارات', 'ألعاب', 'استماع', 'إكمال', 'حوار', 'خطاب: استماع', 'خطاب']
+
+/** The WhatsApp reminder that fits where the buyer is (shortcut-metrics `reminderStage`), or nothing. */
+function Remind({ b }: { b: ShortcutBuyer }) {
+  const stage = reminderStage(b)
+  if (!stage) return null
+  return <a href={waLink(b.phone, reminderMessage(b, stage, SHORTCUT_PRICE_MAD))} target="_blank" rel="noopener noreferrer" title={REMINDER_AR[stage]} className="inline-flex items-center gap-1 rounded-md bg-amber-50 px-1.5 py-0.5 text-[11.5px] font-bold text-amber-800">ذكّره · {REMINDER_AR[stage]}</a>
+}
+
 export default function ShortcutCrmPage() {
   const founder = useStaff()?.role === 'founder'
   const [rows, setRows] = useState<ShortcutBuyer[] | null | undefined>(undefined)
   const [events, setEvents] = useState<ShortcutEvent[]>([])
+  const [trials, setTrials] = useState<ShortcutTrial[] | null>(null)
   const [filter, setFilter] = useState<Filter>('all')
   const [search, setSearch] = useState('')
   const [adding, setAdding] = useState(false)
@@ -38,9 +49,12 @@ export default function ShortcutCrmPage() {
   useEffect(() => {
     fetchShortcutBuyers().then(setRows).catch(e => { setRows([]); setError(e.message) })
     fetchShortcutEvents(30).then(setEvents).catch(() => {})
+    fetchShortcutTrials(90).then(setTrials).catch(() => setTrials(null))
   }, [])
 
   const stats = useMemo(() => shortcutStats(rows ?? []), [rows])
+  const funnel = useMemo(() => (trials ? trialStats(trials, rows ?? [], 30) : null), [trials, rows])
+  const toRemind = useMemo(() => (rows ?? []).filter(b => reminderStage(b)).length, [rows])
   const sales = useMemo(() => salesByDay(rows ?? [], 14), [rows])
   const opensByDay = useMemo(() => {
     const key = (t: string) => new Date(t).toLocaleDateString('en-CA', { timeZone: 'Africa/Casablanca' })
@@ -51,7 +65,7 @@ export default function ShortcutCrmPage() {
     const s = search.trim().toLowerCase().replace(/\s/g, '')
     return (rows ?? []).filter(b =>
       (filter === 'all' || (filter === 'paid' && b.status === 'paid') || (filter === 'lead' && b.status === 'lead') || (filter === 'stuck' && isStuck(b))
-        || (filter === 'never' && hasAccess(b) && !b.first_seen_at) || (filter === 'finished' && b.days_done >= 30))
+        || (filter === 'never' && hasAccess(b) && !b.first_seen_at) || (filter === 'finished' && b.days_done >= 30) || (filter === 'remind' && !!reminderStage(b)))
       && (!s || b.full_name.toLowerCase().replace(/\s/g, '').includes(s) || b.phone.replace(/\D/g, '').includes(s.replace(/\D/g, '') || '#') || b.token.replace('-', '').toLowerCase().includes(s.replace('-', ''))))
   }, [rows, filter, search])
 
@@ -86,7 +100,7 @@ export default function ShortcutCrmPage() {
         <KpiCard label="معدل التحويل" value={`${stats.conversion}%`} icon={TrendingUp} tone="orange" />
         <KpiCard label="توقفوا +3 أيام" value={stats.stuck} icon={AlertTriangle} tone="red" onClick={() => setFilter('stuck')} />
         <KpiCard label="أنهوا 30 يومًا" value={stats.finished} icon={Check} tone="green" onClick={() => setFilter('finished')} />
-        <KpiCard label="مهتمون لم يدفعوا" value={stats.leads} icon={MessageCircle} tone="zinc" onClick={() => setFilter('lead')} />
+        <KpiCard label="للتذكير اليوم" value={toRemind} unit={`${stats.leads} مهتم لم يدفع`} icon={MessageCircle} tone="zinc" onClick={() => setFilter('remind')} />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -98,6 +112,29 @@ export default function ShortcutCrmPage() {
         <BarStatus height={230} data={stats.reached.map((n, i) => ({ label: String(i + 1), value: n, color: (i + 1) % 6 === 0 ? '#F2B705' : '#0F1240' }))} />
         <p className="mt-2 text-[12px] text-zinc-500">الأعمدة الصفراء أيام المراجعة (6، 12، 18، 24، 30). انخفاض حادّ بين يومين = نقطة يتوقف عندها الطلاب.</p>
       </ChartCard>
+
+      {funnel && (
+        <ChartCard title="اليوم المجاني — آخر 30 يومًا (زوار بلا توكن)">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[
+              { v: funnel.visitors, l: 'بدؤوا اليوم 1' },
+              { v: funnel.finished, l: `أنهوه (${funnel.finishRate}%)` },
+              { v: funnel.leads, l: `تركوا رقمهم (${funnel.leadRate}% ممن أنهوه)` },
+              { v: funnel.paid, l: `دفعوا (${funnel.payRate}% من الزوار)` },
+            ].map(x => (
+              <div key={x.l} className="rounded-xl border border-zinc-100 p-3"><p className="text-[24px] font-black text-zinc-900">{x.v}</p><p className="text-[12px] font-bold text-zinc-500">{x.l}</p></div>
+            ))}
+          </div>
+          <div className="mt-4"><BarStatus height={200} data={funnel.reachedStep.map((n, i) => ({ label: STEP_AR[i], value: n, color: i === 8 ? '#F2B705' : '#0F1240' }))} /></div>
+          <p className="mt-2 text-[12px] text-zinc-500">كم زائرًا أنهى كل خطوة من الخطوات التسع. انخفاض حادّ = خطوة يتوقف عندها الناس قبل الشراء. أضف ‎?src=اسم‎ إلى رابط الإعلان (مثلًا ‎/challenge?src=ig‎) لتراه هنا.</p>
+          {funnel.sources.length > 1 && (
+            <table className="mt-3 w-full text-[13px]">
+              <thead><tr className="border-b border-zinc-100 text-right text-[12px] text-zinc-500"><th className="py-2 font-bold">الرابط (src)</th><th className="font-bold">زوار</th><th className="font-bold">أنهوا</th><th className="font-bold">أرقام</th><th className="font-bold">دفعوا</th></tr></thead>
+              <tbody>{funnel.sources.map(x => <tr key={x.src} className="border-b border-zinc-50"><td dir="ltr" className="py-2 text-right font-bold">{x.src}</td><td>{x.visitors}</td><td>{x.finished}</td><td>{x.leads}</td><td>{x.paid}</td></tr>)}</tbody>
+            </table>
+          )}
+        </ChartCard>
+      )}
 
       <ChartCard title="من أين يأتون؟">
         <div className="overflow-x-auto">
@@ -147,7 +184,10 @@ export default function ShortcutCrmPage() {
                   </td>
                   <td className={isStuck(b) ? 'font-bold text-rose-600' : 'text-zinc-600'}>{ago(b)}</td>
                   <td onClick={e => e.stopPropagation()}>
-                    {hasAccess(b) && <a href={waLink(b.phone, tokenMessage(b))} target="_blank" rel="noopener noreferrer" className="text-[12px] font-bold text-green-700">أرسل التوكن</a>}
+                    <div className="flex flex-col items-start gap-1">
+                      {hasAccess(b) && <a href={waLink(b.phone, tokenMessage(b))} target="_blank" rel="noopener noreferrer" className="text-[12px] font-bold text-green-700">أرسل التوكن</a>}
+                      <Remind b={b} />
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -217,7 +257,7 @@ function BuyerFile({ b, founder, onClose, onPatch, onDeleted }: { b: ShortcutBuy
   const remove = () => { if (window.confirm(`حذف ${b.full_name} وكل سجله من التحدي نهائيًا؟ التوكن لن يفتح التطبيق بعدها.`)) deleteShortcutBuyer(b.id).then(onDeleted).catch(e => setErr(e.message)) }
   const s = b.progress?.summary ?? {}
   const days = b.progress?.days ?? {}
-  const KIND: Record<ShortcutEvent['kind'], string> = { unlock: 'دخل بالتوكن', open: 'فتح التطبيق', day_done: 'أنهى اليوم' }
+  const KIND: Record<ShortcutEvent['kind'], string> = { unlock: 'دخل بالتوكن', open: 'فتح التطبيق', day_done: 'أنهى اليوم', lead: 'ترك رقمه بعد اليوم المجاني' }
 
   return (
     <Modal title={b.full_name} onClose={onClose} wide>

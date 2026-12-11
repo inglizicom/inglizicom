@@ -11,6 +11,7 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, KeyRound, Loader2, Lock, MessageCircle, Phone, ShieldCheck } from 'lucide-react'
 import { LAKAART_WHATSAPP } from '@/data/lakaart-offer'
 import { BRICO, C, KUFI } from './ui'
+import { knownVisitor } from './trial'
 
 const ask = `https://wa.me/${LAKAART_WHATSAPP}?text=${encodeURIComponent('السلام عليكم، أريد English Shortcut (تحدّي 30 يومًا) وأحتاج التوكن الخاص بي.')}`
 const WHY: [string, string][] = [['30', 'يومًا'], ['150', 'جملة حقيقية'], ['60', 'ثانية تتكلّمها في النهاية']]
@@ -31,7 +32,7 @@ export function LockScreen() {
     if (!ready || busy) return
     setBusy(true); setErr('')
     try {
-      const r = await fetch('/api/shortcut/unlock', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phone, code }) })
+      const r = await fetch('/api/shortcut/unlock', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phone, code, visitor: knownVisitor() || undefined }) })
       const j = await r.json().catch(() => ({}))
       if (j.ok) { router.refresh(); return }
       setErr(j.reason === 'slow' ? 'محاولات كثيرة. انتظر عشر دقائق ثم أعد المحاولة.' : j.reason === 'closed' ? 'هذا الحساب غير مفعّل بعد. تواصل مع الأكاديمية عبر واتساب.' : 'الرقم أو التوكن غير صحيح. تأكد أن الرقم هو الذي أعطيتنا إياه.')

@@ -77,3 +77,72 @@ export function salesByDay(rows: MetricBuyer[], days = 14, now = Date.now()) {
   }
   return out
 }
+
+/* ── The free day's funnel (migration 076) ─────────────────────────────────────────────────────────────────────
+ * One row per guest device that opened day 1 without a token (`shortcut_trial`). `phases` is how many of the nine
+ * steps it finished; `lead_at` is set when the guest left a number; `buyer_id` links it to a buyer row (a lead from
+ * the form, or a token unlocked on the same device). "paid" counts linked buyers whose status is paid.
+ */
+
+export interface MetricTrial { phases: number; done: boolean; src: string | null; buyer_id: string | null; lead_at: string | null; first_at: string }
+
+export function trialStats(trials: MetricTrial[], buyers: (MetricBuyer & { id: string })[], sinceDays = 30, now = Date.now()) {
+  const rows = trials.filter(t => now - new Date(t.first_at).getTime() < sinceDays * DAY)
+  const paidIds = new Set(buyers.filter(b => b.status === 'paid').map(b => b.id))
+  const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0)
+  const count = (list: MetricTrial[]) => ({
+    visitors: list.length,
+    finished: list.filter(t => t.done).length,
+    leads: list.filter(t => t.lead_at).length,
+    paid: list.filter(t => t.buyer_id && paidIds.has(t.buyer_id)).length,
+  })
+  const all = count(rows)
+  // reachedStep[i]: devices that finished at least i + 1 of the nine steps
+  const reachedStep = Array.from({ length: 9 }, (_, i) => rows.filter(t => t.phases >= i + 1).length)
+  const bySrc = new Map<string, MetricTrial[]>()
+  for (const t of rows) { const k = t.src || 'direct'; bySrc.set(k, [...(bySrc.get(k) ?? []), t]) }
+  return {
+    ...all,
+    finishRate: pct(all.finished, all.visitors),
+    leadRate: pct(all.leads, all.finished),
+    payRate: pct(all.paid, all.visitors),
+    reachedStep,
+    sources: [...bySrc.entries()].map(([src, list]) => ({ src, ...count(list) })).sort((a, b) => b.visitors - a.visitors),
+  }
+}
+
+/* ── Who to write to today, and what to say ───────────────────────────────────────────────────────────────────
+ *   never      has access, got their token 2+ days ago and never opened the app
+ *   stuck      has access, started, not finished, not seen for 3+ days (isStuck)
+ *   finished   did all 30 days: congratulations, the certificate, ask for a testimonial
+ *   free_day   a lead from the free day's form who has not paid: offer days 2–30
+ * The message is WhatsApp text in Arabic; staff send it with one click (waLink).
+ */
+
+export type ReminderStage = 'never' | 'stuck' | 'finished' | 'free_day'
+export interface ReminderBuyer extends MetricBuyer { full_name: string; current_day: number }
+
+export function reminderStage(b: ReminderBuyer, now = Date.now()): ReminderStage | null {
+  if (b.status === 'lead') return b.source === 'free_day' ? 'free_day' : null
+  if (!hasAccess(b)) return null
+  if (b.days_done >= 30) return 'finished'
+  if (!b.first_seen_at) return now - new Date(b.paid_at ?? b.created_at).getTime() >= 2 * DAY ? 'never' : null
+  return isStuck(b, now) ? 'stuck' : null
+}
+
+export const REMINDER_AR: Record<ReminderStage, string> = { never: 'لم يفتح التطبيق', stuck: 'توقّف', finished: 'أنهى التحدي', free_day: 'جرّب اليوم المجاني' }
+
+export function reminderMessage(b: ReminderBuyer, stage: ReminderStage, price = 200, origin = 'https://www.inglizi.com') {
+  const first = b.full_name.trim().split(/\s+/)[0] || ''
+  const day = Math.min(30, Math.max(1, b.current_day || b.days_done + 1))
+  switch (stage) {
+    case 'never':
+      return `مرحبًا ${first} 👋\nلاحظنا أنك لم تبدأ تحدّي English Shortcut بعد. اليوم الأول يأخذ 20 دقيقة فقط.\n\nافتح من هنا:\n${origin}/shortcut\n\nإذا ضاع منك التوكن أو عندك مشكلة في الدخول، أجبني هنا وأساعدك.`
+    case 'stuck':
+      return `مرحبًا ${first} 👋\nأنت في اليوم ${day} من ${30} في English Shortcut، وباقي لك ${30 - b.days_done} يومًا فقط حتى تتكلّم دقيقة كاملة بالإنجليزية.\n\nعشرون دقيقة اليوم تكفي:\n${origin}/shortcut/${day}\n\nإذا كان شيء صعبًا، قل لي وأساعدك. 💪`
+    case 'finished':
+      return `مبروك ${first}! 🎉\nأنهيت الثلاثين يومًا من English Shortcut. شهادتك في لوحتك في التطبيق، حمّلها وشاركها.\n\nهل تكتب لنا جملة أو تسجّل فيديو قصيرًا عن تجربتك؟ يساعدنا كثيرًا. شكرًا لك!`
+    case 'free_day':
+      return `مرحبًا ${first} 👋\nشكرًا لأنك جرّبت اليوم الأول من English Shortcut.\n\nالتحدي كاملًا: 30 يومًا، 150 جملة و30 حوارًا، وفي آخره تتكلّم دقيقة كاملة عن نفسك بالإنجليزية. الثمن ${price} درهم مرة واحدة، وتكمل من اليوم 2 وتقدّمك محفوظ.\n\nهل نرسل لك التوكن؟`
+  }
+}
