@@ -1,13 +1,13 @@
 'use client'
 
-/* Records one of the day's two videos: the camera (or the voice alone, for a student who prefers not to show their
-   face), a three-second countdown, a timer against the target, and playback. Stopping opens at 80% of the target
+/* Records one of the day's two videos: always on camera (the step is not passed without a video; the voice-only
+   option was taken out on 2026-12-11 because students used it to skip), a three-second countdown, a timer against the target, and playback. Stopping opens at 80% of the target
    and the recording ends by itself at 150%. Where the browser has speech recognition, the words said are counted
    (the dashboard shows them). The video is kept in IndexedDB (media.ts). */
 
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Camera, CameraOff, Download, RotateCcw, Square, Video } from 'lucide-react'
+import { Download, RotateCcw, Square, Video } from 'lucide-react'
 import type { VideoMeta } from './store'
 import { getVideo, putVideo } from './media'
 import { BRICO, Btn, C, Ring } from './ui'
@@ -16,7 +16,7 @@ type Phase = 'idle' | 'ready' | 'count' | 'rec' | 'review'
 
 export function VideoRec({ id, target, label, saved, onSaved, script, free }: { id: string; target: number; label: string; free?: boolean; saved?: VideoMeta; onSaved: (m: VideoMeta) => void; script?: string[] }) {
   const [phase, setPhase] = useState<Phase>(saved ? 'review' : 'idle')
-  const [cam, setCam] = useState(true)
+  const cam = true
   const [count, setCount] = useState(3)
   const [secs, setSecs] = useState(0)
   const [url, setUrl] = useState<string | null>(null)
@@ -30,8 +30,8 @@ export function VideoRec({ id, target, label, saved, onSaved, script, free }: { 
   const t0 = useRef(0)
   const box = useRef<HTMLDivElement>(null)
   const inner = useRef<HTMLDivElement>(null)
-  // `free`: the conversation has no fixed length, so it can be stopped any time after 3 s and runs up to 3 minutes
-  const min = free ? 3 : Math.round(target * 0.8), max = free ? 180 : Math.round(target * 1.5)
+  // `free`: the conversation has no fixed length; it must run at least 15 s (time to say the lines) and up to 3 minutes
+  const min = free ? 15 : Math.round(target * 0.8), max = free ? 180 : Math.round(target * 1.5)
 
   useEffect(() => { if (saved) getVideo(id).then(b => b && setUrl(URL.createObjectURL(b))) }, [id]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { stream.current?.getTracks().forEach(t => t.stop()) }, [])
@@ -43,7 +43,7 @@ export function VideoRec({ id, target, label, saved, onSaved, script, free }: { 
       stream.current = await navigator.mediaDevices.getUserMedia({ audio: true, video: cam ? { facingMode: 'user', width: 640, height: 480 } : false })
       setPhase('ready')
       setTimeout(() => { if (live.current) { live.current.srcObject = stream.current; live.current.play().catch(() => {}) } }, 50)
-    } catch { setErr('اسمح للمتصفح باستعمال ' + (cam ? 'الكاميرا والميكروفون' : 'الميكروفون') + ' ثم أعد المحاولة.') }
+    } catch { setErr('هذه الخطوة تحتاج فيديو: اسمح للمتصفح باستعمال الكاميرا والميكروفون ثم أعد المحاولة.') }
   }
 
   const begin = () => {
@@ -122,12 +122,8 @@ export function VideoRec({ id, target, label, saved, onSaved, script, free }: { 
       <div className="flex flex-col items-center gap-3 p-4">
         {phase === 'idle' && (
           <>
-            <div className="flex gap-2">
-              {[{ on: true, I: Camera, t: 'بالكاميرا' }, { on: false, I: CameraOff, t: 'بالصوت فقط' }].map(o => (
-                <button key={o.t} type="button" onClick={() => setCam(o.on)} className="flex items-center gap-2 px-4 py-2 text-[13px] font-extrabold" style={{ background: cam === o.on ? C.saff : '#fff', color: C.navy, border: `2px solid ${C.navy}` }}><o.I size={16} />{o.t}</button>
-              ))}
-            </div>
-            <Btn onClick={openMedia}><Video size={18} /> افتح {cam ? 'الكاميرا' : 'الميكروفون'}</Btn>
+            <p className="text-center text-[13px] font-bold" style={{ color: C.grey }}>الفيديو إجباري: لا تنتقل إلى الخطوة التالية بدونه. الفيديو يبقى في هاتفك ولا يُرسل لأحد.</p>
+            <Btn onClick={openMedia}><Video size={18} /> افتح الكاميرا</Btn>
           </>
         )}
         {phase === 'ready' && <Btn tone="red" onClick={begin}>● ابدأ التسجيل</Btn>}
@@ -135,7 +131,7 @@ export function VideoRec({ id, target, label, saved, onSaved, script, free }: { 
           <div className="flex items-center gap-5">
             <Ring pct={free ? 100 : (secs / target) * 100} size={78} stroke={8} color={free || secs >= target ? C.ok : C.red}><span className="text-[20px] font-extrabold" style={BRICO}>{free ? secs : Math.max(0, target - secs)}</span></Ring>
             <button type="button" onClick={stop} disabled={secs < min} className="flex h-16 w-16 items-center justify-center rounded-full disabled:opacity-30" style={{ background: C.red, border: `2px solid ${C.navy}` }} aria-label="Stop"><Square size={26} color="#fff" /></button>
-            <p className="max-w-[9rem] text-[12px] font-bold" style={{ color: C.grey }}>{free ? 'أوقف التسجيل متى انتهيت' : secs < min ? `تابع الكلام… الهدف ${target} ثانية` : 'أحسنت! يمكنك الإيقاف'}</p>
+            <p className="max-w-[9rem] text-[12px] font-bold" style={{ color: C.grey }}>{free ? (secs < min ? `قل الحوار كاملًا… ${min - secs}ث على الأقل` : 'أوقف التسجيل متى انتهيت') : secs < min ? `تابع الكلام… الهدف ${target} ثانية` : 'أحسنت! يمكنك الإيقاف'}</p>
           </div>
         )}
         {phase === 'review' && (

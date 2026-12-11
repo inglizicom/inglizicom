@@ -33,7 +33,7 @@ const LABEL: Record<Phase, { ar: string; sub: string; cam?: boolean }> = {
   etest: { ar: 'اختبارات العبارات', sub: 'ثلاثة اختبارات متتابعة' },
   talkListen: { ar: 'استمع للحوار', sub: `${PASS.talkListens} مرات على الأقل، والأفضل 3` },
   cloze: { ar: 'أكمل الحوار', sub: 'الحوار نفسه وفيه كلمات ناقصة' },
-  talkRec: { ar: 'صوّر الحوار', sub: 'بالكاميرا أو بالصوت فقط', cam: true },
+  talkRec: { ar: 'صوّر الحوار', sub: 'فيديو إجباري', cam: true },
   speechListen: { ar: 'استمع: خطاب «عنّي»', sub: 'نفس القصة تكبر كل يوم' },
   speechRec: { ar: 'صوّر: تحدّث عن نفسك', sub: 'تحدٍّ: النص يختفي تدريجيًا', cam: true },
 }
