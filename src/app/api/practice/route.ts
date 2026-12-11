@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { rateLimiter } from '@/lib/rate-limit'
 
 // ─── Exported types (used by frontend) ───────────────────────────────────────
 
@@ -173,7 +174,10 @@ function safeParse(raw: string): Record<string, unknown> {
 
 // ─── POST /api/practice ───────────────────────────────────────────────────────
 
+const allow = rateLimiter(60, 10 * 60_000)
+
 export async function POST(req: Request) {
+  if (!allow(req)) return NextResponse.json({ error: 'slow down' }, { status: 429 })
   let body: Record<string, unknown>
   try {
     body = await req.json()

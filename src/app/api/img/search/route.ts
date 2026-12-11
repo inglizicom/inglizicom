@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { isStaffRequest } from '@/lib/staff-auth'
 
 /**
  * GET /api/img/search?q=<query>  →  { provider, results: [{ thumb, full, credit, link }] }
@@ -106,6 +107,8 @@ async function unsplash(q: string): Promise<Payload | null> {
 }
 
 export async function GET(req: NextRequest) {
+  // staff only: the teaching notepad; each call spends search quota
+  if (!(await isStaffRequest(req))) return NextResponse.json({ provider: 'none', results: [] }, { status: 401 })
   const q = (req.nextUrl.searchParams.get('q') || '').trim()
   if (q.length < 2) return NextResponse.json({ provider: 'none', results: [] })
 

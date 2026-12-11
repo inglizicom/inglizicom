@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { slugify } from '@/lib/unit-image'
+import { rateLimiter } from '@/lib/rate-limit'
 
 /**
  * GET /api/deck-images-guide
@@ -9,7 +10,10 @@ import { slugify } from '@/lib/unit-image'
  */
 const COURSE = '53f91433-429b-473e-87e6-20739206a3e3'
 
-export async function GET() {
+const allow = rateLimiter(10, 10 * 60_000)
+
+export async function GET(req: Request) {
+  if (!allow(req)) return new NextResponse('slow down', { status: 429 })
   const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } })
   const { data } = await db
     .from('vocab_words')

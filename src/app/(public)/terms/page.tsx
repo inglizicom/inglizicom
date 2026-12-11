@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'شروط الاستخدام | إنجليزي.كوم',
+  title: 'شروط الاستخدام',
+  alternates: { canonical: 'https://www.inglizi.com/terms' },
   description: 'شروط وأحكام استخدام منصة إنجليزي.كوم — اقرأ الشروط قبل استخدام خدماتنا.',
 }
 

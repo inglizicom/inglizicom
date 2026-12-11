@@ -1,3 +1,4 @@
+import { createHmac } from 'node:crypto'
 import { test, expect, type Page } from '@playwright/test'
 import { mockSupabase, collectErrors, IDS, STUDENTS } from './mock'
 
@@ -96,7 +97,8 @@ test.describe('student space (demo)', () => {
     await mockSupabase(page, { role: null })
     await seenBooksNews(page)
     await page.goto(`${STUDENT}#games`)
-    await page.getByRole('button', { name: /Lesson 8/ }).click({ timeout: 90_000 })
+    // the book's unit comes first; the vocabulary book has a card with the same name further down
+    await page.getByRole('button', { name: /Lesson 8/ }).first().click({ timeout: 90_000 })
 
     // missing letters: tapping the bank's letters one by one always ends, because a wrong tap changes nothing
     await page.getByRole('button', { name: /الحرف الناقص/ }).click()
@@ -112,7 +114,7 @@ test.describe('student space (demo)', () => {
     await letters.getByRole('button', { name: 'إنهاء' }).click()
 
     // sentence building: the Arabic is the prompt and the words come in any order
-    await page.getByRole('button', { name: /Lesson 8/ }).click()
+    await page.getByRole('button', { name: /Lesson 8/ }).first().click()
     await page.getByRole('button', { name: /رتّب الجملة/ }).click()
     const build = page.getByRole('dialog', { name: 'رتّب الجملة' })
     await fits(page)
@@ -571,7 +573,7 @@ test.describe('PIIRMI interactive', () => {
     await page.getByRole('button', { name: /Practice mode/ }).click()
     await expect(page.getByText('I usually wake up at seven.')).toHaveCount(0)
     await page.locator('[data-sec="reading"]').click()
-    await page.getByPlaceholder('Your answer…').first().fill('At seven.')
+    await page.getByPlaceholder('Your answer…').first().fill('They turn it off and get out of bed.')
     await page.getByRole('button', { name: 'Check my answers' }).click()
     await expect(page.getByText('✓ Good!').first()).toBeVisible()
     await page.locator('[data-sec="practice"]').click()
@@ -638,7 +640,8 @@ test.describe('LA KAART interactive', () => {
     await page.goto('/lakart/1')
     await expect(page.getByText('LESSON 1 · 1 OF')).toBeVisible({ timeout: 60_000 })
     await fits(page)
-    await page.locator('[data-sec="talk"]').click()
+    // the tabs follow the book's sections (b0, b1, …); lesson 1's second is its conversation, Hello & Goodbye
+    await page.locator('[data-sec="b1"]').click()
     await expect(page.getByRole('button', { name: 'Play' }).first()).toBeVisible()
     await fits(page)
     await page.locator('[data-sec="practice"]').click()
@@ -751,34 +754,43 @@ test.describe('MOSSAFIR interactive · signed in', () => {
   })
 })
 
-/* English Shortcut (/challenge): the 30-day speaking challenge on LA KAART.
-   Day 1 is free; the rest need the book; days open one after another. */
+/* English Shortcut: /challenge is the sales page; /shortcut/1 is free for anyone; the dashboard and days 2–30 need a
+   buyer's session cookie (a signed phone number, shortcut-access.ts; in this suite the secret is the fake service key),
+   and days open one after another. Old /challenge/<day> links land on /shortcut/<day>. */
 test.describe('English Shortcut challenge', () => {
-  test('a guest gets day 1 only', async ({ page }) => {
+  const session = (phone: string) => {
+    const exp = Math.floor(Date.now() / 1000) + 3600
+    const body = `${phone}.${exp}`
+    return `${body}.${createHmac('sha256', 'e2e-service-key').update('session:' + body).digest('base64url')}`
+  }
+
+  test('a guest: the sales page, the free day 1, and days 2–30 locked', async ({ page }) => {
     const errors = collectErrors(page)
     await mockSupabase(page)
     await page.goto('/challenge')
-    await expect(page.getByRole('heading', { name: 'شهر واحد تتكلم فيه كل يوم' })).toBeVisible()
-    await expect(page.getByRole('table').getByRole('button', { name: 'اشترك في التحدي' }).locator('visible=true')).toBeVisible()
-    await page.getByRole('link', { name: 'ابدأ يومك الأول مجانًا' }).first().click()
-    await expect(page.getByRole('button', { name: 'Start day 1' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('لتبدأ تتكلّم الإنجليزية')
+    await page.getByRole('link', { name: /ابدأ اليوم الأول مجانًا/ }).first().click()
+    await expect(page).toHaveURL(/\/shortcut\/1/)
+    await expect(page.getByRole('heading', { name: 'تعلّم الكلمات' })).toBeVisible()
+    await page.goto('/shortcut/5')
+    await expect(page.getByRole('heading', { name: 'تحدّي الـ 30 يومًا للتحدّث' })).toBeVisible()
     await page.goto('/challenge/5')
-    await expect(page).toHaveURL(/\/challenge\?locked=5/)
-    await expect(page.getByRole('link', { name: 'Sign in to LA KAART' })).toBeVisible()
+    await expect(page).toHaveURL(/\/shortcut\/5/)
     expect(errors).toEqual([])
   })
 
-  test('a student with the book: every day opens, and in order', async ({ page, baseURL }) => {
+  test('a buyer: the dashboard opens, and a day waits for the one before it', async ({ page, baseURL }) => {
     test.slow()
-    await page.context().addCookies([{ name: 'viiza_session', value: 'e2e', url: baseURL! }])
+    await page.context().addCookies([{ name: 'shortcut_session', value: session('612345678'), url: baseURL! }])
     const errors = collectErrors(page)
     await mockSupabase(page)
-    await page.goto('/challenge/3')
-    await expect(page.getByRole('link', { name: 'Go to day 2' })).toBeVisible()
-    await page.goto('/challenge?open=1')
-    for (let day = 1; day <= 30; day++) {
-      await page.goto(`/challenge/${day}`)
-      await expect(page.getByRole('button', { name: `Start day ${day}` })).toBeVisible()
+    await page.goto('/shortcut')
+    await expect(page.getByRole('link', { name: 'ابدأ اليوم 1' })).toBeVisible()
+    await page.goto('/shortcut/3')
+    await expect(page.getByText('أنهِ اليوم 2 أولًا لتفتح هذا اليوم')).toBeVisible()
+    for (const day of [1, 15, 30]) {
+      await page.goto(`/shortcut/${day}`)
+      await expect(page.getByText(`DAY ${day} / 30`)).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
     }
     expect(errors).toEqual([])

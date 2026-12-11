@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { rateLimiter } from '@/lib/rate-limit'
 
 const CACHE = 'public, max-age=86400, immutable'
 
@@ -194,9 +195,13 @@ export async function GET(req: Request) {
   return NextResponse.json({ error: 'TTS unavailable' }, { status: 503 })
 }
 
+// a student hears many lines; this only stops a client that calls far beyond any lesson's pace
+const allow = rateLimiter(240, 10 * 60_000)
+
 export async function POST(req: Request) {
   const origin = req.headers.get('origin')
   const cors = corsHeaders(origin)
+  if (!allow(req)) return NextResponse.json({ error: 'slow down' }, { status: 429, headers: cors })
 
   let text = '', provider = ''
   try {

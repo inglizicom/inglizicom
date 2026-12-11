@@ -137,7 +137,7 @@ export function Dashboard() {
         </Card>
 
         <Card className="mt-4 p-5" shadow={C.red}>
-          <p className="flex items-center gap-2"><Trophy size={16} color={C.red} /><Label>إنجازاتك</Label></p>
+          <div className="flex items-center gap-2"><Trophy size={16} color={C.red} /><Label>إنجازاتك</Label></div>
           <div className="mt-3 grid grid-cols-3 gap-2">
             {badges.map(b => (
               <div key={b.t} className="p-3 text-center" style={{ background: b.ok ? C.saffSoft : C.paper, border: `2px solid ${b.ok ? C.navy : C.line}`, borderRadius: 3, opacity: b.ok ? 1 : 0.6 }}>

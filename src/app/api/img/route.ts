@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { resolveImageUrl, localImageUrl, slotImageUrl } from '@/lib/unit-image'
+import { rateLimiter } from '@/lib/rate-limit'
 
 /**
  * GET /api/img?en=<phrase>&q=<keywords>&unit=<N>&i=<phraseIndex>
@@ -8,7 +9,10 @@ import { resolveImageUrl, localImageUrl, slotImageUrl } from '@/lib/unit-image'
  *   2) the teacher's picture named by phrase public/deck-images/<slug>.jpg
  *   3) a cached Unsplash photo (content_filter=high), resolved once per query
  */
+const allow = rateLimiter(300, 10 * 60_000)
+
 export async function GET(req: NextRequest) {
+  if (!allow(req)) return NextResponse.json({ url: null }, { status: 429 })
   const en = (req.nextUrl.searchParams.get('en') || '').trim()
   const q = (req.nextUrl.searchParams.get('q') || en).trim()
   const unit = parseInt(req.nextUrl.searchParams.get('unit') || '', 10)

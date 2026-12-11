@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { isStaffRequest } from '@/lib/staff-auth'
 
 /* Generates a multiple-choice quiz + a short practice exercise for a lesson.
    Source material is the lesson title + optional pasted source text (e.g. the
@@ -34,6 +35,8 @@ Rules:
 - Never invent content unrelated to the lesson topic/source.`
 
 export async function POST(req: Request) {
+  // staff only: the CRM course builder; each call spends OpenAI credit
+  if (!(await isStaffRequest(req))) return NextResponse.json({ error: 'unauthorized' }, { status: 401 })
   const apiKey = process.env.OPENAI_API_KEY
   if (!apiKey) return NextResponse.json({ error: 'AI not configured' }, { status: 500 })
 

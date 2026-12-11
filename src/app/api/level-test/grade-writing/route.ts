@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { rateLimiter } from '@/lib/rate-limit'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -40,7 +41,10 @@ Rules:
 - If the response is off-topic, empty, or not English, score it low and say so plainly in the strengths/issues.
 - Never invent text the learner did not write.`
 
+const allow = rateLimiter(8, 10 * 60_000)
+
 export async function POST(req: Request) {
+  if (!allow(req)) return NextResponse.json({ error: 'slow down' }, { status: 429 })
   const apiKey = process.env.OPENAI_API_KEY
   if (!apiKey) return NextResponse.json({ error: 'AI not configured' }, { status: 503 })
 

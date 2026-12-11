@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { SYSTEM_PROMPT } from '@/data/chatbot-knowledge'
+import { rateLimiter } from '@/lib/rate-limit'
 
 export const runtime = 'edge'
 
@@ -8,7 +9,10 @@ type Message = { role: 'user' | 'assistant'; content: string }
 const MAX_MESSAGES = 12 // limit history sent to keep token cost predictable
 const MAX_MESSAGE_LEN = 1000
 
+const allow = rateLimiter(30, 10 * 60_000)
+
 export async function POST(req: NextRequest) {
+  if (!allow(req)) return NextResponse.json({ error: 'slow down' }, { status: 429 })
   let body: { messages?: Message[] }
   try {
     body = await req.json()

@@ -77,10 +77,16 @@ export async function markNotificationsRead(token: string): Promise<void> {
 export async function createStudentNotification(studentId: string, n: { type?: string; title: string; body?: string; tab?: string }): Promise<void> {
   await supabase.from('student_notifications').insert({ student_id: studentId, type: n.type || 'info', title: n.title, body: n.body || null, tab: n.tab || null })
 }
+/** The signed-in staff member's token, for the staff-only API routes (WhatsApp sending, AI quiz generation). */
+export async function authHeader(): Promise<Record<string, string>> {
+  const { data } = await supabase.auth.getSession()
+  return data.session?.access_token ? { Authorization: `Bearer ${data.session.access_token}` } : {}
+}
+
 /* Fire a WhatsApp message via our server route (Meta Cloud API). No-op until env is set. */
 export async function sendWhatsApp(phone: string, kind: string, params: Record<string, string>): Promise<boolean> {
   try {
-    const r = await fetch('/api/wa/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone, kind, params }) })
+    const r = await fetch('/api/wa/send', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(await authHeader()) }, body: JSON.stringify({ phone, kind, params }) })
     const d = await r.json().catch(() => ({}))
     return !!d.sent
   } catch { return false }
@@ -245,7 +251,7 @@ export async function fetchCourseProgress(studentId: string): Promise<CourseProg
 export async function generateQuiz(input: { title: string; level?: string | null; source?: string; count?: number }): Promise<LessonQuiz | null> {
   try {
     const r = await fetch('/api/ai/generate-quiz', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      method: 'POST', headers: { 'Content-Type': 'application/json', ...(await authHeader()) },
       body: JSON.stringify({ title: input.title, level: input.level || undefined, source: input.source || undefined, count: input.count }),
     })
     if (!r.ok) { console.error('generateQuiz', await r.text()); return null }

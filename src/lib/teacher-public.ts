@@ -119,7 +119,11 @@ export async function fetchPublicTeachers(): Promise<PublicTeacherCard[]> {
     .sort((a, b) => b.rating_count - a.rating_count || b.rating_avg - a.rating_avg || a.name.localeCompare(b.name, 'ar'))
 }
 
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
 export async function fetchTeacherPublicProfile(teacherId: string): Promise<TeacherPublicProfile | null> {
+  // a mangled link (/teacher-showcase/null, a trailing backslash) is a page that does not exist, not a server error
+  if (!UUID.test(teacherId)) return null
   const studentIds = await getTeacherStudentIds(teacherId)
 
   const [{ data: profileData, error: profileError },

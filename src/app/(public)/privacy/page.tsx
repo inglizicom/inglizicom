@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'سياسة الخصوصية | إنجليزي.كوم',
+  title: 'سياسة الخصوصية',
+  alternates: { canonical: 'https://www.inglizi.com/privacy' },
   description: 'سياسة الخصوصية الخاصة بمنصة إنجليزي.كوم — كيف نجمع ونستخدم ونحمي بياناتك الشخصية.',
 }
 

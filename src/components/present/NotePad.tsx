@@ -11,6 +11,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { authHeader } from '@/lib/lms'
 import {
   ChevronLeft, ChevronRight, X, StickyNote, List, ListOrdered, Eraser, Trash2,
   Image as ImageIcon, Upload, Search, Type, Move, SendToBack, BookOpen,
@@ -663,7 +664,7 @@ export function NotePad({ storeKey, label, cards, onClose, onDirty }: {
     const q = query.trim(); if (q.length < 2) return
     setSearching(true); setSearched(true)
     try {
-      const r = await fetch(`/api/img/search?q=${encodeURIComponent(q)}`)
+      const r = await fetch(`/api/img/search?q=${encodeURIComponent(q)}`, { headers: await authHeader() })
       const d = await r.json()
       setHits(d?.results ?? []); setProvider(d?.provider ?? 'none'); setTerm(d?.term ?? '')
     } catch { setHits([]); setProvider('none'); setTerm('') }
