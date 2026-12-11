@@ -14,6 +14,7 @@ import { CONTENT } from '@/data/shortcut/content'
 import { isDayDone, nextDay, starsOf, summary, unlockedDay, useStore } from './store'
 import { BRICO, Btn, C, Card, Label, Ring, Stage, TopBar } from './ui'
 import { Certificate } from './Certificate'
+import { Notebook } from './Sheet'
 
 const Bar = ({ pct, color }: { pct: number; color: string }) => (
   <div className="h-[10px] w-full" style={{ background: C.line, borderRadius: 1 }}>
@@ -59,6 +60,9 @@ export function Dashboard() {
         </div>
 
         {s.done >= TOTAL && <div className="mt-4"><Certificate /></div>}
+
+        {/* a PDF sheet for each finished day, and the whole notebook after day 30 */}
+        {ready && <div className="mt-4"><Notebook done={DAYS.filter(d => isDayDone(store.days[d.day])).map(d => d.day)} /></div>}
 
         {/* one strip of numbers */}
         <div className="mt-4 grid grid-cols-3 overflow-hidden bg-white" style={{ border: `2px solid ${C.navy}`, borderRadius: 3 }}>

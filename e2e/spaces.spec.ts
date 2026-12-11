@@ -776,6 +776,9 @@ test.describe('English Shortcut challenge', () => {
     await expect(page.getByRole('heading', { name: 'تحدّي الـ 30 يومًا للتحدّث' })).toBeVisible()
     await page.goto('/challenge/5')
     await expect(page).toHaveURL(/\/shortcut\/5/)
+    // a day's PDF sheet is locked like the day itself
+    expect((await page.request.get('/api/shortcut/sheet?day=2')).status()).toBe(401)
+    expect((await page.request.get('/api/shortcut/sheet?day=99')).status()).toBe(400)
     expect(errors).toEqual([])
   })
 

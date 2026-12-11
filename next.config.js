@@ -7,13 +7,14 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  // The weekly report prints its PDF with headless Chrome: leave both packages
-  // out of the bundle, and ship Chromium's binary files with those two routes.
+  // The weekly report and English Shortcut's day sheets print their PDFs with headless Chrome: leave both packages
+  // out of the bundle, and ship Chromium's binary files with those routes.
   experimental: {
     serverComponentsExternalPackages: ['@sparticuz/chromium', 'puppeteer-core'],
     outputFileTracingIncludes: {
       '/api/reports/weekly': ['./node_modules/@sparticuz/chromium/bin/**'],
       '/api/reports/weekly/[studentId]': ['./node_modules/@sparticuz/chromium/bin/**'],
+      '/api/shortcut/sheet': ['./node_modules/@sparticuz/chromium/bin/**'],
     },
   },
   images: {

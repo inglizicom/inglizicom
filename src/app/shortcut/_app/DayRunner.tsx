@@ -24,6 +24,7 @@ import { LAKAART_WHATSAPP } from '@/data/lakaart-offer'
 import { SHORTCUT_PRICE_MAD } from '@/data/shortcut/price'
 import { rememberSrc, reportTrial, sendLead, visitorId } from './trial'
 import { Certificate } from './Certificate'
+import { SheetButton } from './Sheet'
 import { Mic, Square } from 'lucide-react'
 
 const LABEL: Record<Phase, { ar: string; sub: string; cam?: boolean }> = {
@@ -161,6 +162,10 @@ export function DayRunner({ n, guest = false }: { n: number; guest?: boolean }) 
             {finished && (
               <div className="mt-6 overflow-hidden" style={{ border: `2px solid ${C.navy}`, borderBottom: `6px solid ${C.saff}`, borderRadius: 3 }}>
                 <WinScene headline={`أنهيت اليوم ${n}!`} sub={`${st?.talk?.secs ?? 0}ث حوار · ${st?.speech?.secs ?? 0}ث خطاب · ${c.words.length} كلمات`} stars={starsOf(st)} height={360} />
+                <div className="space-y-2 bg-white px-4 pt-4">
+                  <SheetButton day={n} />
+                  {n >= TOTAL && !guest && <SheetButton day="all" />}
+                </div>
                 {guest ? (
                   <div className="bg-white p-5 text-center">
                     <p className="text-[17px] font-extrabold">هذا كان اليوم المجاني. باقي 29 يومًا حتى تتكلّم دقيقة كاملة.</p>
