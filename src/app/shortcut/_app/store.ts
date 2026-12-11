@@ -59,7 +59,7 @@ export const phaseDone = (d: DayStat | undefined): Record<Phase, boolean> => {
   return {
     words: (d?.words?.length ?? 0) >= 8,
     vtest: (d?.vtest ?? 0) >= PASS.vtest,
-    expr: (d?.heard.length ?? 0) >= 5,
+    expr: (d?.heard.length ?? 0) >= 5, // days now have 5 to 7 sentences; 5 stays the bar so a day finished earlier stays finished
     etest,
     talkListen: (d?.talkListens ?? 0) >= PASS.talkListens,
     cloze: (d?.cloze ?? 0) >= PASS.cloze,

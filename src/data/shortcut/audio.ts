@@ -1,5 +1,5 @@
 /**
- * English Shortcut's recorded voices. Every fixed English line of the 30 days (words, the five sentences, both
+ * English Shortcut's recorded voices. Every fixed English line of the 30 days (words, the sentences, both
  * roles of each conversation, the speech lines) is recorded once with OpenAI (scripts/gen-shortcut-audio.mjs)
  * into public/shortcut/audio, at two speeds. The file name is a hash of voice and text, so the app finds a
  * line's file from the text alone; RECORDED (audio-keys.ts, written by the script) says which exist, so a

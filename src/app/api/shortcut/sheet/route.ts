@@ -6,9 +6,9 @@ import { parseSheet, sheetFileName, sheetHtml, SITE } from '@/lib/shortcut-sheet
 import { openBrowser } from '@/lib/weekly-report-server'
 
 /**
- * GET /api/shortcut/sheet?day=<1-30|all>&name=<the student's name>: English Shortcut's day sheet as a PDF (the
- * day's words, expressions and conversation in the books' look, lib/shortcut-sheet.ts), or with day=all the whole
- * notebook. Day 1 is free like the day itself; the rest need the buyer's session cookie. The content is the same
+ * GET /api/shortcut/sheet?day=<1-30|all>&name=&city=: English Shortcut's day sheet as a PDF (the day's words,
+ * expressions, conversation and the student's speech with their name and city, one or two A4 pages in the books'
+ * look: lib/shortcut-sheet.ts); day=all is the whole notebook. Day 1 is free like the day itself; the rest need the buyer's session cookie. The content is the same
  * for everyone, so finished files are kept in memory per day and name while the instance lives.
  */
 
@@ -27,18 +27,19 @@ export async function GET(req: NextRequest) {
   if (which === null) return NextResponse.json({ error: 'bad_day' }, { status: 400 })
   if (which !== 1 && !readSession(req.cookies.get(COOKIE)?.value)) return NextResponse.json({ error: 'locked' }, { status: 401 })
 
-  const owner = (url.searchParams.get('name') ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 40)
-  const key = `${which}|${owner}`
+  const clean = (k: string) => (url.searchParams.get(k) ?? '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 40)
+  const owner = clean('name'), city = clean('city')
+  const key = `${which}|${owner}|${city}`
   let pdf = cache.get(key)
   if (!pdf) {
     if (!allow(req)) return NextResponse.json({ error: 'slow down' }, { status: 429 })
     // Drawings are fetched by the browser: from the live site in production, from this server elsewhere.
     const origin = process.env.VERCEL_ENV === 'production' ? SITE : url.origin
     const codes = new Map<string, string>()
-    for (const d of which === 'all' ? [...Array.from({ length: 30 }, (_, i) => i + 1), 'home' as const] : [which]) {
+    for (const d of [...(which === 'all' ? Array.from({ length: 30 }, (_, i) => i + 1) : [which]), 'home' as const]) {
       codes.set(String(d), await qrSvg(d === 'home' ? `${SITE}/shortcut` : `${SITE}/shortcut/${d}`))
     }
-    const html = sheetHtml(which, { origin, owner, qr: d => codes.get(String(d)) ?? '' })
+    const html = sheetHtml(which, { origin, owner, city, qr: d => codes.get(String(d)) ?? '' })
     const browser = await openBrowser()
     try {
       const page = await browser.newPage()

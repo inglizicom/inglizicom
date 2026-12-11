@@ -18,10 +18,17 @@ test('Shortcut writing: the whole speech on day 1 and review days, only new line
   assert.ok(!speechOf(3, 'Sara', 'Rabat').some(l => l.en === d4.lines[0].en))
 })
 
-test('Shortcut conversations grow: 6 lines, 8 from day 19, 10 from day 25, A and B alternating', () => {
+test('Shortcut days grow: 8 words and 6 lines in week 1, 10 and 8 on days 7–18, 12 and 10 after; every word drawn; A and B alternate', () => {
   CONTENT.forEach((c, i) => {
     const day = i + 1
-    assert.equal(c.talk.length, day >= 25 ? 10 : day >= 19 ? 8 : 6, `day ${day}`)
+    assert.equal(c.words.length, day >= 19 ? 12 : day >= 7 ? 10 : 8, `words, day ${day}`)
+    assert.equal(c.talk.length, day >= 19 ? 10 : day >= 7 ? 8 : 6, `lines, day ${day}`)
+    for (const w of c.words) assert.ok(w.img, `drawing for ${w.en}, day ${day}`)
     c.talk.forEach((l, k) => assert.equal(l.who, k % 2 ? 'B' : 'A'))
   })
+})
+
+test('Shortcut expressions grow: 5 a day in week 1, 6 on days 7–18, 7 from day 19', async () => {
+  const { DAYS } = await createJiti(import.meta.url).import('../../src/data/shortcut/days.ts')
+  DAYS.forEach(d => assert.equal(d.sentences.length, d.day >= 19 ? 7 : d.day >= 7 ? 6 : 5, `day ${d.day}`))
 })

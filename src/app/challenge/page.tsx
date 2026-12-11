@@ -9,7 +9,7 @@ import { Landing, PRICE_MAD } from './_app/Landing'
 
 export const metadata: Metadata = {
   title: 'English Shortcut · تحدي 30 يومًا لتبدأ تتكلّم الإنجليزية',
-  description: `كل يوم كلمات وخمس جمل وحوار من حياتك: تسمع، تنطق، ثم تتكلّم. اليوم الأول مجاني، والتحدي كاملًا بـ ${PRICE_MAD} درهم.`,
+  description: `كل يوم كلمات وجمل وحوار من حياتك: تسمع، تنطق، ثم تتكلّم. اليوم الأول مجاني، والتحدي كاملًا بـ ${PRICE_MAD} درهم.`,
   alternates: { canonical: 'https://www.inglizi.com/challenge' },
   robots: { index: true, follow: true },
 }

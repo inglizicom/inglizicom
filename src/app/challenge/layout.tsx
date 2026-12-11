@@ -8,7 +8,7 @@ import type { ReactNode } from 'react'
 
 export const metadata: Metadata = {
   title: 'English Shortcut · 30 days to start speaking',
-  description: 'The 30-day speaking challenge: words, five sentences and a conversation a day. Day 1 is free.',
+  description: 'The 30-day speaking challenge: words, sentences and a conversation a day. Day 1 is free.',
 }
 
 export const viewport: Viewport = { themeColor: '#0E1240', width: 'device-width', initialScale: 1 }

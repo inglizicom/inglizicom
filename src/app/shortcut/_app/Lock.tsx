@@ -10,11 +10,12 @@ import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { ArrowLeft, KeyRound, Loader2, Lock, MessageCircle, Phone, ShieldCheck } from 'lucide-react'
 import { LAKAART_WHATSAPP } from '@/data/lakaart-offer'
+import { DAYS } from '@/data/shortcut/days'
 import { BRICO, C, KUFI } from './ui'
 import { knownVisitor } from './trial'
 
 const ask = `https://wa.me/${LAKAART_WHATSAPP}?text=${encodeURIComponent('السلام عليكم، أريد English Shortcut (تحدّي 30 يومًا) وأحتاج التوكن الخاص بي.')}`
-const WHY: [string, string][] = [['30', 'يومًا'], ['150', 'جملة حقيقية'], ['60', 'ثانية تتكلّمها في النهاية']]
+const WHY: [string, string][] = [['30', 'يومًا'], [String(DAYS.reduce((n, d) => n + d.sentences.length, 0)), 'جملة حقيقية'], ['60', 'ثانية تتكلّمها في النهاية']]
 
 export function LockScreen() {
   const router = useRouter()

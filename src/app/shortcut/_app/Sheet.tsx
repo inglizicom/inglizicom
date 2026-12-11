@@ -1,17 +1,19 @@
 'use client'
 
 /**
- * The day sheet download: at the end of each day the student keeps a PDF of what they learned (the day's words,
- * expressions and conversation, printed in the books' look by /api/shortcut/sheet), and after day 30 the whole
- * notebook. The file is fetched and saved as a download so the button can say it is being prepared (printing
- * takes a few seconds); where a browser cannot save a blob (some in-app browsers) it opens the file instead.
+ * The day sheet download: at the end of each day the student keeps a PDF of that lesson (its words, expressions,
+ * conversation and their own speech with their name and city, one or two pages in the books' look, printed by
+ * /api/shortcut/sheet), and after day 30 the whole notebook in one file. The file is fetched and saved as a
+ * download so the button can say it is being prepared (printing takes a few seconds); where a browser cannot save a
+ * blob (some in-app browsers) it opens the file instead.
  */
 import { useState } from 'react'
 import { Download, Loader2 } from 'lucide-react'
 import { TOTAL } from '@/data/shortcut/days'
+import { sheetFileName } from '@/lib/shortcut-sheet'
 import { BRICO, C } from './ui'
 
-const myName = () => { try { return String(JSON.parse(localStorage.getItem('shortcut.me') || '{}')?.name || '').trim() } catch { return '' } }
+const me = () => { try { const m = JSON.parse(localStorage.getItem('shortcut.me') || '{}'); return { name: String(m?.name || '').trim(), city: String(m?.city || '').trim() } } catch { return { name: '', city: '' } } }
 
 export function useSheet() {
   const [busy, setBusy] = useState<number | 'all' | null>(null)
@@ -19,15 +21,15 @@ export function useSheet() {
   const get = async (day: number | 'all') => {
     if (busy) return
     setBusy(day); setErr('')
-    const name = myName()
-    const url = `/api/shortcut/sheet?day=${day}${name ? `&name=${encodeURIComponent(name)}` : ''}`
+    const { name, city } = me()
+    const url = `/api/shortcut/sheet?day=${day}${name ? `&name=${encodeURIComponent(name)}` : ''}${city ? `&city=${encodeURIComponent(city)}` : ''}`
     try {
       const r = await fetch(url)
       if (!r.ok) throw new Error(String(r.status))
       const blob = await r.blob()
       const a = document.createElement('a')
       a.href = URL.createObjectURL(blob)
-      a.download = day === 'all' ? 'english-shortcut-my-30-days.pdf' : `english-shortcut-day-${String(day).padStart(2, '0')}.pdf`
+      a.download = sheetFileName(day)
       document.body.appendChild(a); a.click(); a.remove()
       setTimeout(() => URL.revokeObjectURL(a.href), 60_000)
     } catch (e) {
@@ -49,7 +51,7 @@ export function SheetButton({ day, className = '' }: { day: number | 'all'; clas
         <span className="flex h-11 w-11 shrink-0 items-center justify-center" style={{ background: C.saff, color: C.navy, borderRadius: 2 }}>{busy ? <Loader2 size={20} className="animate-spin" /> : <Download size={20} />}</span>
         <span className="min-w-0 flex-1">
           <span className="block text-[15px] font-extrabold leading-snug">{busy ? 'نجهّز ملفك…' : all ? 'حمّل دفترك كاملًا (PDF)' : `حمّل ورقة اليوم ${day} (PDF)`}</span>
-          <span className="block text-[12px] font-bold" style={{ color: all ? C.saff : C.grey }}>{all ? `${TOTAL} يومًا: كل الكلمات والعبارات والحوارات، وفهرس من A إلى Z` : 'كلمات اليوم وعباراته وحواره، لتراجعها متى شئت'}</span>
+          <span className="block text-[12px] font-bold" style={{ color: all ? C.saff : C.grey }}>{all ? `${TOTAL} يومًا: الكلمات والعبارات والحوارات وخطاباتك، وفهرس من A إلى Z` : 'كلمات اليوم وعباراته وحواره وخطابك، باسمك'}</span>
         </span>
         <span className="shrink-0 px-2 py-1 text-[11px] font-extrabold" style={{ ...BRICO, background: all ? C.saff : C.paper, color: C.navy }}>PDF</span>
       </button>

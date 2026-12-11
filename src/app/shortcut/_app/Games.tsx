@@ -1,6 +1,6 @@
 'use client'
 
-/* The four games of a day, all built from its five sentences. Each calls onDone(score 0–100) when it ends, and the
+/* The four games of a day, all built from its sentences. Each calls onDone(score 0–100) when it ends, and the
    score is "how much was right without a second try". Hear & pick and Missing word read the sentence aloud. */
 
 import { useMemo, useState } from 'react'

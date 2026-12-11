@@ -210,7 +210,7 @@ function Gate({ pass, score, what, next, children }: { pass: boolean; score?: nu
   return <>{children}</>
 }
 
-/** Expressions: listen to the five, then say them. */
+/** Expressions: listen to the day's sentences (5 to 7), then say them. */
 function Expressions({ n, st, onHeard, onSaid, next }: { n: number; st: ReturnType<typeof useStore>['store']['days'][number] | undefined; onHeard: (i: number) => void; onSaid: (i: number, s: number) => void; next: () => void }) {
   const [phase, setPhase] = useState<'listen' | 'speak'>((st?.heard.length ?? 0) >= 5 ? 'speak' : 'listen')
   return (
@@ -227,7 +227,7 @@ function Expressions({ n, st, onHeard, onSaid, next }: { n: number; st: ReturnTy
   )
 }
 
-/** Words: eight cards, tap to flip, hear each. */
+/** Words: the day's cards (8 in week 1, 10 on days 7–18, 12 after), tap to flip, hear each. */
 function Words({ n, seen, onSeen, next }: { n: number; seen: number[]; onSeen: (i: number) => void; next: () => void }) {
   const words = contentOf(n).words
   const [i, setI] = useState(0)
@@ -410,7 +410,7 @@ function Listen({ n, onHeard, done, next }: { n: number; onHeard: (i: number) =>
   const play = async (i: number, rate: number) => { setOn(i); await speak(day.sentences[i].en, rate); setOn(null); onHeard(i) }
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between"><Label color={C.navy}>اضغط كل جملة واسمعها</Label><span className="text-[13px] font-extrabold" style={BRICO}>{done.length}/5</span></div>
+      <div className="flex items-center justify-between"><Label color={C.navy}>اضغط كل جملة واسمعها</Label><span className="text-[13px] font-extrabold" style={BRICO}>{done.length}/{day.sentences.length}</span></div>
       {day.sentences.map((s, i) => (
         <Card key={i} className="flex items-center gap-3 p-4" shadow={done.includes(i) ? C.ok : C.saff}>
           <button type="button" onClick={() => play(i, 0.9)} className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full" style={{ background: on === i ? C.red : C.navy }} aria-label="Play">
@@ -424,7 +424,7 @@ function Listen({ n, onHeard, done, next }: { n: number; onHeard: (i: number) =>
           {done.includes(i) && <Check size={22} color={C.ok} />}
         </Card>
       ))}
-      {done.length >= 5 && <div className="text-center"><Btn onClick={next}>التالي: تكلّم ←</Btn></div>}
+      {done.length >= day.sentences.length && <div className="text-center"><Btn onClick={next}>التالي: تكلّم ←</Btn></div>}
     </div>
   )
 }
