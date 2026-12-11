@@ -6,10 +6,11 @@
    once the 30 days are done and at the end of day 30. */
 
 import { useEffect, useRef, useState } from 'react'
-import { Download, Share2 } from 'lucide-react'
+import { ArrowUpRight, Check, Download, Share2 } from 'lucide-react'
 import { TOTAL } from '@/data/shortcut/days'
 import { summary, useStore } from './store'
 import { BRICO, Btn, C, Card, Label } from './ui'
+import { LAKAART_WHATSAPP } from '@/data/lakaart-offer'
 
 const W = 1080, H = 1350
 const KUFI = "'Noto Kufi Arabic', system-ui, sans-serif"
@@ -127,6 +128,32 @@ export function Certificate({ home = false }: { home?: boolean }) {
         {url && <a href={url} download="english-shortcut.png" className="inline-flex items-center gap-2 px-5 py-3 text-[15px] font-extrabold no-underline" style={{ ...BRICO, border: `2px solid ${C.navy}`, color: C.navy, borderRadius: 3 }}><Download size={16} /> حمّل الصورة</a>}
         {home && <Btn href="/shortcut" tone="ghost">لوحتي</Btn>}
       </div>
+      <NextLevel />
     </Card>
+  )
+}
+
+const NEXT = 'shortcut.nextLevel'
+const NEXT_WA = `https://wa.me/${LAKAART_WHATSAPP}?text=${encodeURIComponent('السلام عليكم، أنهيت تحدي English Shortcut وأريد المستوى التالي (A1 → A2) حين يجهز.')}`
+
+/** A waitlist for a second challenge (A1 → A2), measured before it is built (/api/shortcut/next-level, migration 078).
+    If the request cannot be recorded, the student is sent to the academy's WhatsApp with the same request. */
+function NextLevel() {
+  const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle')
+  useEffect(() => { try { if (localStorage.getItem(NEXT)) setState('sent') } catch {} }, [])
+  const ask = async () => {
+    setState('sending')
+    const ok = await fetch('/api/shortcut/next-level', { method: 'POST' }).then(r => r.ok).catch(() => false)
+    if (!ok) { window.open(NEXT_WA, '_blank', 'noopener'); setState('idle'); return }
+    try { localStorage.setItem(NEXT, new Date().toISOString()) } catch {}
+    setState('sent')
+  }
+  return (
+    <div className="mt-5 border-t pt-4" style={{ borderColor: C.line }}>
+      <p className="text-[16px] font-extrabold">ماذا بعد؟ نحضّر مستوى ثانيًا: من A1 إلى A2، بنفس الطريقة.</p>
+      {state === 'sent'
+        ? <p className="mt-3 flex items-center gap-2 p-3 text-[14.5px] font-extrabold" style={{ background: C.okSoft, color: C.ok, borderRadius: 3 }}><Check size={17} /> سجّلنا طلبك. نخبرك أول ما يجهز.</p>
+        : <Btn onClick={ask} disabled={state === 'sending'} tone="red" className="mt-3"><ArrowUpRight size={18} /> {state === 'sending' ? '...' : 'أريد المستوى التالي'}</Btn>}
+    </div>
   )
 }

@@ -12,14 +12,14 @@ import { AreaTrend, BarStatus, ChartCard } from '../_components/Charts'
 import { Badge, ErrorNote, Field, INP, Modal } from '@/components/crm/kit'
 import { useStaff } from '@/lib/staff-context'
 import {
-  addShortcutBuyer, deleteShortcutBuyer, fetchShortcutBuyers, fetchShortcutEvents, fetchShortcutTrials, fetchShortcutWriting, markShortcutWriting, METHOD_AR, SOURCE_AR, STATUS_AR, tokenMessage, updateShortcutBuyer, waLink,
+  addShortcutBuyer, deleteShortcutBuyer, fetchShortcutBuyers, fetchShortcutEvents, fetchShortcutTrials, fetchShortcutWriting, fetchNextLevelIds, markShortcutWriting, METHOD_AR, SOURCE_AR, STATUS_AR, tokenMessage, updateShortcutBuyer, waLink,
   type BuyerInput, type ShortcutBuyer, type ShortcutEvent, type ShortcutTrial, type ShortcutWriting, type ShortcutMethod, type ShortcutSource, type ShortcutStatus,
 } from '@/lib/shortcut-db'
 import { hasAccess, idleDays, isStuck, REMINDER_AR, reminderMessage, reminderStage, salesByDay, shortcutStats, trialStats } from '@/lib/shortcut-metrics'
 import { SHORTCUT_PRICE_MAD } from '@/data/shortcut/price'
 
 const STATUS_TONE: Record<ShortcutStatus, string> = { paid: 'active', lead: 'waitlisted', free: 'group', refunded: 'cancelled' }
-const FILTERS = [['all', 'الكل'], ['paid', 'دفعوا'], ['lead', 'مهتمون'], ['stuck', 'توقفوا +3 أيام'], ['never', 'لم يفتحوا التطبيق'], ['finished', 'أنهوا 30 يومًا'], ['remind', 'للتذكير اليوم']] as const
+const FILTERS = [['all', 'الكل'], ['paid', 'دفعوا'], ['lead', 'مهتمون'], ['stuck', 'توقفوا +3 أيام'], ['never', 'لم يفتحوا التطبيق'], ['finished', 'أنهوا 30 يومًا'], ['remind', 'للتذكير اليوم'], ['next', 'يريدون المستوى 2']] as const
 type Filter = (typeof FILTERS)[number][0]
 const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString('ar-MA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Casablanca' }) : '—')
 const ago = (b: ShortcutBuyer) => { const d = idleDays(b); return d === null ? 'لم يفتح بعد' : d === 0 ? 'اليوم' : d === 1 ? 'أمس' : `منذ ${d} أيام` }
@@ -40,6 +40,7 @@ export default function ShortcutCrmPage() {
   const [rows, setRows] = useState<ShortcutBuyer[] | null | undefined>(undefined)
   const [events, setEvents] = useState<ShortcutEvent[]>([])
   const [trials, setTrials] = useState<ShortcutTrial[] | null>(null)
+  const [nextIds, setNextIds] = useState<Set<string>>(new Set())
   const [filter, setFilter] = useState<Filter>('all')
   const [search, setSearch] = useState('')
   const [adding, setAdding] = useState(false)
@@ -50,6 +51,7 @@ export default function ShortcutCrmPage() {
     fetchShortcutBuyers().then(setRows).catch(e => { setRows([]); setError(e.message) })
     fetchShortcutEvents(30).then(setEvents).catch(() => {})
     fetchShortcutTrials(90).then(setTrials).catch(() => setTrials(null))
+    fetchNextLevelIds().then(ids => setNextIds(new Set(ids))).catch(() => {})
   }, [])
 
   const stats = useMemo(() => shortcutStats(rows ?? []), [rows])
@@ -65,9 +67,9 @@ export default function ShortcutCrmPage() {
     const s = search.trim().toLowerCase().replace(/\s/g, '')
     return (rows ?? []).filter(b =>
       (filter === 'all' || (filter === 'paid' && b.status === 'paid') || (filter === 'lead' && b.status === 'lead') || (filter === 'stuck' && isStuck(b))
-        || (filter === 'never' && hasAccess(b) && !b.first_seen_at) || (filter === 'finished' && b.days_done >= 30) || (filter === 'remind' && !!reminderStage(b)))
+        || (filter === 'never' && hasAccess(b) && !b.first_seen_at) || (filter === 'finished' && b.days_done >= 30) || (filter === 'remind' && !!reminderStage(b)) || (filter === 'next' && nextIds.has(b.id)))
       && (!s || b.full_name.toLowerCase().replace(/\s/g, '').includes(s) || b.phone.replace(/\D/g, '').includes(s.replace(/\D/g, '') || '#') || b.token.replace('-', '').toLowerCase().includes(s.replace('-', ''))))
-  }, [rows, filter, search])
+  }, [rows, filter, search, nextIds])
 
   const patch = (id: string, p: Partial<ShortcutBuyer>) => setRows(r => r?.map(b => (b.id === id ? { ...b, ...p } : b)))
   const open = rows?.find(b => b.id === openId) ?? null
@@ -99,7 +101,7 @@ export default function ShortcutCrmPage() {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <KpiCard label="معدل التحويل" value={`${stats.conversion}%`} icon={TrendingUp} tone="orange" />
         <KpiCard label="توقفوا +3 أيام" value={stats.stuck} icon={AlertTriangle} tone="red" onClick={() => setFilter('stuck')} />
-        <KpiCard label="أنهوا 30 يومًا" value={stats.finished} icon={Check} tone="green" onClick={() => setFilter('finished')} />
+        <KpiCard label="أنهوا 30 يومًا" value={stats.finished} unit={`${nextIds.size} يريدون المستوى 2`} icon={Check} tone="green" onClick={() => setFilter(nextIds.size ? 'next' : 'finished')} />
         <KpiCard label="للتذكير اليوم" value={toRemind} unit={`${stats.leads} مهتم لم يدفع`} icon={MessageCircle} tone="zinc" onClick={() => setFilter('remind')} />
       </div>
 
@@ -257,7 +259,7 @@ function BuyerFile({ b, founder, onClose, onPatch, onDeleted }: { b: ShortcutBuy
   const remove = () => { if (window.confirm(`حذف ${b.full_name} وكل سجله من التحدي نهائيًا؟ التوكن لن يفتح التطبيق بعدها.`)) deleteShortcutBuyer(b.id).then(onDeleted).catch(e => setErr(e.message)) }
   const s = b.progress?.summary ?? {}
   const days = b.progress?.days ?? {}
-  const KIND: Record<ShortcutEvent['kind'], string> = { unlock: 'دخل بالتوكن', open: 'فتح التطبيق', day_done: 'أنهى اليوم', lead: 'ترك رقمه بعد اليوم المجاني' }
+  const KIND: Record<ShortcutEvent['kind'], string> = { unlock: 'دخل بالتوكن', open: 'فتح التطبيق', day_done: 'أنهى اليوم', lead: 'ترك رقمه بعد اليوم المجاني', next_level: 'طلب المستوى التالي' }
 
   return (
     <Modal title={b.full_name} onClose={onClose} wide>

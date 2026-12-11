@@ -16,7 +16,7 @@ export interface ShortcutBuyer {
   progress: { days?: Record<string, DaySnap>; summary?: { xp?: number; level?: number; streak?: number; speakScore?: number; listenScore?: number; vocabScore?: number; videos?: number; secsSpoken?: number; wordsLearned?: number } }
   days_done: number; current_day: number; opens: number; first_seen_at: string | null; last_seen_at: string | null; created_at: string
 }
-export interface ShortcutEvent { id: number; buyer_id: string; kind: 'unlock' | 'open' | 'day_done' | 'lead'; day: number | null; meta: { stars?: number }; at: string }
+export interface ShortcutEvent { id: number; buyer_id: string; kind: 'unlock' | 'open' | 'day_done' | 'lead' | 'next_level'; day: number | null; meta: { stars?: number }; at: string }
 
 const COLS = 'id, token, full_name, phone, city, source, status, price_mad, method, paid_at, notes, progress, days_done, current_day, opens, first_seen_at, last_seen_at, created_at'
 
@@ -61,6 +61,13 @@ export async function fetchShortcutWriting(buyerId: string): Promise<ShortcutWri
 export async function markShortcutWriting(id: string, reviewed: boolean, note?: string): Promise<void> {
   const { error } = await supabase.from('shortcut_writing').update({ reviewed_at: reviewed ? new Date().toISOString() : null, ...(note !== undefined ? { note: note.trim() || null } : {}) }).eq('id', id)
   if (error) throw new Error(error.message)
+}
+
+/** Buyers who asked for the next level from their certificate (migration 078); [] before it is applied. */
+export async function fetchNextLevelIds(): Promise<string[]> {
+  const { data, error } = await supabase.from('shortcut_events').select('buyer_id').eq('kind', 'next_level').limit(5000)
+  if (error) return []
+  return (data ?? []).map(r => r.buyer_id as string)
 }
 
 export type BuyerInput = Pick<ShortcutBuyer, 'full_name' | 'phone' | 'city' | 'source' | 'status' | 'price_mad' | 'method' | 'notes'>

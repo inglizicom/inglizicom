@@ -2575,3 +2575,17 @@ describe('English Shortcut handwriting pictures (077)', () => {
     assert.equal((await q(ctx.db, `select id from shortcut_writing`)).length, 1, 'pictures go with their buyer; a guest picture stays')
   })
 })
+
+// ════════════════════════════════════════════════════════════
+describe('English Shortcut next-level waitlist (078)', () => {
+  let ctx
+  before(async () => { ctx = await setup() })
+
+  it('takes one next-level request per buyer', async () => {
+    const b = (await one(ctx.db, `insert into shortcut_buyers (full_name, phone, status) values ('Imane R', '0655555555', 'paid') returning id`)).id
+    await q(ctx.db, `insert into shortcut_events (buyer_id, kind, day) values ($1, 'next_level', 30)`, [b])
+    await rejects(q(ctx.db, `insert into shortcut_events (buyer_id, kind, day) values ($1, 'next_level', 30)`, [b]), /unique|duplicate/)
+    await q(ctx.db, `insert into shortcut_events (buyer_id, kind, day) values ($1, 'day_done', 29), ($1, 'day_done', 30)`, [b])
+    await rejects(q(ctx.db, `insert into shortcut_events (buyer_id, kind) values ($1, 'wish')`, [b]), /check/)
+  })
+})

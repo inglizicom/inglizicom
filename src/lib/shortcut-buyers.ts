@@ -91,3 +91,12 @@ export async function saveProgress(phone: string, snap: Snapshot, open: boolean)
   ]
   if (events.length) await db.from('shortcut_events').insert(events)
 }
+
+/** The buyer asked for the next level (migration 078): one event per buyer. true when it is recorded (or already was). */
+export async function wantNextLevel(phone: string): Promise<boolean> {
+  const db = admin()
+  const { data: b } = await db.from('shortcut_buyers').select('id').eq('phone_key', normalizePhone(phone)).maybeSingle()
+  if (!b) return false
+  const { error } = await db.from('shortcut_events').insert({ buyer_id: b.id, kind: 'next_level', day: 30, meta: {} })
+  return !error || error.code === '23505'
+}
