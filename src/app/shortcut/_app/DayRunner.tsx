@@ -1,6 +1,6 @@
 'use client'
 
-/* One day of English Shortcut as a nine-phase lesson, each phase opening only when the one before it is passed:
+/* One day of English Shortcut as a ten-phase lesson, each phase opening only when the one before it is passed:
    1 Words · 2 Word test · 3 Expressions (listen, say) · 4 Expression tests · 5 Conversation (listen twice or three
    times) · 6 The same conversation with blanks · 7 Film the conversation (camera or voice only) · 8 Speech (listen)
    · 9 Film the speech, as a challenge (only the first words of each sentence show). The camera is therefore the last
@@ -12,7 +12,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Camera, Check, Eye, ImagePlus, Lock, Pause, PenLine, Play, Video, Volume2, X } from 'lucide-react'
 import { dayOf, TOTAL, WEEKS } from '@/data/shortcut/days'
 import { contentOf } from '@/data/shortcut/content'
-import { speechOf, speechTopic } from '@/data/shortcut/speeches'
+import { speechOf, speechToWrite, speechTopic } from '@/data/shortcut/speeches'
 import { isDayDone, PASS, PHASES, phaseDone, starsOf, useStore, unlockedDay, type Phase } from './store'
 import { similarity, speak, stopSpeaking, useRecorder } from './speech'
 import { Cloze, ExprTests, VocabTest } from './Tests'
@@ -36,7 +36,7 @@ const LABEL: Record<Phase, { ar: string; sub: string; cam?: boolean }> = {
   talkRec: { ar: 'صوّر الحوار', sub: 'فيديو مطلوب: بالكاميرا أو بالصوت فقط', cam: true },
   speechListen: { ar: 'استمع: خطاب «عنّي»', sub: 'نفس القصة تكبر كل يوم' },
   speechRec: { ar: 'صوّر: تحدّث عن نفسك', sub: 'تحدٍّ: النص يختفي تدريجيًا', cam: true },
-  write: { ar: 'اكتب بخط يدك وأرسل الصورة', sub: 'الحوار والخطاب من ذاكرتك' },
+  write: { ar: 'اكتب بخط يدك وأرسل الصورة', sub: 'الحوار وجديد خطابك من ذاكرتك' },
 }
 const CHAPTERS: { ar: string; phases: Phase[] }[] = [
   { ar: 'الكلمات', phases: ['words', 'vtest'] }, { ar: 'العبارات', phases: ['expr', 'etest'] },
@@ -532,10 +532,13 @@ async function shrink(file: File): Promise<Blob> {
 /** The last step of a day: the conversation and the speech written by hand from memory, corrected against the text,
     photographed and sent to the academy (/api/shortcut/writing, migration 077; the buyer's folder in the CRM). Writing
     it out fixes it in memory and brings down grammar and spelling mistakes. */
+/** "6 أسطر", "12 سطرًا": Arabic counts 3–10 with a plural and 11 and up with a singular. */
+const rows = (k: number) => `${k} ${k <= 10 ? 'أسطر' : 'سطرًا'}`
+
 function WriteStep({ n, guest, sent, onSent }: { n: number; guest: boolean; sent: number; onSent: (k: number) => void }) {
   const lines = contentOf(n).talk
   const [me] = useMe()
-  const speech = speechOf(n, me.name.trim(), me.city.trim())
+  const speech = speechToWrite(n, me.name.trim(), me.city.trim())
   const [show, setShow] = useState(false)
   const [files, setFiles] = useState<{ file: File; url: string }[]>([])
   const [state, setState] = useState<'idle' | 'sending' | 'error'>('idle')
@@ -570,7 +573,8 @@ function WriteStep({ n, guest, sent, onSent }: { n: number; guest: boolean; sent
       <Card className="p-5" shadow={C.red}>
         <Label>الخطوة الأخيرة: اكتب بخط يدك</Label>
         <ol className="mt-2 list-decimal space-y-1.5 pr-5 text-[15px] font-bold leading-relaxed">
-          <li>على ورقة، اكتب <b>الحوار</b> كاملًا ثم <b>خطابك</b> بالإنجليزية، من ذاكرتك.</li>
+          <li>على ورقة، اكتب <b>الحوار</b> كاملًا ({rows(lines.length)}) بالإنجليزية، من ذاكرتك.</li>
+          <li>{speech.whole ? <>ثم اكتب <b>خطابك كاملًا</b> ({rows(speech.lines.length)}): اليوم يوم مراجعة.</> : speech.lines.length ? <>ثم أضف <b>{speech.lines.length === 1 ? 'الجملة الجديدة' : 'الجمل الجديدة'}</b> في خطابك اليوم ({speech.lines.length}).</> : <>خطابك لم يتغيّر عن الأمس، فلا تكتبه اليوم. تكتبه كاملًا في أيام المراجعة.</>}</li>
           <li>قارن بالنص وصحّح أخطاءك بلون آخر.</li>
           <li>صوّر الورقة وأرسلها. تصل إلى أستاذك في الأكاديمية ليتابع كتابتك.</li>
         </ol>
@@ -584,10 +588,12 @@ function WriteStep({ n, guest, sent, onSent }: { n: number; guest: boolean; sent
           <div className="mt-2 space-y-1" dir="ltr" style={BRICO}>
             {lines.map((l, k) => <p key={k} className="text-[15px] font-bold"><span style={{ color: C.red }}>{l.who}:</span> {l.en}</p>)}
           </div>
-          <Label color={C.navy} className="mt-4">خطابك</Label>
-          <div className="mt-2 space-y-1" dir="ltr" style={BRICO}>
-            {speech.map((l, k) => <p key={k} className="text-[15px] font-bold">{l.en}</p>)}
-          </div>
+          {speech.lines.length > 0 && <>
+            <Label color={C.navy} className="mt-4">{speech.whole ? 'خطابك كاملًا' : 'الجديد في خطابك'}</Label>
+            <div className="mt-2 space-y-1" dir="ltr" style={BRICO}>
+              {speech.lines.map((l, k) => <p key={k} className="text-[15px] font-bold">{l.en}</p>)}
+            </div>
+          </>}
         </Card>
       )}
 

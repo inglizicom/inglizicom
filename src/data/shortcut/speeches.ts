@@ -40,3 +40,17 @@ export const speechOf = (day: number, name: string, city: string) =>
     const fill = (t: string) => t.replace(/\{name\}/g, name || 'Sara').replace(/\{city\}/g, city || 'Casablanca')
     return { en: fill(en), ar: fill(ar) }
   })
+
+/**
+ * What the student writes by hand from the speech in the day's last step (step 10). Writing the whole speech every
+ * day would grow to twelve lines on top of the conversation, so they write it whole only on day 1 and on the review
+ * days (every sixth day, as in days.ts), and on other days only the lines that are new since yesterday (often none:
+ * the speech gains a slot every few days and is reworded on days 11 and 21).
+ */
+export const speechToWrite = (day: number, name: string, city: string) => {
+  const now = speechOf(day, name, city)
+  const whole = day === 1 || day % 6 === 0
+  if (whole) return { whole, lines: now }
+  const before = new Set(speechOf(day - 1, name, city).map(l => l.en))
+  return { whole, lines: now.filter(l => !before.has(l.en)) }
+}
