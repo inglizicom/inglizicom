@@ -13,6 +13,7 @@ import { DAYS, TOTAL, WEEKS } from '@/data/shortcut/days'
 import { CONTENT } from '@/data/shortcut/content'
 import { isDayDone, nextDay, starsOf, summary, unlockedDay, useStore } from './store'
 import { BRICO, Btn, C, Card, Label, Ring, Stage, TopBar } from './ui'
+import { InboxBanner, InboxBell } from './Inbox'
 import { Certificate } from './Certificate'
 import { Notebook } from './Sheet'
 
@@ -41,8 +42,9 @@ export function Dashboard() {
 
   return (
     <Stage>
-      <TopBar><button type="button" onClick={lock} className="flex items-center gap-1.5 px-2.5 py-1.5 text-[12px] font-bold" style={{ border: '1px solid rgba(255,255,255,.35)', borderRadius: 3 }}><LogOut size={13} /> قفل</button></TopBar>
+      <TopBar><InboxBell /><button type="button" onClick={lock} className="flex items-center gap-1.5 px-2.5 py-1.5 text-[12px] font-bold" style={{ border: '1px solid rgba(255,255,255,.35)', borderRadius: 3 }}><LogOut size={13} /> قفل</button></TopBar>
       <div className="mx-auto max-w-2xl px-4 pb-20 pt-5">
+        <InboxBanner />
 
         {/* the hero: where the student is and the one button */}
         <div className="overflow-hidden" style={{ background: C.navy, borderRadius: 3, borderBottom: `6px solid ${C.saff}` }}>

@@ -102,3 +102,44 @@ export const waLink = (phone: string, text?: string) => {
   const intl = d.startsWith('0') ? '212' + d.slice(1) : d.length === 9 ? '212' + d : d
   return `https://wa.me/${intl}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 }
+
+export interface ShortcutVideo {
+  id: string; buyer_id: string; day: number; kind: 'talk' | 'speech'; path: string; secs: number; at: string
+  correction: string | null; corrected_at: string | null; seen_at: string | null; url?: string
+}
+const VIDEO_COLS = 'id, buyer_id, day, kind, path, secs, at, correction, corrected_at, seen_at'
+
+/** A buyer's recordings sent to the teacher (migration 079), newest day first, each with a one-hour link to play it.
+    null when 079 is not applied yet. */
+export async function fetchShortcutVideos(buyerId: string): Promise<ShortcutVideo[] | null> {
+  const { data, error } = await supabase.from('shortcut_videos').select(VIDEO_COLS).eq('buyer_id', buyerId).not('uploaded_at', 'is', null).order('day', { ascending: false }).order('at', { ascending: false })
+  if (error) { if (['42P01', 'PGRST205'].includes(error.code)) return null; throw new Error(error.message) }
+  const rows = (data ?? []) as ShortcutVideo[]
+  if (!rows.length) return rows
+  const { data: links } = await supabase.storage.from('shortcut-videos').createSignedUrls(rows.map(r => r.path), 3600)
+  const byPath = new Map((links ?? []).map(l => [l.path, l.signedUrl]))
+  return rows.map(r => ({ ...r, url: byPath.get(r.path) ?? undefined }))
+}
+
+/** Every recording still waiting for a correction, oldest first (the teacher's queue); [] before 079 is applied. */
+export async function fetchVideosToCorrect(): Promise<ShortcutVideo[]> {
+  const { data, error } = await supabase.from('shortcut_videos').select(VIDEO_COLS).not('uploaded_at', 'is', null).is('corrected_at', null).order('at', { ascending: true }).limit(500)
+  if (error) return []
+  return (data ?? []) as ShortcutVideo[]
+}
+
+/** Saves the teacher's correction. The student finds it in the app's bell (and the CRM can send it by WhatsApp too). */
+export async function correctShortcutVideo(id: string, text: string): Promise<void> {
+  const { data: u } = await supabase.auth.getUser()
+  const t = text.trim()
+  const { error } = await supabase.from('shortcut_videos').update(t
+    ? { correction: t, corrected_at: new Date().toISOString(), corrected_by: u.user?.id ?? null, seen_at: null }
+    : { correction: null, corrected_at: null, corrected_by: null, seen_at: null }).eq('id', id)
+  if (error) throw new Error(error.message)
+}
+
+export const videoKindAr = (k: 'talk' | 'speech') => (k === 'talk' ? 'فيديو الحوار' : 'فيديو الخطاب')
+
+/** The WhatsApp text that carries a correction, for students who do not open the app. */
+export const correctionMessage = (name: string, v: Pick<ShortcutVideo, 'day' | 'kind' | 'correction'>) =>
+  `مرحبًا ${name.split(' ')[0]}، ملاحظات أستاذك على ${videoKindAr(v.kind)} لليوم ${v.day} من English Shortcut:\n\n${v.correction}\n\nستجدها أيضًا في التطبيق (الجرس 🔔).`

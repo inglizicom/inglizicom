@@ -12,7 +12,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Camera, Check, Eye, ImagePlus, Lock, Pause, PenLine, Play, Video, Volume2, X } from 'lucide-react'
 import { dayOf, TOTAL, WEEKS } from '@/data/shortcut/days'
 import { contentOf } from '@/data/shortcut/content'
-import { speechOf, speechToWrite, speechTopic } from '@/data/shortcut/speeches'
+import { speechOf, speechTitle, speechToWrite } from '@/data/shortcut/speeches'
 import { isDayDone, PASS, PHASES, phaseDone, starsOf, useStore, unlockedDay, type Phase } from './store'
 import { similarity, speak, stopSpeaking, useRecorder } from './speech'
 import { Cloze, ExprTests, VocabTest } from './Tests'
@@ -22,6 +22,7 @@ import { sfx } from './sfx'
 import { BRICO, Btn, C, Card, Label, Result, Ring, Segs, Stage, TopBar } from './ui'
 import { LAKAART_WHATSAPP } from '@/data/lakaart-offer'
 import { SHORTCUT_PRICE_MAD } from '@/data/shortcut/price'
+import { InboxBell } from './Inbox'
 import { rememberSrc, reportTrial, sendLead, visitorId } from './trial'
 import { Certificate } from './Certificate'
 import { SheetButton } from './Sheet'
@@ -91,6 +92,7 @@ export function DayRunner({ n, guest = false }: { n: number; guest?: boolean }) 
   return (
     <Stage>
       <TopBar back={<Link href={guest ? '/challenge' : '/shortcut'} className="flex items-center text-white" aria-label={guest ? 'التحدي' : 'لوحتي'}><ArrowRight size={20} /></Link>}>
+        {!guest && <InboxBell />}
         <span className="text-[12px] font-extrabold tracking-[0.14em]" style={BRICO}><bdi>DAY {n} / {TOTAL}</bdi></span>
       </TopBar>
 
@@ -152,9 +154,9 @@ export function DayRunner({ n, guest = false }: { n: number; guest?: boolean }) 
                 {phase === 'etest' && <Gate pass={done.etest} score={st?.games.hear} what="اختبارات العبارات" next={next}><ExprTests sentences={day.sentences} scores={st?.games ?? {}} onScore={(g, s) => S.played(n, g, s)} onPass={next} /></Gate>}
                 {phase === 'talkListen' && <TalkListen n={n} listens={st?.talkListens ?? 0} onListened={() => S.listened(n, 'talk')} />}
                 {phase === 'cloze' && <Gate pass={done.cloze} score={st?.cloze} what="إكمال الحوار" next={next}><Cloze lines={c.talk} pass={PASS.cloze} onDone={s => { S.clozed(n, s); next() }} /></Gate>}
-                {phase === 'talkRec' && <TalkRec n={n} saved={st?.talk} onSaved={m => S.video(n, 'talk', m)} />}
+                {phase === 'talkRec' && <TalkRec n={n} guest={guest} saved={st?.talk} onSaved={m => S.video(n, 'talk', m)} />}
                 {phase === 'speechListen' && <SpeechListen n={n} listens={st?.speechListens ?? 0} onListened={() => S.listened(n, 'speech')} />}
-                {phase === 'speechRec' && <SpeechRec n={n} saved={st?.speech} onSaved={m => S.video(n, 'speech', m)} onHint={() => S.hinted(n)} />}
+                {phase === 'speechRec' && <SpeechRec n={n} guest={guest} saved={st?.speech} onSaved={m => S.video(n, 'speech', m)} onHint={() => S.hinted(n)} />}
                 {phase === 'write' && <WriteStep n={n} guest={guest} sent={st?.written?.n ?? 0} onSent={k => S.wrote(n, k)} />}
               </motion.div>
             </AnimatePresence>
@@ -324,7 +326,7 @@ function TalkListen({ n, listens, onListened }: { n: number; listens: number; on
 }
 
 /** Conversation, filming: the lines scroll over the camera (like the speech), so nothing is read from a page above. */
-function TalkRec({ n, saved, onSaved }: { n: number; saved?: ReturnType<typeof useStore>['store']['days'][number]['talk']; onSaved: (m: NonNullable<typeof saved>) => void }) {
+function TalkRec({ n, guest, saved, onSaved }: { n: number; guest: boolean; saved?: ReturnType<typeof useStore>['store']['days'][number]['talk']; onSaved: (m: NonNullable<typeof saved>) => void }) {
   const lines = contentOf(n).talk
   return (
     <div className="space-y-4">
@@ -332,7 +334,7 @@ function TalkRec({ n, saved, onSaved }: { n: number; saved?: ReturnType<typeof u
         <Label color={C.ok}>أتقنت الكلمات والعبارات والحوار · الكاميرا جاهزة</Label>
         <p className="mt-1.5 text-[15px] font-bold leading-relaxed">صوّر الحوار كاملًا: بدورين، أو مع صديق. النص يمرّ أمامك على الكاميرا. A و B يتبادلان الكلام.</p>
       </Card>
-      <VideoRec id={`d${n}-talk`} target={30} free label="فيديو الحوار" saved={saved} onSaved={onSaved} script={lines.map(l => `${l.who}:  ${l.en}`)} />
+      <VideoRec id={`d${n}-talk`} send={guest ? undefined : { day: n, kind: 'talk' }} target={30} free label="فيديو الحوار" saved={saved} onSaved={onSaved} script={lines.map(l => `${l.who}:  ${l.en}`)} />
     </div>
   )
 }
@@ -357,7 +359,7 @@ function SpeechListen({ n, listens, onListened }: { n: number; listens: number; 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between px-5 py-3.5" style={{ background: C.navy, borderRadius: 3, borderBottom: `6px solid ${C.red}` }}>
-        <div className="text-white"><p className="text-[11px] font-extrabold uppercase tracking-[0.14em]" style={{ ...BRICO, color: C.saff }}>Today&apos;s speech</p><p className="mt-0.5 text-[22px] font-extrabold leading-tight" dir="ltr" style={BRICO}>{speechTopic(dayOf(n)!.week)[0]}</p></div>
+        <div className="text-white"><p className="text-[11px] font-extrabold uppercase tracking-[0.14em]" style={{ ...BRICO, color: C.saff }}>Today&apos;s speech</p><p className="mt-0.5 text-[22px] font-extrabold leading-tight" dir="ltr" style={BRICO}>{speechTitle(n)[0]}</p></div>
         <span className="px-3.5 py-1.5 text-[19px] font-extrabold" style={{ background: C.saff, color: C.navy, borderRadius: 3, ...BRICO }}>{c.seconds}s</span>
       </div>
       <Card className="p-4" shadow={C.saff}>
@@ -386,7 +388,7 @@ function SpeechListen({ n, listens, onListened }: { n: number; listens: number; 
 }
 
 /** Speech, filming: a challenge. Only the first words of each sentence show; the rest comes from memory. */
-function SpeechRec({ n, saved, onSaved, onHint }: { n: number; saved?: ReturnType<typeof useStore>['store']['days'][number]['speech']; onSaved: (m: NonNullable<typeof saved>) => void; onHint: () => void }) {
+function SpeechRec({ n, guest, saved, onSaved, onHint }: { n: number; guest: boolean; saved?: ReturnType<typeof useStore>['store']['days'][number]['speech']; onSaved: (m: NonNullable<typeof saved>) => void; onHint: () => void }) {
   const c = contentOf(n)
   const [me] = useMe()
   const text = speechOf(n, me.name.trim(), me.city.trim())
@@ -399,7 +401,7 @@ function SpeechRec({ n, saved, onSaved, onHint }: { n: number; saved?: ReturnTyp
         <p className="mt-1 text-[16px] font-bold leading-relaxed">يظهر أمامك أول 3 كلمات من كل جملة فقط. قل الباقي من ذاكرتك، وأضف في النهاية جملة من عندك. المدة {c.seconds} ثانية.</p>
         <button type="button" onClick={() => { setFull(f => !f); if (!full) onHint() }} className="mt-3 flex items-center gap-2 px-4 py-2 text-[13px] font-extrabold" style={{ background: full ? C.saff : '#fff', border: `2px solid ${C.navy}`, borderRadius: 3 }}><Eye size={15} /> {full ? 'النص الكامل ظاهر (مساعدة)' : 'أحتاج مساعدة: أظهر النص كاملًا'}</button>
       </Card>
-      <VideoRec key={String(full)} id={`d${n}-speech`} target={c.seconds} label={`قل الخطاب ${c.seconds} ثانية`} saved={saved} onSaved={onSaved} script={text.map(l => full ? l.en : cue(l.en))} />
+      <VideoRec key={String(full)} id={`d${n}-speech`} send={guest ? undefined : { day: n, kind: 'speech' }} target={c.seconds} label={`قل الخطاب ${c.seconds} ثانية`} saved={saved} onSaved={onSaved} script={text.map(l => full ? l.en : cue(l.en))} />
     </div>
   )
 }
@@ -579,7 +581,7 @@ function WriteStep({ n, guest, sent, onSent }: { n: number; guest: boolean; sent
         <Label>الخطوة الأخيرة: اكتب بخط يدك</Label>
         <ol className="mt-2 list-decimal space-y-1.5 pr-5 text-[15px] font-bold leading-relaxed">
           <li>على ورقة، اكتب <b>الحوار</b> كاملًا ({rows(lines.length)}) بالإنجليزية، من ذاكرتك.</li>
-          <li>{speech.whole ? <>ثم اكتب <b>خطابك كاملًا</b> ({rows(speech.lines.length)}): اليوم يوم مراجعة.</> : speech.lines.length ? <>ثم أضف <b>{speech.lines.length === 1 ? 'الجملة الجديدة' : 'الجمل الجديدة'}</b> في خطابك اليوم ({speech.lines.length}).</> : <>خطابك لم يتغيّر عن الأمس، فلا تكتبه اليوم. تكتبه كاملًا في أيام المراجعة.</>}</li>
+          <li>{speech.whole ? <>ثم اكتب <b>خطابك كاملًا</b> ({rows(speech.lines.length)}): اليوم يوم مراجعة أو بداية.</> : <>خطاب اليوم تقوله في الفيديو فقط، فلا تكتبه. تكتب الخطاب كاملًا في اليوم الأول وفي أيام المراجعة.</>}</li>
           <li>قارن بالنص وصحّح أخطاءك بلون آخر.</li>
           <li>صوّر الورقة وأرسلها. تصل إلى أستاذك في الأكاديمية ليتابع كتابتك.</li>
         </ol>

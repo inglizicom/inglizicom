@@ -6,7 +6,7 @@
 
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { ArrowLeft, Ban, Camera, Check, ChevronDown, GraduationCap, Image as ImageIcon, KeyRound, MessageCircle, MessagesSquare, Mic, Minus, Route, Users } from 'lucide-react'
+import { ArrowLeft, Ban, Camera, Check, ChevronDown, Download, MessageSquareText, GraduationCap, Image as ImageIcon, KeyRound, MessageCircle, MessagesSquare, Mic, Minus, Route, Users } from 'lucide-react'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { CARD, CTA_GOLD, FaqList, ICON_TILE, NavyGround, SectionTitle } from '@/components/site/kit'
@@ -169,7 +169,7 @@ export function Landing() {
               </li>
             ))}
           </ol>
-          <p className="mt-8 flex items-center justify-center gap-2 text-center text-[14px] font-semibold text-[#454B6B]"><Camera size={18} className="text-[#A3262A]" /> تسجيل مطلوب كل يوم، بالكاميرا أو بالصوت فقط كما تحب. تسجيلاتك تبقى على جهازك ولا يراها أحد.</p>
+          <p className="mt-8 flex items-center justify-center gap-2 text-center text-[14px] font-semibold text-[#454B6B]"><Camera size={18} className="text-[#A3262A]" /> تسجيل مطلوب كل يوم، بالكاميرا أو بالصوت فقط كما تحب. تسجيلاتك تبقى على جهازك، ولا يراها أحد إلا أستاذك إذا أرسلتها له ليصحّحها.</p>
         </Section>
 
         <Section>
@@ -194,6 +194,27 @@ export function Landing() {
                 </ol>
               </details>
             ))}
+          </div>
+        </Section>
+
+        <Section id="download">
+          <SectionTitle kicker="ملفاتك" title="في نهاية كل يوم، ورقتك أنت بصيغة PDF" sub="كلماتك وعباراتك وحوارك وخطابك باسمك، بتصميم الكتب. وبعد اليوم الثلاثين يصير كل شيء دفترًا واحدًا." />
+          <div className="mt-10 grid items-center gap-10 lg:grid-cols-2">
+            <div className="relative mx-auto flex max-w-[460px] justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/shortcut/sheet-1.webp" alt="الصفحة الأولى من ورقة اليوم: الكلمات والعبارات" loading="lazy" className="relative z-10 w-[58%] -rotate-3 border-2 border-[#0E1240] shadow-[8px_8px_0_0_#F2B300]" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/shortcut/sheet-2.webp" alt="الصفحة الثانية: الحوار والخطاب" loading="lazy" className="-mr-10 mt-8 w-[58%] rotate-3 border-2 border-[#0E1240] shadow-[8px_8px_0_0_#A3262A]" />
+            </div>
+            <div>
+              <ul className="space-y-3 text-[15.5px] font-bold leading-loose text-[#0E1240]">
+                {['ورقة كل يوم: كلمات برسوماتها، العبارات، الحوار كاملًا وخطابك باسمك ومدينتك، في صفحة أو صفحتين.', 'تحمّلها بعد كل يوم، وتجدها كلها في «دفتري» على لوحتك لتعيد تحميلها متى شئت.', 'بعد اليوم الثلاثين: دفتر واحد بغلاف باسمك، الأيام الثلاثين وفهرس من A إلى Z لكل كلمة تعلّمتها.', 'تطبعها أو تراجعها على هاتفك قبل النوم. كل ما درسته في مكان واحد.'].map(t => (
+                  <li key={t} className="flex gap-3"><Check size={20} strokeWidth={3} className="mt-1.5 shrink-0 text-[#1E8E5A]" />{t}</li>
+                ))}
+              </ul>
+              <a href="/api/shortcut/sheet?day=1" className={`${CTA_GOLD} mt-7 text-[16px] px-7 py-3.5`}><Download size={18} /> حمّل نموذج ورقة اليوم الأول (PDF)</a>
+              <p className="mt-3 flex items-center gap-2 text-[13.5px] font-semibold leading-relaxed text-[#454B6B]"><MessageSquareText size={16} className="shrink-0 text-[#A3262A]" /> وإذا أرسلت فيديو الحوار أو الخطاب إلى أستاذك، تصلك ملاحظاته مكتوبة في التطبيق.</p>
+            </div>
           </div>
         </Section>
 

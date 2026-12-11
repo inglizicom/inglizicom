@@ -1,56 +1,339 @@
 /**
- * The speech of every day is the same one: "About me". The student trains to talk about themselves, so the speech
- * is built as ten slots in a fixed order (how I feel, learning, languages, family, my day, what I like, the
- * weekend, tomorrow, my dream, a closing message) that GROW in two ways: later days include more slots (3 on day 1,
- * 10 on day 30: about 20 seconds becomes a minute and more) and later days use a richer version of each slot
- * (days 1-10 short present sentences, 11-20 with connectors, 21-30 with past and future). Because the story stays
- * the same and only grows, each day the student says the old sentences faster and adds a few new ones: that
- * repetition is the training. {name} and {city} are replaced with what the student typed.
- * Rows are "English|Arabic". Arabic is written to suit a man or a woman.
+ * The speech of every day (step 9): a short talk of the student's own, different every day. Each is about the topic
+ * of its day (days.ts), in the first person, in easy English that uses what the student has learned so far, and the
+ * talks grow from 5 lines (about 20 seconds) on day 1 to 12 lines (a minute) on day 30; the review days (6, 12, 18,
+ * 24) retell the weeks before, and day 30 is the student's whole story. {name} and {city} are replaced with what the
+ * student typed. Rows are "English|Arabic"; the Arabic suits a man or a woman. The talk is first heard, then said
+ * from its first words (the challenge), then, on day 1 and on review days, written by hand (speechToWrite).
  */
 
-export const OPENING = 'Hello, my name is {name}, and I’m from {city}.|مرحبًا، اسمي {name} وأنا من {city}.'
-export const CLOSING = 'Thank you for listening!|شكرًا على استماعكم!'
-
-/** Each slot has three versions: days 1-10, 11-20, 21-30. */
-const SLOTS: [string, string, string][] = [
-  ['I’m happy to be here today.|يسعدني أن أكون هنا اليوم.', 'I’m really happy to be here today.|يسعدني جدًا أن أكون هنا اليوم.', 'I’m very happy to be here today, and a little nervous.|يسعدني كثيرًا أن أكون هنا اليوم وأشعر ببعض التوتر.'],
-  ['I’m learning English for thirty days.|أتعلّم الإنجليزية ثلاثين يومًا.', 'I’m learning English every day, and I practise a little.|أتعلّم الإنجليزية كل يوم وأتدرّب قليلًا.', 'I’m learning English every day, and it’s getting easier.|أتعلّم الإنجليزية كل يوم وتصبح أسهل.'],
-  ['I speak Arabic, and now a little English.|أتكلّم العربية والآن قليلًا من الإنجليزية.', 'I speak Arabic and some French, and now I’m adding English.|أتكلّم العربية وبعض الفرنسية والآن أضيف الإنجليزية.', 'I speak Arabic and some French, and English is my new language.|أتكلّم العربية وبعض الفرنسية والإنجليزية لغتي الجديدة.'],
-  ['I have a family, and I love them.|عندي عائلة وأحبهم.', 'I have a small family, and I love them very much.|عندي عائلة صغيرة وأحبهم كثيرًا.', 'My family is the most important thing in my life.|عائلتي أهم شيء في حياتي.'],
-  ['I wake up early every day.|أستيقظ باكرًا كل يوم.', 'I wake up early, have breakfast, and start my day.|أستيقظ باكرًا وأفطر وأبدأ يومي.', 'I wake up early, have breakfast with my family, and start my day with energy.|أستيقظ باكرًا وأفطر مع عائلتي وأبدأ يومي بنشاط.'],
-  ['I like coffee, music, and my friends.|أحب القهوة والموسيقى وأصدقائي.', 'I like coffee and music, and I love spending time with friends.|أحب القهوة والموسيقى وقضاء الوقت مع الأصدقاء.', 'I like coffee, music, and good food, but I love my friends the most.|أحب القهوة والموسيقى والأكل الجيد لكنني أحب أصدقائي أكثر.'],
-  ['On weekends, I meet my friends.|في عطلة الأسبوع ألتقي بأصدقائي.', 'On weekends, I meet my friends at a café, and we talk for hours.|في عطلة الأسبوع ألتقي بأصدقائي في مقهى ونتحدث لساعات.', 'Last weekend, I met my friends at a café, and we talked for hours.|في عطلة الأسبوع الماضية التقيت بأصدقائي في مقهى وتحدثنا لساعات.'],
-  ['Tomorrow, I will practise again.|غدًا سأتدرّب مرة أخرى.', 'Tomorrow, I will practise again and learn new words.|غدًا سأتدرّب مرة أخرى وأتعلّم كلمات جديدة.', 'Tomorrow, I’m going to practise again, and next year I want to travel.|غدًا سأتدرّب مرة أخرى والسنة القادمة أريد أن أسافر.'],
-  ['My dream is to speak English.|حلمي أن أتكلّم الإنجليزية.', 'My dream is to speak English with confidence.|حلمي أن أتكلّم الإنجليزية بثقة.', 'My dream is to speak English with confidence and meet people from many countries.|حلمي أن أتكلّم الإنجليزية بثقة وأقابل ناسًا من بلدان كثيرة.'],
-  ['I’m proud of myself, and you can do it too!|أشعر بالفخر بنفسي وأنت أيضًا تستطيع!', 'I’m proud of myself, because I don’t stop. You can do it too!|أشعر بالفخر بنفسي لأنني لا أتوقف. وأنت أيضًا تستطيع!', 'My English isn’t perfect, but it’s getting better, and I’m proud of myself. You can do it too!|إنجليزيتي ليست مثالية لكنها تتحسّن وأشعر بالفخر بنفسي. وأنت أيضًا تستطيع!'],
+/** [title, Arabic title, lines] for each of the thirty days. */
+const SPEECHES: [string, string, string[]][] = [
+  ['Introduce yourself', 'قدّم نفسك', [
+    'Hello, my name is {name}.|مرحبًا، اسمي {name}.',
+    'I’m from {city}.|أنا من {city}.',
+    'I’m learning English for thirty days.|أتعلّم الإنجليزية لمدة ثلاثين يومًا.',
+    'I’m happy to be here today.|يسعدني أن أكون هنا اليوم.',
+    'Thank you for listening!|شكرًا على استماعكم!']],
+  ['Where I’m from', 'من أين أنا', [
+    'I’m from {city}, in Morocco.|أنا من {city} في المغرب.',
+    '{city} is a nice place.|{city} مكان جميل.',
+    'I speak Arabic and some French.|أتكلّم العربية وبعض الفرنسية.',
+    'Now I’m learning English.|والآن أتعلّم الإنجليزية.',
+    'I want to speak it every day.|أريد أن أتكلّمها كل يوم.']],
+  ['Numbers', 'الأرقام', [
+    'Today I’m talking about numbers.|اليوم أتحدث عن الأرقام.',
+    'One, two, three, four, five.|واحد، اثنان، ثلاثة، أربعة، خمسة.',
+    'Six, seven, eight, nine, ten.|ستة، سبعة، ثمانية، تسعة، عشرة.',
+    'My phone number has nine numbers.|رقم هاتفي فيه تسعة أرقام.',
+    'I can say it in English now!|أستطيع قوله بالإنجليزية الآن!']],
+  ['My family', 'عائلتي', [
+    'Let me tell you about my family.|دعوني أحدّثكم عن عائلتي.',
+    'I have a mother and a father.|عندي أم وأب.',
+    'I have brothers and sisters.|عندي إخوة وأخوات.',
+    'We live together and we love each other.|نسكن معًا ونحب بعضنا.',
+    'My family is very important to me.|عائلتي مهمة جدًا بالنسبة لي.',
+    'Thank you for listening!|شكرًا على استماعكم!']],
+  ['My work or study', 'عملي أو دراستي', [
+    'Now I’ll talk about my work or my studies.|الآن سأتحدث عن عملي أو دراستي.',
+    'I study, or I have a job.|أدرس أو عندي عمل.',
+    'I start at nine in the morning.|أبدأ في التاسعة صباحًا.',
+    'I finish in the afternoon.|أنتهي بعد الظهر.',
+    'I like what I do.|أحب ما أفعله.',
+    'Thank you for listening!|شكرًا على استماعكم!']],
+  ['Review: all about me', 'مراجعة: كل شيء عنّي', [
+    'Hello everyone, my name is {name}.|مرحبًا بالجميع، اسمي {name}.',
+    'I’m from {city}, and I speak Arabic and French.|أنا من {city} وأتكلّم العربية والفرنسية.',
+    'I have a family, and I love them very much.|عندي عائلة وأحبها كثيرًا.',
+    'I study or work every day.|أدرس أو أعمل كل يوم.',
+    'I’m learning English because I want to speak it.|أتعلّم الإنجليزية لأنني أريد أن أتكلّمها.',
+    'After six days, I can introduce myself.|بعد ستة أيام أستطيع أن أقدّم نفسي.',
+    'Thank you for listening!|شكرًا على استماعكم!']],
+  ['My day', 'يومي', [
+    'Let me tell you about my day.|دعوني أحدّثكم عن يومي.',
+    'I wake up at seven in the morning.|أستيقظ في السابعة صباحًا.',
+    'I have breakfast at half past seven.|أتناول الفطور في السابعة والنصف.',
+    'I have lunch at one.|أتغدّى في الواحدة.',
+    'In the evening, I’m with my family.|في المساء أكون مع عائلتي.',
+    'I go to bed at eleven.|أنام في الحادية عشرة.',
+    'This is my day. Thank you!|هذا هو يومي. شكرًا!']],
+  ['At the café', 'في المقهى', [
+    'I love going to the café.|أحب الذهاب إلى المقهى.',
+    'I always ask for a coffee with milk.|أطلب دائمًا قهوة بالحليب.',
+    'I don’t take sugar.|لا أضع سكرًا.',
+    'Sometimes I have a cake too.|أحيانًا آخذ كعكة أيضًا.',
+    'The café is a good place to meet friends.|المقهى مكان جيد للقاء الأصدقاء.',
+    'I ask for the bill and I leave a small tip.|أطلب الحساب وأترك بقشيشًا صغيرًا.',
+    'Thank you for listening!|شكرًا على استماعكم!']],
+  ['At the restaurant', 'في المطعم', [
+    'My favourite place to eat is a small restaurant.|مكاني المفضل للأكل مطعم صغير.',
+    'I like chicken tagine with bread.|أحب طاجين الدجاج مع الخبز.',
+    'My friends like fish and salad.|أصدقائي يحبون السمك والسلطة.',
+    'We order the food and we wait.|نطلب الأكل وننتظر.',
+    'The food is always delicious.|الأكل لذيذ دائمًا.',
+    'After the meal, I ask for the bill.|بعد الأكل أطلب الحساب.',
+    'It’s a good time with friends.|إنه وقت جميل مع الأصدقاء.',
+    'Thank you for listening!|شكرًا على استماعكم!']],
+  ['Prices', 'الأسعار', [
+    'Today I’m talking about prices.|اليوم أتحدث عن الأسعار.',
+    'In Morocco, I always ask: how much is it?|في المغرب أسأل دائمًا: بكم هذا؟',
+    'Sometimes it’s too expensive.|أحيانًا يكون غاليًا جدًا.',
+    'So I ask for a cheaper price.|فأطلب سعرًا أرخص.',
+    'A small bag is fifty dirhams.|الكيس الصغير بخمسين درهمًا.',
+    'If the price is good, I buy it.|إن كان السعر جيدًا أشتريه.',
+    'I pay and I say thank you.|أدفع وأقول شكرًا.',
+    'Shopping in English is easy now!|التسوّق بالإنجليزية سهل الآن!']],
+  ['At the market', 'في السوق', [
+    'I like the market near my home.|أحب السوق قرب بيتي.',
+    'There are shirts, shoes and bags.|هناك قمصان وأحذية وحقائب.',
+    'I don’t say “yes” right away.|لا أقول «نعم» مباشرة.',
+    'I say: I’m just looking.|أقول: أنا أتفرّج فقط.',
+    'Then I ask for a bigger size and I try it on.|ثم أطلب مقاسًا أكبر وأجرّبه.',
+    'I pay in cash.|أدفع نقدًا.',
+    'The seller says: have a nice day.|يقول لي البائع: يومًا سعيدًا.',
+    'I love my market!|أحب سوقي!']],
+  ['Review: a day of shopping', 'مراجعة: يوم تسوّق', [
+    'Every Saturday, I go shopping.|كل سبت أذهب للتسوّق.',
+    'I look at shirts and shoes.|أنظر إلى القمصان والأحذية.',
+    'I ask: how much is it?|أسأل: بكم هذا؟',
+    'It’s often too expensive.|غالبًا يكون غاليًا جدًا.',
+    'I ask: can you make it cheaper?|أسأل: هل يمكن أن تجعله أرخص؟',
+    'The seller gives me a good price.|يعطيني البائع سعرًا جيدًا.',
+    'I pay and I take my receipt.|أدفع وآخذ الوصل.',
+    'I’m happy with my new shirt.|يسعدني قميصي الجديد.',
+    'Thank you for listening!|شكرًا على استماعكم!']],
+  ['My neighbourhood', 'حيّي', [
+    'Let me tell you how to come to my home.|دعوني أخبركم كيف تصلون إلى بيتي.',
+    'From the station, go straight.|من المحطة امشِ إلى الأمام.',
+    'Turn left at the first corner.|انعطف يسارًا عند الزاوية الأولى.',
+    'Then turn right.|ثم انعطف يمينًا.',
+    'My home is not far from the station.|بيتي ليس بعيدًا عن المحطة.',
+    'It’s near a small shop.|إنه قرب محل صغير.',
+    'It’s next to a bank.|بجانب بنك.',
+    'You can’t miss it.|لا يمكنك أن تخطئه.',
+    'Welcome to my neighbourhood!|مرحبًا بكم في حيّي!']],
+  ['A taxi ride', 'رحلة بسيارة أجرة', [
+    'I sometimes take a taxi to the airport.|أحيانًا أركب سيارة أجرة إلى المطار.',
+    'I say: to the airport, please.|أقول: إلى المطار من فضلك.',
+    'I ask: how long will it take?|أسأل: كم سيستغرق الطريق؟',
+    'There is a lot of traffic in the morning.|هناك زحمة كبيرة في الصباح.',
+    'I ask the driver to turn on the meter.|أطلب من السائق تشغيل العدّاد.',
+    'The driver drives slowly, and that’s good.|السائق يسوق ببطء وهذا جيد.',
+    'After thirty minutes, we arrive.|بعد ثلاثين دقيقة نصل.',
+    'I pay the fare and I say thank you.|أدفع الأجرة وأقول شكرًا.',
+    'Taxi English is easy!|الإنجليزية في سيارة الأجرة سهلة!']],
+  ['A trip by train', 'رحلة بالقطار', [
+    'I love travelling by train.|أحب السفر بالقطار.',
+    'I buy a ticket to Marrakech.|أشتري تذكرة إلى مراكش.',
+    'I ask: what time does the train leave?|أسأل: متى يغادر القطار؟',
+    'It leaves from platform three.|يغادر من الرصيف الثالث.',
+    'I find my seat near the window.|أجد مقعدي قرب النافذة.',
+    'Sometimes the train is late.|أحيانًا يتأخر القطار.',
+    'I don’t mind, I listen to music.|لا يهمني، أستمع إلى الموسيقى.',
+    'The trip is long, but it’s comfortable.|الرحلة طويلة لكنها مريحة.',
+    'The trip ends well.|تنتهي الرحلة بخير.']],
+  ['At the pharmacy', 'في الصيدلية', [
+    'When I don’t feel well, I go to the pharmacy.|حين لا أشعر أنني بخير أذهب إلى الصيدلية.',
+    'I say: I have a headache.|أقول: عندي صداع.',
+    'Or I say: I have a cold and a cough.|أو أقول: عندي زكام وسعال.',
+    'The pharmacist gives me medicine.|يعطيني الصيدلي دواءً.',
+    'I ask: how often should I take it?|أسأل: كم مرة آخذه؟',
+    'The answer is: twice a day, after meals.|والجواب: مرتين في اليوم بعد الأكل.',
+    'I ask: is it safe?|أسأل: هل هو آمن؟',
+    'I drink a lot of water.|أشرب ماءً كثيرًا.',
+    'I rest at home.|أرتاح في البيت.',
+    'After two days, I feel better.|بعد يومين أشعر بتحسّن.']],
+  ['At the doctor', 'عند الطبيب', [
+    'Health is very important.|الصحة مهمة جدًا.',
+    'When I’m sick, I go to the doctor.|حين أمرض أذهب إلى الطبيب.',
+    'I say: I don’t feel well.|أقول: لا أشعر أنني بخير.',
+    'My stomach hurts, and I have a fever.|بطني يؤلمني وعندي حمّى.',
+    'The doctor asks: since when?|يسأل الطبيب: منذ متى؟',
+    'I answer: since yesterday.|أجيب: منذ أمس.',
+    'He checks if I’m allergic to anything.|يتأكد إن كانت عندي حساسية من شيء.',
+    'I need rest and good food.|أحتاج راحة وأكلًا جيدًا.',
+    'I take the medicine and I stay in bed.|آخذ الدواء وأبقى في السرير.',
+    'Thank you, doctor!|شكرًا يا دكتور!']],
+  ['Review: I need help', 'مراجعة: أحتاج مساعدة', [
+    'Sometimes I need help in a new city.|أحيانًا أحتاج مساعدة في مدينة جديدة.',
+    'I lose my way, and I don’t know where I am.|أضلّ الطريق ولا أعرف أين أنا.',
+    'I say: excuse me, can you help me?|أقول: عفوًا هل يمكنك مساعدتي؟',
+    'I ask: where is the pharmacy?|أسأل: أين الصيدلية؟',
+    'The person says: turn right, then go straight.|يقول لي: انعطف يمينًا ثم امشِ إلى الأمام.',
+    'Sometimes I don’t understand.|أحيانًا لا أفهم.',
+    'So I say: can you speak slowly, please?|فأقول: هل يمكنك أن تتكلّم ببطء من فضلك؟',
+    'People are friendly and they help me.|الناس ودودون ويساعدونني.',
+    'Then I say: thank you so much.|ثم أقول: شكرًا جزيلًا.',
+    'Now I’m not afraid to ask for help.|الآن لا أخاف من طلب المساعدة.']],
+  ['My phone', 'هاتفي', [
+    'My phone is very important in my life.|هاتفي مهم جدًا في حياتي.',
+    'I call my family every day.|أتصل بعائلتي كل يوم.',
+    'I send messages to my friends.|أرسل رسائل إلى أصدقائي.',
+    'Sometimes I can’t hear well because of the signal.|أحيانًا لا أسمع جيدًا بسبب الشبكة.',
+    'Then I say: can you call me back later?|فأقول: هل يمكنك أن تتصل بي لاحقًا؟',
+    'My battery is often low.|بطاريتي ضعيفة غالبًا.',
+    'So I always take my charger.|لذلك آخذ معي الشاحن دائمًا.',
+    'I don’t like long calls at work.|لا أحب المكالمات الطويلة في العمل.',
+    'I’m busy, so I send a message.|عندي شغل، لذا أرسل رسالة.',
+    'A phone is a great tool for learning English!|الهاتف أداة رائعة لتعلّم الإنجليزية!']],
+  ['My weekend plan', 'خطتي لعطلة الأسبوع', [
+    'Let me tell you about my weekend plan.|دعوني أحدّثكم عن خطتي لعطلة نهاية الأسبوع.',
+    'On Saturday, I’m free.|يوم السبت أنا متفرغ.',
+    'I want to meet my friends in the park.|أريد أن ألتقي بأصدقائي في الحديقة.',
+    'We’re going to the cinema at six.|سنذهب إلى السينما في السادسة.',
+    'We want to see a new film.|نريد مشاهدة فيلم جديد.',
+    'After the film, we’re going to have dinner.|بعد الفيلم سنتعشّى.',
+    'We know a nice place near the beach.|نعرف مكانًا جميلًا قرب الشاطئ.',
+    'I’m never late.|لا أتأخر أبدًا.',
+    'It’s going to be a great evening.|ستكون أمسية رائعة.',
+    'See you there!|نلتقي هناك!']],
+  ['What I like', 'ما أحب', [
+    'Now I’ll talk about my hobbies.|الآن سأتحدث عن هواياتي.',
+    'I love music, and I listen to it every day.|أحب الموسيقى وأستمع إليها كل يوم.',
+    'I like football, but I hate sports on TV.|أحب كرة القدم لكنني أكره متابعة الرياضة على التلفاز.',
+    'On weekends, I like reading and cooking.|في عطلة الأسبوع أحب القراءة والطبخ.',
+    'My favourite food is couscous.|طعامي المفضل الكسكس.',
+    'I don’t like spicy food.|لا أحب الأكل الحار.',
+    'My favourite movie is a funny movie.|فيلمي المفضل فيلم مضحك.',
+    'I like swimming in summer.|أحب السباحة في الصيف.',
+    'I don’t like dancing in front of people.|لا أحب الرقص أمام الناس.',
+    'What about you?|وأنتم؟',
+    'Tell me your hobbies!|أخبروني عن هواياتكم!']],
+  ['The weather', 'الطقس', [
+    'The weather is an easy subject to talk about.|الطقس موضوع سهل للحديث.',
+    'In summer, it’s very hot and sunny.|في الصيف يكون الجو حارًا جدًا ومشمسًا.',
+    'I don’t like the heat.|لا أحب الحرّ.',
+    'In winter, it’s cold and it rains.|في الشتاء يكون الجو باردًا وتمطر.',
+    'I love the rain, but I take an umbrella.|أحب المطر لكنني آخذ مظلة.',
+    'In spring, it’s warm and beautiful.|في الربيع يكون الجو دافئًا وجميلًا.',
+    'It’s never too hot or too cold.|لا يكون حارًا جدًا ولا باردًا جدًا.',
+    'It’s my favourite season.|إنه فصلي المفضل.',
+    'Today, the weather is nice.|اليوم الطقس جميل.',
+    'Tomorrow, it’s going to be cloudy.|غدًا سيكون الجو غائمًا.',
+    'What’s the weather like in your city?|كيف الطقس في مدينتكم؟']],
+  ['At the hotel', 'في الفندق', [
+    'I love staying in a hotel.|أحب الإقامة في فندق.',
+    'I say: I have a reservation.|أقول: عندي حجز.',
+    'I give my name and my passport.|أعطي اسمي وجواز سفري.',
+    'I take a room for two nights.|آخذ غرفة لليلتين.',
+    'The receptionist gives me the key.|يعطيني موظف الاستقبال المفتاح.',
+    'I ask: is there wifi in the room?|أسأل: هل يوجد واي فاي في الغرفة؟',
+    'I ask: what time is breakfast?|أسأل: متى الفطور؟',
+    'Breakfast is from seven to ten.|الفطور من السابعة إلى العاشرة.',
+    'If something doesn’t work, I tell reception.|إن لم يعمل شيء أخبر الاستقبال.',
+    'I check out at noon.|أغادر الفندق عند الظهر.',
+    'I say thank you and goodbye.|أشكرهم وأودّعهم.']],
+  ['Review: invite a friend', 'مراجعة: أدعو صديقًا', [
+    'Let me invite you to something.|دعوني أدعوكم إلى شيء.',
+    'Are you free on Saturday?|هل أنت متفرغ يوم السبت؟',
+    'Let’s have a coffee at six.|لنشرب قهوة في السادسة.',
+    'I know a nice café near the station.|أعرف مقهى جميلًا قرب المحطة.',
+    'You can bring your sister, too.|يمكنك أن تحضر أختك أيضًا.',
+    'We can talk about our week.|يمكننا أن نتحدث عن أسبوعنا.',
+    'I love to meet my friends.|أحب لقاء أصدقائي.',
+    'Don’t be late!|لا تتأخر!',
+    'If you can’t come, please call me.|إن لم تستطع الحضور اتصل بي من فضلك.',
+    'I think it’s a great plan.|أظن أنها خطة رائعة.',
+    'See you on Saturday!|نلتقي يوم السبت!']],
+  ['Yesterday', 'أمس', [
+    'Yesterday was a good day.|كان أمس يومًا جيدًا.',
+    'I woke up early, at seven.|استيقظت باكرًا في السابعة.',
+    'I went to work by bus.|ذهبت إلى العمل بالحافلة.',
+    'I had lunch with my friend.|تغدّيت مع صديق.',
+    'In the evening, we watched a match.|في المساء شاهدنا مباراة.',
+    'Our team won, two to one!|فاز فريقنا اثنين مقابل واحد!',
+    'After the match, we ate at a small restaurant.|بعد المباراة أكلنا في مطعم صغير.',
+    'I bought a new shirt too.|اشتريت قميصًا جديدًا أيضًا.',
+    'I came home at ten.|عدت إلى البيت في العاشرة.',
+    'I enjoyed the whole day.|استمتعت بيومي كله.',
+    'What did you do yesterday?|ماذا فعلتم أمس؟',
+    'Tell me about your day!|أخبروني عن يومكم!']],
+  ['My plans', 'خططي', [
+    'Now I’ll talk about my plans.|الآن سأتحدث عن خططي.',
+    'Next month, I’m going to travel.|الشهر القادم سأسافر.',
+    'I’m going to take a plane to Spain.|سأركب الطائرة إلى إسبانيا.',
+    'I want to visit Madrid with my cousin.|أريد زيارة مدريد مع ابن عمي.',
+    'We’re going to stay two weeks.|سنبقى أسبوعين.',
+    'I want to save some money before the trip.|أريد أن أدّخر بعض المال قبل الرحلة.',
+    'Maybe I’ll study English abroad.|ربما أدرس الإنجليزية في الخارج.',
+    'I’m going to take an English course.|سأتابع دورة في الإنجليزية.',
+    'My dream is to speak English with confidence.|حلمي أن أتكلّم الإنجليزية بثقة.',
+    'I can’t wait!|لا أطيق الانتظار!',
+    'What are your plans?|ما هي خططكم؟',
+    'Thank you for listening!|شكرًا على استماعكم!']],
+  ['My opinion', 'رأيي', [
+    'I want to give you my opinion.|أريد أن أعطيكم رأيي.',
+    'I think learning English is very important.|أظن أن تعلّم الإنجليزية مهم جدًا.',
+    'It helps in work and in travel.|إنه يساعد في العمل وفي السفر.',
+    'Some people say it’s difficult.|يقول بعض الناس إنه صعب.',
+    'I don’t agree with them.|لا أتفق معهم.',
+    'It’s easy if you speak every day.|إنه سهل إذا تكلّمت كل يوم.',
+    'In my opinion, practice is the best way.|في رأيي التدريب هو أفضل طريقة.',
+    'Of course, it depends on the person.|طبعًا، الأمر يعتمد على الشخص.',
+    'But I’m sure that you can do it.|لكن لا شك عندي أنكم تستطيعون.',
+    'Let’s choose to learn together.|لنختر أن نتعلّم معًا.',
+    'That’s my opinion.|هذا رأيي.',
+    'What do you think?|ما رأيكم؟']],
+  ['Solving a problem', 'حل مشكلة', [
+    'Let me tell you about a problem.|دعوني أحدّثكم عن مشكلة.',
+    'I bought a phone last week.|اشتريت هاتفًا الأسبوع الماضي.',
+    'It doesn’t work.|إنه لا يعمل.',
+    'The screen is broken.|الشاشة معطّلة.',
+    'I went back to the shop.|رجعت إلى المحل.',
+    'I said: excuse me, I have a problem.|قلت: عفوًا عندي مشكلة.',
+    'I asked to speak to the manager.|طلبت التحدث مع المدير.',
+    'I showed my receipt.|أريتهم الوصل.',
+    'I asked for a refund, politely.|طلبت استرجاع المال بأدب.',
+    'The manager said sorry for the trouble.|اعتذر المدير عن الإزعاج.',
+    'I exchanged it for a new phone.|استبدلته بهاتف جديد.',
+    'Problems are easy to solve in English!|المشاكل سهلة الحل بالإنجليزية!']],
+  ['My city', 'مدينتي', [
+    'I live in {city}.|أسكن في {city}.',
+    'It’s a big and beautiful city.|إنها مدينة كبيرة وجميلة.',
+    'It’s famous for its old medina and its food.|تشتهر بمدينتها القديمة وأكلها.',
+    'There is a beautiful garden in the centre.|هناك حديقة جميلة في الوسط.',
+    'There is also a small museum and a big square.|وهناك متحف صغير وساحة كبيرة.',
+    'The people are very friendly.|الناس ودودون جدًا.',
+    'They always say hello.|يقولون مرحبًا دائمًا.',
+    'The best time to visit is spring.|أفضل وقت للزيارة هو الربيع.',
+    'The weather is warm and sunny.|الجو دافئ ومشمس.',
+    'You must try the food, it’s delicious.|يجب أن تجرّبوا الأكل فهو لذيذ.',
+    'I really love my city.|أحب مدينتي كثيرًا.',
+    'Come and visit me!|تعالوا وزوروني!']],
+  ['My final video', 'فيديوي الأخير', [
+    'Hello, my name is {name}, and I’m from {city}.|مرحبًا، اسمي {name} وأنا من {city}.',
+    'I started this challenge thirty days ago.|بدأت هذا التحدي قبل ثلاثين يومًا.',
+    'Every day, I learned words and expressions.|كل يوم تعلّمت كلمات وعبارات.',
+    'I spoke, I listened, and I wrote.|تكلّمت واستمعت وكتبت.',
+    'Yesterday I practised, and tomorrow I’m going to practise again.|أمس تدرّبت وغدًا سأتدرّب من جديد.',
+    'I like coffee, music and good food.|أحب القهوة والموسيقى والأكل الجيد.',
+    'My family is the most important thing in my life.|عائلتي أهم شيء في حياتي.',
+    'My dream is to speak English with confidence.|حلمي أن أتكلّم الإنجليزية بثقة.',
+    'My English isn’t perfect, but it’s getting better.|إنجليزيتي ليست مثالية لكنها تتحسّن.',
+    'I’m proud of my progress.|أفتخر بتقدّمي.',
+    'You can do it too!|تستطيعون ذلك أنتم أيضًا!',
+    'Thank you for listening!|شكرًا على استماعكم!']],
 ]
 
-/** How many slots a day says: 3 on day 1 up to all 10 on day 30. */
-export const slotsOn = (day: number) => 3 + Math.round(((day - 1) * 7) / 29)
-const tierOf = (day: number) => (day <= 10 ? 0 : day <= 20 ? 1 : 2)
+if (SPEECHES.length !== 30) throw new Error(`shortcut speeches: ${SPEECHES.length} speeches for 30 days`)
 
-/** The "About me" part of the speech: its title for a day, by week. */
-const TOPICS: [string, string][] = [['About me: who I am', 'عنّي: من أنا'], ['About me: my day', 'عنّي: يومي'], ['About me: my life', 'عنّي: حياتي'], ['About me: my story', 'عنّي: قصّتي'], ['About me: my future', 'عنّي: مستقبلي']]
-export const speechTopic = (week: number) => TOPICS[Math.min(week, TOPICS.length - 1)]
+/** The title of a day's speech, English and Arabic. */
+export const speechTitle = (day: number): [string, string] => [SPEECHES[day - 1][0], SPEECHES[day - 1][1]]
 
+/** The day's speech with {name} and {city} filled in (Sara and Casablanca when the student has typed nothing). */
 export const speechOf = (day: number, name: string, city: string) =>
-  [OPENING, ...SLOTS.slice(0, slotsOn(day)).map(s => s[tierOf(day)]), CLOSING].map(row => {
+  SPEECHES[day - 1][2].map(row => {
     const [en, ar] = row.split('|')
     const fill = (t: string) => t.replace(/\{name\}/g, name || 'Sara').replace(/\{city\}/g, city || 'Casablanca')
     return { en: fill(en), ar: fill(ar) }
   })
 
 /**
- * What the student writes by hand from the speech in the day's last step (step 10). Writing the whole speech every
- * day would grow to twelve lines on top of the conversation, so they write it whole only on day 1 and on the review
- * days (every sixth day, as in days.ts), and on other days only the lines that are new since yesterday (often none:
- * the speech gains a slot every few days and is reworded on days 11 and 21).
+ * What the student writes by hand from the speech in the day's last step (step 10). The conversation is written
+ * every day; the speech, a new one each day, only on day 1 and on the review days (every sixth day, as in days.ts),
+ * so a day's writing stays about the same size.
  */
 export const speechToWrite = (day: number, name: string, city: string) => {
-  const now = speechOf(day, name, city)
   const whole = day === 1 || day % 6 === 0
-  if (whole) return { whole, lines: now }
-  const before = new Set(speechOf(day - 1, name, city).map(l => l.en))
-  return { whole, lines: now.filter(l => !before.has(l.en)) }
+  return { whole, lines: whole ? speechOf(day, name, city) : [] }
 }

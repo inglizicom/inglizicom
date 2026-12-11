@@ -8,6 +8,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Activity, AlertTriangle, Check, Copy, Flag, KeyRound, Loader2, MessageCircle, Plus, Search, Trash2, TrendingUp, Users, Wallet } from 'lucide-react'
 import KpiCard from '../_components/KpiCard'
+import { VideoQueue, VideosFolder } from './_Videos'
 import { AreaTrend, BarStatus, ChartCard } from '../_components/Charts'
 import { Badge, ErrorNote, Field, INP, Modal } from '@/components/crm/kit'
 import { useStaff } from '@/lib/staff-context'
@@ -46,6 +47,7 @@ export default function ShortcutCrmPage() {
   const [adding, setAdding] = useState(false)
   const [openId, setOpenId] = useState<string | null>(null)
   const [error, setError] = useState('')
+  const [videosVer, setVideosVer] = useState(0)
 
   useEffect(() => {
     fetchShortcutBuyers().then(setRows).catch(e => { setRows([]); setError(e.message) })
@@ -104,6 +106,8 @@ export default function ShortcutCrmPage() {
         <KpiCard label="أنهوا 30 يومًا" value={stats.finished} unit={`${nextIds.size} يريدون المستوى 2`} icon={Check} tone="green" onClick={() => setFilter(nextIds.size ? 'next' : 'finished')} />
         <KpiCard label="للتذكير اليوم" value={toRemind} unit={`${stats.leads} مهتم لم يدفع`} icon={MessageCircle} tone="zinc" onClick={() => setFilter('remind')} />
       </div>
+
+      <VideoQueue buyers={rows ?? []} onOpen={setOpenId} version={videosVer} />
 
       <div className="grid gap-4 lg:grid-cols-2">
         <ChartCard title="المبيعات — آخر 14 يومًا (درهم)"><AreaTrend data={sales.map(d => ({ label: d.date.slice(5), value: d.revenue }))} height={220} valueLabel="درهم" /></ChartCard>
@@ -200,7 +204,7 @@ export default function ShortcutCrmPage() {
       </div>
 
       {adding && <AddBuyer onClose={() => setAdding(false)} onAdded={b => { setRows(r => [b, ...(r ?? [])]); setAdding(false); setOpenId(b.id) }} />}
-      {open && <BuyerFile b={open} founder={founder} onClose={() => setOpenId(null)} onPatch={p => patch(open.id, p)} onDeleted={() => { setRows(r => r?.filter(x => x.id !== open.id)); setOpenId(null) }} />}
+      {open && <BuyerFile b={open} founder={founder} onClose={() => setOpenId(null)} onPatch={p => patch(open.id, p)} onDeleted={() => { setRows(r => r?.filter(x => x.id !== open.id)); setOpenId(null) }} onVideos={() => setVideosVer(v => v + 1)} />}
     </div>
   )
 }
@@ -246,7 +250,7 @@ function AddBuyer({ onClose, onAdded }: { onClose: () => void; onAdded: (b: Shor
 }
 
 /* ── One buyer: token, sale, the 30 days, timeline ── */
-function BuyerFile({ b, founder, onClose, onPatch, onDeleted }: { b: ShortcutBuyer; founder: boolean; onClose: () => void; onPatch: (p: Partial<ShortcutBuyer>) => void; onDeleted: () => void }) {
+function BuyerFile({ b, founder, onClose, onPatch, onDeleted, onVideos }: { b: ShortcutBuyer; founder: boolean; onClose: () => void; onPatch: (p: Partial<ShortcutBuyer>) => void; onDeleted: () => void; onVideos?: () => void }) {
   const [events, setEvents] = useState<ShortcutEvent[] | null>(null)
   const [copied, setCopied] = useState(false)
   const [notes, setNotes] = useState(b.notes ?? '')
@@ -311,6 +315,7 @@ function BuyerFile({ b, founder, onClose, onPatch, onDeleted }: { b: ShortcutBuy
           <p className="mt-1.5 text-[11px] text-zinc-500">أخضر: منتهٍ · أصفر: بدأه ولم ينهه · مرّر الفأرة على يوم لترى نتائجه.</p>
         </div>
 
+        <VideosFolder buyer={b} onChanged={onVideos} />
         <WritingFolder buyerId={b.id} />
 
         <div className="grid grid-cols-2 gap-3 text-[13px] sm:grid-cols-4">

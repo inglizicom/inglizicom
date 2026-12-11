@@ -2577,6 +2577,40 @@ describe('English Shortcut handwriting pictures (077)', () => {
 })
 
 // ════════════════════════════════════════════════════════════
+describe('English Shortcut recordings and corrections (079)', () => {
+  let ctx, buyer
+  before(async () => {
+    ctx = await setup()
+    buyer = (await one(ctx.db, `insert into shortcut_buyers (full_name, phone, status) values ('Hind B', '0666666666', 'paid') returning id`)).id
+    await q(ctx.db, `insert into shortcut_videos (buyer_id, day, kind, path, secs, bytes, uploaded_at) values ($1, 4, 'speech', $2, 30, 900000, now())`, [buyer, `${buyer}/day-04-speech-1.webm`])
+  })
+
+  it('the bucket is private and the table closed to the public', async () => {
+    const b = await one(ctx.db, `select public, file_size_limit from storage.buckets where id = 'shortcut-videos'`)
+    assert.equal(b.public, false)
+    await rejects(as(ctx.db, 'anon', () => q(ctx.db, `select * from shortcut_videos`)), /permission denied/)
+  })
+
+  it('staff read and correct, teachers see nothing, only a founder deletes', async () => {
+    const read = who => as(ctx.db, who, () => q(ctx.db, `select id from shortcut_videos`))
+    assert.equal((await read(ctx.assistant)).length, 1)
+    assert.equal((await read(ctx.teacherA)).length, 0)
+    await as(ctx.db, ctx.assistant, () => q(ctx.db, `update shortcut_videos set correction = 'قل I am, لا I is', corrected_at = now()`))
+    assert.ok((await one(ctx.db, `select corrected_at from shortcut_videos`)).corrected_at)
+    await as(ctx.db, ctx.assistant, () => q(ctx.db, `delete from shortcut_videos`))
+    assert.equal((await read(ctx.founder)).length, 1)
+  })
+
+  it('takes only days 1-30 and the two kinds, and goes with its buyer', async () => {
+    await rejects(q(ctx.db, `insert into shortcut_videos (buyer_id, day, kind, path) values ($1, 31, 'talk', 'a')`, [buyer]), /check/)
+    await rejects(q(ctx.db, `insert into shortcut_videos (buyer_id, day, kind, path) values ($1, 2, 'selfie', 'b')`, [buyer]), /check/)
+    await rejects(q(ctx.db, `update shortcut_videos set correction = repeat('x', 3001)`), /check/)
+    await q(ctx.db, `delete from shortcut_buyers where id = $1`, [buyer])
+    assert.equal((await q(ctx.db, `select id from shortcut_videos`)).length, 0)
+  })
+})
+
+// ════════════════════════════════════════════════════════════
 describe('English Shortcut next-level waitlist (078)', () => {
   let ctx
   before(async () => { ctx = await setup() })

@@ -14,7 +14,7 @@
  */
 import { CONTENT } from '@/data/shortcut/content'
 import { DAYS, TOTAL, WEEKS } from '@/data/shortcut/days'
-import { speechOf, speechTopic } from '@/data/shortcut/speeches'
+import { speechOf, speechTitle } from '@/data/shortcut/speeches'
 
 export const SITE = 'https://www.inglizi.com'
 
@@ -153,7 +153,7 @@ function dayPage(n: number, origin: string, qr: string, owner: string, city: str
   const words = c.words.map(w => `<div class="card">${w.img ? `<img src="${img(w.img)}" alt="">` : ''}<div class="en">${esc(w.en)}</div><div class="ar">${esc(w.ar)}</div></div>`).join('')
   const exprs = d.sentences.map((s, i) => `<div class="ex"><span class="k">${i + 1}</span><span class="en">${esc(s.en)}</span><span class="ar">${esc(s.ar)}</span></div>`).join('')
   const lines = c.talk.map(l => `<div class="line"><span class="who" style="background:${l.who === 'A' ? '#0F1240' : '#A3262A'}">${l.who}</span><div><div class="en">${esc(l.en)}</div><div class="ar">${esc(l.ar)}</div></div></div>`).join('')
-  const [topic, topicAr] = speechTopic(d.week)
+  const [topic, topicAr] = speechTitle(n)
   const speech = speechOf(n, owner, city).map(l => `<div class="sp"><span class="en">${esc(l.en)}</span><span class="ar">${esc(l.ar)}</span></div>`).join('')
   const who = owner ? `<bdi>${esc(owner)}</bdi> · English Shortcut` : 'English Shortcut'
   return `<section class="page day"><div class="inner"><div class="flow">

@@ -6,14 +6,16 @@
    says no face or body part has to appear and the recording never leaves the phone; a "read and accepted" box must
    be ticked (kept per device, `shortcut.videoConsent`). Then a three-second countdown, a timer against the target, and playback. Stopping opens at 80% of the target
    and the recording ends by itself at 150%. Where the browser has speech recognition, the words said are counted
-   (the dashboard shows them). The video is kept in IndexedDB (media.ts). */
+   (the dashboard shows them). The video is kept in IndexedDB (media.ts). With `send` (a buyer, not a guest) the review
+   shows "send to your teacher": the recording goes to the academy for a written correction (send.ts, migration 079). */
 
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Camera, Download, Mic, RotateCcw, ShieldCheck, Square, Video } from 'lucide-react'
+import { Camera, Download, Mic, RotateCcw, Send, ShieldCheck, Square, Video } from 'lucide-react'
 import type { VideoMeta } from './store'
 import { getVideo, putVideo } from './media'
 import { inAppBrowser, mediaError } from './media-help'
+import { forgetSent, sendRecording, wasSent, type SendKind } from './send'
 import { BRICO, Btn, C, Ring } from './ui'
 
 type Phase = 'idle' | 'ready' | 'count' | 'rec' | 'review'
@@ -53,7 +55,7 @@ function voiceVideo(mic: MediaStream): { stream: MediaStream; stop: () => void }
   return { stream, stop: () => { cancelAnimationFrame(raf); video.getTracks().forEach(t => t.stop()); ac?.close().catch(() => {}) } }
 }
 
-export function VideoRec({ id, target, label, saved, onSaved, script, free }: { id: string; target: number; label: string; free?: boolean; saved?: VideoMeta; onSaved: (m: VideoMeta) => void; script?: string[] }) {
+export function VideoRec({ id, target, label, saved, onSaved, script, free, send }: { id: string; target: number; label: string; free?: boolean; send?: { day: number; kind: SendKind }; saved?: VideoMeta; onSaved: (m: VideoMeta) => void; script?: string[] }) {
   const [phase, setPhase] = useState<Phase>(saved ? 'review' : 'idle')
   const [cam, setCam] = useState(true)
   const [agreed, setAgreed] = useState(false)
@@ -66,6 +68,10 @@ export function VideoRec({ id, target, label, saved, onSaved, script, free }: { 
   const [secs, setSecs] = useState(0)
   const [url, setUrl] = useState<string | null>(null)
   const [err, setErr] = useState('')
+  const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [sendErr, setSendErr] = useState('')
+  useEffect(() => setSent(wasSent(id)), [id])
   const live = useRef<HTMLVideoElement>(null)
   const stream = useRef<MediaStream | null>(null)
   const mr = useRef<MediaRecorder | null>(null)
@@ -103,7 +109,7 @@ export function VideoRec({ id, target, label, saved, onSaved, script, free }: { 
     // voice only: the recording is still a video, of the app's drawing and the voice's sound bars
     let src = stream.current
     if (!cam) { const v = voiceVideo(stream.current); if (v) { voice.current = v; src = v.stream } }
-    const rec = new MediaRecorder(src)
+    const rec = new MediaRecorder(src, { videoBitsPerSecond: 1_000_000, audioBitsPerSecond: 64_000 }) // about 8 MB a minute, small enough to send
     rec.ondataavailable = e => { if (e.data.size) chunks.current.push(e.data) }
     rec.onstop = async () => {
       const blob = new Blob(chunks.current, { type: rec.mimeType || (cam || voice.current ? 'video/webm' : 'audio/webm') })
@@ -112,6 +118,7 @@ export function VideoRec({ id, target, label, saved, onSaved, script, free }: { 
       const words = text.current.split(/\s+/).filter(Boolean).length
       stream.current?.getTracks().forEach(t => t.stop())
       try { await putVideo(id, blob) } catch {}
+      forgetSent(id); setSent(false); setSendErr('')
       setUrl(old => { if (old) URL.revokeObjectURL(old); return URL.createObjectURL(blob) })
       setPhase('review'); onSaved({ secs: s, words, at: Date.now() })
     }
@@ -134,6 +141,13 @@ export function VideoRec({ id, target, label, saved, onSaved, script, free }: { 
 
   const stop = () => { try { sr.current?.stop() } catch {}; if (mr.current?.state === 'recording') mr.current.stop() }
   const again = () => { setUrl(null); setPhase('idle') }
+  const submit = async () => {
+    if (!send || sending) return
+    setSending(true); setSendErr('')
+    const bad = await sendRecording(id, send.day, send.kind, saved?.secs ?? 0)
+    setSending(false)
+    if (bad) setSendErr(bad); else setSent(true)
+  }
   const hasVideo = url && saved ? true : !!url
 
   return (
@@ -178,7 +192,7 @@ export function VideoRec({ id, target, label, saved, onSaved, script, free }: { 
             )}
             <div className="w-full p-3 text-right text-[13px] font-bold leading-relaxed" style={{ background: C.saffSoft, border: `1px solid ${C.saff}`, borderRadius: 3, color: C.navy }}>
               <p className="flex items-center gap-1.5 font-extrabold"><ShieldCheck size={16} /> الفيديو مطلوب لتنتقل إلى الخطوة التالية</p>
-              <p className="mt-1">لا يلزمك إظهار وجهك أو أي جزء من جسمك. اختر «بالصوت فقط» فيتحوّل صوتك إلى فيديو بلا صورة، أو وجّه الكاميرا إلى ما تريد. التسجيل يبقى في هاتفك ولا يُرسل إلينا ولا إلى أي أحد، وأنت وحدك من يقرّر ما يظهر فيه ومع من يشاركه.</p>
+              <p className="mt-1">لا يلزمك إظهار وجهك أو أي جزء من جسمك. اختر «بالصوت فقط» فيتحوّل صوتك إلى فيديو بلا صورة، أو وجّه الكاميرا إلى ما تريد. التسجيل يبقى في هاتفك ولا يُرسل إلى أي أحد إلا إذا ضغطت أنت على «أرسل الفيديو لأستاذك»، فيصل إلى أستاذك في الأكاديمية وحده ليصحّحه. وأنت من يقرّر ما يظهر فيه.</p>
               <label className="mt-2 flex cursor-pointer items-center gap-2 font-extrabold">
                 <input type="checkbox" checked={agreed} onChange={e => agree(e.target.checked)} className="h-5 w-5 accent-[#0E1240]" />
                 قرأت هذا وأوافق عليه
@@ -208,6 +222,12 @@ export function VideoRec({ id, target, label, saved, onSaved, script, free }: { 
               <Btn tone="ghost" onClick={again}><RotateCcw size={16} /> أعد التسجيل</Btn>
               {url && <a href={url} download={`${id}.webm`} className="inline-flex items-center gap-2 px-4 py-3 text-[14px] font-extrabold no-underline" style={{ border: `2px solid ${C.navy}`, color: C.navy, borderRadius: 3 }}><Download size={16} /> حفظ</a>}
             </div>
+            {send && (sent
+              ? <p className="w-full p-3 text-center text-[13.5px] font-extrabold" style={{ background: '#E7F4EC', border: `1px solid ${C.ok}`, borderRadius: 3, color: C.ok }}>✓ أُرسل إلى أستاذك. ستصلك ملاحظاته هنا في التطبيق.</p>
+              : <div className="w-full space-y-2 text-center">
+                  <Btn onClick={submit} disabled={sending}><Send size={17} /> {sending ? 'جارٍ الإرسال…' : 'أرسل الفيديو لأستاذك ليصحّحه'}</Btn>
+                  {sendErr && <p className="text-[13px] font-bold" style={{ color: C.red }}>{sendErr}</p>}
+                </div>)}
           </>
         )}
         {err && <p className="text-center text-[13px] font-bold" style={{ color: C.red }}>{err}</p>}

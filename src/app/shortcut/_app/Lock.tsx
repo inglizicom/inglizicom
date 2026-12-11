@@ -96,7 +96,7 @@ export function LockScreen() {
         <a href="/shortcut/1" className="mt-3 flex items-center justify-center gap-2 py-3 text-[15px] font-extrabold no-underline" style={{ background: C.saff, color: C.navy, borderRadius: 3 }}>
           جرّب اليوم الأول مجانًا <ArrowLeft size={17} />
         </a>
-        <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] font-bold text-white/55"><ShieldCheck size={13} /> تسجيلاتك تبقى على جهازك، والأكاديمية ترى تقدّمك لتتابعك</p>
+        <p className="mt-4 flex items-center justify-center gap-1.5 text-[11px] font-bold text-white/55"><ShieldCheck size={13} /> تسجيلاتك تبقى على جهازك، ولا تصل إلى أستاذك إلا إذا أرسلتها أنت ليصحّحها</p>
       </motion.div>
     </div>
   )
