@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { ArrowLeft, Check, MessageCircle, Plus, ShieldCheck, Star } from 'lucide-react'
 import { TESTIMONIALS, STATS } from '@/data/testimonials'
 import { BUSINESS_PLANS, CLASS_PLANS, INDIVIDUAL_PLANS } from '@/data/plans'
-import { challengeOf, TOTAL_DAYS } from '@/data/challenge/days'
+import { DAYS as SHORTCUT_DAYS, TOTAL as TOTAL_DAYS } from '@/data/shortcut/days'
+import { SHORTCUT_PRICE_MAD as SHORTCUT_PRICE } from '@/data/shortcut/price'
 import SubscribeButton from '@/components/SubscribeButton'
 import BooksShowcase from '@/components/site/BooksShowcase'
 import Loop from '@/components/site/Loop'
@@ -22,7 +23,8 @@ import Loop from '@/components/site/Loop'
  *
  * Pictures live in public/home: the character's scenes (home/art), the teacher's portrait,
  * and the explaining loops rendered with Remotion (videos/trailer,
- * src/home). Day 1's task is read from src/data/challenge/days.ts
+ * src/home). The challenge is English Shortcut (/challenge, app at /shortcut, day 1 free): its plan and day 1's
+ * task are read from src/data/shortcut/days.ts
  * and prices from src/data/plans.ts.
  */
 
@@ -86,7 +88,7 @@ function Hero() {
             <Link href="/level-test" className={`${SAFF_BTN} px-7 py-4 text-[17px]`}>
               اختبر مستواك مجانًا <ArrowLeft size={19} />
             </Link>
-            <Link href="/challenge" className="inline-flex items-center justify-center gap-2 border-2 border-white/40 px-6 py-4 text-[15.5px] font-extrabold text-white no-underline transition hover:border-white hover:bg-white/5">
+            <Link href="/shortcut/1" className="inline-flex items-center justify-center gap-2 border-2 border-white/40 px-6 py-4 text-[15.5px] font-extrabold text-white no-underline transition hover:border-white hover:bg-white/5">
               جرّب اليوم الأول من التحدي
             </Link>
           </div>
@@ -114,16 +116,16 @@ function Hero() {
 
 function Challenge() {
   const DAY = [
-    { loop: 'step-listen', title: 'تسمع قبل أن تقرأ', text: 'محادثة قصيرة من الحياة اليومية، وأسئلة تجيب عنها بأذنك فقط.' },
-    { loop: 'step-repeat', title: 'تردّد حتى يطاوعك لسانك', text: 'جملة بجملة خلف الصوت، ثم تأخذ دور أحد المتحدثين.' },
-    { loop: 'step-speak', title: 'تنهي اليوم أمام الكاميرا', text: 'تحدٍّ قصير تصوّره بالفيديو، بوجهك أو بدونه. دون قراءة.' },
+    { loop: 'step-listen', title: 'تسمع قبل أن تتكلّم', text: 'كلمات اليوم بصورها، وخمس جمل وحوار من حياتك بصوت حقيقي.' },
+    { loop: 'step-repeat', title: 'تنطق حتى يطاوعك لسانك', text: 'تقول كل جملة بصوتك والتطبيق يقيس نطقك، ثم تكمل الحوار.' },
+    { loop: 'step-speak', title: 'تتكلّم عن نفسك', text: 'تصوّر نفسك بالكاميرا أو بالصوت فقط، كل يوم أطول قليلًا، حتى دقيقة كاملة.' },
   ]
-  const task = challengeOf(1)
+  const day1 = SHORTCUT_DAYS[0]
   return (
     <section id="challenge" className="scroll-mt-20 py-16 sm:py-24">
       <div className="max-w-[1200px] mx-auto">
         <div className="px-5 sm:px-6">
-          <Title kicker="تحدي 30 يومًا" title="كل يوم جلسة قصيرة، وكل يوم تتكلّم" sub="خمسة أيام دروس ثم يوم مراجعة بالكلام، خمس مرات. مبني على كتاب LA KAART." />
+          <Title kicker="تحدي 30 يومًا" title="كل يوم جلسة قصيرة، وكل يوم تتكلّم" sub="خمسة أيام جديدة ثم يوم مراجعة بالكلام، خمس مرات. لا تحتاج كتابًا: كل شيء في التطبيق." />
         </div>
 
         {/* The three things a day asks for, each shown happening. Phone: swipe. */}
@@ -159,14 +161,14 @@ function Challenge() {
           </div>
           <div className="ig-reveal">
             <div className="border-r-[6px] border-[#F2B300] bg-white px-5 py-4">
-              <p className="text-[13px] font-extrabold text-[#A3262A]">تحدي اليوم الأول بالفيديو</p>
-              <p className="book-en mt-2 text-[19px] font-extrabold leading-snug text-right" dir="ltr">{task.en}</p>
-              <p className="mt-2 text-[14px] font-semibold leading-relaxed text-[#454B6B]">{task.ar}</p>
+              <p className="text-[13px] font-extrabold text-[#A3262A]">اليوم الأول · {day1.ar}</p>
+              <p className="book-en mt-2 text-[19px] font-extrabold leading-snug text-right" dir="ltr">{day1.title}</p>
+              <p className="mt-2 text-[14px] font-semibold leading-relaxed text-[#454B6B]">مهمتك في الحياة الحقيقية: {day1.task}</p>
             </div>
-            <Link href="/challenge" className={`${NAVY_BTN} mt-5 w-full py-4 text-[16px]`}>
-              ادخل التحدي <ArrowLeft size={18} />
+            <Link href="/shortcut/1" className={`${NAVY_BTN} mt-5 w-full py-4 text-[16px]`}>
+              ابدأ اليوم الأول مجانًا <ArrowLeft size={18} />
             </Link>
-            <p className="mt-3 text-center text-[13px] font-semibold text-[#5B6474]">اليوم الأول مجاني، وباقي الأيام تُفتح مع كتاب LA KAART.</p>
+            <p className="mt-3 text-center text-[13px] font-semibold text-[#5B6474]">اليوم الأول مجاني دون تسجيل، والتحدي كاملًا بـ {SHORTCUT_PRICE} درهم. <Link href="/challenge" className="font-extrabold text-[#0E1240]">التفاصيل</Link></p>
           </div>
         </div>
       </div>

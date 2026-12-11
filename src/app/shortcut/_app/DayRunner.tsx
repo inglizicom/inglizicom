@@ -20,6 +20,8 @@ import { WinScene } from './scenes'
 import { VideoRec } from './VideoRec'
 import { sfx } from './sfx'
 import { BRICO, Btn, C, Card, Label, Result, Ring, Segs, Stage, TopBar } from './ui'
+import { LAKAART_WHATSAPP } from '@/data/lakaart-offer'
+import { SHORTCUT_PRICE_MAD } from '@/data/shortcut/price'
 import { Mic, Square } from 'lucide-react'
 
 const LABEL: Record<Phase, { ar: string; sub: string; cam?: boolean }> = {
@@ -39,7 +41,11 @@ const CHAPTERS: { ar: string; phases: Phase[] }[] = [
 ]
 const POSE: Record<Phase | 'done', string> = { words: 'talk', vtest: 'listen', expr: 'listen', etest: 'listen', talkListen: 'talk', cloze: 'talk', talkRec: 'record', speechListen: 'talk', speechRec: 'record', done: 'cheer' }
 
-export function DayRunner({ n }: { n: number }) {
+/** What a guest who finished the free day is sent to: the academy's WhatsApp, to buy the whole challenge. */
+const BUY = `https://wa.me/${LAKAART_WHATSAPP}?text=${encodeURIComponent(`السلام عليكم، أنهيت اليوم الأول من English Shortcut وأريد التحدي كاملًا (${SHORTCUT_PRICE_MAD} درهم).`)}`
+
+/** `guest`: someone without a token doing the free day 1. They come back to /challenge, not to the (locked) dashboard. */
+export function DayRunner({ n, guest = false }: { n: number; guest?: boolean }) {
   const day = dayOf(n)
   const S = useStore()
   const { store, ready } = S
@@ -76,7 +82,7 @@ export function DayRunner({ n }: { n: number }) {
 
   return (
     <Stage>
-      <TopBar back={<Link href="/shortcut" className="flex items-center text-white" aria-label="لوحتي"><ArrowRight size={20} /></Link>}>
+      <TopBar back={<Link href={guest ? '/challenge' : '/shortcut'} className="flex items-center text-white" aria-label={guest ? 'التحدي' : 'لوحتي'}><ArrowRight size={20} /></Link>}>
         <span className="text-[12px] font-extrabold tracking-[0.14em]" style={BRICO}><bdi>DAY {n} / {TOTAL}</bdi></span>
       </TopBar>
 
@@ -147,7 +153,13 @@ export function DayRunner({ n }: { n: number }) {
             {finished && (
               <div className="mt-6 overflow-hidden" style={{ border: `2px solid ${C.navy}`, borderBottom: `6px solid ${C.saff}`, borderRadius: 3 }}>
                 <WinScene headline={`أنهيت اليوم ${n}!`} sub={`${st?.talk?.secs ?? 0}ث حوار · ${st?.speech?.secs ?? 0}ث خطاب · ${c.words.length} كلمات`} stars={starsOf(st)} height={360} />
-                <div className="bg-white p-4 text-center"><Btn href={n < TOTAL ? `/shortcut/${n + 1}` : '/shortcut'}>{n < TOTAL ? `اليوم ${n + 1} ←` : 'لوحتي'}</Btn></div>
+                {guest ? (
+                  <div className="bg-white p-5 text-center">
+                    <p className="text-[17px] font-extrabold">هذا كان اليوم المجاني. باقي 29 يومًا حتى تتكلّم دقيقة كاملة.</p>
+                    <p className="mt-1 text-[14px] font-bold" style={{ color: C.grey }}>التحدي كاملًا: <bdi style={BRICO}>{SHORTCUT_PRICE_MAD}</bdi> درهم. يصلك التوكن الخاص بك على واتساب وتكمل من اليوم 2، وتقدّمك محفوظ.</p>
+                    <a href={BUY} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[16px] font-extrabold text-white no-underline" style={{ background: '#1FA855', borderRadius: 3 }}>أريد التحدي كاملًا <ArrowLeft size={18} /></a>
+                  </div>
+                ) : <div className="bg-white p-4 text-center"><Btn href={n < TOTAL ? `/shortcut/${n + 1}` : '/shortcut'}>{n < TOTAL ? `اليوم ${n + 1} ←` : 'لوحتي'}</Btn></div>}
               </div>
             )}
           </>

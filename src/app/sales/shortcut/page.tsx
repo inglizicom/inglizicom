@@ -16,6 +16,7 @@ import {
   type BuyerInput, type ShortcutBuyer, type ShortcutEvent, type ShortcutMethod, type ShortcutSource, type ShortcutStatus,
 } from '@/lib/shortcut-db'
 import { hasAccess, idleDays, isStuck, salesByDay, shortcutStats } from '@/lib/shortcut-metrics'
+import { SHORTCUT_PRICE_MAD } from '@/data/shortcut/price'
 
 const STATUS_TONE: Record<ShortcutStatus, string> = { paid: 'active', lead: 'waitlisted', free: 'group', refunded: 'cancelled' }
 const FILTERS = [['all', 'الكل'], ['paid', 'دفعوا'], ['lead', 'مهتمون'], ['stuck', 'توقفوا +3 أيام'], ['never', 'لم يفتحوا التطبيق'], ['finished', 'أنهوا 30 يومًا']] as const
@@ -164,7 +165,7 @@ export default function ShortcutCrmPage() {
 
 /* ── Add a buyer: the database makes their token ── */
 function AddBuyer({ onClose, onAdded }: { onClose: () => void; onAdded: (b: ShortcutBuyer) => void }) {
-  const [f, setF] = useState<BuyerInput>({ full_name: '', phone: '', city: '', source: 'instagram', status: 'paid', price_mad: 150, method: 'transfer', notes: '' })
+  const [f, setF] = useState<BuyerInput>({ full_name: '', phone: '', city: '', source: 'instagram', status: 'paid', price_mad: SHORTCUT_PRICE_MAD, method: 'transfer', notes: '' })
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   const set = <K extends keyof BuyerInput>(k: K, v: BuyerInput[K]) => setF(x => ({ ...x, [k]: v }))

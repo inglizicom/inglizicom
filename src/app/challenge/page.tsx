@@ -1,21 +1,19 @@
 import type { Metadata } from 'next'
-import { dayPlan } from '@/data/challenge/days'
-import { Landing } from './_app/Landing'
+import { Landing, PRICE_MAD } from './_app/Landing'
 
 /**
- * /challenge: English Shortcut, the 30-day speaking challenge built on LA KAART.
- * `?locked=n` is where a day page sends someone without the book. This front
- * page is public and searchable; the day pages stay out of search (layout).
+ * /challenge: the public, searchable front page of English Shortcut, the 30-day speaking challenge. The app itself
+ * is /shortcut (day 1 free there, the rest with a token); the old LA KAART-based challenge days are gone and their
+ * links land in the new app ([day]/page.tsx).
  */
 
 export const metadata: Metadata = {
   title: 'English Shortcut · تحدي 30 يومًا لتبدأ تتكلّم الإنجليزية',
-  description: 'جلسة قصيرة كل يوم: استمع، ردّد، وتحدَّ نفسك بالفيديو. اليوم الأول مجاني.',
+  description: `كل يوم كلمات وخمس جمل وحوار من حياتك: تسمع، تنطق، ثم تتكلّم. اليوم الأول مجاني، والتحدي كاملًا بـ ${PRICE_MAD} درهم.`,
   alternates: { canonical: 'https://www.inglizi.com/challenge' },
   robots: { index: true, follow: true },
 }
 
-export default function ChallengePage({ searchParams }: { searchParams: { locked?: string } }) {
-  const locked = Number(searchParams.locked)
-  return <Landing locked={dayPlan(locked) ? locked : null} />
+export default function ChallengePage() {
+  return <Landing />
 }
