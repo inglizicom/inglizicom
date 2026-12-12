@@ -257,6 +257,11 @@ const SHORTCUT_VIDEOS = [{
   at: '2026-12-10T09:00:00Z', correction: null, corrected_at: null, seen_at: null,
 }]
 
+const SHORTCUT_WRITING = [{
+  id: '00000000-0000-4000-8000-0000000005d1', buyer_id: SHORTCUT_BUYER.id, day: 4, path: `${SHORTCUT_BUYER.id}/day-04-1.jpg`,
+  at: '2026-12-10T09:30:00Z', reviewed_at: null, note: null, seen_at: null,
+}]
+
 export async function mockSupabase(page: Page, opts: MockOptions = {}): Promise<Call[]> {
   const role = opts.role ?? null
   const calls: Call[] = []
@@ -315,6 +320,7 @@ export async function mockSupabase(page: Page, opts: MockOptions = {}): Promise<
       else if (table === 'notification_messages') rows = MESSAGES
       else if (table === 'shortcut_buyers') rows = [SHORTCUT_BUYER]
       else if (table === 'shortcut_videos') rows = SHORTCUT_VIDEOS
+      else if (table === 'shortcut_writing') rows = SHORTCUT_WRITING
       if (write) {
         const created = { id: '00000000-0000-4000-8000-00000000ffff', created_at: new Date().toISOString(), ...(Array.isArray(body) ? body[0] : (body as object)) }
         return json(single ? created : [created], 201)

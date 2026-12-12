@@ -8,7 +8,7 @@ import { createClient } from '@supabase/supabase-js'
 import { getVideo } from './media'
 
 export type SendKind = 'talk' | 'speech'
-export interface InboxItem { id: string; day: number; kind: SendKind; at: string; correction: string | null; corrected_at: string | null; seen_at: string | null }
+export interface InboxItem { id: string; day: number; kind: SendKind | 'write'; at: string; correction: string | null; corrected_at: string | null; seen_at: string | null }
 
 const key = (id: string) => `shortcut.sent.${id}`
 export const wasSent = (id: string) => { try { return !!localStorage.getItem(key(id)) } catch { return false } }

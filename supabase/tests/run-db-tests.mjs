@@ -2611,6 +2611,27 @@ describe('English Shortcut recordings and corrections (079)', () => {
 })
 
 // ════════════════════════════════════════════════════════════
+describe('English Shortcut handwriting corrections (080)', () => {
+  let ctx, buyer
+  before(async () => {
+    ctx = await setup()
+    buyer = (await one(ctx.db, `insert into shortcut_buyers (full_name, phone, status) values ('Lina T', '0677777777', 'paid') returning id`)).id
+    await q(ctx.db, `insert into shortcut_writing (buyer_id, day, path, bytes) values ($1, 2, $2, 900)`, [buyer, `${buyer}/day-02-1.jpg`])
+  })
+
+  it('a page can carry a long correction and a seen mark; a staff member writes it', async () => {
+    await as(ctx.db, ctx.assistant, () => q(ctx.db, `update shortcut_writing set note = repeat('خطأ ', 700), reviewed_at = now()`))
+    assert.ok((await one(ctx.db, `select length(note) as n from shortcut_writing`)).n > 1000)
+    await q(ctx.db, `update shortcut_writing set seen_at = now()`)
+    assert.ok((await one(ctx.db, `select seen_at from shortcut_writing`)).seen_at)
+  })
+
+  it('a correction is limited to 3000 characters', async () => {
+    await rejects(q(ctx.db, `update shortcut_writing set note = repeat('x', 3001)`), /check/)
+  })
+})
+
+// ════════════════════════════════════════════════════════════
 describe('English Shortcut next-level waitlist (078)', () => {
   let ctx
   before(async () => { ctx = await setup() })

@@ -817,13 +817,15 @@ test.describe('English Shortcut challenge', () => {
     let marked: unknown = null
     await page.route('**/api/shortcut/inbox', async route => {
       if (route.request().method() === 'POST') { marked = route.request().postDataJSON(); return route.fulfill({ json: { ok: true } }) }
-      return route.fulfill({ json: { ok: true, unseen: 1, items: [{ id: 'v1', day: 4, kind: 'speech', at: '2026-12-10T09:00:00Z', correction: 'قل I am من Rabat، لا I from Rabat.', corrected_at: '2026-12-11T09:00:00Z', seen_at: null }] } })
+      return route.fulfill({ json: { ok: true, unseen: 2, items: [{ id: 'v1', day: 4, kind: 'speech', at: '2026-12-10T09:00:00Z', correction: 'قل I am من Rabat، لا I from Rabat.', corrected_at: '2026-12-11T09:00:00Z', seen_at: null }, { id: 'w1', day: 4, kind: 'write', at: '2026-12-10T10:00:00Z', correction: 'اكتب goodbye بحرف d.', corrected_at: '2026-12-11T10:00:00Z', seen_at: null }] } })
     })
     await page.goto('/shortcut')
     const banner = page.getByRole('button', { name: /وصلتك ملاحظات من أستاذك على فيديو الخطاب اليوم 4/ })
     await expect(banner).toBeVisible()
     await banner.click()
     await expect(page.getByText('قل I am من Rabat، لا I from Rabat.')).toBeVisible()
+    await expect(page.getByText('اكتب goodbye بحرف d.')).toBeVisible()
+    await expect(page.getByText('اليوم 4 · كتابتك بخط اليد')).toBeVisible()
     await page.getByRole('button', { name: 'إغلاق' }).click()
     await expect.poll(() => marked).toEqual({ all: true })
   })

@@ -44,12 +44,12 @@ export async function fetchShortcutTrials(sinceDays = 90): Promise<ShortcutTrial
   return (data ?? []) as ShortcutTrial[]
 }
 
-export interface ShortcutWriting { id: string; buyer_id: string | null; day: number; path: string; at: string; reviewed_at: string | null; note: string | null; url?: string }
+export interface ShortcutWriting { id: string; buyer_id: string | null; day: number; path: string; at: string; reviewed_at: string | null; note: string | null; seen_at?: string | null; url?: string }
 
 /** A buyer's folder of handwritten pages (migration 077), newest first, each with a one-hour link to its picture.
     null when 077 is not applied yet. */
 export async function fetchShortcutWriting(buyerId: string): Promise<ShortcutWriting[] | null> {
-  const { data, error } = await supabase.from('shortcut_writing').select('id, buyer_id, day, path, at, reviewed_at, note').eq('buyer_id', buyerId).order('day', { ascending: false }).order('at', { ascending: false })
+  const { data, error } = await supabase.from('shortcut_writing').select('id, buyer_id, day, path, at, reviewed_at, note, seen_at').eq('buyer_id', buyerId).order('day', { ascending: false }).order('at', { ascending: false })
   if (error) { if (['42P01', 'PGRST205'].includes(error.code)) return null; throw new Error(error.message) }
   const rows = (data ?? []) as ShortcutWriting[]
   if (!rows.length) return rows
@@ -61,6 +61,26 @@ export async function fetchShortcutWriting(buyerId: string): Promise<ShortcutWri
 export async function markShortcutWriting(id: string, reviewed: boolean, note?: string): Promise<void> {
   const { error } = await supabase.from('shortcut_writing').update({ reviewed_at: reviewed ? new Date().toISOString() : null, ...(note !== undefined ? { note: note.trim() || null } : {}) }).eq('id', id)
   if (error) throw new Error(error.message)
+}
+
+/** Saves the teacher's correction of a handwritten page (migration 080): the note is what the student reads in the app,
+    and the page counts as looked at. An empty text takes the correction back. */
+export async function correctShortcutWriting(id: string, text: string): Promise<void> {
+  const t = text.trim()
+  const { error } = await supabase.from('shortcut_writing').update(t ? { note: t, reviewed_at: new Date().toISOString(), seen_at: null } : { note: null, reviewed_at: null, seen_at: null }).eq('id', id)
+  if (error) throw new Error(error.message)
+}
+
+/** The handwritten pages of buyers not looked at yet, oldest first, the first 40 with a link to the picture. */
+export async function fetchWritingToCorrect(): Promise<ShortcutWriting[]> {
+  const { data, error } = await supabase.from('shortcut_writing').select('id, buyer_id, day, path, at, reviewed_at, note').not('buyer_id', 'is', null).is('reviewed_at', null).order('at', { ascending: true }).limit(500)
+  if (error) return []
+  const rows = (data ?? []) as ShortcutWriting[]
+  const head = rows.slice(0, 40)
+  if (!head.length) return rows
+  const { data: links } = await supabase.storage.from('shortcut-writing').createSignedUrls(head.map(r => r.path), 3600)
+  const byPath = new Map((links ?? []).map(l => [l.path, l.signedUrl]))
+  return rows.map(r => ({ ...r, url: byPath.get(r.path) ?? undefined }))
 }
 
 /** Buyers who asked for the next level from their certificate (migration 078); [] before it is applied. */
@@ -144,8 +164,8 @@ export async function correctShortcutVideo(id: string, text: string): Promise<vo
   if (error) throw new Error(error.message)
 }
 
-export const videoKindAr = (k: 'talk' | 'speech') => (k === 'talk' ? 'فيديو الحوار' : 'فيديو الخطاب')
+export const videoKindAr = (k: 'talk' | 'speech' | 'write') => (k === 'talk' ? 'فيديو الحوار' : k === 'speech' ? 'فيديو الخطاب' : 'كتابتك بخط اليد')
 
 /** The WhatsApp text that carries a correction, for students who do not open the app. */
-export const correctionMessage = (name: string, v: Pick<ShortcutVideo, 'day' | 'kind' | 'correction'>) =>
+export const correctionMessage = (name: string, v: { day: number; kind: 'talk' | 'speech' | 'write'; correction: string | null }) =>
   `مرحبًا ${name.split(' ')[0]}، ملاحظات أستاذك على ${videoKindAr(v.kind)} لليوم ${v.day} من English Shortcut:\n\n${v.correction}\n\nستجدها أيضًا في التطبيق (الجرس 🔔).`

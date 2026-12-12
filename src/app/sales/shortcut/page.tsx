@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Activity, AlertTriangle, Check, Copy, Flag, KeyRound, Loader2, MessageCircle, Plus, Search, Trash2, TrendingUp, Users, Wallet } from 'lucide-react'
 import KpiCard from '../_components/KpiCard'
-import { VideoQueue, VideosFolder } from './_Videos'
+import { VideoQueue, VideosFolder, WritingReview } from './_Videos'
 import { AreaTrend, BarStatus, ChartCard } from '../_components/Charts'
 import { Badge, ErrorNote, Field, INP, Modal } from '@/components/crm/kit'
 import { useStaff } from '@/lib/staff-context'
@@ -316,7 +316,7 @@ function BuyerFile({ b, founder, onClose, onPatch, onDeleted, onVideos }: { b: S
         </div>
 
         <VideosFolder buyer={b} onChanged={onVideos} />
-        <WritingFolder buyerId={b.id} />
+        <WritingFolder buyer={b} onChanged={onVideos} />
 
         <div className="grid grid-cols-2 gap-3 text-[13px] sm:grid-cols-4">
           <Info k="النطق" v={s.speakScore != null ? `${s.speakScore}%` : '—'} />
@@ -361,7 +361,8 @@ const Info = ({ k, v }: { k: string; v: React.ReactNode }) => (
 
 /** The buyer's folder: the pictures of the conversation and speech they wrote by hand at the end of each day
     (migration 077), grouped by day. Staff open a page full size and mark it as looked at. Private to staff. */
-function WritingFolder({ buyerId }: { buyerId: string }) {
+function WritingFolder({ buyer, onChanged }: { buyer: ShortcutBuyer; onChanged?: () => void }) {
+  const buyerId = buyer.id
   const [rows, setRows] = useState<ShortcutWriting[] | null | undefined>(undefined)
   const [open, setOpen] = useState<ShortcutWriting | null>(null)
   useEffect(() => { fetchShortcutWriting(buyerId).then(setRows).catch(() => setRows([])) }, [buyerId])
@@ -394,11 +395,7 @@ function WritingFolder({ buyerId }: { buyerId: string }) {
           </div>
         ))}
       </div>
-      {open?.url && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4" onClick={() => setOpen(null)}>
-          <img src={open.url} alt={`كتابة اليوم ${open.day}`} className="max-h-full max-w-full rounded-lg" />
-        </div>
-      )}
+      {open && <WritingReview w={open} buyer={buyer} onClose={() => setOpen(null)} onSaved={n => { setRows(rs => rs?.map(r => (r.id === n.id ? { ...r, ...n } : r))); setOpen(n); onChanged?.() }} />}
     </div>
   )
 }

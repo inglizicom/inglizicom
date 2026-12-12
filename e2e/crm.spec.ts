@@ -90,11 +90,23 @@ test.describe('flows', () => {
     const queue = page.locator('#video-corrections')
     await expect(queue).toContainText('تصحيح الفيديوهات')
     await expect(queue).toContainText('تنتظر')
-    await queue.getByRole('button', { name: /Salma Idrissi/ }).click()
+    await queue.getByRole('button', { name: /فيديو الخطاب/ }).click()
     await queue.getByPlaceholder(/اكتب تصحيحك/).fill('قل I am من Rabat، لا I from Rabat.')
     await queue.getByRole('button', { name: 'أرسل التصحيح للطالب' }).click()
     await expect.poll(() => calls.find(c => c.method === 'PATCH' && c.path.endsWith('/shortcut_videos'))?.body).toMatchObject({ correction: 'قل I am من Rabat، لا I from Rabat.' })
-    await expect(queue).toContainText('لا فيديو ينتظر التصحيح')
+    await expect(queue).not.toContainText('فيديو الخطاب')
+  })
+
+  test('English Shortcut: a handwritten page waits in the same queue and its correction is saved as the note', async ({ page }) => {
+    const calls = await mockSupabase(page, { role: 'founder' })
+    await page.goto('/sales/shortcut')
+    const queue = page.locator('#video-corrections')
+    await expect(queue).toContainText('الكتابة')
+    await expect(queue).toContainText('كتابة بخط اليد')
+    await queue.getByRole('button', { name: /كتابة بخط اليد/ }).click()
+    await page.getByPlaceholder(/اكتب تصحيحك: أخطاء الإملاء/).fill('اكتب goodbye بحرف d، لا goodby.')
+    await page.getByRole('button', { name: 'أرسل التصحيح للطالب' }).last().click()
+    await expect.poll(() => calls.find(c => c.method === 'PATCH' && c.path.endsWith('/shortcut_writing'))?.body).toMatchObject({ note: 'اكتب goodbye بحرف d، لا goodby.' })
   })
 
   test('search finds a lead and opens it', async ({ page, isMobile }) => {

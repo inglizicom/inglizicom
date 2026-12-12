@@ -12,7 +12,7 @@ import { BRICO, C } from './ui'
 import { fetchInbox, markSeen, type InboxItem } from './send'
 
 const OPEN = 'shortcut:inbox'
-const KIND = { talk: 'فيديو الحوار', speech: 'فيديو الخطاب' } as const
+const KIND = { talk: 'فيديو الحوار', speech: 'فيديو الخطاب', write: 'كتابتك بخط اليد' } as const
 const when = (iso: string) => new Date(iso).toLocaleDateString('ar-MA', { day: 'numeric', month: 'long' })
 
 function useInbox() {
@@ -31,7 +31,7 @@ function Panel({ items, onClose, onRead }: { items: InboxItem[]; onClose: () => 
           <p className="text-[16px] font-extrabold">ملاحظات أستاذك</p>
           <button type="button" onClick={onClose} aria-label="إغلاق"><X size={20} /></button>
         </div>
-        {items.length === 0 && <p className="p-5 text-center text-[14px] font-bold" style={{ color: C.grey }}>لا شيء بعد. سجّل الحوار أو الخطاب وأرسله لأستاذك ليصحّحه، وستجد ملاحظاته هنا.</p>}
+        {items.length === 0 && <p className="p-5 text-center text-[14px] font-bold" style={{ color: C.grey }}>لا شيء بعد. أرسل لأستاذك فيديو الحوار أو الخطاب أو صورة كتابتك ليصحّحها، وستجد ملاحظاته هنا.</p>}
         <div className="space-y-3 p-3">
           {items.map(i => (
             <div key={i.id} className="p-3" style={{ background: '#fff', border: `2px solid ${C.navy}`, borderInlineStart: `6px solid ${i.correction ? (i.seen_at ? C.navy : C.red) : C.line}`, borderRadius: 3 }}>
@@ -41,7 +41,7 @@ function Panel({ items, onClose, onRead }: { items: InboxItem[]; onClose: () => 
               </div>
               {i.correction
                 ? <p className="mt-2 whitespace-pre-wrap text-[15px] font-bold leading-relaxed" onClick={() => !i.seen_at && onRead(i.id)}>{i.correction}</p>
-                : <p className="mt-2 text-[13px] font-bold" style={{ color: C.grey }}>وصل إلى أستاذك، وينتظر تصحيحه.</p>}
+                : <p className="mt-2 text-[13px] font-bold" style={{ color: C.grey }}>وصل إلى أستاذك، وينتظر مراجعته.</p>}
               {i.correction && !i.seen_at && <p className="mt-1 text-[11.5px] font-extrabold" style={{ color: C.red }}>جديد</p>}
             </div>
           ))}
@@ -80,7 +80,7 @@ export function InboxBanner() {
       <span className="text-[14px] font-extrabold">
         {unseen && last
           ? `وصلتك ملاحظات من أستاذك على ${KIND[last.kind]} اليوم ${last.day}${unseen > 1 ? ` (و${unseen - 1} أخرى)` : ''}. اضغط لتقرأها.`
-          : sent ? `أرسلت ${sent} ${sent === 1 ? 'فيديو' : 'فيديوهات'} لأستاذك. ستظهر ملاحظاته هنا. اضغط لعرضها.` : 'ملاحظات أستاذك: سجّل الحوار أو الخطاب، أرسله لأستاذك من نفس الصفحة، وستصلك ملاحظاته هنا.'}
+          : sent ? `أرسلت ${sent} ${sent === 1 ? 'ملفًا' : 'ملفات'} (فيديو أو كتابة) لأستاذك. ستظهر ملاحظاته هنا. اضغط لعرضها.` : 'ملاحظات أستاذك: أرسل له فيديو الحوار أو الخطاب وصورة كتابتك، وستصلك ملاحظاته هنا.'}
       </span>
     </button>
   )
