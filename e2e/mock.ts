@@ -246,6 +246,17 @@ export interface MockOptions {
 }
 
 /** Sign in (or not) and answer every Supabase request. Returns the recorded calls. */
+/** English Shortcut: one buyer who sent a speech video that waits for the teacher's correction (migration 079). */
+const SHORTCUT_BUYER = {
+  id: '00000000-0000-4000-8000-0000000005b1', token: 'ABCD-2345', full_name: 'Salma Idrissi', phone: '0612345670', city: 'Rabat', source: 'instagram', status: 'paid',
+  price_mad: 200, method: 'transfer', paid_at: '2026-12-01T10:00:00Z', notes: null, progress: {}, days_done: 4, current_day: 5, opens: 6,
+  first_seen_at: '2026-12-02T10:00:00Z', last_seen_at: '2026-12-10T10:00:00Z', created_at: '2026-12-01T10:00:00Z',
+}
+const SHORTCUT_VIDEOS = [{
+  id: '00000000-0000-4000-8000-0000000005c1', buyer_id: SHORTCUT_BUYER.id, day: 4, kind: 'speech', path: `${SHORTCUT_BUYER.id}/day-04-speech-1.webm`, secs: 28,
+  at: '2026-12-10T09:00:00Z', correction: null, corrected_at: null, seen_at: null,
+}]
+
 export async function mockSupabase(page: Page, opts: MockOptions = {}): Promise<Call[]> {
   const role = opts.role ?? null
   const calls: Call[] = []
@@ -302,6 +313,8 @@ export async function mockSupabase(page: Page, opts: MockOptions = {}): Promise<
       }
       else if (table === 'notifications') rows = url.searchParams.get('read_at') === 'is.null' ? NOTIFS.filter(n => !n.read_at) : NOTIFS
       else if (table === 'notification_messages') rows = MESSAGES
+      else if (table === 'shortcut_buyers') rows = [SHORTCUT_BUYER]
+      else if (table === 'shortcut_videos') rows = SHORTCUT_VIDEOS
       if (write) {
         const created = { id: '00000000-0000-4000-8000-00000000ffff', created_at: new Date().toISOString(), ...(Array.isArray(body) ? body[0] : (body as object)) }
         return json(single ? created : [created], 201)

@@ -58,7 +58,6 @@ export function InboxBell() {
   useEffect(() => { const f = () => setOpen(true); window.addEventListener(OPEN, f); return () => window.removeEventListener(OPEN, f) }, [])
   const show = () => { setOpen(true); load() }
   const close = () => { setOpen(false); if (unseen) markSeen({ all: true }).then(load) }
-  if (!items.length) return null
   return (
     <>
       <button type="button" onClick={show} aria-label="ملاحظات أستاذك" className="relative flex h-8 w-8 items-center justify-center" style={{ border: '1px solid rgba(255,255,255,.35)', borderRadius: 3 }}>
@@ -70,15 +69,19 @@ export function InboxBell() {
   )
 }
 
-/** A strip on the dashboard when the teacher has answered. */
+/** A strip on the dashboard, always there: the teacher's answer when there is one, otherwise where it will appear. */
 export function InboxBanner() {
   const { items, unseen } = useInbox()
   const last = items.find(i => i.correction && !i.seen_at)
-  if (!unseen || !last) return null
+  const sent = items.length
   return (
-    <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN))} className="mb-4 flex w-full items-center gap-3 px-4 py-3 text-right" style={{ background: C.saffSoft, border: `2px solid ${C.navy}`, borderInlineStart: `6px solid ${C.red}`, borderRadius: 3, color: C.navy }}>
-      <MessageSquareText size={22} />
-      <span className="text-[14.5px] font-extrabold">وصلتك ملاحظات من أستاذك على {KIND[last.kind]} اليوم {last.day}{unseen > 1 ? ` (و${unseen - 1} أخرى)` : ''}. اضغط لتقرأها.</span>
+    <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN))} className="mb-4 flex w-full items-center gap-3 px-4 py-3 text-right" style={{ background: unseen ? C.saffSoft : '#fff', border: `2px solid ${C.navy}`, borderInlineStart: `6px solid ${unseen ? C.red : C.navy}`, borderRadius: 3, color: C.navy }}>
+      <MessageSquareText size={22} className="shrink-0" />
+      <span className="text-[14px] font-extrabold">
+        {unseen && last
+          ? `وصلتك ملاحظات من أستاذك على ${KIND[last.kind]} اليوم ${last.day}${unseen > 1 ? ` (و${unseen - 1} أخرى)` : ''}. اضغط لتقرأها.`
+          : sent ? `أرسلت ${sent} ${sent === 1 ? 'فيديو' : 'فيديوهات'} لأستاذك. ستظهر ملاحظاته هنا. اضغط لعرضها.` : 'ملاحظات أستاذك: سجّل الحوار أو الخطاب، أرسله لأستاذك من نفس الصفحة، وستصلك ملاحظاته هنا.'}
+      </span>
     </button>
   )
 }

@@ -107,7 +107,7 @@ export default function ShortcutCrmPage() {
         <KpiCard label="للتذكير اليوم" value={toRemind} unit={`${stats.leads} مهتم لم يدفع`} icon={MessageCircle} tone="zinc" onClick={() => setFilter('remind')} />
       </div>
 
-      <VideoQueue buyers={rows ?? []} onOpen={setOpenId} version={videosVer} />
+      <VideoQueue buyers={rows ?? []} onOpen={setOpenId} version={videosVer} onChanged={() => setVideosVer(v => v + 1)} />
 
       <div className="grid gap-4 lg:grid-cols-2">
         <ChartCard title="المبيعات — آخر 14 يومًا (درهم)"><AreaTrend data={sales.map(d => ({ label: d.date.slice(5), value: d.revenue }))} height={220} valueLabel="درهم" /></ChartCard>

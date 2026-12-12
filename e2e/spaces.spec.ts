@@ -782,6 +782,52 @@ test.describe('English Shortcut challenge', () => {
     expect(errors).toEqual([])
   })
 
+  test('a buyer: the speech video can be sent to the teacher, and the button then says it was sent', async ({ page, baseURL }) => {
+    test.slow()
+    await page.context().addCookies([{ name: 'shortcut_session', value: session('612345678'), url: baseURL! }])
+    await mockSupabase(page)
+    const calls: string[] = []
+    await page.route('**/api/shortcut/video', async route => {
+      const m = route.request().method()
+      calls.push(m)
+      if (m === 'POST') return route.fulfill({ json: { ok: true, id: 'v1', path: 'b/day-01-speech-1.webm', token: 't' } })
+      return route.fulfill({ json: { ok: true } })
+    })
+    await page.goto('/shortcut')
+    await page.evaluate(async () => {
+      const day = { heard: [0, 1, 2, 3, 4], said: {}, words: [0, 1, 2, 3, 4, 5, 6, 7], games: { hear: 100, order: 100, missing: 100 }, vtest: 100, talkListens: 2, cloze: 100, speechListens: 1, talk: { secs: 40, words: 30, at: Date.now() }, speech: { secs: 28, words: 20, at: Date.now() } }
+      localStorage.setItem('shortcut.v1', JSON.stringify({ days: { 1: day }, log: [], startedAt: Date.now() }))
+      await new Promise<void>((res, rej) => {
+        const r = indexedDB.open('shortcut-media', 1)
+        r.onupgradeneeded = () => r.result.createObjectStore('v')
+        r.onsuccess = () => { const t = r.result.transaction('v', 'readwrite'); t.objectStore('v').put(new Blob(['x'.repeat(2000)], { type: 'video/webm' }), 'd1-speech'); t.oncomplete = () => res() }
+        r.onerror = () => rej(r.error)
+      })
+    })
+    await page.goto('/shortcut/1?step=speechRec')
+    await page.getByRole('button', { name: 'أرسل الفيديو لأستاذك ليصحّحه' }).click()
+    await expect(page.getByText('أُرسل إلى أستاذك')).toBeVisible()
+    expect(calls).toEqual(['POST', 'PATCH'])
+  })
+
+  test('a buyer: the teacher\'s correction shows as a banner and a bell, and opening it marks it read', async ({ page, baseURL }) => {
+    test.slow()
+    await page.context().addCookies([{ name: 'shortcut_session', value: session('612345678'), url: baseURL! }])
+    await mockSupabase(page)
+    let marked: unknown = null
+    await page.route('**/api/shortcut/inbox', async route => {
+      if (route.request().method() === 'POST') { marked = route.request().postDataJSON(); return route.fulfill({ json: { ok: true } }) }
+      return route.fulfill({ json: { ok: true, unseen: 1, items: [{ id: 'v1', day: 4, kind: 'speech', at: '2026-12-10T09:00:00Z', correction: 'قل I am من Rabat، لا I from Rabat.', corrected_at: '2026-12-11T09:00:00Z', seen_at: null }] } })
+    })
+    await page.goto('/shortcut')
+    const banner = page.getByRole('button', { name: /وصلتك ملاحظات من أستاذك على فيديو الخطاب اليوم 4/ })
+    await expect(banner).toBeVisible()
+    await banner.click()
+    await expect(page.getByText('قل I am من Rabat، لا I from Rabat.')).toBeVisible()
+    await page.getByRole('button', { name: 'إغلاق' }).click()
+    await expect.poll(() => marked).toEqual({ all: true })
+  })
+
   test('a buyer: the dashboard opens, and a day waits for the one before it', async ({ page, baseURL }) => {
     test.slow()
     await page.context().addCookies([{ name: 'shortcut_session', value: session('612345678'), url: baseURL! }])

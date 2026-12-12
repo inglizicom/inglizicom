@@ -12,7 +12,7 @@ import { correctShortcutVideo, correctionMessage, fetchShortcutVideos, fetchVide
 
 const stamp = (iso: string) => new Date(iso).toLocaleString('ar-MA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Casablanca' })
 
-function VideoRow({ v, buyer, onSaved }: { v: ShortcutVideo; buyer: ShortcutBuyer; onSaved: (v: ShortcutVideo) => void }) {
+export function VideoRow({ v, buyer, onSaved }: { v: ShortcutVideo; buyer: ShortcutBuyer; onSaved: (v: ShortcutVideo) => void }) {
   const [text, setText] = useState(v.correction ?? '')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
@@ -62,23 +62,40 @@ export function VideosFolder({ buyer, onChanged }: { buyer: ShortcutBuyer; onCha
   )
 }
 
-export function VideoQueue({ buyers, onOpen, version }: { buyers: ShortcutBuyer[]; onOpen: (buyerId: string) => void; version: number }) {
-  const [rows, setRows] = useState<ShortcutVideo[]>([])
+/** The teacher's queue, always on the page: every recording waiting for a correction, each opening right here with its
+    player and the box for the correction (no need to open the buyer's file first). */
+export function VideoQueue({ buyers, onOpen, version, onChanged }: { buyers: ShortcutBuyer[]; onOpen: (buyerId: string) => void; version: number; onChanged: () => void }) {
+  const [rows, setRows] = useState<ShortcutVideo[] | null>(null)
+  const [openId, setOpenId] = useState<string | null>(null)
   useEffect(() => { fetchVideosToCorrect().then(setRows) }, [version])
-  if (!rows.length) return null
-  const name = new Map(buyers.map(b => [b.id, b.full_name]))
+  const by = new Map(buyers.map(b => [b.id, b]))
   return (
-    <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4">
-      <h3 className="mb-2 flex items-center gap-2 text-[14px] font-black text-zinc-900"><Video size={16} /> فيديوهات تنتظر التصحيح ({rows.length})</h3>
-      <div className="grid gap-2 sm:grid-cols-2">
-        {rows.slice(0, 12).map(v => (
-          <button key={v.id} type="button" onClick={() => onOpen(v.buyer_id)} className="flex items-center justify-between gap-2 rounded-xl border border-amber-200 bg-white px-3 py-2 text-right text-[12.5px] font-bold hover:bg-amber-50">
-            <span className="truncate">{name.get(v.buyer_id) ?? 'طالب'} · اليوم {v.day} · {videoKindAr(v.kind)}</span>
-            <span className="shrink-0 text-zinc-400">{stamp(v.at)}</span>
-          </button>
-        ))}
+    <div id="video-corrections" className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4">
+      <h3 className="mb-1 flex items-center gap-2 text-[14px] font-black text-zinc-900"><Video size={16} /> تصحيح الفيديوهات{rows?.length ? ` — ${rows.length} تنتظر` : ''}</h3>
+      <p className="mb-3 text-[12px] text-zinc-500">يرسل الطالب فيديو الحوار أو الخطاب من التطبيق، فيظهر هنا. شاهده، اكتب تصحيحك، فيصل إلى الطالب في التطبيق (جرس 🔔) ويمكنك إرساله بواتساب أيضًا.</p>
+      {rows === null && <Loader2 className="animate-spin text-zinc-400" size={18} />}
+      {rows && !rows.length && <p className="rounded-xl border border-dashed border-amber-300 bg-white p-4 text-center text-[13px] font-bold text-zinc-500">لا فيديو ينتظر التصحيح الآن. كل ما يرسله طالب يظهر هنا.</p>}
+      <div className="space-y-2">
+        {rows?.slice(0, 40).map(v => {
+          const b = by.get(v.buyer_id)
+          const open = openId === v.id
+          return (
+            <div key={v.id} className="rounded-xl border border-amber-200 bg-white">
+              <button type="button" onClick={() => setOpenId(open ? null : v.id)} className="flex w-full items-center justify-between gap-2 px-3 py-2 text-right text-[13px] font-bold">
+                <span className="truncate">{b?.full_name ?? 'طالب'} · اليوم {v.day} · {videoKindAr(v.kind)}</span>
+                <span className="shrink-0 text-zinc-400">{stamp(v.at)}</span>
+              </button>
+              {open && b && (
+                <div className="border-t border-amber-100 p-2">
+                  <VideoRow v={v} buyer={b} onSaved={() => { setRows(rs => rs?.filter(r => r.id !== v.id) ?? null); setOpenId(null); onChanged() }} />
+                  <button type="button" onClick={() => onOpen(b.id)} className="mt-2 text-[12px] font-bold text-zinc-500 underline">افتح ملف الطالب</button>
+                </div>
+              )}
+            </div>
+          )
+        })}
       </div>
-      {rows.length > 12 && <p className="mt-2 text-[12px] text-zinc-500">وغيرها {rows.length - 12}…</p>}
+      {rows && rows.length > 40 && <p className="mt-2 text-[12px] text-zinc-500">وغيرها {rows.length - 40}…</p>}
     </div>
   )
 }

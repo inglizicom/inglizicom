@@ -84,6 +84,19 @@ test.describe('every CRM screen opens', () => {
 })
 
 test.describe('flows', () => {
+  test('English Shortcut: a video waits in the queue, the teacher writes a correction and it is saved for the student', async ({ page }) => {
+    const calls = await mockSupabase(page, { role: 'founder' })
+    await page.goto('/sales/shortcut')
+    const queue = page.locator('#video-corrections')
+    await expect(queue).toContainText('تصحيح الفيديوهات')
+    await expect(queue).toContainText('تنتظر')
+    await queue.getByRole('button', { name: /Salma Idrissi/ }).click()
+    await queue.getByPlaceholder(/اكتب تصحيحك/).fill('قل I am من Rabat، لا I from Rabat.')
+    await queue.getByRole('button', { name: 'أرسل التصحيح للطالب' }).click()
+    await expect.poll(() => calls.find(c => c.method === 'PATCH' && c.path.endsWith('/shortcut_videos'))?.body).toMatchObject({ correction: 'قل I am من Rabat، لا I from Rabat.' })
+    await expect(queue).toContainText('لا فيديو ينتظر التصحيح')
+  })
+
   test('search finds a lead and opens it', async ({ page, isMobile }) => {
     await mockSupabase(page, { role: 'founder' })
     await page.goto('/sales/dashboard')

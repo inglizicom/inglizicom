@@ -121,11 +121,17 @@ export async function fetchShortcutVideos(buyerId: string): Promise<ShortcutVide
   return rows.map(r => ({ ...r, url: byPath.get(r.path) ?? undefined }))
 }
 
-/** Every recording still waiting for a correction, oldest first (the teacher's queue); [] before 079 is applied. */
+/** Every recording still waiting for a correction, oldest first (the teacher's queue), the first 40 with a link to play
+    them; [] before 079 is applied. */
 export async function fetchVideosToCorrect(): Promise<ShortcutVideo[]> {
   const { data, error } = await supabase.from('shortcut_videos').select(VIDEO_COLS).not('uploaded_at', 'is', null).is('corrected_at', null).order('at', { ascending: true }).limit(500)
   if (error) return []
-  return (data ?? []) as ShortcutVideo[]
+  const rows = (data ?? []) as ShortcutVideo[]
+  const head = rows.slice(0, 40)
+  if (!head.length) return rows
+  const { data: links } = await supabase.storage.from('shortcut-videos').createSignedUrls(head.map(r => r.path), 3600)
+  const byPath = new Map((links ?? []).map(l => [l.path, l.signedUrl]))
+  return rows.map(r => ({ ...r, url: byPath.get(r.path) ?? undefined }))
 }
 
 /** Saves the teacher's correction. The student finds it in the app's bell (and the CRM can send it by WhatsApp too). */
